@@ -1,0 +1,54 @@
+
+{
+  "id": 33,
+  "name": "A Chave",
+  "meanings": {
+    "base": "Soluções, respostas, sucesso, oportunidades, o que se abre, destino, certeza, importância.",
+    "inHouse": {
+      "1": "Pensamentos focados em encontrar soluções. Uma notícia importante que abre caminhos.",
+      "2": "A solução para um pequeno obstáculo está à mão. Sorte que abre portas.",
+      "3": "A chave para uma viagem ou mudança. Uma solução que vem de longe.",
+      "4": "A chave da casa, a solução para um problema familiar. A segurança está garantida.",
+      "5": "A solução para um problema de saúde. A chave para o bem-estar e o crescimento.",
+      "6": "A confusão está prestes a terminar. A chave traz a clareza necessária.",
+      "7": "A solução para uma situação de traição. A sabedoria é a chave para resolver o problema.",
+      "8": "Uma finalização que é a solução. A chave para um novo começo está no fim de um ciclo.",
+      "9": "Sucesso e alegria garantidos. A chave para a felicidade.",
+      "10": "Uma decisão importante que é a chave para o futuro. Um corte que traz a solução.",
+      "11": "A solução para um conflito. A chave para usar a energia de forma construtiva.",
+      "12": "A resposta vem através de uma conversa. A comunicação é a chave.",
+      "13": "A chave para um novo projeto. Uma solução simples e inocente.",
+      "14": "Sucesso no trabalho. A chave para resolver um problema profissional.",
+      "15": "A chave do poder. A solução para lidar com uma figura de autoridade.",
+      "16": "A chave do destino. Sucesso espiritual e respostas para questões profundas.",
+      "17": "Uma mudança importante que é a solução. A novidade abre as portas.",
+      "18": "Um amigo que traz a solução para um problema. A confiança é a chave.",
+      "19": "A resposta está dentro de si. A chave para o autoconhecimento. Soluções para questões com grandes empresas.",
+      "20": "Sucesso social. A chave para se conectar com as pessoas certas.",
+      "21": "A solução para um grande desafio. A chave para a vitória na justiça.",
+      "22": "A decisão certa a ser tomada. A chave para escolher o melhor caminho.",
+      "23": "A solução para um problema de perdas ou estresse. A chave para parar o desgaste.",
+      "24": "A solução para um problema amoroso. A chave do coração de alguém.",
+      "25": "Um compromisso importante. A chave para uma união bem-sucedida.",
+      "26": "A resposta está nos estudos ou em um segredo. O conhecimento é a chave.",
+      "27": "Uma notícia ou documento que traz a solução final para uma questão.",
+      "28": "Um homem importante e bem-sucedido que tem a solução.",
+      "29": "Uma mulher importante e bem-sucedida que tem a solução.",
+      "30": "A chave para a paz e a harmonia. A maturidade traz as respostas.",
+      "31": "Sucesso garantido e absoluto. A chave para a vitória.",
+      "32": "Reconhecimento e mérito. A chave para a fama e o sucesso.",
+      "33": "A solução em sua casa. O foco está em encontrar as respostas e abrir os caminhos para o sucesso.",
+      "34": "A chave para a prosperidade. Sucesso financeiro e bons negócios.",
+      "35": "A certeza da estabilidade e segurança. A chave para um futuro seguro.",
+      "36": "A solução para um grande sofrimento. A fé é a chave para a vitória final."
+    },
+    "context": {
+      "near_querent": "Você tem as soluções em suas mãos. É um momento de sucesso, de abrir portas e de encontrar as respostas que busca.",
+      "above_querent": "Seus pensamentos estão claros e focados em encontrar soluções. A certeza e a confiança guiam suas ideias.",
+      "left_of_querent": "Uma solução ou uma decisão importante do passado é a base do seu sucesso atual.",
+      "right_of_querent": "O sucesso está garantido no futuro próximo. As portas se abrirão e você encontrará as respostas que precisa.",
+      "diagonal_asc": "O caminho da certeza e da busca por soluções levará a um grande e duradouro sucesso.",
+      "diagonal_desc": "Achar que já tem todas as respostas pode ser uma armadilha. A humildade é a chave para não errar."
+    }
+  }
+}
