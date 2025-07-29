@@ -1,0 +1,54 @@
+
+{
+  "id": 30,
+  "name": "Os Lírios",
+  "meanings": {
+    "base": "Paz, harmonia, maturidade, virtude, tranquilidade, sexualidade madura, aposentadoria, contentamento, clã, família.",
+    "inHouse": {
+      "1": "Pensamentos de paz. Notícias que trazem tranquilidade. Ação calma e ponderada.",
+      "2": "Sorte encontrada na paz interior. Pequenos obstáculos superados com calma e diplomacia.",
+      "3": "Viagem tranquila, de lazer. Mudança para um lugar de paz. Saudade que se transforma em aceitação.",
+      "4": "Lar harmonioso e pacífico. Estabilidade e segurança que trazem contentamento. Família madura.",
+      "5": "Saúde equilibrada, longevidade. Crescimento pessoal que leva à paz interior.",
+      "6": "A paz dissipa a confusão. A maturidade traz clareza para as dúvidas.",
+      "7": "Sabedoria e diplomacia para lidar com situações difíceis. Sexualidade madura e consciente.",
+      "8": "Fim de um ciclo que traz paz. Aposentadoria. Transformação serena.",
+      "9": "Alegria serena e contentamento. Felicidade encontrada na simplicidade e na harmonia.",
+      "10": "Decisão que leva à paz. Um corte feito com maturidade e sem conflito.",
+      "11": "Fim dos conflitos através da sabedoria e da paciência. Disciplina que leva à harmonia.",
+      "12": "Conversas calmas e ponderadas. Comunicação que promove a paz.",
+      "13": "Inocência e pureza que trazem paz. Um novo começo tranquilo.",
+      "14": "Ambiente de trabalho harmonioso. Um trabalho que traz contentamento.",
+      "15": "Poder exercido com sabedoria e justiça. Um líder pacífico e respeitado.",
+      "16": "Paz espiritual e fé madura. Sucesso que traz tranquilidade, não agitação.",
+      "17": "Uma mudança que leva a um período de maior paz e estabilidade.",
+      "18": "Amizade madura e tranquila, baseada no respeito mútuo.",
+      "19": "Isolamento voluntário para buscar a paz interior. Meditação e tranquilidade.",
+      "20": "Vida social calma e seletiva, com pessoas que trazem harmonia.",
+      "21": "Resolução pacífica de um grande desafio. A justiça se manifesta com serenidade.",
+      "22": "A escolha de um caminho de paz e tranquilidade. Decisões tomadas com sabedoria.",
+      "23": "A paz interior ajuda a superar o estresse e as pequenas perdas. Calma diante das adversidades.",
+      "24": "Um amor maduro, tranquilo e seguro. Sentimentos que trazem paz ao coração.",
+      "25": "Uma união ou parceria harmoniosa e duradoura. Um contrato benéfico e sem conflitos.",
+      "26": "Conhecimento que traz paz. A verdade revelada de forma serena.",
+      "27": "Notícias que trazem alívio e tranquilidade.",
+      "28": "Um homem mais velho, maduro, aposentado, ou que vive um momento de paz.",
+      "29": "Uma mulher mais velha, madura, aposentada, ou que vive um momento de paz.",
+      "30": "A paz e a harmonia em sua casa. Foco total na tranquilidade, na virtude e no contentamento.",
+      "31": "Sucesso que traz satisfação e paz de espírito, não apenas ganhos materiais.",
+      "32": "Reconhecimento pela sua sabedoria e virtude. Honrarias que trazem paz.",
+      "33": "A solução para um problema está na paciência e na busca pela harmonia.",
+      "34": "Estabilidade financeira que permite uma vida tranquila. Negócios pacíficos.",
+      "35": "Segurança e estabilidade que geram uma profunda paz interior.",
+      "36": "A superação de um carma ou sofrimento leva a uma grande paz e vitória espiritual."
+    },
+    "context": {
+      "near_querent": "Você está em um momento de paz, harmonia e maturidade. É tempo de desfrutar da tranquilidade e do contentamento.",
+      "above_querent": "Seus pensamentos estão serenos e focados na busca pela paz. A sabedoria guia suas ideias.",
+      "left_of_querent": "Um período de paz ou uma decisão madura do passado traz harmonia para o seu presente.",
+      "right_of_querent": "O futuro reserva um período de grande tranquilidade e estabilidade. A paz será alcançada.",
+      "diagonal_asc": "O caminho da paciência, da virtude e da diplomacia levará a uma vida de paz e sucesso duradouro.",
+      "diagonal_desc": "A impaciência ou a falta de diplomacia podem perturbar sua paz. É preciso agir com calma e sabedoria."
+    }
+  }
+}
