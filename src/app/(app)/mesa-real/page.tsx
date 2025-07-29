@@ -161,7 +161,7 @@ export default function MesaRealPage() {
         const creditResult = await deductCredit(currentUser.uid, 1);
         if(!creditResult.success) {
             // This error is now more specific and user-facing.
-            throw new Error(t('insufficientCreditsDescription'));
+            throw new Error(creditResult.message);
         }
         refreshCredits();
 
@@ -366,3 +366,5 @@ export default function MesaRealPage() {
     </div>
   );
 }
+
+    
