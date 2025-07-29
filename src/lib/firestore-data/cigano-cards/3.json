@@ -1,0 +1,53 @@
+{
+  "id": 3,
+  "name": "O Navio",
+  "meanings": {
+    "base": "Viagens, mudanças, distância, saudades, o estrangeiro, transformação, jornada, comércio exterior.",
+    "inHouse": {
+      "1": "Uma notícia de longe está a caminho. Pensamentos voltados para uma viagem ou mudança.",
+      "2": "Pequenos obstáculos ou atrasos em uma viagem que se resolverão. Sorte vinda de longe.",
+      "3": "A mudança é o tema central. Uma grande jornada, física ou emocional. Sentimento de saudade.",
+      "4": "Mudança de casa ou uma longa viagem que afeta a família. Estabilidade encontrada longe.",
+      "5": "Necessidade de uma jornada para cuidar da saúde. Crescimento lento, mas constante, que vem de longe.",
+      "6": "Incerteza e confusão sobre uma viagem ou mudança. Planos de viagem instáveis.",
+      "7": "Uma viagem que pode revelar uma traição ou exigir muita sabedoria. Cuidado com pessoas desconhecidas em viagens.",
+      "8": "Fim de uma jornada. Uma mudança drástica e transformadora está ocorrendo.",
+      "9": "Uma viagem prazerosa ou um presente que chega de longe.",
+      "10": "Cancelamento ou mudança súbita de planos de viagem. Uma decisão que interrompe uma jornada.",
+      "11": "Discussões ou conflitos durante uma viagem. Uma jornada que exige esforço e pode ser desgastante.",
+      "12": "Conversas sobre viagens ou contato com pessoas de longe. Comunicação que atravessa distâncias.",
+      "13": "Início de uma nova jornada. Uma pequena viagem ou um novo projeto que envolve o estrangeiro.",
+      "14": "Cuidado com armadilhas em viagens ou negócios com o exterior. Planejamento estratégico é necessário.",
+      "15": "Uma viagem que exige força e poder. Cuidado com o excesso de controle ou ciúmes durante uma jornada.",
+      "16": "Viagem de destino, espiritualmente guiada. Sucesso e sorte em empreendimentos internacionais.",
+      "17": "Uma grande novidade que vem de longe. Mudanças significativas estão a caminho.",
+      "18": "Visita de um amigo de longe ou uma viagem feita com amigos leais.",
+      "19": "Viagem para um lugar isolado ou necessidade de introspecção durante uma jornada. Contato com grandes empresas estrangeiras.",
+      "20": "Viagem para um evento social ou encontro com pessoas de outras culturas.",
+      "21": "Grandes desafios ou obstáculos em uma viagem. A justiça pode estar relacionada a assuntos internacionais.",
+      "22": "Escolha entre diferentes destinos ou caminhos de mudança. Oportunidades de viagem.",
+      "23": "Perdas, roubo ou estresse durante uma viagem. Cuidado com seus pertences.",
+      "24": "Viagem romântica ou um amor que vem de longe. Sentimentos que atravessam distâncias.",
+      "25": "Uma parceria ou casamento com alguém de outra cultura ou que envolve uma mudança de cidade/país.",
+      "26": "Viagem de estudos ou para adquirir conhecimento. Segredos relacionados ao estrangeiro.",
+      "27": "Notícias, documentos de viagem (passaporte, visto) ou um convite para viajar.",
+      "28": "Um homem estrangeiro ou que está viajando. O consulente está planejando uma mudança.",
+      "29": "Uma mulher estrangeira ou que está viajando. A consulente está planejando uma mudança.",
+      "30": "Uma viagem longa e tranquila que traz paz e maturidade.",
+      "31": "Sucesso e clareza em uma viagem ou negócio internacional. Viagem para um lugar ensolarado.",
+      "32": "Reconhecimento e honrarias vindas do exterior. Viagem que mexe com as emoções e a intuição.",
+      "33": "A solução para um problema está em uma viagem ou em uma mudança de perspectiva.",
+      "34": "Prosperidade e bons negócios relacionados ao comércio exterior ou viagens.",
+      "35": "Chegada a um destino. Estabilidade encontrada após uma longa jornada. Trabalho em portos ou navios.",
+      "36": "Uma viagem que representa um carma ou um grande desafio, mas que no final trará uma vitória importante."
+    },
+    "context": {
+      "near_querent": "O momento é de mudança e transição. Você está no comando de uma jornada importante, seja ela física ou interna.",
+      "above_querent": "Sua mente está focada em horizontes distantes, planejando uma grande mudança ou viagem. A saudade pode ser um tema presente.",
+      "left_of_querent": "Uma viagem ou mudança ocorrida no passado ainda tem forte influência sobre sua situação atual.",
+      "right_of_querent": "Prepare-se para uma jornada ou mudança significativa que se aproxima. O futuro reserva novos horizontes.",
+      "diagonal_asc": "Uma jornada que levará ao crescimento pessoal, espiritual e a novas oportunidades de sucesso.",
+      "diagonal_desc": "Uma viagem ou mudança pode trazer desafios inesperados ou não sair como planejado. Cuidado e bom planejamento são essenciais."
+    }
+  }
+}
