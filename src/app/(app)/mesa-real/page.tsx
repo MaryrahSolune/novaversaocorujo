@@ -129,7 +129,6 @@ export default function MesaRealPage() {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
-    setReadingStarted(true);
     setIsDialogOpen(true);
   };
   
@@ -169,6 +168,7 @@ export default function MesaRealPage() {
 
         const results = await getMesaRealInterpretations(shuffledCardIds);
         setInterpretationResult(results);
+        setReadingStarted(true);
         
         const readingToSave: Omit<MesaRealReadingData, 'interpretationTimestamp'> = {
             type: 'mesa_real',
@@ -358,12 +358,25 @@ export default function MesaRealPage() {
       )}
 
       {(isLoading || interpretationResult) && (
-        <div className="text-center mt-8">
-            <Button onClick={handleReset} variant="outline" size="lg">Fazer Nova Consulta</Button>
-            <div className="max-w-2xl mx-auto mt-8">
-                <AdSlot id="ad-mesa-real-bottom" />
+        <>
+            <div className="text-center mt-8">
+                <Button onClick={handleReset} variant="outline" size="lg">Fazer Nova Consulta</Button>
+                <div className="max-w-2xl mx-auto mt-8">
+                    <AdSlot id="ad-mesa-real-bottom" />
+                </div>
             </div>
-        </div>
+            <div className="mt-12 flex justify-center">
+                 <Image
+                    src="/img/fogueira.gif"
+                    alt="Animação Mística Decorativa de Fogueira"
+                    data-ai-hint="mystical animation bonfire"
+                    width={420}
+                    height={280}
+                    unoptimized={true}
+                    className="rounded-lg shadow-lg"
+                 />
+            </div>
+        </>
       )}
 
     </div>
