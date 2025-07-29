@@ -82,7 +82,13 @@ export default function NewReadingPage() {
     try {
       const creditResult = await deductCredit(currentUser.uid, 1);
       if (!creditResult.success) {
-          throw new Error(creditResult.message || t('creditDeductionFailedError'));
+          toast({
+              title: t('errorGenericTitle'),
+              description: creditResult.message || t('creditDeductionFailedError'),
+              variant: 'destructive',
+          });
+          setIsLoading(false);
+          return;
       }
       refreshCredits();
 
