@@ -1,0 +1,53 @@
+{
+  "id": 12,
+  "name": "Os Pássaros",
+  "meanings": {
+    "base": "Comunicação, conversas, fofocas, trocas, excitação, casal, encontros, ansiedade, agitação.",
+    "inHouse": {
+      "1": "Notícias chegando rapidamente através de conversas ou telefonemas. Muita comunicação.",
+      "2": "Conversas que trazem sorte ou resolvem pequenos problemas.",
+      "3": "Comunicação com alguém à distância. Planejamento de uma viagem a dois.",
+      "4": "Conversas e reuniões em família. Agitação no ambiente doméstico.",
+      "5": "Conversas sobre saúde. O estresse e a ansiedade podem estar afetando o bem-estar.",
+      "6": "Comunicação confusa, fofocas e mal-entendidos. Incerteza nas conversas.",
+      "7": "Fofocas maldosas ou conversas com segundas intenções. Comunicação que pode ser venenosa.",
+      "8": "Fim de conversas ou de um relacionamento. A transformação vem através da comunicação.",
+      "9": "Convite para um encontro ou festa. Conversas alegres e flertes.",
+      "10": "Uma decisão que encerra uma conversa ou fofoca. Comunicação que leva a um corte.",
+      "11": "Discussões, debates acalorados. Comunicação que gera atrito.",
+      "12": "A comunicação é o tema central. Encontros, diálogos, trocas de ideias, mas também agitação e ansiedade.",
+      "13": "Conversas sobre crianças ou sobre novos projetos. Comunicação inocente e espontânea.",
+      "14": "Conversas sobre trabalho. Fofocas no ambiente profissional. Comunicação estratégica.",
+      "15": "Conversas com uma figura de autoridade. Cuidado com o que fala para não gerar ciúmes ou conflitos de poder.",
+      "16": "Comunicação inspirada, conversas sobre espiritualidade. Boas notícias que trazem sucesso.",
+      "17": "Notícias sobre uma mudança. Conversas que trazem novidades.",
+      "18": "Conversas com amigos leais. Um encontro agradável com pessoas de confiança.",
+      "19": "Comunicação interna, diálogos consigo mesmo. Necessidade de se afastar do barulho externo.",
+      "20": "Encontros sociais, eventos, palestras. Muita interação e troca de informações.",
+      "21": "Discussões sobre um grande desafio. Dificuldade de comunicação que se torna um obstáculo.",
+      "22": "Conversas sobre uma decisão a ser tomada. Avaliação de diferentes opções através do diálogo.",
+      "23": "Conversas que causam desgaste e estresse. Fofocas que roubam a paz.",
+      "24": "Declaração de amor, conversas românticas. A comunicação é a chave para o coração.",
+      "25": "Conversas sobre um relacionamento, parceria ou contrato. Acordos verbais.",
+      "26": "Troca de informações secretas. Conversas sobre estudos ou projetos ocultos.",
+      "27": "Recebimento de muitas mensagens, e-mails ou telefonemas. Comunicação oficial.",
+      "28": "Um homem comunicativo, tagarela ou um encontro com uma figura masculina.",
+      "29": "Uma mulher comunicativa, tagarela ou um encontro com uma figura feminina.",
+      "30": "Conversas pacíficas e maduras que trazem harmonia.",
+      "31": "Comunicação clara e bem-sucedida. Conversas que trazem alegria e sucesso.",
+      "32": "Reconhecimento que vem através da comunicação. Elogios e fama.",
+      "33": "A solução de um problema é encontrada através do diálogo e da troca de ideias.",
+      "34": "Conversas sobre dinheiro e negócios. Negociações e acordos financeiros.",
+      "35": "Acordos que trazem estabilidade. Uma conversa que define uma situação de forma segura.",
+      "36": "Conversas difíceis ou sobre um fardo. Comunicação que leva a uma conclusão, mesmo que dolorosa."
+    },
+    "context": {
+      "near_querent": "Momento de muita comunicação, encontros e trocas. Sua vida social está agitada. Cuidado com a ansiedade.",
+      "above_querent": "Sua mente está agitada, cheia de pensamentos e ideias. É preciso organizar a comunicação para evitar a dispersão.",
+      "left_of_querent": "Conversas ou encontros do passado recente ainda estão influenciando sua situação atual.",
+      "right_of_querent": "Prepare-se para muitos diálogos e interações sociais no futuro próximo. A comunicação será a chave.",
+      "diagonal_asc": "A comunicação e a troca de ideias levarão ao crescimento e ao sucesso.",
+      "diagonal_desc": "Fofocas ou conversas impensadas podem gerar problemas. Cuidado com a superficialidade na comunicação."
+    }
+  }
+}
