@@ -1,0 +1,53 @@
+{
+  "id": 13,
+  "name": "A Criança",
+  "meanings": {
+    "base": "Início, novidade, criança, inocência, pureza, espontaneidade, imaturidade, algo pequeno.",
+    "inHouse": {
+      "1": "Notícias sobre um novo começo ou sobre uma criança. Pensamentos puros e ingênuos.",
+      "2": "Uma nova oportunidade que surge de forma inesperada. Sorte em pequenos começos.",
+      "3": "O início de uma nova jornada ou uma pequena viagem. Saudades da infância.",
+      "4": "Chegada de uma criança na família ou o início de um novo projeto em casa.",
+      "5": "Gravidez ou a saúde de uma criança. Crescimento de um novo projeto.",
+      "6": "Incerteza e imaturidade ao lidar com um novo começo. Dúvidas infantis.",
+      "7": "Ingenuidade que pode levar a uma situação perigosa. Uma nova situação que exige sabedoria.",
+      "8": "Fim da infância ou de uma fase de inocência. Transformação que leva à maturidade.",
+      "9": "Alegria pura e genuína. Um presente ou convite que traz felicidade simples.",
+      "10": "Uma decisão que afeta um novo projeto ou uma criança. Necessidade de agir com simplicidade.",
+      "11": "Birra, teimosia. Discussões por motivos pequenos ou imaturos.",
+      "12": "Conversas leves e espontâneas. Fofocas inocentes ou notícias sobre crianças.",
+      "13": "A novidade em sua casa. O foco está no novo, na pureza, na espontaneidade e em tudo que está começando.",
+      "14": "Cuidado com a ingenuidade no trabalho. Uma nova tarefa ou projeto que exige mais atenção do que parece.",
+      "15": "Proteção a uma criança ou a um novo projeto. Cuidado para não sufocar o que está nascendo.",
+      "16": "Um novo caminho espiritual se abre. A fé é renovada com a pureza de um iniciante.",
+      "17": "A chegada de uma grande novidade. Uma mudança que traz um recomeço total.",
+      "18": "Uma nova amizade ou a renovação de uma amizade antiga com um espírito mais leve.",
+      "19": "Necessidade de se conectar com sua criança interior. Um novo começo que exige introspecção.",
+      "20": "Novos contatos sociais. Encontros leves e divertidos.",
+      "21": "Um pequeno problema que parece um grande desafio. Imaturidade ao lidar com obstáculos.",
+      "22": "A escolha de um novo caminho. A decisão de recomeçar.",
+      "23": "Perda de energia por preocupações pequenas ou imaturidade. Desgaste em um novo projeto.",
+      "24": "Um novo amor, puro e inocente. A renovação dos sentimentos.",
+      "25": "O início de uma nova parceria ou relacionamento. Um compromisso feito com o coração aberto.",
+      "26": "O começo dos estudos. A descoberta de um novo conhecimento. Curiosidade infantil.",
+      "27": "Notícias sobre um nascimento ou um novo projeto. Um documento que inicia algo novo.",
+      "28": "Um homem com espírito jovem, talvez imaturo, ou o início de algo novo na vida do consulente.",
+      "29": "Uma mulher com espírito jovem, talvez imatura, ou o início de algo novo na vida da consulente.",
+      "30": "Paz e harmonia encontradas na simplicidade e na pureza de sentimentos.",
+      "31": "Sucesso e alegria em um novo começo. Brilho e vitalidade de um novo projeto.",
+      "32": "Reconhecimento de um novo talento. Intuição pura e clara.",
+      "33": "A solução para um problema está em começar de novo ou em abordar a questão com simplicidade.",
+      "34": "Pequenos ganhos financeiros. O início de um negócio ou investimento.",
+      "35": "A segurança encontrada em um novo começo. Um projeto que começa a criar raízes firmes.",
+      "36": "Um novo começo que representa um desafio cármico, mas que trará uma grande vitória."
+    },
+    "context": {
+      "near_querent": "É um momento de renovação, de olhar para a vida com novos olhos. Permita-se ser espontâneo e começar de novo.",
+      "above_querent": "Sua mente está focada em novos projetos e ideias. A criatividade e a curiosidade estão em alta.",
+      "left_of_querent": "Um evento ou sentimento da sua infância ou de um começo recente ainda influencia sua vida.",
+      "right_of_querent": "Um novo começo está no horizonte. Esteja aberto para as novidades que o futuro trará.",
+      "diagonal_asc": "O caminho da simplicidade e da inovação levará ao crescimento e ao sucesso.",
+      "diagonal_desc": "A imaturidade ou a falta de planejamento em um novo projeto pode trazer desafios. É preciso equilibrar a espontaneidade com a responsabilidade."
+    }
+  }
+}
