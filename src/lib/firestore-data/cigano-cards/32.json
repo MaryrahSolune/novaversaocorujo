@@ -1,0 +1,53 @@
+{
+  "id": 32,
+  "name": "A Lua",
+  "meanings": {
+    "base": "Intuição, reconhecimento, emoções, honrarias, mérito, inconsciente, fama, sensibilidade, magia.",
+    "inHouse": {
+      "1": "Pensamentos intuitivos e emocionais. Notícias que trazem reconhecimento ou mexem com o emocional.",
+      "2": "Sorte que vem ao seguir a intuição. Um pequeno desafio emocional a ser superado.",
+      "3": "Uma viagem noturna ou para um lugar místico. Emoções profundas que motivam uma jornada.",
+      "4": "Forte intuição no ambiente familiar. Emoções e méritos da família em destaque.",
+      "5": "Saúde emocional e psíquica. Conexão com a ancestralidade feminina. Fertilidade.",
+      "6": "Emoções confusas, instabilidade psíquica, medos. A intuição está obscurecida pela dúvida.",
+      "7": "Intuição aguçada que revela uma traição. Magia, conhecimento oculto vindo do inconsciente.",
+      "8": "Fim de um ciclo emocional. Uma profunda transformação do inconsciente.",
+      "9": "Reconhecimento público, fama, honrarias. Alegria por um mérito alcançado.",
+      "10": "Uma decisão tomada com base na intuição. Um corte necessário nas ilusões.",
+      "11": "Práticas mágicas, poder da intuição. Emoções que se repetem e podem levar a conflitos.",
+      "12": "Conversas sobre sentimentos. Fofocas que podem afetar a reputação e a fama.",
+      "13": "Intuição pura e forte. Um novo talento artístico ou psíquico que desperta.",
+      "14": "Cuidado, a intuição pode estar enganada. Fama ou reconhecimento que atrai pessoas falsas.",
+      "15": "Emoções fortes e protetoras. Ciúmes e possessividade baseados em insegurança emocional.",
+      "16": "Dom psíquico, mediunidade, inspiração divina. Grande sucesso e reconhecimento espiritual.",
+      "17": "Mudanças no estado emocional. Novidades que trazem reconhecimento e mérito.",
+      "18": "Amizade baseada em uma forte conexão emocional e intuitiva.",
+      "19": "Isolamento para se conectar com as próprias emoções. Reconhecimento vindo de um trabalho introspectivo.",
+      "20": "Fama e popularidade. Reconhecimento no meio social.",
+      "21": "Um grande desafio emocional. A luta para ter seu mérito reconhecido.",
+      "22": "Uma escolha que deve ser feita com base na intuição e nas emoções.",
+      "23": "Desgaste emocional. Ansiedade e medos que drenam a energia.",
+      "24": "Um amor romântico e profundo. Sentimentos que são reconhecidos e valorizados.",
+      "25": "Uma união ou parceria que traz reconhecimento público. Um relacionamento baseado na conexão emocional.",
+      "26": "Conhecimentos ocultos, segredos da alma. Estudos sobre o esoterismo e a magia.",
+      "27": "Uma notícia que traz reconhecimento ou uma mensagem que mexe com as emoções.",
+      "28": "Um homem sensível, intuitivo, artista ou que está buscando reconhecimento.",
+      "29": "Uma mulher sensível, intuitiva, artista ou que está buscando reconhecimento.",
+      "30": "Paz e harmonia encontradas ao ouvir as próprias emoções e a intuição.",
+      "31": "Sucesso e clareza que vêm do reconhecimento do próprio valor e do mérito.",
+      "32": "A intuição em sua casa. O foco está no reconhecimento, nas honrarias, na fama e no poder das emoções.",
+      "33": "A chave para a solução de um problema está em seguir a intuição.",
+      "34": "Reconhecimento que traz ganhos financeiros. Negócios relacionados à arte, ao público ou à noite.",
+      "35": "Estabilidade e segurança emocional. O reconhecimento do seu trabalho ou valor está consolidado.",
+      "36": "Um fardo emocional ou um carma a ser superado. A vitória virá através da fé e da escuta da voz interior."
+    },
+    "context": {
+      "near_querent": "Sua intuição e sensibilidade estão em alta. É um momento de colher os frutos do seu trabalho e receber o devido reconhecimento.",
+      "above_querent": "Seus pensamentos estão voltados para suas emoções, sua criatividade e sua imagem pública. Siga sua voz interior.",
+      "left_of_querent": "Um reconhecimento ou uma situação emocional do passado ainda influencia fortemente sua vida.",
+      "right_of_querent": "O futuro reserva honrarias, fama e o reconhecimento de seus talentos. Prepare-se para brilhar.",
+      "diagonal_asc": "O caminho de seguir sua intuição e expressar suas emoções levará ao sucesso e ao reconhecimento.",
+      "diagonal_desc": "Deixar que medos e emoções confusas dominem pode levar a decisões equivocadas. Busque a clareza emocional."
+    }
+  }
+}
