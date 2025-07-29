@@ -1,0 +1,53 @@
+{
+  "id": 34,
+  "name": "Os Peixes",
+  "meanings": {
+    "base": "Dinheiro, negócios, prosperidade, abundância, recursos, bens materiais, fertilidade, multiplicação.",
+    "inHouse": {
+      "1": "Pensamentos focados em finanças. Notícias sobre dinheiro, um pagamento ou uma oportunidade de negócio.",
+      "2": "Sorte financeira. Pequenos obstáculos que, uma vez superados, trazem ganhos.",
+      "3": "Viagem de negócios ou dinheiro vindo do exterior. Comércio internacional.",
+      "4": "Prosperidade familiar. Investimento em imóveis ou negócios familiares.",
+      "5": "Saúde que gera custos ou investimentos em bem-estar. O crescimento pessoal leva à prosperidade.",
+      "6": "Incerteza financeira. Dúvidas sobre um investimento ou negócio.",
+      "7": "Negócios obscuros ou dinheiro obtido de forma questionável. Cuidado com fraudes financeiras.",
+      "8": "Fim de um ciclo financeiro. Uma perda de dinheiro ou uma transformação na forma como se lida com os recursos.",
+      "9": "Ganhos que trazem alegria. Dinheiro gasto com prazer e luxo.",
+      "10": "Ganhos rápidos, mas que podem ser cortados. Uma decisão que afeta as finanças.",
+      "11": "Discussões por dinheiro. O estresse de lidar com finanças e negócios.",
+      "12": "Conversas e negociações sobre dinheiro. Propostas de negócios.",
+      "13": "Pequenos ganhos, o início de um novo empreendimento. Dinheiro relacionado a crianças.",
+      "14": "Inteligência e estratégia nos negócios. Trabalho que gera muita prosperidade.",
+      "15": "Poder e controle sobre as finanças. Cuidado com a avareza ou a inveja sobre seus ganhos.",
+      "16": "Prosperidade abençoada. Sorte e sucesso financeiro guiados pelo destino.",
+      "17": "Novidades que trazem um aumento financeiro. Uma mudança que leva à prosperidade.",
+      "18": "Sociedade de negócios com um amigo leal. Dinheiro vindo de uma parceria de confiança.",
+      "19": "Ganhos de grandes empresas ou instituições financeiras (bancos). Dinheiro guardado.",
+      "20": "Negócios feitos em eventos sociais. Networking que gera oportunidades financeiras.",
+      "21": "Grandes desafios financeiros. Dificuldades em receber um pagamento ou um negócio bloqueado.",
+      "22": "Escolhas financeiras. A necessidade de decidir sobre um investimento ou um caminho de negócios.",
+      "23": "Perdas financeiras, roubos, despesas inesperadas. Dinheiro que escorre pelos dedos.",
+      "24": "Relacionamento em que o dinheiro é um fator importante. Generosidade ou interesse financeiro no amor.",
+      "25": "Contrato de sociedade ou um casamento que envolve muitos bens materiais.",
+      "26": "Segredos financeiros. Conhecimento que leva à prosperidade. Contabilidade.",
+      "27": "Notícias sobre dinheiro: faturas, pagamentos, propostas de negócio.",
+      "28": "Um homem de negócios, próspero, ou o consulente focado em sua vida material.",
+      "29": "Uma mulher de negócios, próspera, ou a consulente focada em sua vida material.",
+      "30": "Paz e tranquilidade financeira. Maturidade na administração dos recursos.",
+      "31": "Grande sucesso e prosperidade. Riqueza e clareza nos negócios.",
+      "32": "Reconhecimento que traz ganhos financeiros. Fama que se converte em prosperidade.",
+      "33": "A chave para a prosperidade. Uma solução que resolve um problema financeiro.",
+      "34": "A prosperidade em sua casa. Foco total em dinheiro, negócios e abundância.",
+      "35": "Estabilidade e segurança financeira consolidadas. Riqueza que traz segurança.",
+      "36": "Um carma financeiro a ser superado. Uma dívida ou dificuldade que, uma vez vencida, trará grande vitória."
+    },
+    "context": {
+      "near_querent": "Suas finanças e sua vida material são o foco principal agora. É um momento de lidar com dinheiro, negócios e recursos.",
+      "above_querent": "Seus pensamentos estão voltados para a prosperidade, para como ganhar e administrar seu dinheiro.",
+      "left_of_querent": "Uma situação financeira do passado (um ganho ou uma perda) ainda influencia fortemente seu presente.",
+      "right_of_querent": "O futuro próximo reserva oportunidades financeiras e de negócios. Esteja preparado para agir.",
+      "diagonal_asc": "O caminho do bom gerenciamento financeiro e dos investimentos inteligentes levará a uma grande e duradoura prosperidade.",
+      "diagonal_desc": "A má administração ou a ganância podem levar a perdas. É preciso ter sabedoria e generosidade ao lidar com dinheiro."
+    }
+  }
+}
