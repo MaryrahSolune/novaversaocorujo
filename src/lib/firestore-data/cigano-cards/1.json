@@ -1,0 +1,53 @@
+{
+  "id": 1,
+  "name": "O Cavaleiro",
+  "meanings": {
+    "base": "Mensageiro, notícias, movimento, ação, chegada rápida, novos começos, pensamentos em ação.",
+    "inHouse": {
+      "1": "Pensamentos focados em ação e novas notícias. O que chega é o próprio movimento.",
+      "2": "Pequenos obstáculos que chegam rapidamente, mas que trazem sorte e são superados com agilidade.",
+      "3": "Notícias sobre uma viagem ou uma mudança iminente. A chegada de alguém de longe.",
+      "4": "Novidades chegando para a família ou sobre o lar. Um visitante importante.",
+      "5": "Notícias sobre saúde. Necessidade de agir para cuidar do corpo ou buscar um diagnóstico.",
+      "6": "Mensagens confusas ou notícias que trazem dúvidas. A instabilidade é passageira.",
+      "7": "Uma notícia que exige sabedoria ou revela uma traição. Alerta para comunicação perigosa.",
+      "8": "Anúncio de um fim de ciclo. Uma transformação que chega rapidamente.",
+      "9": "Um convite, presente ou notícia feliz que chega de surpresa.",
+      "10": "Uma decisão que precisa ser tomada rapidamente. Notícias que trazem um corte necessário.",
+      "11": "Comunicação que gera atrito ou discussão. Palavras que podem ferir, mas que trazem movimento.",
+      "12": "Conversas e diálogos que estão para acontecer. Notícias que chegam através de telefonemas ou mensagens.",
+      "13": "Chegada de algo novo e pequeno. Notícias sobre uma criança ou um novo projeto.",
+      "14": "Alerta para notícias que podem ser armadilhas. Ação que exige estratégia e cautela.",
+      "15": "Notícia sobre uma figura de poder ou proteção. Necessidade de agir com força, mas cuidado com o ciúme.",
+      "16": "Uma mensagem espiritual ou uma boa notícia que traz esperança e sucesso. O destino em movimento.",
+      "17": "Novidades a caminho. A chegada de uma mudança importante ou de uma gravidez.",
+      "18": "Notícias de um amigo ou a chegada de uma pessoa leal.",
+      "19": "Mensagens sobre questões burocráticas ou de grandes instituições. Necessidade de introspecção antes de agir.",
+      "20": "Convite para um evento social. Notícias que chegam em um ambiente público.",
+      "21": "Notícias sobre um grande desafio. Ação necessária para superar um obstáculo.",
+      "22": "A necessidade de tomar uma decisão sobre um caminho a seguir. Notícias que abrem novas opções.",
+      "23": "Notícias sobre perdas ou desgastes. Alerta para agir contra algo que está roubando sua energia.",
+      "24": "Chegada de um novo amor ou notícias sobre um relacionamento.",
+      "25": "Notícia sobre uma parceria, contrato ou casamento.",
+      "26": "Revelação de um segredo. Notícias sobre estudos ou trabalho.",
+      "27": "Um documento, e-mail ou mensagem importante que está para chegar.",
+      "28": "Um homem está chegando ou trazendo uma notícia importante.",
+      "29": "Uma mulher está chegando ou trazendo uma notícia importante.",
+      "30": "Notícias que trazem paz e tranquilidade. Uma ação que leva à harmonia.",
+      "31": "Notícia de grande sucesso e clareza. Ação que leva à vitória.",
+      "32": "Uma mensagem do seu inconsciente ou intuição. Reconhecimento que chega.",
+      "33": "A chegada da solução para um problema. Ação que abre todas as portas.",
+      "34": "Notícias sobre dinheiro e negócios. Ação que leva à prosperidade.",
+      "35": "Ação que leva à estabilidade e segurança. Notícia de que um objetivo foi alcançado.",
+      "36": "Uma notícia que pode ser um fardo, mas que leva a uma vitória final através da fé."
+    },
+    "context": {
+      "near_querent": "Você está no controle da situação, pronto para agir e tomar as rédeas do seu destino. O momento é de iniciativa.",
+      "above_querent": "Sua mente está acelerada, cheia de novas ideias e planos. Ação é necessária para materializar esses pensamentos.",
+      "left_of_querent": "Um evento ou notícia do passado recente ainda impulsiona suas ações no presente.",
+      "right_of_querent": "Aja agora para moldar seu futuro. As notícias que chegarão em breve são consequência de suas ações imediatas.",
+      "diagonal_asc": "Um caminho de ação e iniciativa que leva a um crescimento espiritual ou a uma resolução positiva.",
+      "diagonal_desc": "Ações impensadas podem levar a desafios. O movimento atual precisa de mais planejamento."
+    }
+  }
+}
