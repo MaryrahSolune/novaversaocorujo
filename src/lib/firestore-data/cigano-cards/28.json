@@ -1,0 +1,53 @@
+{
+  "id": 28,
+  "name": "O Cigano",
+  "meanings": {
+    "base": "O consulente (se homem), uma figura masculina importante (parceiro, pai, irmão, chefe), a energia Yang, ação, lógica, razão, o lado consciente.",
+    "inHouse": {
+      "1": "O pensamento do consulente, ou a chegada de um homem importante. Foco na ação e na lógica.",
+      "2": "Um homem enfrentando um pequeno obstáculo, mas que trará sorte.",
+      "3": "Um homem viajando, ou um homem estrangeiro. Mudanças na vida do consulente.",
+      "4": "O homem como chefe de família, buscando estabilidade e segurança no lar.",
+      "5": "A saúde do homem está boa e enraizada. Um homem paciente ou um médico.",
+      "6": "Um homem confuso, instável ou que não é confiável.",
+      "7": "Um homem sábio, mas que também pode ser um rival ou traidor. A energia masculina da inteligência e da estratégia.",
+      "8": "Um homem doente, passando por uma grande transformação ou encerrando um ciclo.",
+      "9": "Um homem feliz, charmoso e gentil, trazendo um presente ou alegria.",
+      "10": "Um homem decisivo, que toma uma atitude rápida. Pode ser um cirurgião ou alguém que promove um corte.",
+      "11": "Um homem persistente, talvez teimoso ou envolvido em discussões e conflitos.",
+      "12": "Um homem comunicativo, bom de papo, envolvido em negociações ou encontros.",
+      "13": "Um homem com espírito jovem, talvez imaturo, ou o início de um novo projeto para o consulente.",
+      "14": "Um homem trabalhador, focado na carreira e em suas estratégias.",
+      "15": "Um homem poderoso, influente, protetor, mas que pode ser ciumento e controlador.",
+      "16": "Um homem de fé, espiritualizado, com brilho pessoal e um destino a cumprir.",
+      "17": "Um homem que está promovendo ou passando por uma grande mudança.",
+      "18": "Um amigo leal e de confiança. O parceiro ideal.",
+      "19": "Um homem solitário, introspectivo, ou que trabalha em uma grande instituição.",
+      "20": "Um homem sociável, popular, que gosta de eventos e da vida pública.",
+      "21": "Um homem que enfrenta um grande desafio ou que se comporta como um inimigo.",
+      "22": "Um homem diante de uma escolha importante, em uma encruzilhada.",
+      "23": "Um homem estressado, desgastado, doente ou que está sofrendo perdas.",
+      "24": "Um homem apaixonado, romântico, agindo com o coração.",
+      "25": "Um homem comprometido, em um relacionamento, parceria ou sociedade.",
+      "26": "Um homem estudioso, inteligente, que guarda um segredo ou busca um conhecimento.",
+      "27": "Um homem que envia ou recebe uma notícia ou documento importante.",
+      "28": "O consulente em sua própria casa, o foco central de sua vida no momento.",
+      "29": "O casal principal da tiragem, o consulente e sua parceira.",
+      "30": "Um homem maduro, tranquilo, que busca ou vive um momento de paz.",
+      "31": "Um homem de sucesso, com muita energia e vitalidade.",
+      "32": "Um homem que alcança o reconhecimento e o mérito por seus esforços.",
+      "33": "Um homem que detém a solução para um problema ou que precisa tomar uma decisão chave.",
+      "34": "Um homem de negócios, próspero, focado em suas finanças.",
+      "35": "Um homem que alcançou a estabilidade e a segurança em sua vida.",
+      "36": "Um homem que carrega um fardo ou enfrenta um destino difícil, mas com potencial de vitória."
+    },
+    "context": {
+      "near_querent": "A questão central da leitura está diretamente ligada às suas ações, pensamentos e à forma como você se posiciona no mundo.",
+      "above_querent": "Seu lado racional e lógico está no comando. É um momento de planejar e agir com clareza.",
+      "left_of_querent": "Suas ações e decisões do passado são a base da situação atual.",
+      "right_of_querent": "O futuro depende das suas ações e decisões imediatas. O poder de escolha está em suas mãos.",
+      "diagonal_asc": "O caminho da ação consciente e da lógica levará ao sucesso e ao crescimento.",
+      "diagonal_desc": "Agir sem pensar ou de forma excessivamente rígida pode trazer desafios. É preciso equilibrar a razão com a intuição."
+    }
+  }
+}
