@@ -1,0 +1,53 @@
+{
+  "id": 15,
+  "name": "O Urso",
+  "meanings": {
+    "base": "Força, poder, ciúmes, proteção, figura de autoridade, inveja, falsidade.",
+    "inHouse": {
+      "1": "Notícias de uma pessoa poderosa ou a necessidade de agir com força. Cuidado com a inveja.",
+      "2": "Pequenos obstáculos que exigem força para serem superados. Cuidado com falsos amigos que oferecem ajuda.",
+      "3": "Uma viagem que exige coragem. Ciúmes ou possessividade com alguém que está distante.",
+      "4": "Uma figura de autoridade (pai, chefe) dominando o lar. Proteção familiar, mas com risco de sufocamento.",
+      "5": "Força e vitalidade na saúde. Cuidado com o excesso de peso ou com a superproteção que impede o crescimento.",
+      "6": "Confusão gerada por ciúmes ou inveja. Dúvidas sobre a intenção de uma pessoa protetora.",
+      "7": "Ciúmes que levam à traição. Falsidade de alguém que se apresenta como protetor.",
+      "8": "Fim de um ciclo de poder ou de uma situação de controle. Transformação que diminui a força.",
+      "9": "Um presente ou convite vindo de uma pessoa influente. Alegria que pode despertar inveja.",
+      "10": "Uma decisão que exige força e coragem. A necessidade de cortar laços com pessoas invejosas.",
+      "11": "Conflitos de poder, discussões acaloradas com figuras de autoridade.",
+      "12": "Fofocas geradas por inveja. Conversas com pessoas poderosas.",
+      "13": "Superproteção com uma criança ou um novo projeto. A força excessiva pode inibir a espontaneidade.",
+      "14": "Competição acirrada no trabalho. Inveja e falsos amigos no ambiente profissional.",
+      "15": "O poder em sua casa. Força, proteção, mas também o alerta máximo para ciúmes, inveja e controle.",
+      "16": "Força espiritual. Proteção vinda de um guia ou mentor poderoso.",
+      "17": "Uma mudança que traz uma nova figura de poder para a vida ou que exige muita força para ser implementada.",
+      "18": "Amizade com uma pessoa influente. Cuidado com a falsidade e o ciúme na amizade.",
+      "19": "Isolamento por medo ou para se proteger da inveja. A força que vem da introspecção.",
+      "20": "Destaque social que atrai inveja. Necessidade de se proteger em eventos públicos.",
+      "21": "Confronto com um inimigo poderoso. Um grande desafio que exige toda a sua força.",
+      "22": "Uma decisão que envolve poder e autoridade. A escolha de usar a força.",
+      "23": "Perdas causadas por inveja ou por abuso de poder. O estresse mina a força.",
+      "24": "Amor possessivo e ciumento. Um relacionamento dominado pelo controle.",
+      "25": "Uma parceria com uma pessoa influente, mas que pode ser controladora.",
+      "26": "Segredos relacionados a poder ou a uma figura de autoridade.",
+      "27": "Notícias ou documentos de uma pessoa poderosa. Uma intimação ou aviso autoritário.",
+      "28": "Um homem forte, poderoso, protetor, mas potencialmente ciumento e controlador.",
+      "29": "Uma mulher forte, poderosa, protetora, mas potencialmente ciumenta e controladora.",
+      "30": "Paz que é perturbada por ciúmes e inveja. Dificuldade em relaxar devido a sentimentos de posse.",
+      "31": "Sucesso que atrai inveja. A força e o poder levam à vitória.",
+      "32": "Reconhecimento de poder e autoridade. Prestígio que pode gerar falsos amigos.",
+      "33": "A solução para um problema está em usar a sua força ou em buscar a ajuda de alguém poderoso.",
+      "34": "Ganhos financeiros significativos. Poder e controle sobre o dinheiro.",
+      "35": "Estabilidade e segurança que vêm da força e do poder. Posição de autoridade consolidada.",
+      "36": "Um fardo pesado relacionado ao poder ou a uma figura de autoridade. A vitória exige o uso correto da força."
+    },
+    "context": {
+      "near_querent": "Sua força e poder estão em evidência. É um momento de proteção, mas também de alerta máximo contra ciúmes e inveja.",
+      "above_querent": "Pensamentos focados em poder, controle e proteção. Sua mente está estratégica, mas pode estar tingida pelo ciúme.",
+      "left_of_querent": "Uma situação de poder ou a influência de uma pessoa autoritária do passado ainda afeta você.",
+      "right_of_querent": "Prepare-se para lidar com questões de poder e autoridade no futuro. A inveja pode ser um desafio.",
+      "diagonal_asc": "Usar sua força com sabedoria e generosidade levará ao sucesso e ao crescimento.",
+      "diagonal_desc": "O abuso de poder, o ciúme e a possessividade levarão a conflitos e perdas. A força descontrolada é destrutiva."
+    }
+  }
+}
