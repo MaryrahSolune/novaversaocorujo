@@ -1,4 +1,6 @@
 
+'use server';
+
 import { rtdb } from '@/lib/firebase';
 import { ref, set, get, update, runTransaction, serverTimestamp } from 'firebase/database';
 import { getRewardForDay, type DailyReward } from './rewardService';
@@ -11,7 +13,7 @@ export interface UserCreditsData {
 }
 
 const FREE_CREDITS_ON_CLAIM = 1;
-const INITIAL_CREDITS = 0;
+const INITIAL_CREDITS = 3;
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000; // 24 hours
 
 export async function initializeUserCredits(uid: string): Promise<void> {
