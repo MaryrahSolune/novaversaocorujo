@@ -27,7 +27,7 @@ export async function initializeUserCredits(uid: string): Promise<void> {
     if (profileSnapshot.exists()) {
       const profileData = profileSnapshot.val() as UserProfileData;
       if (profileData.email === 'varnierecrema.adv@gmail.com') {
-        specialCredits = 500;
+        specialCredits = 300;
       }
     }
   } catch (e) {
