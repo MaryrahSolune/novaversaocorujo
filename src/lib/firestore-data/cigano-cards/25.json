@@ -1,0 +1,53 @@
+{
+  "id": 25,
+  "name": "O Anel",
+  "meanings": {
+    "base": "Relacionamentos, parcerias, contratos, uniões, compromisso, ciclo, repetição, casamento, sociedade.",
+    "inHouse": {
+      "1": "Pensamentos sobre um compromisso. Notícias sobre uma união ou parceria.",
+      "2": "Sorte em uma nova parceria. Um pequeno obstáculo em um relacionamento que será superado.",
+      "3": "Um relacionamento à distância ou uma viagem para firmar uma parceria.",
+      "4": "Casamento, união estável. A família como base do relacionamento.",
+      "5": "Uma parceria de longo prazo. Saúde do relacionamento. Um ciclo que se repete de forma saudável.",
+      "6": "Dúvidas e incertezas sobre um compromisso. Instabilidade em uma união.",
+      "7": "Traição em um relacionamento ou parceria. Um contrato com cláusulas ocultas.",
+      "8": "Fim de um relacionamento, divórcio. Transformação de uma parceria.",
+      "9": "Felicidade e harmonia na união. Um presente que sela um compromisso.",
+      "10": "Rompimento de um contrato ou relacionamento. Uma decisão rápida sobre uma parceria.",
+      "11": "Discussões e conflitos em um relacionamento. Um ciclo de brigas que se repete.",
+      "12": "Conversas sobre um compromisso. Acordos verbais e negociações em uma parceria.",
+      "13": "O início de um novo relacionamento ou uma nova fase em uma parceria. Um compromisso leve.",
+      "14": "Parceria de trabalho, sociedade. Contratos profissionais.",
+      "15": "Relacionamento com uma figura de poder. Ciúmes e possessividade na união.",
+      "16": "Uma união espiritual, um casamento de almas. Parceria predestinada ao sucesso.",
+      "17": "Novidades em um relacionamento. Uma mudança que afeta uma parceria.",
+      "18": "Uma parceria com um amigo leal. Uma união baseada na confiança.",
+      "19": "Um relacionamento com alguém distante ou emocionalmente fechado. Contrato com uma grande empresa.",
+      "20": "Um relacionamento que se torna público. Uma parceria social.",
+      "21": "Desafios legais em um contrato ou parceria. Dificuldades em um relacionamento.",
+      "22": "A necessidade de escolher entre diferentes parceiros ou tipos de compromisso.",
+      "23": "Um relacionamento desgastante que causa perdas. Um contrato prejudicial.",
+      "24": "A união dos corações. Casamento por amor, parceria movida pela paixão.",
+      "25": "O compromisso em sua casa. Foco total nos relacionamentos, contratos e uniões.",
+      "26": "Um relacionamento secreto ou um contrato com cláusulas confidenciais.",
+      "27": "Recebimento de um contrato ou proposta de parceria. Comunicação sobre uma união.",
+      "28": "Um homem comprometido, casado ou em uma parceria.",
+      "29": "Uma mulher comprometida, casada ou em uma parceria.",
+      "30": "Um relacionamento maduro, pacífico e duradouro.",
+      "31": "Sucesso e felicidade em uma união ou parceria.",
+      "32": "Um relacionamento que traz reconhecimento e status. Uma parceria de prestígio.",
+      "33": "A solução para um problema está em firmar um compromisso ou parceria.",
+      "34": "Uma parceria de negócios lucrativa. Um casamento que traz prosperidade.",
+      "35": "A segurança e estabilidade de um compromisso sólido e duradouro.",
+      "36": "Um relacionamento cármico ou uma parceria que representa um fardo, mas que leva à vitória."
+    },
+    "context": {
+      "near_querent": "Os relacionamentos e parcerias são o foco principal. É um momento de firmar compromissos e fortalecer laços.",
+      "above_querent": "Sua mente está focada em uniões, contratos e no estado de seus relacionamentos.",
+      "left_of_querent": "Um compromisso ou parceria do passado ainda influencia fortemente sua situação atual.",
+      "right_of_querent": "Prepare-se para formalizar uma união ou parceria no futuro próximo. Um novo ciclo de relacionamento se inicia.",
+      "diagonal_asc": "O caminho do compromisso e da parceria levará ao crescimento, sucesso e estabilidade.",
+      "diagonal_desc": "Entrar em uma parceria sem clareza ou repetir padrões negativos em relacionamentos pode levar a dificuldades. A comunicação é a chave."
+    }
+  }
+}
