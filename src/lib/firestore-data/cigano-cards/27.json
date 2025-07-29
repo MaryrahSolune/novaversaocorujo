@@ -1,0 +1,53 @@
+{
+  "id": 27,
+  "name": "A Carta",
+  "meanings": {
+    "base": "Notícias, documentos, comunicação formal, avisos, convites, e-mails, mensagens, informação.",
+    "inHouse": {
+      "1": "Uma notícia ou documento importante está a caminho. Ação baseada em uma comunicação recebida.",
+      "2": "Uma notícia que traz sorte ou um documento que resolve um pequeno problema.",
+      "3": "Comunicação de longa distância. Documentos de viagem (passaporte, visto) ou notícias do exterior.",
+      "4": "Notícias da família. Documentos relacionados a imóveis (escritura, contrato de aluguel).",
+      "5": "Resultados de exames médicos. Notícias sobre a saúde ou um tratamento.",
+      "6": "Notícias confusas ou informações contraditórias. Um documento que gera dúvidas.",
+      "7": "Recebimento de uma informação secreta ou uma notícia sobre uma traição.",
+      "8": "Uma notícia que marca o fim de um ciclo (aviso de demissão, sentença de divórcio).",
+      "9": "Um convite para uma festa ou evento. Uma notícia que traz grande alegria.",
+      "10": "Uma notificação de corte ou uma decisão que é comunicada formalmente.",
+      "11": "Uma comunicação que gera conflito. Uma carta ou mensagem com teor de discussão.",
+      "12": "Troca de mensagens, e-mails, telefonemas. Muita comunicação superficial.",
+      "13": "Notícias sobre um novo projeto ou sobre uma criança. Um convite inocente.",
+      "14": "Comunicação no ambiente de trabalho. Propostas de emprego, memorandos.",
+      "15": "Uma intimação ou comunicação oficial de uma figura de autoridade.",
+      "16": "Uma mensagem espiritual. Informações que guiam o destino.",
+      "17": "Uma notícia que anuncia uma grande mudança.",
+      "18": "Uma mensagem de um amigo leal. Comunicação confiável.",
+      "19": "Comunicação com órgãos governamentais ou grandes empresas. Uma mensagem que leva à introspecção.",
+      "20": "Um convite para um evento público. Comunicação que se torna pública.",
+      "21": "Notificação judicial. Uma comunicação que se apresenta como um grande desafio.",
+      "22": "Uma proposta que exige uma decisão. A comunicação apresenta diferentes caminhos.",
+      "23": "Notícias de perdas, roubo ou uma conta inesperada. Comunicação estressante.",
+      "24": "Uma carta de amor, uma declaração. Comunicação que mexe com os sentimentos.",
+      "25": "Um contrato, uma proposta de casamento ou parceria formalizada.",
+      "26": "A revelação de um segredo através de um documento ou mensagem.",
+      "27": "A comunicação em sua casa. O foco está nas notícias, nos documentos e nas informações que estão sendo trocadas.",
+      "28": "Um homem que envia ou recebe uma notícia importante.",
+      "29": "Uma mulher que envia ou recebe uma notícia importante.",
+      "30": "Uma notícia que traz paz e tranquilidade. Comunicação madura e harmoniosa.",
+      "31": "Uma notícia de grande sucesso e reconhecimento. Um diploma ou certificado.",
+      "32": "Comunicação que traz fama e reconhecimento público. Elogios recebidos por escrito.",
+      "33": "A solução para um problema vem através de uma informação ou documento.",
+      "34": "Notícias sobre dinheiro, faturas, extratos bancários. Comunicação sobre negócios.",
+      "35": "Um contrato de trabalho ou um documento que garante estabilidade.",
+      "36": "Uma notícia difícil ou pesada, mas que é necessária para alcançar a vitória."
+    },
+    "context": {
+      "near_querent": "Aguarde notícias ou comunicações importantes. É um momento de focar em documentos e informações.",
+      "above_querent": "Sua mente está ocupada com uma mensagem que espera ou que precisa enviar. A comunicação é a chave.",
+      "left_of_querent": "Uma notícia ou documento do passado recente ainda tem impacto em sua situação atual.",
+      "right_of_querent": "Prepare-se para receber uma comunicação ou documento importante no futuro próximo.",
+      "diagonal_asc": "A comunicação clara e a atenção aos documentos levarão ao crescimento e ao sucesso.",
+      "diagonal_desc": "Informações incorretas ou mal-entendidos podem causar problemas. Verifique tudo o que lê e escreve."
+    }
+  }
+}
