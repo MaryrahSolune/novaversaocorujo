@@ -24,7 +24,7 @@ import Image from 'next/image';
 const navLinksRegularUser: { href: string; labelKey: TranslationKey; icon: React.ReactNode }[] = [
   { href: '/dashboard', labelKey: 'dashboard', icon: <LayoutDashboard className="mr-2 h-4 w-4" /> },
   { href: '/new-reading', labelKey: 'newReading', icon: <ScanLine className="mr-2 h-4 w-4" /> },
-  { href: '/mesa-real', labelKey: 'mesaRealTitle', icon: <Grid3x3 className="mr-2 h-4 w-4" /> }, // Corrected Mesa Real labelKey
+  { href: '/mesa-real', labelKey: 'mesaRealTitle', icon: <Grid3x3 className="mr-2 h-4 w-4" /> },
   { href: '/dream-interpretation', labelKey: 'dreamInterpretation', icon: <BrainCircuit className="mr-2 h-4 w-4" /> },
   { href: '/ogham', labelKey: 'oghamOracle', icon: <TreeDeciduous className="mr-2 h-4 w-4" /> },
   { href: '/yidams', labelKey: 'yidamsPath', icon: <Flower className="mr-2 h-4 w-4" /> },
