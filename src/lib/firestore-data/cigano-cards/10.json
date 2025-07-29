@@ -1,0 +1,53 @@
+{
+  "id": 10,
+  "name": "A Foice",
+  "meanings": {
+    "base": "Cortes, decisões, colheita, o que é rápido, ruptura, perigo, ação repentina.",
+    "inHouse": {
+      "1": "Notícia de um corte ou decisão rápida. Ação que chega para colher resultados.",
+      "2": "Um corte que traz sorte inesperada. Uma decisão rápida que supera um obstáculo.",
+      "3": "Mudança de planos de viagem. Um corte que altera a jornada.",
+      "4": "Corte de laços familiares, venda de um imóvel ou uma decisão rápida no lar.",
+      "5": "Intervenção cirúrgica. Decisão sobre a saúde. Colheita de um projeto de longo prazo.",
+      "6": "Decisões tomadas na confusão. Um corte que traz clareza, mesmo que doloroso.",
+      "7": "Rompimento de uma traição. Decisão que revela algo oculto.",
+      "8": "Um fim abrupto. Uma transformação causada por uma ação rápida e decisiva.",
+      "9": "O fim de uma alegria ou a colheita de algo bom que foi plantado.",
+      "10": "A decisão em sua forma mais pura. Ação rápida, corte, colheita inevitável.",
+      "11": "Conflitos agudos e discussões cortantes.",
+      "12": "Fim de conversas ou fofocas. Comunicação que é interrompida bruscamente.",
+      "13": "Fim da inocência. Uma decisão que afeta uma criança ou um novo projeto.",
+      "14": "Fim de um emprego ou a descoberta de uma armadilha. Decisão rápida no ambiente de trabalho.",
+      "15": "Perda de poder. Uma decisão que desafia uma figura de autoridade.",
+      "16": "Decisão que afeta o destino. Uma colheita espiritual.",
+      "17": "Uma mudança súbita e inesperada. O corte abre espaço para o novo.",
+      "18": "Corte ou rompimento em uma amizade.",
+      "19": "Decisão de se isolar. Um corte com o mundo exterior para buscar autoconhecimento.",
+      "20": "Afastamento da vida social. Cancelamento de um evento.",
+      "21": "Decisão judicial. Um veredito rápido ou um corte que traz justiça.",
+      "22": "Uma decisão irrevogável sobre qual caminho seguir.",
+      "23": "Fim de perdas e desgastes. Um corte que estanca um roubo de energia.",
+      "24": "Rompimento amoroso. Um corte nos sentimentos.",
+      "25": "Fim de um contrato ou de uma parceria.",
+      "26": "A revelação de um segredo. Uma decisão tomada com base em conhecimento oculto.",
+      "27": "Uma notícia que chega para finalizar um assunto. Um aviso de demissão ou fim de contrato.",
+      "28": "Um homem decisivo, cirurgião ou que está tomando uma decisão importante.",
+      "29": "Uma mulher decisiva, cirurgiã ou que está tomando uma decisão importante.",
+      "30": "Fim de um período de paz. Uma decisão que quebra a harmonia.",
+      "31": "Sucesso que é interrompido ou uma colheita bem-sucedida.",
+      "32": "Decisão baseada na intuição. Um corte que leva ao reconhecimento.",
+      "33": "A solução para o problema é um corte, uma decisão rápida.",
+      "34": "Cortes financeiros, perda de dinheiro ou a colheita de um investimento.",
+      "35": "Fim da estabilidade. Uma decisão que abala a segurança.",
+      "36": "Um sacrifício necessário. A colheita de um carma para alcançar a vitória."
+    },
+    "context": {
+      "near_querent": "Momento de tomar decisões rápidas e importantes. É hora de colher o que foi plantado ou de cortar o que não serve mais.",
+      "above_querent": "Pensamentos focados em tomar uma decisão ou em finalizar algo. A mente está afiada e pronta para a ação.",
+      "left_of_querent": "Uma decisão ou um corte no passado recente ainda influencia fortemente a situação atual.",
+      "right_of_querent": "Prepare-se para tomar uma decisão rápida no futuro próximo. Uma colheita se aproxima.",
+      "diagonal_asc": "A decisão a ser tomada, embora talvez difícil, levará a um caminho de crescimento e sucesso.",
+      "diagonal_desc": "Agir precipitadamente pode ser perigoso. Pondere bem antes de fazer um corte definitivo."
+    }
+  }
+}
