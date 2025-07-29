@@ -19,7 +19,6 @@ import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
 import { motion, AnimatePresence } from 'framer-motion';
 import { get, ref } from 'firebase/database';
 import { rtdb } from '@/lib/firebase';
-import { deductCredit } from '@/services/creditService';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -63,15 +62,17 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
 
     if (!houseCard || !drawnCard) continue;
 
-    // A chave para a interpretação é a CARTA QUE CAIU (drawnCard).
-    // Dentro dela, buscamos a interpretação para a CASA em que ela caiu (position).
+    // CORREÇÃO: O caminho correto para a interpretação é dentro da estrutura de cada carta.
+    // O caminho é `cigano-cards/{ID_DA_CARTA_SORTEADA}/meanings/inHouse/{NUMERO_DA_CASA}`
     const interpretationRef = ref(db, `cigano-cards/${drawnCard.id}/meanings/inHouse/${position}`);
     
     try {
         const snapshot = await get(interpretationRef);
-        let interpretationText = `Interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
+        let interpretationText = `A interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
         if (snapshot.exists()) {
             interpretationText = snapshot.val();
+        } else {
+             console.warn(`No interpretation found for card ${drawnCard.id} in house ${position}`);
         }
         results.push({
             position,
@@ -119,10 +120,6 @@ export default function MesaRealPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
-    // if ((userCredits?.balance ?? 0) < 1) {
-    //     toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
-    //     return;
-    // }
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
@@ -145,25 +142,11 @@ export default function MesaRealPage() {
 
     setIsDialogOpen(false);
     
-    // if ((userCredits?.balance ?? 0) < 1) {
-    //     toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
-    //     return;
-    // }
-
     setIsLoading(true);
     setInterpretationResult(null);
     setError(null);
     
     try {
-        // const creditResult = await deductCredit(currentUser.uid, 1);
-        // if (!creditResult.success) {
-        //     setError(creditResult.message || t('creditDeductionFailedError'));
-        //     toast({ title: t('errorGenericTitle'), description: creditResult.message || t('creditDeductionFailedError'), variant: 'destructive' });
-        //     setIsLoading(false);
-        //     return;
-        // }
-        // refreshCredits();
-
         const results = await getMesaRealInterpretations(shuffledCardIds);
         setInterpretationResult(results);
         setReadingStarted(true);
