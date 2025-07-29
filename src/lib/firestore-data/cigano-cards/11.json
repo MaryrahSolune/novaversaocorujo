@@ -1,0 +1,53 @@
+{
+  "id": 11,
+  "name": "O Chicote",
+  "meanings": {
+    "base": "Conflitos, discussões, energia, repetição, disciplina, esforço contínuo, magia, poder, dor.",
+    "inHouse": {
+      "1": "Notícia de conflito ou a chegada de uma situação repetitiva. Ação que exige disciplina.",
+      "2": "Pequenos conflitos que se repetem, mas que podem ser superados com esforço.",
+      "3": "Uma viagem que envolve discussões ou uma jornada de autodisciplina.",
+      "4": "Conflitos e discussões no ambiente familiar. Uma rotina doméstica desgastante.",
+      "5": "Problemas de saúde crônicos ou repetitivos. Necessidade de disciplina nos cuidados com o corpo.",
+      "6": "Confusão e dúvidas que persistem, criando um ciclo de incerteza.",
+      "7": "Discussões venenosas, magia ou um ciclo de traições que se repete.",
+      "8": "Fim de um longo ciclo de conflitos. A transformação exige um esforço final.",
+      "9": "Alegria que vem após muito esforço e disciplina. A criatividade surge da repetição.",
+      "10": "Um corte que põe fim a um conflito ou a uma situação repetitiva.",
+      "11": "A energia do conflito e da repetição em sua casa. Potencial para grandes discussões, mas também para grande poder e disciplina.",
+      "12": "Conversas e comunicações que se repetem, podendo levar a discussões constantes.",
+      "13": "Disciplina necessária com uma criança. O início de um novo hábito ou rotina.",
+      "14": "Conflitos e disputas no ambiente de trabalho. A rotina profissional é desgastante.",
+      "15": "Abuso de poder, discussões com figuras de autoridade. Força que é usada para controlar.",
+      "16": "Práticas espirituais que exigem disciplina e repetição (mantras, orações). Conflito entre fé e razão.",
+      "17": "Uma mudança que traz consigo um novo conjunto de rotinas ou conflitos.",
+      "18": "Discussões com amigos. Uma amizade que passa por ciclos de conflito e paz.",
+      "19": "Autocrítica excessiva, conflitos internos. A disciplina do autoconhecimento.",
+      "20": "Conflitos na vida social. Situações repetitivas em grupos de pessoas.",
+      "21": "Uma batalha longa e desgastante. Um grande desafio que exige persistência e disciplina para ser superado.",
+      "22": "A necessidade de escolher um caminho que exigirá disciplina e esforço contínuo.",
+      "23": "Desgaste físico e mental causado por estresse e conflitos repetitivos.",
+      "24": "Relacionamento com muita paixão, mas também com muitos conflitos e discussões.",
+      "25": "Uma parceria ou contrato que exige disciplina e pode ter cláusulas de repetição ou renovação.",
+      "26": "Estudos que exigem muito esforço e disciplina. Um segredo que causa conflitos recorrentes.",
+      "27": "Notícias sobre uma disputa ou um aviso que se repete.",
+      "28": "Um homem disciplinado, atlético, ou que está envolvido em conflitos.",
+      "29": "Uma mulher disciplinada, atlética, ou que está envolvida em conflitos.",
+      "30": "A paz é perturbada por conflitos recorrentes. A busca pela harmonia exige esforço.",
+      "31": "Sucesso alcançado através de muito esforço, disciplina e persistência.",
+      "32": "Reconhecimento que vem do esforço contínuo. Conflitos internos sobre a própria imagem.",
+      "33": "A solução para um problema está na disciplina e na repetição de uma ação.",
+      "34": "Esforço contínuo para ganhar dinheiro. Conflitos por questões financeiras.",
+      "35": "Estabilidade alcançada através da disciplina e da rotina. Segurança que pode se tornar estagnante.",
+      "36": "Um sacrifício ou fardo que se repete. Uma provação que exige fé e persistência para ser vencida."
+    },
+    "context": {
+      "near_querent": "Você está em um período que exige disciplina e esforço. Conflitos podem surgir, mas você tem a energia para enfrentá-los.",
+      "above_querent": "Sua mente está focada em uma rotina, um conflito ou a necessidade de ser mais disciplinado. Pensamentos repetitivos.",
+      "left_of_querent": "Um conflito ou uma rotina estabelecida no passado ainda influencia fortemente sua situação atual.",
+      "right_of_querent": "Prepare-se para um período de trabalho duro e esforço contínuo. Conflitos podem surgir no futuro próximo.",
+      "diagonal_asc": "O caminho da disciplina e da persistência, mesmo que com conflitos, levará ao crescimento e ao sucesso.",
+      "diagonal_desc": "A teimosia ou a repetição de erros pode levar a conflitos desnecessários. É preciso aprender com os ciclos."
+    }
+  }
+}
