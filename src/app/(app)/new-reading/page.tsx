@@ -61,11 +61,6 @@ export default function NewReadingPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' }); 
       return;
     }
-    
-    // if ((userCredits?.balance ?? 0) < 1) {
-    //     toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
-    //     return;
-    // }
 
     if (!imageDataUri) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
@@ -80,18 +75,6 @@ export default function NewReadingPage() {
     setInterpretationResult(null);
 
     try {
-      // const creditResult = await deductCredit(currentUser.uid, 1);
-      // if (!creditResult.success) {
-      //     toast({
-      //         title: t('errorGenericTitle'),
-      //         description: creditResult.message || t('creditDeductionFailedError'),
-      //         variant: 'destructive',
-      //     });
-      //     setIsLoading(false);
-      //     return;
-      // }
-      // refreshCredits();
-
       const input = { cardSpreadImage: imageDataUri, query };
       let result: InterpretationResult;
 
@@ -211,7 +194,7 @@ export default function NewReadingPage() {
                    Leitura de Cartas
                 </CardTitle>
                  <CardDescription>
-                    Selecione o oráculo, envie sua imagem e faça sua pergunta para receber uma interpretação. Custo: 1 crédito.
+                    Selecione o oráculo, envie sua imagem e faça sua pergunta para receber uma interpretação.
                 </CardDescription>
                 <TabsList className="grid w-full grid-cols-2 mt-4">
                   <TabsTrigger value="tarot">
@@ -247,6 +230,7 @@ export default function NewReadingPage() {
                                 {fileName || t('noFileChosenText')}
                             </span>
                         </div>
+                        <p className="text-xs text-muted-foreground pt-1">Atenção: A interpretação está limitada a um máximo de 13 cartas por foto.</p>
                         {imagePreview ? (
                             <div className="mt-4 border rounded-lg p-2 bg-muted/50 flex justify-center">
                                 <Image
