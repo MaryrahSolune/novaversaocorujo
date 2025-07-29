@@ -18,6 +18,7 @@ import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Separator } from '@/components/ui/separator';
 
 
 // New component for dynamic leaf animation
@@ -299,30 +300,24 @@ export default function OghamPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                 {/* Unified Tree and Oracle Display */}
-                <div className="relative w-full max-w-lg mx-auto aspect-square">
-                    {interpretationResult.treeImageUri && (
-                        <Image
-                            src={interpretationResult.treeImageUri}
-                            alt={t('oghamTreeImageAlt', { letter: interpretationResult.oghamLetter })}
-                            data-ai-hint="enchanted tree tarot card"
-                            width={512}
-                            height={512}
-                            className="w-full h-full object-cover rounded-lg shadow-lg"
-                        />
-                    )}
-                    {/* Centered Ogham Symbol */}
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 backdrop-blur-[2px]">
-                        <div className="relative w-28 h-28 flex items-center justify-center">
-                            <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-amber-900 rounded-full shadow-inner opacity-80"></div>
-                            <div className="absolute inset-1 bg-gradient-to-br from-amber-500 to-amber-800 rounded-full opacity-90"></div>
-                            <div className="relative z-10 text-center text-amber-100">
-                                <div className="text-xl font-bold">{interpretationResult.oghamLetter}</div>
-                                <div className="font-sans text-4xl font-black">{interpretationResult.oghamSymbol}</div>
-                            </div>
-                        </div>
-                    </div>
+                <div className="max-w-md mx-auto animated-aurora-background rounded-lg overflow-hidden shadow-lg border border-primary/20">
+                  {interpretationResult.treeImageUri && (
+                    <Image
+                      src={interpretationResult.treeImageUri}
+                      alt={t('oghamTreeImageAlt', { letter: interpretationResult.oghamLetter })}
+                      data-ai-hint="enchanted tree tarot card"
+                      width={512}
+                      height={512}
+                      className="w-full h-auto object-cover"
+                    />
+                  )}
+                  <div className="bg-card/80 backdrop-blur-sm p-4 text-center">
+                    <h3 className="text-2xl font-bold font-serif text-primary">{interpretationResult.oghamLetter}</h3>
+                    <p className="font-sans text-5xl font-black text-amber-200 tracking-widest my-2">{interpretationResult.oghamSymbol}</p>
+                  </div>
                 </div>
+
+                <Separator className="my-6 bg-primary/30" />
 
                 <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
                   {interpretationResult.interpretation}
@@ -422,5 +417,3 @@ export default function OghamPage() {
       </div>
   );
 }
-
-    
