@@ -1,0 +1,53 @@
+{
+  "id": 6,
+  "name": "As Nuvens",
+  "meanings": {
+    "base": "Confusão, incerteza, instabilidade, dúvidas, pensamentos obscuros, clareza iminente, dualidade.",
+    "inHouse": {
+      "1": "Pensamentos confusos e instáveis. As notícias que chegam podem não ser claras.",
+      "2": "Pequenos obstáculos que geram dúvida. A sorte parece encoberta, mas a confusão é passageira.",
+      "3": "Incerteza sobre uma viagem ou mudança. Dúvidas que obscurecem os planos futuros.",
+      "4": "Instabilidade e confusão no ambiente familiar. Mal-entendidos entre os membros da família.",
+      "5": "Diagnóstico incerto ou preocupações com a saúde que geram ansiedade. A vitalidade está momentaneamente enfraquecida.",
+      "6": "A confusão e a incerteza são o tema central. Momento de dualidade e pensamentos conflitantes.",
+      "7": "Dúvidas sobre uma traição ou segredo. A sabedoria está encoberta pela confusão.",
+      "8": "Um fim de ciclo que traz incerteza sobre o futuro. A transformação é necessária, mas o caminho à frente não está claro.",
+      "9": "Alegria passageira ou um convite que gera dúvidas. A felicidade parece instável.",
+      "10": "Decisões tomadas em meio à confusão. Um corte que pode não ser claro ou definitivo.",
+      "11": "Discussões e conflitos gerados por mal-entendidos. A energia está dispersa e instável.",
+      "12": "Conversas confusas, fofocas e mal-entendidos na comunicação.",
+      "13": "Incerteza sobre um novo começo ou um projeto. Dúvidas relacionadas a uma criança.",
+      "14": "Falta de clareza no ambiente de trabalho. Estratégias que são obscurecidas pela dúvida.",
+      "15": "Incerteza sobre uma figura de poder. A força está presente, mas usada de forma confusa ou instável.",
+      "16": "Dúvidas sobre o caminho espiritual ou o propósito de vida. A fé está sendo testada.",
+      "17": "Novidades que chegam, mas trazem consigo incerteza e instabilidade.",
+      "18": "Incerteza em uma amizade. Dúvidas sobre a lealdade de um amigo.",
+      "19": "Sentimento de isolamento e confusão interna. Dificuldade em encontrar clareza sozinho.",
+      "20": "Instabilidade na vida social. Encontros ou eventos que são marcados pela incerteza.",
+      "21": "Um grande desafio que parece ainda maior devido à falta de clareza. Dificuldade em ver o inimigo ou o problema real.",
+      "22": "Indecisão. Dificuldade em escolher um caminho por falta de clareza sobre as opções.",
+      "23": "Estresse e ansiedade gerados por pensamentos confusos. A instabilidade leva a perdas de energia.",
+      "24": "Confusão nos sentimentos. Incerteza sobre um relacionamento amoroso.",
+      "25": "Instabilidade em uma parceria ou contrato. Dúvidas sobre o compromisso.",
+      "26": "Segredos que causam confusão. Dificuldade em encontrar a verdade ou o conhecimento claro.",
+      "27": "Notícias ou documentos que não são claros ou que trazem informações contraditórias.",
+      "28": "Um homem confuso, instável ou que não é claro em suas intenções.",
+      "29": "Uma mulher confusa, instável ou que não é clara em suas intenções.",
+      "30": "A paz e a harmonia estão sendo perturbadas por dúvidas e incertezas.",
+      "31": "O sucesso está encoberto pela confusão. Falta de clareza para alcançar a vitória.",
+      "32": "A intuição está forte, mas as emoções estão confusas. Reconhecimento que vem com dualidade.",
+      "33": "A solução para um problema está oculta pela confusão. É preciso esperar a tempestade passar para encontrar a chave.",
+      "34": "Instabilidade financeira. Incerteza sobre negócios ou investimentos.",
+      "35": "Falta de segurança e estabilidade. A base está abalada pela dúvida.",
+      "36": "Um período de provação e fé. A vitória virá, mas primeiro é preciso atravessar a confusão."
+    },
+    "context": {
+      "near_querent": "Você está passando por um momento de dúvida e incerteza. As coisas não estão claras, mas lembre-se que nuvens são passageiras.",
+      "above_querent": "Sua mente está cheia de pensamentos conflitantes e confusos. É difícil tomar decisões agora.",
+      "left_of_querent": "Uma situação de instabilidade no passado recente ainda afeta sua clareza no presente.",
+      "right_of_querent": "O futuro próximo reserva um período de incerteza antes que a clareza possa ser alcançada. Tenha paciência.",
+      "diagonal_asc": "Atravessar este período de confusão levará a um crescimento e a uma nova perspectiva.",
+      "diagonal_desc": "Agir com base na dúvida pode levar a mais problemas. Espere as nuvens se dissiparem antes de tomar uma decisão importante."
+    }
+  }
+}
