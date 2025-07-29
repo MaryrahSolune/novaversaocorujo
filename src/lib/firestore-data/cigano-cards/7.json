@@ -1,0 +1,53 @@
+{
+  "id": 7,
+  "name": "A Serpente",
+  "meanings": {
+    "base": "Traição, sabedoria, sexualidade, cura, renovação, conhecimento oculto, tentação, engano.",
+    "inHouse": {
+      "1": "Uma notícia traiçoeira ou a chegada de alguém com sabedoria oculta. Pensamentos sinuosos.",
+      "2": "Uma pequena oportunidade que esconde um risco ou engano. Sorte aparente que exige cautela.",
+      "3": "Viagem que envolve enganos ou uma jornada de profunda transformação e autoconhecimento.",
+      "4": "Traição ou segredos no ambiente familiar. A base familiar está sendo minada por algo oculto.",
+      "5": "Problemas de saúde que exigem uma análise profunda. Conexão com a cura através de sabedoria ancestral.",
+      "6": "Confusão e incerteza causadas por mentiras e informações distorcidas.",
+      "7": "A traição e a sabedoria são o tema central. Grande poder de cura e renovação, mas também de perigo e veneno.",
+      "8": "O fim de uma traição ou de um ciclo de enganos. Transformação através da eliminação do que é tóxico.",
+      "9": "Um presente ou alegria que esconde segundas intenções. Sedução e atração perigosa.",
+      "10": "A necessidade de um corte rápido e decisivo para eliminar uma traição ou situação perigosa.",
+      "11": "Energia sexual muito forte, discussões venenosas ou até mesmo a presença de magia.",
+      "12": "Fofocas maldosas, conversas com segundas intenções e comunicação enganosa.",
+      "13": "Uma nova situação ou pessoa que é mais perigosa do que aparenta. Ingenuidade que pode levar a problemas.",
+      "14": "Inteligência usada para o engano. Estratégias e planos secretos contra o consulente.",
+      "15": "Ciúme e possessividade que levam à traição. Um falso protetor ou uma figura de poder enganosa.",
+      "16": "Sabedoria espiritual profunda, mas que pode ser usada para manipulação. O caminho espiritual passa por tentações.",
+      "17": "Uma mudança que traz consigo uma situação de engano ou que exige muita sabedoria para ser navegada.",
+      "18": "Falsidade vinda de um amigo. Lealdade que está sendo traída.",
+      "19": "Isolamento causado por uma traição. Conhecimento oculto e profundo adquirido na solidão.",
+      "20": "Pessoas falsas no círculo social. Situações públicas que envolvem engano.",
+      "21": "Um inimigo poderoso e traiçoeiro. Um grande desafio que exige sabedoria para ser superado.",
+      "22": "Um caminho que leva à tentação ou a uma escolha perigosa. A sabedoria é necessária para decidir.",
+      "23": "Perdas causadas por roubo ou engano. Estresse e desgaste devido a situações traiçoeiras.",
+      "24": "Traição em um relacionamento amoroso. Sentimentos intensos de paixão e desejo, mas com perigo.",
+      "25": "Uma parceria ou contrato que envolve cláusulas ocultas ou traição.",
+      "26": "Conhecimento proibido ou segredos revelados que podem ser perigosos.",
+      "27": "Notícias falsas ou documentos que contêm enganos.",
+      "28": "Um homem traiçoeiro, manipulador ou com grande sabedoria oculta.",
+      "29": "Uma mulher traiçoeira, manipuladora ou com grande sabedoria oculta.",
+      "30": "Uma situação pacífica que é ameaçada por uma traição. Sabedoria usada para restaurar a harmonia.",
+      "31": "Sucesso alcançado através de meios questionáveis ou a revelação de uma grande mentira.",
+      "32": "Reconhecimento que traz à tona inveja e traição. Intuição aguçada sobre perigos ocultos.",
+      "33": "A solução para um problema está em usar a sabedoria ou em desmascarar uma mentira.",
+      "34": "Enganos financeiros, desvios de dinheiro. Prosperidade que atrai pessoas falsas.",
+      "35": "Uma situação de estabilidade que é ameaçada por traição. A segurança é uma ilusão.",
+      "36": "Um carma de traição a ser superado. Uma grande provação que, uma vez vencida, trará profunda sabedoria."
+    },
+    "context": {
+      "near_querent": "Você precisa usar de sabedoria e cautela. Há uma situação de engano ou tentação muito próxima a você.",
+      "above_querent": "Pensamentos obsessivos, sedutores ou traiçoeiros dominam sua mente. A sabedoria precisa ser usada para clarear as ideias.",
+      "left_of_querent": "Uma traição ou um conhecimento adquirido no passado ainda afeta profundamente sua situação atual.",
+      "right_of_querent": "O futuro próximo reserva um desafio que exigirá astúcia e sabedoria. Cuidado com novas pessoas ou propostas.",
+      "diagonal_asc": "O caminho para o crescimento passa por superar uma grande tentação ou usar a sabedoria para transformar uma situação negativa.",
+      "diagonal_desc": "Agir impulsivamente agora pode levar a uma traição ou a consequências difíceis. A prudência é essencial."
+    }
+  }
+}
