@@ -1,3 +1,4 @@
+
 // src/app/(app)/mesa-real/page.tsx
 'use client';
 
