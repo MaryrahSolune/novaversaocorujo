@@ -1,0 +1,54 @@
+
+{
+  "id": 21,
+  "name": "A Montanha",
+  "meanings": {
+    "base": "Desafios, obstáculos, justiça, inimigos, lentidão, atrasos, peso, bloqueio, resistência.",
+    "inHouse": {
+      "1": "Pensamentos focados em um grande problema. Notícias que demoram a chegar ou que trazem um desafio.",
+      "2": "Um pequeno obstáculo se torna um grande desafio. A sorte está bloqueada momentaneamente.",
+      "3": "Viagem adiada ou com muitos obstáculos. Dificuldade em realizar uma mudança.",
+      "4": "Problemas estruturais na casa. Desafios e peso no ambiente familiar.",
+      "5": "Problemas de saúde crônicos ou que exigem muita resistência para superar. Crescimento bloqueado.",
+      "6": "Um grande desafio que gera confusão e incerteza. Dificuldade em ver uma saída para o problema.",
+      "7": "Um inimigo poderoso e declarado. Um desafio que envolve traição e exige sabedoria.",
+      "8": "O fim de um grande obstáculo. A superação de um desafio que parecia intransponível.",
+      "9": "Alegria e alívio após superar uma grande dificuldade. A justiça traz felicidade.",
+      "10": "Uma decisão que remove um obstáculo. Justiça sendo feita de forma rápida e decisiva.",
+      "11": "Uma luta longa e desgastante contra um inimigo ou problema. Batalhas judiciais.",
+      "12": "Comunicação bloqueada. Dificuldade em conversar e resolver problemas através do diálogo.",
+      "13": "Um novo projeto que enfrenta grandes desafios desde o início. Obstáculos para uma criança.",
+      "14": "Grandes desafios e inimigos no ambiente de trabalho. Burocracia e lentidão.",
+      "15": "Confronto com uma figura de autoridade. Um inimigo forte e poderoso.",
+      "16": "Um grande desafio espiritual. A fé é testada por um obstáculo significativo.",
+      "17": "Mudanças que são bloqueadas ou que demoram muito para acontecer.",
+      "18": "Um amigo que está passando por grandes dificuldades ou uma amizade que se torna um peso.",
+      "19": "Isolamento forçado por um grande problema. Disputas com grandes instituições ou com a justiça.",
+      "20": "Dificuldades na vida social. Inimigos públicos ou problemas em eventos.",
+      "21": "A justiça e os desafios em sua casa. O foco está nos obstáculos, nos inimigos e na necessidade de resistência.",
+      "22": "Uma escolha difícil entre caminhos bloqueados. A decisão é sobre como superar um grande obstáculo.",
+      "23": "Perdas e desgastes causados por um problema que se arrasta. Estresse que se torna um fardo.",
+      "24": "Um relacionamento que enfrenta grandes desafios. Amor bloqueado ou um inimigo no campo afetivo.",
+      "25": "Uma parceria ou contrato com muitos obstáculos e lentidão. Disputas legais em uma união.",
+      "26": "Um segredo que é um grande fardo. Dificuldade nos estudos ou em acessar um conhecimento.",
+      "27": "Notícias ou documentos relacionados à justiça que demoram a chegar. Comunicação bloqueada.",
+      "28": "Um homem que é um inimigo, um rival, ou que está enfrentando um grande desafio.",
+      "29": "Uma mulher que é uma inimiga, uma rival, ou que está enfrentando um grande desafio.",
+      "30": "A paz é perturbada por um grande e duradouro problema. A harmonia está bloqueada.",
+      "31": "O sucesso e a vitória só virão após superar um grande obstáculo. A justiça tarda, mas não falha.",
+      "32": "Reconhecimento que vem após uma longa batalha. A justiça divina se manifesta.",
+      "33": "A solução para o problema é difícil e demorada. A chave está na persistência.",
+      "34": "Dificuldades financeiras. Dinheiro bloqueado ou problemas com a justiça relacionados a finanças.",
+      "35": "Estagnação. Uma situação de bloqueio que impede a segurança e a estabilidade.",
+      "36": "Um carma pesado. A vitória final sobre um grande sofrimento através da fé e da justiça divina."
+    },
+    "context": {
+      "near_querent": "Você está enfrentando um grande obstáculo que exige paciência e resistência. A justiça pode estar ao seu lado, mas o processo será lento.",
+      "above_querent": "Sua mente está ocupada com um grande problema. Os pensamentos estão pesados e focados em superar um desafio.",
+      "left_of_querent": "Um grande desafio ou um inimigo do passado ainda influencia sua situação atual.",
+      "right_of_querent": "Prepare-se para enfrentar um obstáculo significativo no futuro próximo. A perseverança será sua maior aliada.",
+      "diagonal_asc": "Enfrentar e superar este desafio, por mais difícil que seja, levará a um grande crescimento e a uma vitória justa.",
+      "diagonal_desc": "Tentar ignorar o problema ou desistir diante do obstáculo levará a um período de estagnação e frustração."
+    }
+  }
+}
