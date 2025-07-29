@@ -1,0 +1,53 @@
+{
+  "id": 5,
+  "name": "A Árvore",
+  "meanings": {
+    "base": "Saúde, crescimento, raízes, ancestralidade, paciência, vitalidade, projetos de longo prazo, estabilidade.",
+    "inHouse": {
+      "1": "Notícias sobre saúde ou um projeto de longo prazo. O crescimento está a caminho, mas exige paciência.",
+      "2": "Pequenos problemas de saúde que serão superados com sorte. O crescimento enfrenta pequenos obstáculos.",
+      "3": "Uma jornada em busca de cura ou de conexão com as raízes. Crescimento que vem de longe.",
+      "4": "Saúde e estabilidade da família. A estrutura familiar está forte e enraizada.",
+      "5": "O foco principal está na saúde, vitalidade e no crescimento pessoal. Momento de cuidar do corpo e da mente.",
+      "6": "Incerteza sobre a saúde ou um projeto. Dúvidas que afetam o crescimento, mas são passageiras.",
+      "7": "Sabedoria ancestral. Problemas de saúde ocultos que precisam de atenção.",
+      "8": "Fim de um ciclo de doença ou o fim de um projeto antigo. Transformação que afeta a vitalidade.",
+      "9": "Recuperação da saúde, alegria e bem-estar. Um projeto que floresce.",
+      "10": "Decisão sobre um tratamento de saúde. Um corte necessário para promover o crescimento.",
+      "11": "Problemas de saúde crônicos ou discussões sobre a família e as raízes.",
+      "12": "Conversas sobre saúde ou sobre a família. O crescimento vem através da comunicação.",
+      "13": "Início de um novo projeto de longo prazo. Saúde de uma criança ou gravidez.",
+      "14": "Necessidade de investigar a fundo um problema de saúde. Cuidado com diagnósticos errados. Crescimento no trabalho.",
+      "15": "Força física e vitalidade. Proteção vinda dos ancestrais.",
+      "16": "Cura espiritual. Um projeto de vida que está alinhado com o seu destino.",
+      "17": "Mudanças positivas na saúde. Um novo ciclo de crescimento e vitalidade.",
+      "18": "Amizade duradoura e estável. Saúde de um amigo próximo.",
+      "19": "Necessidade de se isolar para cuidar da saúde ou para se conectar com a ancestralidade. Estrutura sólida.",
+      "20": "Crescimento na vida social. Contato com a natureza que traz saúde e bem-estar.",
+      "21": "Grandes desafios relacionados à saúde ou à família. Paciência para superar obstáculos.",
+      "22": "Escolhas que afetam a saúde e o bem-estar a longo prazo. Decisões sobre projetos importantes.",
+      "23": "Perda de vitalidade, estresse que afeta a saúde. Desgaste nas raízes familiares.",
+      "24": "Um amor que cresce e se fortalece com o tempo. Saúde do coração.",
+      "25": "Relacionamento estável e duradouro. Um contrato de longo prazo.",
+      "26": "Conhecimento ancestral ou segredos de família. Estudos que trazem crescimento.",
+      "27": "Resultados de exames ou notícias sobre a saúde. Um documento que traz estabilidade.",
+      "28": "A saúde de um homem ou um homem estável e enraizado.",
+      "29": "A saúde de uma mulher ou uma mulher estável e enraizada.",
+      "30": "Paz e harmonia que vêm com a maturidade e o crescimento pessoal. Saúde equilibrada.",
+      "31": "Grande vitalidade e sucesso em projetos de longo prazo. Saúde excelente.",
+      "32": "Reconhecimento que vem com o tempo e a paciência. Intuição forte ligada à ancestralidade.",
+      "33": "A solução para um problema de saúde. A chave para o crescimento e a estabilidade.",
+      "34": "Crescimento financeiro estável e de longo prazo. Negócios familiares.",
+      "35": "Segurança e estabilidade plenas. Um projeto de vida que se concretiza e cria raízes.",
+      "36": "Um desafio de saúde que precisa de fé para ser superado. Um carma familiar ou ancestral."
+    },
+    "context": {
+      "near_querent": "Sua saúde e seu crescimento pessoal são o foco principal. Momento de paciência e de cuidar de suas raízes.",
+      "above_querent": "Pensamentos voltados para a saúde, a família e projetos de longo prazo. A ancestralidade influencia suas ideias.",
+      "left_of_querent": "Sua situação atual é resultado de um longo período de crescimento ou de questões de saúde passadas.",
+      "right_of_querent": "O futuro exigirá paciência. Os resultados de seus esforços atuais virão a longo prazo.",
+      "diagonal_asc": "O caminho do crescimento paciente levará a um grande sucesso e estabilidade.",
+      "diagonal_desc": "A impaciência ou a negligência com a saúde podem trazer desafios. É preciso cultivar suas bases com cuidado."
+    }
+  }
+}
