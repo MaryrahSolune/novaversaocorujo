@@ -11,11 +11,10 @@ import { useToast } from '@/hooks/use-toast';
 import { generateTarotInterpretation, type GenerateTarotInterpretationOutput } from '@/ai/flows/generate-tarot-interpretation';
 import { generateCiganoInterpretation, type GenerateCiganoInterpretationOutput } from '@/ai/flows/generate-cigano-interpretation';
 import Image from 'next/image';
-import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp } from 'lucide-react';
+import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type TarotReadingData, type CiganoReadingData } from '@/services/readingService';
-import { deductCredit } from '@/services/creditService';
 import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -135,9 +134,6 @@ export default function NewReadingPage() {
   if (interpretationResult || error) {
      return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-2xl space-y-8">
-            <Button onClick={resetForm} variant="outline">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Fazer uma Nova Leitura
-            </Button>
             {error && (
                 <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-sm shadow-lg border-destructive">
                     <CardHeader><CardTitle className="text-destructive-foreground font-serif">{t('errorOccurredCardTitle')}</CardTitle></CardHeader>
@@ -196,6 +192,11 @@ export default function NewReadingPage() {
                     </CardContent>
                 </Card>
              )}
+             <div className="text-center">
+                <Button onClick={resetForm} variant="outline" size="lg">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
+            </div>
         </div>
      )
   }
