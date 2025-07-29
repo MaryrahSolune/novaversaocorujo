@@ -1,0 +1,53 @@
+{
+  "id": 19,
+  "name": "A Torre",
+  "meanings": {
+    "base": "Isolamento, introspecção, o eu interior, governo, grandes empresas, estruturas, autoridade, proteção, solidão.",
+    "inHouse": {
+      "1": "Pensamentos focados em si mesmo, introspecção. Notícias de grandes empresas ou órgãos governamentais.",
+      "2": "Isolamento que se revela uma sorte. Pequenos obstáculos que são superados através do autoconhecimento.",
+      "3": "Uma viagem feita sozinho. Distanciamento para buscar novas perspectivas.",
+      "4": "Sentimento de solidão dentro da família. Uma estrutura familiar rígida ou a base de uma grande empresa.",
+      "5": "Necessidade de cuidar da saúde em isolamento. Hospitalização ou um longo período de recuperação introspectiva.",
+      "6": "Confusão e dúvidas que levam ao isolamento. Sentimento de estar perdido e sozinho.",
+      "7": "Introspecção para descobrir uma traição. Conhecimento adquirido na solidão.",
+      "8": "O fim de um período de isolamento. Uma transformação que ocorre de dentro para fora.",
+      "9": "Felicidade encontrada na própria companhia. Um convite de uma grande empresa.",
+      "10": "Decisão de se afastar de tudo e de todos. Um corte com o mundo exterior.",
+      "11": "Conflitos internos. Batalhas travadas dentro da própria mente.",
+      "12": "Comunicação limitada. Pouco diálogo com o exterior, mais conversas internas.",
+      "13": "Um novo começo que exige autoconhecimento. Um projeto que é desenvolvido em segredo.",
+      "14": "Trabalho em uma grande empresa ou em um ambiente corporativo. Estratégias desenvolvidas em isolamento.",
+      "15": "A força que vem da introspecção. Proteção de uma entidade ou instituição poderosa.",
+      "16": "Conexão espiritual profunda alcançada através da meditação e do isolamento. O eu superior.",
+      "17": "Uma mudança que leva a um período de solidão ou que vem de uma grande instituição.",
+      "18": "Distanciamento de amigos. Uma amizade com alguém que trabalha em uma grande empresa.",
+      "19": "A introspecção em sua casa. Foco total no autoconhecimento, na espiritualidade e nas estruturas internas.",
+      "20": "Afastamento da vida social para focar em si mesmo. Eventos corporativos.",
+      "21": "Sentimento de estar sozinho contra um grande desafio. Disputas legais com grandes corporações ou governo.",
+      "22": "A escolha de um caminho solitário, focado no desenvolvimento pessoal e espiritual.",
+      "23": "Desgaste e estresse causados pela solidão ou por pressões de grandes instituições.",
+      "24": "Solidão no amor. Sentimentos guardados e não expressos.",
+      "25": "Um relacionamento ou parceria com alguém distante ou emocionalmente fechado.",
+      "26": "Estudos e conhecimentos adquiridos em isolamento. Segredos de grandes corporações.",
+      "27": "Notícias ou documentos de órgãos governamentais, hospitais ou grandes empresas.",
+      "28": "Um homem solitário, introspectivo, ou que trabalha em uma grande empresa.",
+      "29": "Uma mulher solitária, introspectiva, ou que trabalha em uma grande empresa.",
+      "30": "Paz e harmonia encontradas na solidão e no autoconhecimento.",
+      "31": "Sucesso alcançado através do esforço individual e da introspecção.",
+      "32": "Reconhecimento que vem de uma grande instituição ou de um trabalho solitário e dedicado.",
+      "33": "A solução para um problema está em olhar para dentro de si mesmo.",
+      "34": "Ganhos financeiros de grandes empresas ou instituições governamentais.",
+      "35": "Estabilidade e segurança encontradas em uma posição sólida dentro de uma grande estrutura.",
+      "36": "Um período de isolamento que é um fardo, mas que levará a uma grande vitória espiritual."
+    },
+    "context": {
+      "near_querent": "É um momento de introspecção e, talvez, de isolamento. É hora de olhar para dentro e fortalecer suas próprias estruturas.",
+      "above_querent": "Seus pensamentos estão focados em seu mundo interior, em autoconhecimento e em suas estruturas pessoais e profissionais.",
+      "left_of_querent": "Um período de isolamento ou uma experiência com uma grande instituição no passado ainda influencia sua vida.",
+      "right_of_querent": "Prepare-se para um período de maior introspecção ou para lidar com questões burocráticas e grandes empresas.",
+      "diagonal_asc": "O caminho do autoconhecimento e da introspecção, mesmo que solitário, levará ao crescimento e ao fortalecimento.",
+      "diagonal_desc": "O isolamento excessivo ou o distanciamento das pessoas pode levar à estagnação. É preciso equilibrar o mundo interior com o exterior."
+    }
+  }
+}
