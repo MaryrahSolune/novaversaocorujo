@@ -1,0 +1,54 @@
+
+{
+  "id": 22,
+  "name": "Os Caminhos",
+  "meanings": {
+    "base": "Escolhas, decisões, alternativas, livre-arbítrio, encruzilhada, rumo, direção, oportunidades múltiplas.",
+    "inHouse": {
+      "1": "Pensamentos focados em decisões. Uma notícia que apresenta uma escolha a ser feita.",
+      "2": "Pequenos obstáculos que forçam uma decisão. A sorte depende da escolha certa.",
+      "3": "Escolha de um destino de viagem ou de uma grande mudança. Várias opções de jornada.",
+      "4": "Decisões a serem tomadas no lar ou sobre a família. A estabilidade depende da escolha certa.",
+      "5": "Escolhas relacionadas à saúde. Decidir sobre um tratamento ou um estilo de vida. Vários caminhos para o bem-estar.",
+      "6": "Confusão e dúvida diante de uma escolha. Indecisão que paralisa.",
+      "7": "Uma escolha que envolve sabedoria ou um risco de traição. Caminhos perigosos se apresentam.",
+      "8": "Uma decisão que leva ao fim de um ciclo. Escolher o que deve ser transformado.",
+      "9": "Um convite que oferece diferentes opções de alegria. Escolher o que te faz mais feliz.",
+      "10": "Uma decisão rápida e definitiva. Escolher um caminho e cortar os outros.",
+      "11": "Uma escolha que pode levar a conflitos. Decisões que exigem disciplina para serem mantidas.",
+      "12": "Conversas sobre as opções disponíveis. A comunicação ajuda a tomar a decisão certa.",
+      "13": "A escolha de um novo começo. Decisões relacionadas a uma criança ou a um novo projeto.",
+      "14": "Decisões de carreira. Várias oportunidades ou caminhos no trabalho.",
+      "15": "Uma escolha que envolve poder e autoridade. Decidir se confronta ou se afasta de uma figura poderosa.",
+      "16": "A escolha de um caminho espiritual. O livre-arbítrio alinhado ao destino.",
+      "17": "Novidades que trazem novas escolhas e possibilidades.",
+      "18": "Decisões que envolvem amigos. A lealdade influencia a escolha.",
+      "19": "A escolha de se isolar para refletir ou uma decisão a ser tomada em relação a uma grande instituição.",
+      "20": "Escolhas na vida social. Decidir com quais grupos ou pessoas se conectar.",
+      "21": "Uma decisão difícil que representa um grande desafio. A escolha de enfrentar um inimigo.",
+      "22": "A escolha em sua casa. O foco está na decisão, no livre-arbítrio e nas múltiplas oportunidades.",
+      "23": "Uma escolha que pode levar a perdas. Decisões que geram estresse e desgaste.",
+      "24": "Dúvida no amor. A necessidade de tomar uma decisão sobre um relacionamento.",
+      "25": "Escolher se comprometer ou não. Decisões sobre parcerias e contratos.",
+      "26": "A busca por conhecimento para tomar a decisão certa. Segredos que influenciam as escolhas.",
+      "27": "Uma notícia que exige uma decisão rápida.",
+      "28": "Um homem que está diante de uma escolha importante.",
+      "29": "Uma mulher que está diante de uma escolha importante.",
+      "30": "A escolha de um caminho de paz e maturidade. Decisões que levam à harmonia.",
+      "31": "Uma decisão que leva a um grande sucesso. Escolher o caminho da clareza e da vitória.",
+      "32": "A escolha de seguir a intuição. Decisões que levam ao reconhecimento.",
+      "33": "A chave para a solução é a decisão a ser tomada. O livre-arbítrio abre a porta.",
+      "34": "Escolhas financeiras. Várias oportunidades de negócio ou investimento.",
+      "35": "A decisão de buscar estabilidade e segurança. Escolher um caminho seguro.",
+      "36": "Uma escolha cármica e difícil, mas que é necessária para alcançar a vitória."
+    },
+    "context": {
+      "near_querent": "Você está em uma encruzilhada e precisa tomar uma decisão importante. Seu livre-arbítrio está em destaque.",
+      "above_querent": "Sua mente está avaliando todas as opções e possibilidades. A clareza é necessária para fazer a escolha certa.",
+      "left_of_querent": "Uma decisão tomada no passado ainda abre ou fecha caminhos no seu presente.",
+      "right_of_querent": "O futuro próximo exigirá que você tome uma decisão significativa. Esteja preparado para escolher seu rumo.",
+      "diagonal_asc": "A decisão a ser tomada, mesmo que difícil, levará a um caminho de crescimento e novas oportunidades.",
+      "diagonal_desc": "A indecisão ou uma escolha impulsiva pode levar a complicações. Pondere bem antes de seguir um caminho."
+    }
+  }
+}
