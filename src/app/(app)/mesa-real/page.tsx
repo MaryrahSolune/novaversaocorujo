@@ -50,6 +50,7 @@ export interface MesaRealInterpretation {
 
 // Função para buscar as interpretações no banco de dados
 async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<MesaRealInterpretation[]> {
+  console.log("Iniciando busca de interpretações para a Mesa Real...");
   const db = rtdb;
   const results: MesaRealInterpretation[] = [];
 
@@ -60,19 +61,25 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
     const houseCard = CIGANO_CARDS.find(c => c.id === position);
     const drawnCard = CIGANO_CARDS.find(c => c.id === cardIdInHouse);
 
-    if (!houseCard || !drawnCard) continue;
+    if (!houseCard || !drawnCard) {
+      console.warn(`[Posição ${position}] Carta da casa ou carta sorteada não encontrada. Pulando.`);
+      continue;
+    }
 
-    // CORREÇÃO: O caminho correto para a interpretação é dentro da estrutura de cada carta.
-    // O caminho é `cigano-cards/{ID_DA_CARTA_SORTEADA}/meanings/inHouse/{NUMERO_DA_CASA}`
-    const interpretationRef = ref(db, `cigano-cards/${drawnCard.id}/meanings/inHouse/${position}`);
+    const interpretationPath = `cigano-cards/${drawnCard.id}/meanings/inHouse/${position}`;
+    console.log(`[Posição ${position}] Buscando no caminho: ${interpretationPath} (Casa: ${houseCard.name}, Carta: ${drawnCard.name})`);
+    
+    const interpretationRef = ref(db, interpretationPath);
     
     try {
         const snapshot = await get(interpretationRef);
-        let interpretationText = `A interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
+        let interpretationText: string;
         if (snapshot.exists()) {
             interpretationText = snapshot.val();
+            console.log(`[Posição ${position}] Interpretação encontrada: "${interpretationText.substring(0, 30)}..."`);
         } else {
-             console.warn(`No interpretation found for card ${drawnCard.id} in house ${position}`);
+             interpretationText = `A interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
+             console.warn(`[Posição ${position}] Nenhuma interpretação encontrada no caminho: ${interpretationPath}`);
         }
         results.push({
             position,
@@ -82,7 +89,7 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
         });
 
     } catch (error) {
-        console.error(`Erro ao buscar interpretação para carta ${drawnCard.name} na casa ${houseCard.name}:`, error);
+        console.error(`[Posição ${position}] Erro ao buscar interpretação para ${interpretationPath}:`, error);
          results.push({
             position,
             house: houseCard,
@@ -91,6 +98,7 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
         });
     }
   }
+  console.log("Busca de interpretações finalizada. Resultados encontrados:", results.length);
   return results;
 }
 
