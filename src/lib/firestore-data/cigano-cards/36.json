@@ -1,0 +1,54 @@
+
+{
+  "id": 36,
+  "name": "A Cruz",
+  "meanings": {
+    "base": "Vitória, fardo, destino, carma, sofrimento necessário, fé, sacrifício, superação.",
+    "inHouse": {
+      "1": "Pensamentos sobre um grande desafio ou fardo. Uma notícia que representa um destino a ser cumprido.",
+      "2": "Um pequeno obstáculo que se revela um grande fardo. A sorte só virá com sacrifício e fé.",
+      "3": "Uma viagem cármica ou uma mudança que representa um grande desafio.",
+      "4": "Um fardo familiar ou um problema estrutural na casa que precisa ser carregado.",
+      "5": "Problemas de saúde crônicos que são um carma. A vitória sobre a doença exige fé.",
+      "6": "Confusão e dúvida que se tornam um grande sofrimento. Incerteza sobre o próprio destino.",
+      "7": "Uma traição que é um fardo pesado. A sabedoria para superar um sofrimento cármico.",
+      "8": "O fim de um grande sofrimento. Uma transformação que liberta de um carma.",
+      "9": "Alegria que vem após um grande sacrifício. A vitória que traz felicidade.",
+      "10": "Uma decisão final e irrevogável. Um corte que é um sacrifício necessário.",
+      "11": "Conflitos cármicos e repetitivos. Um fardo de discussões que precisa ser superado.",
+      "12": "Conversas sobre um grande sofrimento. Comunicação que traz uma mensagem de destino.",
+      "13": "Um novo começo que já nasce como um grande desafio ou responsabilidade.",
+      "14": "Um trabalho que é um fardo, mas que é o seu destino. Sacrifício na carreira.",
+      "15": "O poder como um fardo. Uma figura de autoridade que representa um desafio cármico.",
+      "16": "A fé é o tema central. Um grande desafio espiritual que, uma vez superado, trará uma vitória imensa.",
+      "17": "Uma mudança que é um destino inevitável e que pode ser um fardo no início.",
+      "18": "Uma amizade que passa por uma grande provação. Lealdade que exige sacrifício.",
+      "19": "Isolamento como um fardo ou um retiro espiritual necessário para superar um carma.",
+      "20": "Um desafio público. Carregar um fardo perante a sociedade.",
+      "21": "Justiça cármica. Um grande desafio judicial que é um destino a ser cumprido.",
+      "22": "A escolha de um caminho difícil, mas que leva à vitória e à redenção.",
+      "23": "Perdas e desgastes que são um fardo pesado. Sofrimento que parece não ter fim.",
+      "24": "Um amor cármico, um relacionamento que é um grande desafio, mas também uma grande lição.",
+      "25": "Uma união ou parceria que é um destino, com seus fardos e vitórias.",
+      "26": "Um segredo que é um fardo pesado de carregar.",
+      "27": "Uma notícia final e definitiva, que pode ser pesada, mas que define o destino.",
+      "28": "Um homem carregando um fardo pesado ou cumprindo seu destino.",
+      "29": "Uma mulher carregando um fardo pesado ou cumprindo seu destino.",
+      "30": "A paz que só é alcançada após grande sacrifício e superação.",
+      "31": "A vitória final sobre todos os obstáculos. O sucesso que é a recompensa do seu sacrifício.",
+      "32": "Reconhecimento que vem após um longo período de sofrimento. O mérito de ter carregado seu fardo com fé.",
+      "33": "A chave para a vitória está na fé e na aceitação do seu destino.",
+      "34": "Um fardo financeiro. Dificuldades materiais que são uma provação cármica.",
+      "35": "Uma estabilidade que foi conquistada com muito sacrifício e esforço.",
+      "36": "A vitória e o destino em sua casa. Foco total na superação através da fé. O fim de todo o sofrimento."
+    },
+    "context": {
+      "near_querent": "Você está diante de um grande desafio, um fardo que pode ser seu destino. A vitória é certa, mas exigirá fé e sacrifício.",
+      "above_querent": "Seus pensamentos estão focados em seu propósito maior, em seu carma e na fé necessária para superar os desafios.",
+      "left_of_querent": "Um grande desafio ou um fardo do passado ainda define sua jornada presente. A superação está próxima.",
+      "right_of_querent": "O futuro reserva a provação final e a vitória definitiva. Tenha fé, pois o destino se cumprirá.",
+      "diagonal_asc": "Abraçar seu fardo com fé e coragem levará não apenas à superação, mas a um grande crescimento espiritual e vitória.",
+      "diagonal_desc": "Tentar fugir do seu destino ou do seu carma apenas prolongará o sofrimento. A aceitação é o primeiro passo para a vitória."
+    }
+  }
+}
