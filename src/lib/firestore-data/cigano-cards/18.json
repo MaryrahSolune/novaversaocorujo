@@ -1,0 +1,53 @@
+{
+  "id": 18,
+  "name": "O Cão",
+  "meanings": {
+    "base": "Amizade, lealdade, fidelidade, confiança, companheirismo, proteção, ajuda.",
+    "inHouse": {
+      "1": "Chegada de um amigo leal ou notícias de alguém de confiança.",
+      "2": "Sorte e ajuda inesperada vinda de um amigo.",
+      "3": "Um amigo que está distante ou uma viagem feita em boa companhia.",
+      "4": "Um amigo da família ou a lealdade como base da estrutura familiar.",
+      "5": "Uma amizade duradoura e saudável. Um médico ou terapeuta de confiança.",
+      "6": "Dúvidas sobre uma amizade. Confusão que é esclarecida por um amigo leal.",
+      "7": "Cuidado com falsos amigos. Uma amizade que esconde uma traição, mas a lealdade prevalecerá.",
+      "8": "Fim de uma amizade ou a transformação de um vínculo de lealdade.",
+      "9": "Alegria e celebração entre amigos. Um convite vindo de uma pessoa querida.",
+      "10": "Uma decisão que afeta uma amizade. A necessidade de ser leal a si mesmo.",
+      "11": "Discussões com um amigo, mas a lealdade ajuda a superar o conflito.",
+      "12": "Conversas sinceras e abertas com amigos. Apoio vindo de um grupo.",
+      "13": "Uma nova amizade ou a renovação de uma antiga com pureza e inocência.",
+      "14": "Lealdade no ambiente de trabalho. Um colega de confiança.",
+      "15": "Proteção vinda de um amigo poderoso. Cuidado com amizades por interesse.",
+      "16": "Uma amizade espiritual ou um guia que oferece proteção e lealdade.",
+      "17": "Novidades sobre um amigo ou uma mudança que fortalece uma amizade.",
+      "18": "A lealdade e a amizade em sua casa. O foco está na confiança, na proteção e no companheirismo.",
+      "19": "Um amigo que está isolado ou a necessidade de buscar conselho em um momento de solidão.",
+      "20": "Encontros e eventos sociais com amigos. A vida social é marcada pela lealdade.",
+      "21": "Um amigo que ajuda a superar um grande desafio. Lealdade que vence obstáculos.",
+      "22": "A necessidade de escolher amigos leais ou um caminho baseado na confiança.",
+      "23": "Um amigo que está passando por dificuldades ou uma amizade que está sendo desgastada.",
+      "24": "Amor que se transforma em amizade ou uma amizade que se transforma em amor. Lealdade nos sentimentos.",
+      "25": "Uma parceria ou sociedade baseada na confiança e lealdade.",
+      "26": "Um amigo que guarda um segredo seu ou com quem você compartilha conhecimentos.",
+      "27": "Notícias de um amigo ou um conselho importante vindo de alguém de confiança.",
+      "28": "Um homem leal, fiel e de confiança. Pode ser o melhor amigo do consulente.",
+      "29": "Uma mulher leal, fiel e de confiança. Pode ser a melhor amiga da consulente.",
+      "30": "Uma amizade madura, pacífica e duradoura.",
+      "31": "Sucesso e alegria compartilhados com amigos. A lealdade é recompensada.",
+      "32": "Reconhecimento da sua lealdade. Um amigo que se destaca e te orgulha.",
+      "33": "A solução para um problema vem através do conselho ou da ajuda de um amigo.",
+      "34": "Ajuda financeira vinda de um amigo ou uma parceria de negócios bem-sucedida.",
+      "35": "A segurança e a estabilidade encontradas em amizades verdadeiras.",
+      "36": "A lealdade sendo testada. Um desafio que só pode ser superado com a ajuda de amigos fiéis."
+    },
+    "context": {
+      "near_querent": "As amizades e a lealdade são fundamentais em sua vida neste momento. Cerque-se de pessoas de confiança.",
+      "above_querent": "Seus pensamentos estão voltados para seus amigos e para as pessoas em quem confia. Valorize esses laços.",
+      "left_of_querent": "Uma amizade do passado continua sendo uma fonte de apoio e lealdade em sua vida.",
+      "right_of_querent": "Um novo amigo leal pode surgir em breve, ou uma amizade existente se fortalecerá.",
+      "diagonal_asc": "O caminho da lealdade e da amizade sincera levará ao seu crescimento e sucesso.",
+      "diagonal_desc": "Cuidado com falsas amizades. A deslealdade pode trazer problemas e desapontamentos."
+    }
+  }
+}
