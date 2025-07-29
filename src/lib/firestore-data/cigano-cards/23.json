@@ -1,0 +1,54 @@
+
+{
+  "id": 23,
+  "name": "Os Ratos",
+  "meanings": {
+    "base": "Desgaste, perdas, roubo, estresse, ansiedade, doenças, preocupações, miséria, pragas.",
+    "inHouse": {
+      "1": "Pensamentos estressantes e ansiosos. Notícias sobre perdas, roubos ou algo que está faltando.",
+      "2": "Pequenos roubos ou perdas que, ironicamente, evitam um prejuízo maior. Sorte em meio a um aborrecimento.",
+      "3": "Viagem estressante ou com perdas. Mudança que causa muita ansiedade.",
+      "4": "Roubo em casa, problemas com pragas ou infiltrações. Estresse e desgaste no ambiente familiar.",
+      "5": "Doenças causadas por estresse e ansiedade. Perda de vitalidade, energia sendo drenada.",
+      "6": "Grande confusão mental, ansiedade e pânico que obscurecem o julgamento.",
+      "7": "Traição que causa grande desgaste e perdas. Fofocas que roubam a paz e a energia.",
+      "8": "O fim de um período de estresse e perdas. A transformação é necessária, mas vem com uma sensação de esgotamento.",
+      "9": "Alegria que é minada por preocupações. Um convite que traz mais estresse do que prazer.",
+      "10": "Um corte rápido que causa uma perda, ou uma decisão necessária para estancar um vazamento de energia.",
+      "11": "Conflitos desgastantes, discussões que roubam a paz. Estresse crônico e repetitivo.",
+      "12": "Conversas estressantes, fofocas que causam ansiedade. Comunicação que drena a energia.",
+      "13": "Preocupações com a saúde ou o bem-estar de uma criança. Um novo projeto que começa com perdas ou muito estresse.",
+      "14": "Roubo ou sabotagem no ambiente de trabalho. Estresse e sobrecarga profissional.",
+      "15": "Perda de poder ou de dinheiro devido a inveja ou má administração. Estresse causado por uma figura de autoridade.",
+      "16": "Perda de fé. Ansiedade sobre o futuro e o caminho espiritual. Energia espiritual sendo drenada.",
+      "17": "Uma mudança que traz consigo perdas, estresse ou uma redução (downsizing).",
+      "18": "Um amigo passando por dificuldades financeiras ou de saúde. Uma amizade tóxica que rouba energia.",
+      "19": "Isolamento causado por estresse e ansiedade. Doenças de fundo emocional ou mental. Problemas em grandes empresas.",
+      "20": "Ambiente social tóxico. Perdas em eventos públicos ou roubo em meio a uma multidão.",
+      "21": "Um desafio que causa um enorme desgaste físico e mental. Inimigos que agem para causar perdas.",
+      "22": "Escolhas que levam a perdas. Dificuldade em tomar uma decisão por medo de perder algo.",
+      "23": "A casa do desgaste. O foco principal está nas perdas, no roubo, no estresse e na ansiedade.",
+      "24": "Desgaste emocional no relacionamento. Amor que é corroído por preocupações e ansiedade.",
+      "25": "Uma parceria ou contrato que traz prejuízo. Um relacionamento que drena a sua energia.",
+      "26": "Perda de documentos importantes. Segredos que causam estresse. Dificuldade de concentração nos estudos.",
+      "27": "Notícias sobre perdas, roubos ou uma conta inesperada. Comunicação estressante.",
+      "28": "Um homem doente, estressado, ou que está sofrendo perdas.",
+      "29": "Uma mulher doente, estressada, ou que está sofrendo perdas.",
+      "30": "Perda de paz e tranquilidade devido a preocupações e estresse.",
+      "31": "Perda de energia e vitalidade. O sucesso é minado por pequenos problemas e preocupações constantes.",
+      "32": "Dificuldade em obter reconhecimento. O mérito é roubado ou não é visto. Ansiedade sobre a própria imagem.",
+      "33": "A solução para um problema está em identificar e estancar uma perda, seja de energia, tempo ou dinheiro.",
+      "34": "Perdas financeiras, roubo, negócios fraudulentos. Preocupações com dinheiro.",
+      "35": "Perda de estabilidade e segurança. A base está sendo corroída por problemas contínuos.",
+      "36": "Um grande sofrimento causado por perdas ou doença. Um fardo que drena toda a energia, mas que a fé ajudará a superar."
+    },
+    "context": {
+      "near_querent": "Você está em um período de grande desgaste e estresse. É preciso identificar o que está roubando sua energia e tomar medidas.",
+      "above_querent": "Sua mente está cheia de preocupações, ansiedade e pensamentos negativos. Isso está minando sua clareza.",
+      "left_of_querent": "Uma perda ou um período de estresse no passado recente ainda afeta sua saúde e bem-estar hoje.",
+      "right_of_querent": "Cuidado com perdas, roubos e situações estressantes no futuro próximo. Proteja sua energia e seus bens.",
+      "diagonal_asc": "Reconhecer e eliminar as fontes de desgaste levará a um caminho de recuperação e eventual crescimento.",
+      "diagonal_desc": "Ignorar os sinais de estresse e as pequenas perdas levará a um esgotamento completo e a problemas maiores. É preciso agir agora."
+    }
+  }
+}
