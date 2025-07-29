@@ -1,0 +1,53 @@
+{
+  "id": 4,
+  "name": "A Casa",
+  "meanings": {
+    "base": "Lar, família, estabilidade, segurança, conforto, estrutura, base, raízes, imóveis.",
+    "inHouse": {
+      "1": "Notícias sobre a família ou o lar. A chegada de estabilidade ou a necessidade de agir em assuntos domésticos.",
+      "2": "Pequenos desafios ou obstáculos no ambiente familiar que, com sorte, serão superados.",
+      "3": "Mudança de casa ou uma longa viagem que afeta a família. Busca por estabilidade em um novo lugar.",
+      "4": "A estabilidade é o tema central. Segurança, conforto e a importância da família e das raízes estão em destaque.",
+      "5": "Saúde da família ou a necessidade de criar um ambiente saudável em casa. As bases da saúde estão no lar.",
+      "6": "Incerteza e confusão no ambiente familiar. Instabilidade doméstica passageira.",
+      "7": "Possibilidade de segredos ou traições no seio da família. Necessidade de sabedoria para lidar com assuntos domésticos delicados.",
+      "8": "Fim de um ciclo familiar ou uma grande transformação no lar. Pode indicar uma mudança de residência.",
+      "9": "Alegria e harmonia no lar. Celebrações em família ou um presente para a casa.",
+      "10": "Decisões importantes ou cortes necessários no ambiente familiar. Pode indicar a venda de um imóvel.",
+      "11": "Conflitos e discussões domésticas. Assuntos familiares que causam desgaste.",
+      "12": "Conversas e comunicações sobre a família. Reuniões familiares para discutir assuntos importantes.",
+      "13": "Chegada de um novo membro na família (nascimento, casamento) ou o início de um novo projeto em casa.",
+      "14": "Necessidade de estratégia em assuntos imobiliários ou familiares. Cuidado com armadilhas no ambiente doméstico.",
+      "15": "Proteção excessiva ou ciúmes no ambiente familiar. Uma figura paterna ou de autoridade dominando o lar.",
+      "16": "Proteção espiritual para o lar e a família. Um lar abençoado e destinado ao sucesso.",
+      "17": "Mudanças no lar, como reformas ou decoração. Novidades que alteram a estrutura familiar.",
+      "18": "Amigos que são considerados da família. Lealdade e segurança no círculo íntimo.",
+      "19": "Sentimento de isolamento dentro de casa ou a necessidade de buscar o próprio espaço. Uma casa que também é um santuário pessoal.",
+      "20": "A casa como um local para eventos sociais. Receber amigos e familiares no lar.",
+      "21": "Grandes desafios ou problemas estruturais na casa ou na família. Disputas judiciais por imóveis.",
+      "22": "Decisão importante sobre o lar ou a família. Escolha de um novo lugar para morar.",
+      "23": "Desgastes e perdas no ambiente doméstico. Problemas como roubo, infiltrações ou discussões que minam a energia do lar.",
+      "24": "Amor e afeto no seio da família. Um lar cheio de amor.",
+      "25": "Casamento ou uma união que fortalece a base familiar. Contratos relacionados a imóveis.",
+      "26": "Segredos de família. Trabalho realizado em casa (home office) ou estudos sobre ancestralidade.",
+      "27": "Documentos importantes relacionados a imóveis (escrituras, contratos de aluguel). Notícias sobre a família.",
+      "28": "A figura do 'chefe de família'. Um homem focado em sua casa e segurança.",
+      "29": "A figura da 'dona de casa' ou matriarca. Uma mulher focada em seu lar e família.",
+      "30": "Paz, harmonia e maturidade no ambiente familiar. Um lar tranquilo e sereno.",
+      "31": "Sucesso e felicidade no lar. Conquista de um imóvel ou grande alegria familiar.",
+      "32": "Reconhecimento e honrarias para a família. Um lar que é motivo de orgulho.",
+      "33": "A solução para um problema familiar ou doméstico. A chave para a segurança está em casa.",
+      "34": "Prosperidade e ganhos financeiros através de imóveis ou negócios familiares.",
+      "35": "A conquista da estabilidade e segurança no lar. Sentimento de pertencimento e de ter fincado raízes.",
+      "36": "Um fardo ou desafio familiar que precisa ser superado. A fé como pilar de sustentação do lar."
+    },
+    "context": {
+      "near_querent": "Você está focado em sua segurança, família e estabilidade. O lar é seu refúgio e sua prioridade no momento.",
+      "above_querent": "Seus pensamentos estão voltados para a família, a casa e a busca por segurança e conforto.",
+      "left_of_querent": "A estrutura familiar e as experiências passadas em seu lar são a base da sua situação atual.",
+      "right_of_querent": "O futuro próximo trará questões relacionadas à família e ao lar que exigirão sua atenção. A estabilidade será um tema importante.",
+      "diagonal_asc": "O caminho para o sucesso e crescimento passa pelo fortalecimento de suas bases familiares e de seu lar.",
+      "diagonal_desc": "Desafios ou instabilidade no ambiente familiar podem impactar negativamente seu progresso. É preciso cuidar das suas raízes."
+    }
+  }
+}
