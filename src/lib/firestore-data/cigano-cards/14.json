@@ -1,0 +1,53 @@
+{
+  "id": 14,
+  "name": "A Raposa",
+  "meanings": {
+    "base": "Estratégia, cautela, armadilhas, trabalho, astúcia, engano, inteligência, planejamento.",
+    "inHouse": {
+      "1": "Notícias ou ações que exigem astúcia. Cuidado com mensageiros com segundas intenções.",
+      "2": "Uma pequena armadilha no caminho. A sorte depende da sua habilidade de ser mais esperto que a situação.",
+      "3": "Planos de viagem que precisam de muita atenção. Estratégias para uma mudança de vida.",
+      "4": "Situações no lar que exigem cautela. Cuidado com falsidades dentro da família ou em relação a imóveis.",
+      "5": "Diagnóstico médico que precisa de uma segunda opinião. Estratégia de longo prazo para a saúde.",
+      "6": "Confusão causada por desinformação ou mentiras. É preciso astúcia para ver através da névoa.",
+      "7": "Traição planejada. Uma situação perigosa que foi armada com inteligência.",
+      "8": "Fim de um emprego ou de uma situação de engano. A transformação revela a armadilha.",
+      "9": "Um convite ou presente que esconde segundas intenções. Alegria que serve como isca.",
+      "10": "Uma decisão inteligente e estratégica. A necessidade de cortar laços com pessoas falsas no trabalho.",
+      "11": "Discussões no ambiente de trabalho. Conflitos que surgem de estratégias e competição.",
+      "12": "Conversas calculadas, fofocas no trabalho. Comunicação usada como ferramenta estratégica.",
+      "13": "Cuidado com a ingenuidade no ambiente de trabalho. Um novo projeto que é mais complexo do que parece.",
+      "14": "O trabalho, a estratégia e a astúcia são o foco. Momento de planejar cada passo, mas também de estar alerta para trapaças.",
+      "15": "Manipulação de poder. Uma figura de autoridade que usa de astúcia. Cuidado com a inveja no trabalho.",
+      "16": "Sucesso alcançado através de um plano inteligente. O destino favorece os astutos.",
+      "17": "Uma mudança no trabalho ou uma novidade que exige um planejamento cuidadoso.",
+      "18": "Falsidade vinda de um colega de trabalho ou um amigo interesseiro.",
+      "19": "Trabalho solitário e estratégico. Necessidade de planejar em segredo.",
+      "20": "Networking e contatos profissionais. Estratégias para se destacar na vida social ou profissional.",
+      "21": "Um inimigo astuto no trabalho. Um grande desafio que exige um plano brilhante para ser superado.",
+      "22": "Escolha de carreira ou decisão estratégica no trabalho. Vários caminhos profissionais se apresentam.",
+      "23": "Estresse e desgaste no trabalho. Risco de sabotagem ou perdas por falta de atenção.",
+      "24": "Interesseiro no amor. Um relacionamento baseado mais na conveniência do que no sentimento.",
+      "25": "Contrato de trabalho ou uma parceria que exige muita atenção aos detalhes. Cuidado com cláusulas enganosas.",
+      "26": "Segredos profissionais. Conhecimento que é usado como uma ferramenta de poder no trabalho.",
+      "27": "Comunicação oficial sobre o trabalho. Um documento ou aviso que exige uma resposta estratégica.",
+      "28": "Um homem astuto, trabalhador e estratégico. Pode ser um colega de trabalho ou o próprio consulente em sua vida profissional.",
+      "29": "Uma mulher astuta, trabalhadora e estratégica. Pode ser uma colega de trabalho ou a própria consulente em sua vida profissional.",
+      "30": "Inteligência e diplomacia no ambiente de trabalho que levam à paz e ao progresso.",
+      "31": "Sucesso profissional alcançado através de um plano bem executado. Reconhecimento pela inteligência.",
+      "32": "Reconhecimento e mérito no trabalho. Uma promoção ou elogio que vem da sua astúcia.",
+      "33": "A solução para um problema está em uma estratégia inteligente e bem planejada.",
+      "34": "Ganhos financeiros através do trabalho e de investimentos inteligentes.",
+      "35": "Estabilidade e segurança no emprego. Um trabalho fixo e seguro.",
+      "36": "Um grande desafio no trabalho que parece um fardo, mas que será superado com inteligência e trará uma vitória."
+    },
+    "context": {
+      "near_querent": "Sua vida profissional e suas estratégias estão em foco. É um momento de ser cauteloso, planejar e observar as situações com inteligência.",
+      "above_querent": "Sua mente está focada no trabalho e em criar planos. Pensamentos estratégicos dominam o momento.",
+      "left_of_querent": "Uma situação de trabalho ou uma estratégia do passado ainda influencia fortemente sua vida profissional.",
+      "right_of_querent": "Prepare-se para desafios e oportunidades no trabalho. O futuro exigirá planejamento e astúcia.",
+      "diagonal_asc": "O caminho da inteligência e da estratégia levará ao sucesso e ao crescimento profissional.",
+      "diagonal_desc": "Agir sem planejar ou confiar demais nos outros no ambiente de trabalho pode levar a armadilhas e prejuízos. A cautela é sua maior aliada."
+    }
+  }
+}
