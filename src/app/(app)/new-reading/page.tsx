@@ -55,6 +55,7 @@ export default function NewReadingPage() {
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    setError(null);
 
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' }); 
@@ -77,7 +78,6 @@ export default function NewReadingPage() {
 
     setIsLoading(true);
     setInterpretationResult(null);
-    setError(null);
 
     try {
       const creditResult = await deductCredit(currentUser.uid, 1);
