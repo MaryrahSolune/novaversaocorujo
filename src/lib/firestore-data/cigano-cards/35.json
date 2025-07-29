@@ -1,0 +1,53 @@
+{
+  "id": 35,
+  "name": "A Âncora",
+  "meanings": {
+    "base": "Estabilidade, segurança, firmeza, trabalho fixo, rotina, estagnação, porto seguro, realização profissional.",
+    "inHouse": {
+      "1": "Pensamentos focados em segurança e estabilidade. Uma notícia que traz a confirmação de algo esperado.",
+      "2": "Sorte e segurança. Um pequeno obstáculo não é suficiente para abalar sua estrutura.",
+      "3": "Chegada a um destino final. Uma viagem que resulta em uma nova morada ou estabilidade.",
+      "4": "Grande segurança e estabilidade no ambiente familiar e no lar. Raízes fortes.",
+      "5": "Saúde estável e duradoura. A rotina de cuidados traz segurança a longo prazo.",
+      "6": "Incerteza que abala a sensação de segurança. Dúvidas sobre o futuro profissional ou a estabilidade atual.",
+      "7": "Uma situação de aparente segurança que pode esconder uma traição. A estabilidade é uma ilusão.",
+      "8": "Fim de um longo período de estabilidade ou de um emprego. Transformação que abala as estruturas seguras.",
+      "9": "Felicidade e contentamento encontrados na segurança e na rotina diária.",
+      "10": "Uma decisão que põe fim à estagnação ou que corta uma situação de falsa segurança.",
+      "11": "Conflitos que surgem da rotina ou da teimosia em não querer mudar. A estabilidade gera atrito.",
+      "12": "Conversas sobre trabalho ou sobre a busca por segurança financeira e profissional.",
+      "13": "Um novo projeto que traz segurança e estabilidade a longo prazo.",
+      "14": "Emprego fixo e seguro. Estabilidade na carreira.",
+      "15": "A proteção de uma figura de autoridade traz segurança. Poder consolidado.",
+      "16": "Fé inabalável. Segurança espiritual que serve como âncora na vida.",
+      "17": "Uma mudança que leva a uma maior estabilidade e segurança.",
+      "18": "Uma amizade sólida e segura. Confiança e lealdade que trazem estabilidade emocional.",
+      "19": "Trabalho estável em uma grande empresa. A segurança que vem do isolamento e da estrutura.",
+      "20": "Vida social estável, com um círculo de amigos seguro e confiável.",
+      "21": "Um desafio que testa sua estabilidade. Luta para manter a segurança.",
+      "22": "A escolha de um caminho seguro e estável. Decisão que prioriza a segurança em detrimento da aventura.",
+      "23": "A estagnação está causando perdas ou desgaste. A segurança excessiva pode ser prejudicial.",
+      "24": "Um relacionamento seguro, estável e duradouro.",
+      "25": "Uma parceria ou contrato de longo prazo que traz grande segurança.",
+      "26": "Conhecimento que traz segurança. Um trabalho ou estudo que garante o futuro.",
+      "27": "Um contrato de trabalho ou um documento que oficializa uma situação de estabilidade.",
+      "28": "Um homem seguro, estável, trabalhador e que valoriza a rotina.",
+      "29": "Uma mulher segura, estável, trabalhadora e que valoriza a rotina.",
+      "30": "Paz e harmonia encontradas na segurança e na estabilidade da vida.",
+      "31": "Sucesso e vitória que levam a uma posição de grande estabilidade e segurança.",
+      "32": "Reconhecimento profissional que traz segurança financeira e status.",
+      "33": "A solução para um problema está em buscar a segurança e a estabilidade.",
+      "34": "Prosperidade e segurança financeira. Riqueza consolidada.",
+      "35": "A segurança em sua casa. Foco total na estabilidade, na rotina e na certeza do futuro.",
+      "36": "A fé é a sua âncora. Um grande desafio que é superado graças à sua firmeza e crença."
+    },
+    "context": {
+      "near_querent": "Sua vida está em um momento de grande estabilidade e segurança. É hora de consolidar suas conquistas e desfrutar da certeza.",
+      "above_querent": "Seus pensamentos estão focados na busca por segurança, seja no trabalho, nas finanças ou nos relacionamentos.",
+      "left_of_querent": "Uma situação de estabilidade no passado (um emprego, um relacionamento) ainda serve como sua base hoje.",
+      "right_of_querent": "O futuro reserva a conquista da estabilidade que você tanto busca. Continue firme em seu caminho.",
+      "diagonal_asc": "O caminho da perseverança e da busca por segurança levará a uma realização duradoura e a um futuro tranquilo.",
+      "diagonal_desc": "Cuidado com a estagnação. A segurança é boa, mas a falta de movimento pode fazer você perder novas oportunidades."
+    }
+  }
+}
