@@ -182,8 +182,8 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         {/* Left Column for Actions */}
         <div className="lg:col-span-1 space-y-6">
-            <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
+            <Link href="/new-reading" className="block rounded-lg animated-aurora-background group">
+              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-xl font-serif">{t('newReadingCardTitle')}</CardTitle>
                   <PlusCircle className="h-6 w-6 text-primary" />
@@ -193,11 +193,12 @@ export default function DashboardPage() {
                 </CardContent>
                 <CardFooter>
                   <Button asChild className="w-full">
-                    <Link href="/new-reading"><span>{t('startNewReadingButton')}</span></Link>
+                    {/* The link wrapper makes this button redundant, but keeping for visual style */}
+                    <span className="cursor-pointer">{t('startNewReadingButton')}</span>
                   </Button>
                 </CardFooter>
               </Card>
-            </div>
+            </Link>
             
             <div className="rounded-lg animated-aurora-background">
               <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
