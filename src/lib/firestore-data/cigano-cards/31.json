@@ -1,0 +1,54 @@
+
+{
+  "id": 31,
+  "name": "O Sol",
+  "meanings": {
+    "base": "Sucesso, alegria, vitalidade, clareza, vitória, energia, consciência, verdade, brilho pessoal.",
+    "inHouse": {
+      "1": "Pensamentos claros e de sucesso. Notícias de grande vitória e reconhecimento.",
+      "2": "Sorte extraordinária. O sucesso dissipa qualquer obstáculo.",
+      "3": "Uma viagem de grande sucesso. Mudança para um lugar ensolarado e feliz.",
+      "4": "Felicidade e sucesso no lar. Família unida e cheia de energia positiva.",
+      "5": "Saúde excelente, muita vitalidade e energia. Crescimento e sucesso em projetos de longo prazo.",
+      "6": "A clareza do sol dissipa todas as dúvidas e confusões. A verdade vem à tona.",
+      "7": "A verdade que expõe uma traição. Sucesso que revela o que estava oculto.",
+      "8": "Uma transformação que leva a um grande sucesso. O fim de um ciclo abre caminho para a vitória.",
+      "9": "Grande alegria, celebração e sucesso social. Felicidade radiante.",
+      "10": "Uma decisão clara e bem-sucedida. Um corte que traz vitória imediata.",
+      "11": "Energia e vitalidade para superar conflitos. Discussões que levam à clareza.",
+      "12": "Comunicação clara e bem-sucedida. Boas notícias que trazem grande alegria.",
+      "13": "Sucesso em um novo começo. Um projeto ou criança que nasce com muito brilho.",
+      "14": "Grande sucesso e reconhecimento no trabalho. Estratégias brilhantes.",
+      "15": "Poder e liderança exercidos com clareza e sucesso. Vitória sobre a inveja.",
+      "16": "Sucesso espiritual. O destino se revela de forma clara e luminosa.",
+      "17": "Uma mudança muito positiva que traz grande sucesso e felicidade.",
+      "18": "Amizade verdadeira e leal que traz muita alegria e sucesso.",
+      "19": "Clareza e sucesso encontrados na introspecção. Vitória em assuntos com grandes empresas.",
+      "20": "Grande sucesso e reconhecimento público. Fama e destaque social.",
+      "21": "Vitória sobre grandes desafios e inimigos. A justiça se manifesta com clareza.",
+      "22": "A escolha de um caminho de sucesso e realizações.",
+      "23": "A clareza do sol revela as fontes de perda, permitindo que sejam eliminadas. Vitória sobre o desgaste.",
+      "24": "Amor feliz e radiante. Um relacionamento cheio de paixão, alegria e sinceridade.",
+      "25": "Uma união de grande sucesso. Um casamento ou parceria muito feliz e próspero.",
+      "26": "A verdade é revelada. Sucesso nos estudos e descoberta de segredos importantes.",
+      "27": "Notícias de grande sucesso. Um diploma, prêmio ou contrato muito vantajoso.",
+      "28": "Um homem de sucesso, carismático e cheio de energia.",
+      "29": "Uma mulher de sucesso, carismática e cheia de energia.",
+      "30": "Paz e felicidade alcançadas através do sucesso e da clareza. Maturidade que leva à realização.",
+      "31": "O sucesso em sua casa. A energia, a clareza e a vitória são o foco principal.",
+      "32": "Reconhecimento e fama. O brilho pessoal é notado e aplaudido por todos.",
+      "33": "A solução para o problema é clara e leva ao sucesso. A verdade é a chave.",
+      "34": "Grande prosperidade e sucesso financeiro. Riqueza e abundância.",
+      "35": "Estabilidade e segurança alcançadas com grande sucesso. Posição consolidada e vitoriosa.",
+      "36": "Vitória final sobre um grande carma ou sofrimento. O sucesso é a recompensa da fé."
+    },
+    "context": {
+      "near_querent": "Este é o seu momento de brilhar. O sucesso, a alegria e a clareza estão ao seu alcance. Aproveite sua energia e vitalidade.",
+      "above_querent": "Sua mente está clara, positiva e focada no sucesso. Seus pensamentos criam uma realidade vitoriosa.",
+      "left_of_querent": "Um grande sucesso do passado ainda ilumina seu presente e serve como base para novas conquistas.",
+      "right_of_querent": "O futuro próximo reserva grande sucesso e realizações. Continue no caminho da verdade e da clareza.",
+      "diagonal_asc": "O caminho do otimismo, da verdade e da energia positiva levará a uma vitória espetacular.",
+      "diagonal_desc": "O excesso de confiança ou a arrogância podem ofuscar seu brilho. A humildade é importante mesmo na vitória."
+    }
+  }
+}
