@@ -270,7 +270,7 @@ export default function NewReadingPage() {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim()}>
+                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim() || (userCredits?.balance ?? 0) < 1}>
                         {isLoading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</> : <><BookHeart className="mr-2 h-5 w-5" />{t('getYourReadingButton')}</>}
                     </Button>
                 </CardFooter>
@@ -299,3 +299,5 @@ export default function NewReadingPage() {
     </div>
   );
 }
+
+    
