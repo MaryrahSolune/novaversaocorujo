@@ -145,6 +145,12 @@ export default function MesaRealPage() {
     if (!currentUser) return;
 
     setIsDialogOpen(false);
+    
+    if ((userCredits?.balance ?? 0) < 1) {
+        toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
+        return;
+    }
+
     setIsLoading(true);
     setReadingStarted(true);
     setInterpretationResult(null);
@@ -153,7 +159,6 @@ export default function MesaRealPage() {
     try {
         const creditResult = await deductCredit(currentUser.uid, 1);
         if (!creditResult.success) {
-            // This error is now more specific and user-facing.
             setError(creditResult.message || t('creditDeductionFailedError'));
             toast({ title: t('errorGenericTitle'), description: creditResult.message || t('creditDeductionFailedError'), variant: 'destructive' });
             setIsLoading(false);
