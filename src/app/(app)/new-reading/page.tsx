@@ -14,7 +14,8 @@ import Image from 'next/image';
 import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type TarotReadingData } from '@/services/readingService';
+import { saveReading, type TarotReadingData, type CiganoReadingData } from '@/services/readingService';
+import { deductCredit } from '@/services/creditService';
 import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -35,7 +36,7 @@ export default function NewReadingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser } = useAuth();
+  const { currentUser, userCredits, refreshCredits } = useAuth();
 
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
@@ -60,6 +61,11 @@ export default function NewReadingPage() {
       return;
     }
     
+    if ((userCredits?.balance ?? 0) < 1) {
+        toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
+        return;
+    }
+
     if (!imageDataUri) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
       return;
@@ -74,6 +80,12 @@ export default function NewReadingPage() {
     setError(null);
 
     try {
+      const creditResult = await deductCredit(currentUser.uid, 1);
+      if (!creditResult.success) {
+          throw new Error(creditResult.message || t('creditDeductionFailedError'));
+      }
+      refreshCredits();
+
       const input = { cardSpreadImage: imageDataUri, query };
       let result: InterpretationResult;
 
@@ -86,8 +98,8 @@ export default function NewReadingPage() {
       setInterpretationResult(result);
 
       if (result.interpretation) {
-        const readingToSave: Omit<TarotReadingData, 'interpretationTimestamp'> = {
-          type: 'tarot',
+        const readingToSave: Omit<TarotReadingData | CiganoReadingData, 'interpretationTimestamp'> = {
+          type: readingType,
           query: query,
           cardSpreadImageUri: imageDataUri,
           interpretationText: result.interpretation,
@@ -193,14 +205,14 @@ export default function NewReadingPage() {
                    Leitura de Cartas
                 </CardTitle>
                  <CardDescription>
-                    Selecione o oráculo, envie sua imagem e faça sua pergunta para receber uma interpretação.
+                    Selecione o oráculo, envie sua imagem e faça sua pergunta para receber uma interpretação. Custo: 1 crédito.
                 </CardDescription>
                 <TabsList className="grid w-full grid-cols-2 mt-4">
                   <TabsTrigger value="tarot">
                     <Wand2 className="mr-2 h-4 w-4" /> Tarô Tradicional
                   </TabsTrigger>
                   <TabsTrigger value="cigano">
-                    <Library className="mr-2 h-4 w-4" /> {t('mesaRealTitle')}
+                    <Library className="mr-2 h-4 w-4" /> Baralho Cigano
                   </TabsTrigger>
                 </TabsList>
             </CardHeader>

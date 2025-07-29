@@ -16,6 +16,15 @@ export interface TarotReadingData {
   interpretationTimestamp: number | object;
 }
 
+export interface CiganoReadingData {
+  type: 'cigano';
+  query: string;
+  cardSpreadImageUri?: string; // Could be a data URI or a GCS path
+  interpretationText: string;
+  mandalaImageUri?: string; // Could be a data URI or a GCS path
+  interpretationTimestamp: number | object;
+}
+
 export interface DreamInterpretationData {
   type: 'dream';
   dreamDescription: string;
@@ -61,7 +70,7 @@ export interface MesaRealReadingData {
 }
 
 
-export type ReadingData = TarotReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData;
+export type ReadingData = TarotReadingData | CiganoReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData;
 
 export async function saveReading(uid: string, readingData: Omit<ReadingData, 'interpretationTimestamp'>): Promise<string | null> {
   const readingsRef = ref(rtdb, `users/${uid}/readings`);
