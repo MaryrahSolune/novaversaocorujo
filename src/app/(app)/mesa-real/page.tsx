@@ -121,10 +121,10 @@ export default function MesaRealPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
-    if ((userCredits?.balance ?? 0) < 1) {
-        toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
-        return;
-    }
+    // if ((userCredits?.balance ?? 0) < 1) {
+    //     toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
+    //     return;
+    // }
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
@@ -147,24 +147,24 @@ export default function MesaRealPage() {
 
     setIsDialogOpen(false);
     
-    if ((userCredits?.balance ?? 0) < 1) {
-        toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
-        return;
-    }
+    // if ((userCredits?.balance ?? 0) < 1) {
+    //     toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
+    //     return;
+    // }
 
     setIsLoading(true);
     setInterpretationResult(null);
     setError(null);
     
     try {
-        const creditResult = await deductCredit(currentUser.uid, 1);
-        if (!creditResult.success) {
-            setError(creditResult.message || t('creditDeductionFailedError'));
-            toast({ title: t('errorGenericTitle'), description: creditResult.message || t('creditDeductionFailedError'), variant: 'destructive' });
-            setIsLoading(false);
-            return;
-        }
-        refreshCredits();
+        // const creditResult = await deductCredit(currentUser.uid, 1);
+        // if (!creditResult.success) {
+        //     setError(creditResult.message || t('creditDeductionFailedError'));
+        //     toast({ title: t('errorGenericTitle'), description: creditResult.message || t('creditDeductionFailedError'), variant: 'destructive' });
+        //     setIsLoading(false);
+        //     return;
+        // }
+        // refreshCredits();
 
         const results = await getMesaRealInterpretations(shuffledCardIds);
         setInterpretationResult(results);
