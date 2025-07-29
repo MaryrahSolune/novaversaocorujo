@@ -1,0 +1,53 @@
+{
+  "id": 8,
+  "name": "O Caixão",
+  "meanings": {
+    "base": "Fim de ciclos, transformações, perdas, renascimento, finalização, doença, encerramento necessário.",
+    "inHouse": {
+      "1": "Pensamentos sobre o fim de algo. Uma notícia de encerramento está a caminho.",
+      "2": "Superação de uma perda ou de um período difícil. A sorte retorna após um final necessário.",
+      "3": "O fim de uma viagem ou a necessidade de deixar o passado para trás para poder seguir em frente.",
+      "4": "Mudança de casa, o fim de uma situação familiar ou a transformação do conceito de lar.",
+      "5": "Fim de um problema de saúde ou a necessidade de uma transformação radical nos hábitos de vida. Fim de um projeto.",
+      "6": "O fim da confusão e da incerteza. Clareza que surge após uma crise.",
+      "7": "O fim de uma traição ou a transformação de uma energia negativa em sabedoria.",
+      "8": "A transformação em sua forma mais pura. Fim de um ciclo importante, perda, mas com potencial de renascimento total.",
+      "9": "O fim de uma fase feliz ou a chegada de uma alegria após um período de luto.",
+      "10": "Uma decisão que leva a um fim definitivo. Um corte necessário para encerrar um ciclo.",
+      "11": "Fim de conflitos e discussões. A energia que estava sendo gasta em brigas agora pode ser usada para a reconstrução.",
+      "12": "Fim de fofocas ou de conversas vazias. Comunicação que se transforma.",
+      "13": "O fim da inocência ou de uma fase inicial. Transformação que leva a um novo nível de maturidade.",
+      "14": "Fim de um emprego ou de uma situação de engano no trabalho. Transformação na carreira.",
+      "15": "Perda de poder ou o fim de uma situação de controle. Transformação da força.",
+      "16": "Fim de um ciclo espiritual. Uma grande transformação na fé ou no propósito de vida.",
+      "17": "Uma mudança drástica que encerra o ciclo atual para dar lugar a algo completamente novo.",
+      "18": "Fim de uma amizade ou a transformação de um relacionamento de amizade.",
+      "19": "Fim do isolamento. Saída de um período de introspecção para uma nova fase.",
+      "20": "Afastamento da vida social. Fim de um ciclo de eventos ou encontros.",
+      "21": "Fim de um grande desafio ou problema judicial. A superação de um obstáculo intransponível.",
+      "22": "Um caminho se fecha para que outro possa se abrir. A necessidade de abandonar uma opção.",
+      "23": "Fim de um período de perdas e desgastes. A energia vital começa a ser restaurada.",
+      "24": "Fim de um relacionamento amoroso ou uma profunda transformação nos sentimentos.",
+      "25": "Rompimento de um contrato, parceria ou casamento.",
+      "26": "Revelação de um grande segredo. O fim de uma fase de estudos ou de um trabalho oculto.",
+      "27": "Recebimento de uma notícia de encerramento, como uma demissão ou o fim de um processo.",
+      "28": "Um homem passando por uma grande transformação, doença ou o fim de um ciclo.",
+      "29": "Uma mulher passando por uma grande transformação, doença ou o fim de um ciclo.",
+      "30": "Fim de um período de paz. A tranquilidade é interrompida por uma finalização necessária.",
+      "31": "Fim de um período de sucesso. Uma perda que ofusca o brilho momentaneamente.",
+      "32": "Fim do reconhecimento ou uma transformação profunda nas emoções que leva a um novo tipo de honraria.",
+      "33": "A solução está no encerramento. É preciso fechar uma porta para que a resposta apareça.",
+      "34": "Perdas financeiras. O fim de um ciclo de prosperidade ou a necessidade de transformar a vida material.",
+      "35": "Perda de estabilidade e segurança. O fim de uma situação que parecia segura.",
+      "36": "Um grande carma que chega ao fim. Sofrimento que se transforma em vitória e libertação."
+    },
+    "context": {
+      "near_querent": "Você está vivendo o fim de um ciclo importante. É um momento de perda, mas também de liberação e oportunidade para o novo.",
+      "above_querent": "Sua mente está focada em encerramentos. É preciso aceitar o fim para que a transformação ocorra.",
+      "left_of_querent": "Uma perda ou finalização no passado recente é a causa direta da sua situação atual.",
+      "right_of_querent": "Prepare-se para um encerramento significativo no futuro próximo. Algo precisa terminar para que você possa avançar.",
+      "diagonal_asc": "Aceitar este final levará a um renascimento e a um caminho de crescimento e novas oportunidades.",
+      "diagonal_desc": "Resistir ao fim ou a uma perda necessária pode trazer estagnação e sofrimento prolongado. É preciso deixar ir."
+    }
+  }
+}
