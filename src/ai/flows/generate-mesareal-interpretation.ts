@@ -69,9 +69,10 @@ Para economizar recursos de IA, não é necessário interpretar todas as 36 comb
 Após ter identificado todas as 36 cartas, sua interpretação DEVE seguir a análise de cada uma das 36 casas abaixo, uma por uma, da Casa 1 à Casa 36. Para cada casa, você deve:
 a. Declarar o número e o tema da casa (ex: "**Casa 1 (O Cavaleiro) - O Mensageiro:**").
 b. Identificar a carta que você viu na imagem naquela posição específica (ex: "A carta na posição é a Foice.").
-c. **Fundir os significados:** Interpretar o que a energia da **carta que caiu** significa DENTRO do contexto da **casa onde ela caiu**. Use a sua base de conhecimento de combinações de cartas para enriquecer essa fusão. Explique como essas duas energias se combinam de forma impecável e lógica.
-    *   **Exemplo de Raciocínio Obrigatório 1:** Se na **Casa 1 (O Cavaleiro - o que chega, os pensamentos)** caiu a carta **A Foice**, a interpretação seria: "Os pensamentos do consulente estão focados em tomar decisões rápidas e fazer cortes necessários. A mensagem que chega é a de uma ação decisiva, de uma colheita que exige um rompimento."
-    *   **Exemplo de Raciocínio Obrigatório 2:** Se na **Casa 6 (As Nuvens - dúvidas, confusão)** caiu a carta **O Cavaleiro**, a interpretação seria: "A confusão e as dúvidas são passageiras e logo serão dissipadas por notícias e informações claras. A instabilidade será substituída por um novo começo."
+c. **Fundir os significados:** Interpretar o que a energia da **carta que caiu** significa DENTRO do contexto da **casa onde ela caiu**. Use a sua base de conhecimento de combinações de cartas (ex: 'O Cavaleiro + A Raposa') para enriquecer essa fusão. Explique como essas duas energias se combinam de forma impecável e lógica.
+    *   **Exemplo de Raciocínio Obrigatório 1:** Se na **Casa 1 (O Cavaleiro - o que chega)** caiu a carta **A Raposa**, a interpretação será a fusão de 'Cavaleiro + Raposa': "Notícias que chegam exigem astúcia e cautela, ou uma mensagem que é uma armadilha."
+    *   **Exemplo de Raciocínio Obrigatório 2:** Se na **Casa 2 (O Trevo - sorte, pequenos obstáculos)** caiu a carta **O Urso**, a interpretação será a fusão de 'Trevo + Urso': "Uma falsa sorte ou proteção que pode se revelar um problema. Cuidado com ajuda que sufoca."
+    *   **Exemplo de Raciocínio Obrigatório 3:** Se na **Casa 3 (O Navio - mudanças, viagens)** caiu a carta **A Criança**, a interpretação será a fusão de 'Navio + Criança': "O início de uma nova jornada; uma pequena viagem ou a necessidade de se adaptar a uma mudança com leveza e inocência."
 d. Repita este processo de fusão de significados para TODAS as 36 casas, sem exceção e sem erros. Seja preciso e detalhado em cada uma.
 
 **Passo 4: Conclusão Geral e Impecável**
@@ -208,5 +209,3 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     };
   }
 );
-
-    
