@@ -200,7 +200,7 @@ export default function NewReadingPage() {
                     <Wand2 className="mr-2 h-4 w-4" /> Tarô Tradicional
                   </TabsTrigger>
                   <TabsTrigger value="cigano">
-                    <Library className="mr-2 h-4 w-4" /> Baralho Cigano
+                    <Library className="mr-2 h-4 w-4" /> {t('mesaRealTitle')}
                   </TabsTrigger>
                 </TabsList>
             </CardHeader>
