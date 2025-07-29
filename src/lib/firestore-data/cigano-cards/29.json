@@ -1,0 +1,53 @@
+{
+  "id": 29,
+  "name": "A Cigana",
+  "meanings": {
+    "base": "A consulente (se mulher), uma figura feminina importante (parceira, mãe, irmã, chefe), a energia Yin, intuição, sensibilidade, o lado inconsciente.",
+    "inHouse": {
+      "1": "Os pensamentos da consulente, ou a chegada de uma mulher importante. Foco na intuição e na sensibilidade.",
+      "2": "Uma mulher enfrentando um pequeno obstáculo, mas que superará com intuição e sorte.",
+      "3": "Uma mulher viajando, ou uma mulher estrangeira. Mudanças na vida da consulente.",
+      "4": "A mulher como o coração do lar, buscando harmonia e segurança emocional.",
+      "5": "A saúde da mulher está boa e equilibrada. Uma mulher com forte conexão com a natureza e a cura.",
+      "6": "Uma mulher confusa, instável emocionalmente ou com dúvidas.",
+      "7": "Uma mulher sábia, intuitiva, que pode ser uma rival ou ter conhecimentos ocultos.",
+      "8": "Uma mulher passando por uma grande transformação, doença ou encerrando um ciclo.",
+      "9": "Uma mulher feliz, charmosa e gentil, trazendo um presente ou alegria.",
+      "10": "Uma mulher decisiva, que toma uma atitude rápida. Pode ser alguém que promove um corte necessário.",
+      "11": "Uma mulher persistente, talvez teimosa ou envolvida em discussões e conflitos.",
+      "12": "Uma mulher comunicativa, boa de papo, talvez um pouco fofoqueira, envolvida em encontros.",
+      "13": "Uma mulher com espírito jovem, talvez imatura, ou o início de um novo projeto para a consulente.",
+      "14": "Uma mulher trabalhadora, focada na carreira e em suas estratégias intuitivas.",
+      "15": "Uma mulher poderosa, influente, protetora, mas que pode ser ciumenta e controladora.",
+      "16": "Uma mulher de fé, espiritualizada, com brilho pessoal e um destino a cumprir.",
+      "17": "Uma mulher que está promovendo ou passando por uma grande mudança. Pode indicar gravidez.",
+      "18": "Uma amiga leal e de confiança. A parceira ideal.",
+      "19": "Uma mulher solitária, introspectiva, ou que trabalha em uma grande instituição.",
+      "20": "Uma mulher sociável, popular, que gosta de eventos e da vida pública.",
+      "21": "Uma mulher que enfrenta um grande desafio ou que se comporta como uma inimiga.",
+      "22": "Uma mulher diante de uma escolha importante, em uma encruzilhada.",
+      "23": "Uma mulher estressada, desgastada, doente ou que está sofrendo perdas.",
+      "24": "Uma mulher apaixonada, romântica, agindo com o coração.",
+      "25": "Uma mulher comprometida, em um relacionamento, parceria ou sociedade.",
+      "26": "Uma mulher estudiosa, inteligente, que guarda um segredo ou busca um conhecimento.",
+      "27": "Uma mulher que envia ou recebe uma notícia ou documento importante.",
+      "28": "O casal principal da tiragem, a consulente e seu parceiro.",
+      "29": "A consulente em sua própria casa, o foco central de sua vida no momento.",
+      "30": "Uma mulher madura, tranquila, que busca ou vive um momento de paz.",
+      "31": "Uma mulher de sucesso, com muita energia e vitalidade.",
+      "32": "Uma mulher que alcança o reconhecimento e o mérito por seus esforços. Intuição aguçada.",
+      "33": "Uma mulher que detém a solução para um problema ou que precisa tomar uma decisão chave.",
+      "34": "Uma mulher de negócios, próspera, focada em suas finanças.",
+      "35": "Uma mulher que alcançou a estabilidade e a segurança em sua vida.",
+      "36": "Uma mulher que carrega um fardo ou enfrenta um destino difícil, mas com potencial de vitória."
+    },
+    "context": {
+      "near_querent": "A questão central da leitura está diretamente ligada às suas emoções, intuição e à forma como você se relaciona com o mundo.",
+      "above_querent": "Seu lado intuitivo e sensível está no comando. É um momento de ouvir sua voz interior e seguir seus sentimentos.",
+      "left_of_querent": "Suas emoções e decisões do passado são a base da situação atual.",
+      "right_of_querent": "O futuro depende de como você usará sua intuição e sensibilidade. O poder de escolha está em seus sentimentos.",
+      "diagonal_asc": "O caminho da intuição e da sensibilidade levará ao sucesso e ao crescimento espiritual.",
+      "diagonal_desc": "Agir apenas com base na emoção, ignorando a lógica, pode trazer desafios. É preciso equilibrar a intuição com a razão."
+    }
+  }
+}
