@@ -297,34 +297,37 @@ export default function OghamPage() {
                   <BookOpenText className="h-7 w-7 mr-3 text-primary" />
                   {t('oghamInterpretationTitle')}
                 </CardTitle>
-                 <div className="flex flex-col items-center justify-center my-4">
-                    <p className="text-lg mb-2 text-muted-foreground">Sua letra sorteada:</p>
-                    <div className="relative w-28 h-28 flex items-center justify-center">
-                        <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-amber-900 rounded-full shadow-inner"></div>
-                        <div className="absolute inset-1 bg-gradient-to-br from-amber-500 to-amber-800 rounded-full"></div>
-                        <div className="relative z-10 text-center text-amber-100">
-                            <div className="text-xl font-bold">{interpretationResult.oghamLetter}</div>
-                            <div className="font-sans text-4xl font-black">{interpretationResult.oghamSymbol}</div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                 {/* Unified Tree and Oracle Display */}
+                <div className="relative w-full max-w-lg mx-auto aspect-square">
+                    {interpretationResult.treeImageUri && (
+                        <Image
+                            src={interpretationResult.treeImageUri}
+                            alt={t('oghamTreeImageAlt', { letter: interpretationResult.oghamLetter })}
+                            data-ai-hint="enchanted tree tarot card"
+                            width={512}
+                            height={512}
+                            className="w-full h-full object-cover rounded-lg shadow-lg"
+                        />
+                    )}
+                    {/* Centered Ogham Symbol */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 backdrop-blur-[2px]">
+                        <div className="relative w-28 h-28 flex items-center justify-center">
+                            <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-amber-900 rounded-full shadow-inner opacity-80"></div>
+                            <div className="absolute inset-1 bg-gradient-to-br from-amber-500 to-amber-800 rounded-full opacity-90"></div>
+                            <div className="relative z-10 text-center text-amber-100">
+                                <div className="text-xl font-bold">{interpretationResult.oghamLetter}</div>
+                                <div className="font-sans text-4xl font-black">{interpretationResult.oghamSymbol}</div>
+                            </div>
                         </div>
                     </div>
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {interpretationResult.treeImageUri && (
-                  <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
-                      <Image
-                          src={interpretationResult.treeImageUri}
-                          alt={t('oghamTreeImageAlt', { letter: interpretationResult.oghamLetter })}
-                          data-ai-hint="enchanted tree tarot card"
-                          width={512}
-                          height={512}
-                          className="w-full h-auto object-contain relative z-10 bg-black/10"
-                      />
-                  </div>
-                )}
+
                 <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
                   {interpretationResult.interpretation}
                 </div>
+
                  {interpretationResult.adviceImageUri && (
                     <div className="space-y-4 pt-4">
                         <h3 className="text-xl font-bold font-serif text-primary flex items-center justify-center">
@@ -419,3 +422,5 @@ export default function OghamPage() {
       </div>
   );
 }
+
+    
