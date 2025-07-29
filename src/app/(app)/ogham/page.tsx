@@ -267,13 +267,6 @@ export default function OghamPage() {
                 )}
               </div>
             </CardContent>
-            {readingStarted && !isLoading && (
-                <CardFooter>
-                    <Button onClick={handleReset} variant="outline" className="w-full">
-                        {t('oghamDoAnotherReading')}
-                    </Button>
-                </CardFooter>
-            )}
           </Card>
         </div>
 
@@ -291,58 +284,65 @@ export default function OghamPage() {
         )}
         
         {interpretationResult && !isLoading && (
-          <div className="max-w-4xl mx-auto mt-8 animated-aurora-background rounded-lg">
-            <Card className="shadow-2xl bg-gradient-to-br from-accent/20 via-transparent to-secondary/20 backdrop-blur-md relative z-10">
-              <CardHeader>
-                <CardTitle className="text-2xl font-serif flex items-center">
-                  <BookOpenText className="h-7 w-7 mr-3 text-primary" />
-                  {t('oghamInterpretationTitle')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="max-w-md mx-auto animated-aurora-background rounded-lg overflow-hidden shadow-lg border border-primary/20">
-                  {interpretationResult.treeImageUri && (
-                    <Image
-                      src={interpretationResult.treeImageUri}
-                      alt={t('oghamTreeImageAlt', { letter: interpretationResult.oghamLetter })}
-                      data-ai-hint="enchanted tree tarot card"
-                      width={512}
-                      height={512}
-                      className="w-full h-auto object-cover"
-                    />
-                  )}
-                  <div className="bg-card/80 backdrop-blur-sm p-4 text-center">
-                    <h3 className="text-2xl font-bold font-serif text-primary">{interpretationResult.oghamLetter}</h3>
-                    <p className="font-sans text-5xl font-black text-amber-200 tracking-widest my-2">{interpretationResult.oghamSymbol}</p>
-                  </div>
-                </div>
-
-                <Separator className="my-6 bg-primary/30" />
-
-                <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
-                  {interpretationResult.interpretation}
-                </div>
-
-                 {interpretationResult.adviceImageUri && (
-                    <div className="space-y-4 pt-4">
-                        <h3 className="text-xl font-bold font-serif text-primary flex items-center justify-center">
-                            <Sparkles className="h-6 w-6 mr-2" />
-                            {t('oghamAdviceVisual')}
-                        </h3>
-                        <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
-                            <Image
-                                src={interpretationResult.adviceImageUri}
-                                alt={t('oghamAdviceImageAlt')}
-                                data-ai-hint="mystical advice tarot card"
-                                width={512}
-                                height={512}
-                                className="w-full h-auto object-contain relative z-10 bg-black/10"
-                            />
-                        </div>
+          <div className="max-w-4xl mx-auto mt-8 space-y-8">
+            <div className="animated-aurora-background rounded-lg">
+              <Card className="shadow-2xl bg-gradient-to-br from-accent/20 via-transparent to-secondary/20 backdrop-blur-md relative z-10">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-serif flex items-center">
+                    <BookOpenText className="h-7 w-7 mr-3 text-primary" />
+                    {t('oghamInterpretationTitle')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="max-w-md mx-auto animated-aurora-background rounded-lg overflow-hidden shadow-lg border border-primary/20">
+                    {interpretationResult.treeImageUri && (
+                      <Image
+                        src={interpretationResult.treeImageUri}
+                        alt={t('oghamTreeImageAlt', { letter: interpretationResult.oghamLetter })}
+                        data-ai-hint="enchanted tree tarot card"
+                        width={512}
+                        height={512}
+                        className="w-full h-auto object-cover"
+                      />
+                    )}
+                    <div className="bg-card/80 backdrop-blur-sm p-4 text-center">
+                      <h3 className="text-2xl font-bold font-serif text-primary">{interpretationResult.oghamLetter}</h3>
+                      <p className="font-sans text-5xl font-black text-amber-200 tracking-widest my-2">{interpretationResult.oghamSymbol}</p>
                     </div>
-                )}
-              </CardContent>
-            </Card>
+                  </div>
+
+                  <Separator className="my-6 bg-primary/30" />
+
+                  <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                    {interpretationResult.interpretation}
+                  </div>
+
+                  {interpretationResult.adviceImageUri && (
+                      <div className="space-y-4 pt-4">
+                          <h3 className="text-xl font-bold font-serif text-primary flex items-center justify-center">
+                              <Sparkles className="h-6 w-6 mr-2" />
+                              {t('oghamAdviceVisual')}
+                          </h3>
+                          <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
+                              <Image
+                                  src={interpretationResult.adviceImageUri}
+                                  alt={t('oghamAdviceImageAlt')}
+                                  data-ai-hint="mystical advice tarot card"
+                                  width={512}
+                                  height={512}
+                                  className="w-full h-auto object-contain relative z-10 bg-black/10"
+                              />
+                          </div>
+                      </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+            <div className="text-center">
+              <Button onClick={handleReset} variant="outline" size="lg">
+                <RefreshCw className="mr-2 h-5 w-5" /> {t('oghamDoAnotherReading')}
+              </Button>
+            </div>
           </div>
         )}
 
