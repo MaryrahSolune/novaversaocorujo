@@ -143,6 +143,14 @@ export default function MesaRealPage() {
 
   const handleInterpretation = async () => {
     if (!currentUser) return;
+    
+    // Double-check credits before proceeding from the dialog
+    if ((userCredits?.balance ?? 0) < 1) {
+        toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
+        setIsDialogOpen(false);
+        return;
+    }
+
     setIsDialogOpen(false); // Fecha o dialog de confirmação
     setReadingStarted(true);
     setIsLoading(true);
@@ -152,7 +160,8 @@ export default function MesaRealPage() {
     try {
         const creditResult = await deductCredit(currentUser.uid, 1);
         if(!creditResult.success) {
-            throw new Error(creditResult.message || "Failed to deduct credit.");
+            // This error is now more specific and user-facing.
+            throw new Error(t('insufficientCreditsDescription'));
         }
         refreshCredits();
 
