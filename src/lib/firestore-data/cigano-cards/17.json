@@ -1,0 +1,53 @@
+{
+  "id": 17,
+  "name": "A Cegonha",
+  "meanings": {
+    "base": "Novidades, mudanças, realocação, gravidez, melhorias, novos ciclos, surpresas, o que está para chegar.",
+    "inHouse": {
+      "1": "Notícias de uma mudança importante estão a caminho. Pensamentos focados em novos começos e em alterar a situação atual.",
+      "2": "Uma mudança que traz sorte. Novidades que superam pequenos obstáculos.",
+      "3": "Mudança para um lugar distante, viagem que traz transformação. Novidades chegando do exterior.",
+      "4": "Mudança de casa ou uma grande novidade que altera a dinâmica familiar.",
+      "5": "Mudanças positivas na saúde. Um novo ciclo de crescimento e vitalidade.",
+      "6": "Uma mudança que inicialmente traz confusão e incerteza, mas que levará à clareza.",
+      "7": "Novidades que exigem sabedoria e cautela. Uma mudança que pode ter um aspecto oculto ou inesperado.",
+      "8": "O fim de um ciclo abre as portas para uma novidade inevitável. Renascimento através da mudança.",
+      "9": "Uma feliz surpresa. Uma mudança que traz grande alegria e celebração.",
+      "10": "Uma decisão que força uma mudança. Um corte que é necessário para que o novo possa chegar.",
+      "11": "Mudanças que podem gerar conflitos ou exigir muita disciplina e esforço para serem implementadas.",
+      "12": "Conversas e notícias sobre uma mudança iminente. A comunicação traz novidades.",
+      "13": "Chegada de uma criança, gravidez ou o início de um projeto completamente novo.",
+      "14": "Mudança no ambiente de trabalho, promoção ou novas responsabilidades.",
+      "15": "Uma mudança que afeta uma figura de poder ou que exige força para ser realizada. Cuidado com a resistência à mudança.",
+      "16": "Mudança no caminho espiritual. Novidades que trazem esperança e alinham com o destino.",
+      "17": "A mudança em sua casa. O foco principal está nas novidades, nas surpresas e nos novos ciclos que estão começando.",
+      "18": "Novidades vindas de amigos. Uma mudança na dinâmica de uma amizade.",
+      "19": "Uma mudança interna e profunda. A necessidade de se afastar para se adaptar ao novo.",
+      "20": "Mudanças na vida social. Novas pessoas e novos círculos sociais entrando na sua vida.",
+      "21": "Uma mudança que se apresenta como um grande desafio, mas que pode ser superada.",
+      "22": "A necessidade de escolher entre diferentes caminhos de mudança. Novas opções surgem.",
+      "23": "Mudanças que podem causar estresse ou perdas se não forem bem gerenciadas.",
+      "24": "Novidades no campo amoroso. Uma mudança no status do relacionamento.",
+      "25": "Uma nova parceria ou a renovação de um contrato/relacionamento.",
+      "26": "Novos estudos ou a descoberta de um conhecimento que muda a perspectiva.",
+      "27": "Um documento ou notícia oficial que confirma uma mudança.",
+      "28": "Um homem que está passando por uma mudança ou que traz novidades.",
+      "29": "Uma mulher que está passando por uma mudança ou que traz novidades.",
+      "30": "Uma mudança que traz paz e maturidade. Um novo ciclo de vida mais tranquilo.",
+      "31": "Mudança que leva a grande sucesso e clareza. Novidades muito positivas.",
+      "32": "Reconhecimento que vem através de uma mudança. Promoção ou honraria.",
+      "33": "A solução para um problema está em mudar de atitude ou de situação.",
+      "34": "Novidades financeiras. Mudanças que trazem prosperidade.",
+      "35": "A busca pela estabilidade através da mudança. Encontrar um novo lugar seguro.",
+      "36": "Uma mudança que representa um fardo ou um carma a ser superado, mas que levará à vitória."
+    },
+    "context": {
+      "near_querent": "Você está no centro de uma grande mudança. Esteja aberto(a) para as novidades e pronto(a) para se adaptar.",
+      "above_querent": "Seus pensamentos estão focados em mudar, em buscar novos ares e em começar um novo ciclo.",
+      "left_of_querent": "Uma mudança ocorrida no passado recente é a chave para entender sua situação atual.",
+      "right_of_querent": "Prepare-se, pois uma mudança significativa está para acontecer no futuro próximo.",
+      "diagonal_asc": "Abraçar a mudança levará a um caminho de crescimento, sucesso e novas oportunidades.",
+      "diagonal_desc": "Resistir à mudança ou agir de forma impulsiva pode trazer complicações. A flexibilidade é essencial."
+    }
+  }
+}
