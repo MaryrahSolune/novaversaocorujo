@@ -55,19 +55,17 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
   const results: MesaRealInterpretation[] = [];
 
   for (let i = 0; i < shuffledCardIds.length; i++) {
-    const position = i + 1; // Casa de 1 a 36
-    const cardId = shuffledCardIds[i]; // ID da carta que caiu na casa
+    const position = i + 1; // A Casa (de 1 a 36)
+    const cardIdInHouse = shuffledCardIds[i]; // O ID da carta que caiu NAQUELA casa
     
-    // A carta que representa a casa é baseada na posição
     const houseCard = CIGANO_CARDS.find(c => c.id === position);
-    // A carta que foi sorteada para aquela posição
-    const drawnCard = CIGANO_CARDS.find(c => c.id === cardId);
+    const drawnCard = CIGANO_CARDS.find(c => c.id === cardIdInHouse);
 
     if (!houseCard || !drawnCard) continue;
 
-    // A chave para a interpretação é o ID da CASA (position).
-    // Dentro dela, buscamos a interpretação para a CARTA que caiu (cardId).
-    const interpretationRef = ref(db, `cigano-cards/${houseCard.id}/meanings/inHouse/${cardId}`);
+    // A chave para a interpretação é a CARTA QUE CAIU (drawnCard).
+    // Dentro dela, buscamos a interpretação para a CASA em que ela caiu (position).
+    const interpretationRef = ref(db, `cigano-cards/${drawnCard.id}/meanings/inHouse/${position}`);
     
     try {
         const snapshot = await get(interpretationRef);
@@ -83,7 +81,7 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
         });
 
     } catch (error) {
-        console.error(`Erro ao buscar interpretação para casa ${position} com carta ${cardId}:`, error);
+        console.error(`Erro ao buscar interpretação para carta ${drawnCard.name} na casa ${houseCard.name}:`, error);
          results.push({
             position,
             house: houseCard,
@@ -301,7 +299,7 @@ export default function MesaRealPage() {
             <AlertDialogHeader>
             <AlertDialogTitle>Confirmar Leitura da Mesa Real</AlertDialogTitle>
             <AlertDialogDescription>
-                Isso usará 1 crédito do seu saldo. Você tem {userCredits?.balance ?? 0} créditos. Deseja continuar?
+                A leitura da Mesa Real está disponível sem custo no momento. Deseja continuar?
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
