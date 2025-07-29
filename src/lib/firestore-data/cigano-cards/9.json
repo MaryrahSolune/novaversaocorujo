@@ -1,0 +1,53 @@
+{
+  "id": 9,
+  "name": "O Buquê",
+  "meanings": {
+    "base": "Alegria, beleza, presentes, convites, felicidade, harmonia, criatividade, surpresas agradáveis, gratidão.",
+    "inHouse": {
+      "1": "Notícias felizes, convites ou um presente a caminho. Pensamentos criativos e otimistas.",
+      "2": "Sorte e felicidade inesperadas. Uma pequena oportunidade que traz grande alegria.",
+      "3": "Uma viagem prazerosa ou um convite para viajar. Alegria que vem de longe.",
+      "4": "Harmonia, beleza e felicidade no lar. Momento de celebração em família.",
+      "5": "Saúde florescendo, bem-estar e vitalidade. Um projeto criativo que cresce de forma saudável.",
+      "6": "Alegria que dissipa as dúvidas. A confusão se transforma em clareza e contentamento.",
+      "7": "A sabedoria se manifesta de forma bela e criativa. A sedução e o charme estão em alta.",
+      "8": "O fim de um ciclo abre espaço para a felicidade. Uma transformação que traz alívio e alegria.",
+      "9": "A felicidade em sua forma mais pura. Momento de grande alegria, satisfação e reconhecimento social.",
+      "10": "Uma decisão que leva à felicidade. Um corte que traz um resultado belo e harmonioso.",
+      "11": "A energia criativa está em alta. Debates e discussões que levam a um resultado positivo e feliz.",
+      "12": "Conversas agradáveis, elogios e boas notícias. A comunicação flui com graça e harmonia.",
+      "13": "A chegada de uma nova alegria. Um novo projeto criativo ou felicidade relacionada a uma criança.",
+      "14": "Sucesso no trabalho através da criatividade e do charme. Estratégias que levam à satisfação.",
+      "15": "A força e o poder se manifestam de forma gentil e generosa. Proteção que traz felicidade.",
+      "16": "Sorte, inspiração e felicidade espiritual. Um talento artístico ou criativo é reconhecido.",
+      "17": "Novidades felizes e mudanças positivas. Uma surpresa agradável que altera a rotina para melhor.",
+      "18": "Alegria compartilhada com amigos. Um presente ou convite vindo de uma pessoa leal.",
+      "19": "Felicidade encontrada na solitude e na autoaceitação. A beleza interior reflete no exterior.",
+      "20": "Vida social ativa e feliz. Convites para festas, encontros e eventos agradáveis.",
+      "21": "Superação de um desafio com criatividade e diplomacia. A justiça se manifesta de forma harmoniosa.",
+      "22": "Um caminho que se abre, cheio de beleza, alegria e oportunidades criativas.",
+      "23": "Alegria que supera pequenas perdas ou aborrecimentos. A beleza ofusca o que é negativo.",
+      "24": "Felicidade plena no amor. Um relacionamento cheio de romantismo, gentileza e afeto.",
+      "25": "Uma união feliz e harmoniosa. Um noivado, casamento ou parceria de sucesso.",
+      "26": "A descoberta de um talento ou conhecimento que traz grande satisfação. Sucesso nos estudos.",
+      "27": "Um convite, uma carta de amor ou um documento que traz grande alegria.",
+      "28": "Um homem gentil, criativo e charmoso. O consulente está em uma fase feliz e satisfeita.",
+      "29": "Uma mulher gentil, criativa e charmosa. A consulente está em uma fase feliz e satisfeita.",
+      "30": "Paz, maturidade e felicidade serena. Uma alegria calma e duradoura.",
+      "31": "Grande sucesso, reconhecimento e felicidade. O brilho pessoal está no auge.",
+      "32": "Reconhecimento público de seus talentos. Fama e honrarias que trazem felicidade.",
+      "33": "A solução para um problema vem de forma criativa e inesperada, trazendo alívio e alegria.",
+      "34": "Prosperidade e ganhos que chegam com alegria. Bons negócios no campo da beleza, arte ou eventos.",
+      "35": "Estabilidade e segurança que trazem felicidade e contentamento.",
+      "36": "A superação de um fardo leva a uma grande vitória e felicidade. A fé é recompensada com alegria."
+    },
+    "context": {
+      "near_querent": "Você está entrando em um período de grande alegria, criatividade e harmonia. Este é o momento de desfrutar das coisas boas da vida.",
+      "above_querent": "Seus pensamentos estão focados na beleza, na arte e na busca da felicidade. Sua mente está criativa e otimista.",
+      "left_of_querent": "Uma alegria ou um evento feliz do passado recente ainda traz bons frutos para o seu presente.",
+      "right_of_querent": "Espere por boas notícias, convites e surpresas agradáveis no futuro próximo. A felicidade está a caminho.",
+      "diagonal_asc": "O caminho da criatividade e da alegria levará ao sucesso e à realização pessoal.",
+      "diagonal_desc": "Não deixe que a busca pela perfeição ou a vaidade se tornem um obstáculo. A verdadeira alegria é simples e genuína."
+    }
+  }
+}
