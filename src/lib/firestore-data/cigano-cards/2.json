@@ -1,0 +1,53 @@
+{
+  "id": 2,
+  "name": "O Trevo",
+  "meanings": {
+    "base": "Sorte, oportunidades, pequenos obstáculos, superação, esperança, fé.",
+    "inHouse": {
+      "1": "Notícias trazem uma sorte inesperada ou um pequeno desafio a ser superado rapidamente.",
+      "2": "A sorte está em destaque. Oportunidades surgem, mas podem vir com pequenos obstáculos que testam a fé.",
+      "3": "Sorte em uma viagem ou mudança. Um pequeno atraso pode se revelar uma bênção.",
+      "4": "Harmonia e sorte inesperada no lar. Pequenos problemas domésticos são resolvidos com facilidade.",
+      "5": "Sorte na saúde, crescimento favorecido. Pequenos cuidados podem ser necessários.",
+      "6": "Momentos de confusão que são passageiros e se resolvem com um golpe de sorte.",
+      "7": "Sabedoria para contornar um pequeno obstáculo. Uma situação traiçoeira é superada com sorte.",
+      "8": "Um fim de ciclo que se revela positivo. Superar um pequeno problema leva a uma grande transformação.",
+      "9": "Uma alegria ou presente inesperado. Sorte em eventos sociais.",
+      "10": "Uma decisão rápida leva a um resultado de sorte. Um corte que se mostra benéfico.",
+      "11": "Um pequeno conflito ou discussão que se resolve bem. A energia é usada para superar um desafio.",
+      "12": "Boas conversas que trazem oportunidades. Uma fofoca que se revela inofensiva ou até positiva.",
+      "13": "Sorte em novos começos. Um novo projeto ou a chegada de uma criança traz alegria.",
+      "14": "Sorte no trabalho, mas é preciso ter cuidado com pequenas armadilhas. A astúcia leva ao sucesso.",
+      "15": "Proteção que afasta pequenos obstáculos. Uma figura de autoridade traz sorte.",
+      "16": "Sorte e proteção espiritual. Um caminho afortunado se revela.",
+      "17": "Uma mudança inesperada que se mostra muito positiva. Boas notícias que chegam de surpresa.",
+      "18": "Sorte através de amigos. Uma amizade leal ajuda a superar um pequeno desafio.",
+      "19": "Uma solução inesperada para um problema burocrático. Sorte em assuntos governamentais.",
+      "20": "Sorte em eventos sociais e na vida pública. Conexões afortunadas.",
+      "21": "Capacidade de superar um grande desafio com um golpe de sorte. A justiça prevalece.",
+      "22": "Uma escolha que se revela muito afortunada. Um caminho cheio de oportunidades.",
+      "23": "Pequenas perdas que evitam um prejuízo maior. Sorte em evitar um grande problema.",
+      "24": "Sorte no amor. Um pequeno gesto leva a grandes alegrias no relacionamento.",
+      "25": "Uma parceria ou contrato que se mostra muito sortudo e benéfico.",
+      "26": "Descoberta de uma informação valiosa. Sorte nos estudos ou em um trabalho secreto.",
+      "27": "Uma notícia ou documento que traz sorte e boas oportunidades.",
+      "28": "Um homem que traz sorte ou ajuda a superar um pequeno obstáculo.",
+      "29": "Uma mulher que traz sorte ou ajuda a superar um pequeno obstáculo.",
+      "30": "Paz e tranquilidade alcançadas após superar um pequeno desafio. Momento de sorte e harmonia.",
+      "31": "Grande sucesso que vem de uma pequena oportunidade. A sorte brilha intensamente.",
+      "32": "Intuição aguçada que leva a uma oportunidade de sorte. Reconhecimento inesperado.",
+      "33": "A solução para um problema aparece de forma inesperada e afortunada.",
+      "34": "Sorte financeira. Pequenos ganhos ou uma oportunidade de negócio inesperada.",
+      "35": "Estabilidade alcançada através de uma oportunidade bem aproveitada.",
+      "36": "Uma vitória que vem após um pequeno sacrifício. A fé é recompensada com sorte."
+    },
+    "context": {
+      "near_querent": "Você está em um momento de sorte, com capacidade para superar pequenos desafios. Confie na sua intuição.",
+      "above_querent": "Pensamentos otimistas e esperançosos. Acredite na sua sorte para que as oportunidades se manifestem.",
+      "left_of_querent": "Um golpe de sorte no passado recente ainda influencia positivamente sua situação atual.",
+      "right_of_querent": "Fique atento a pequenas oportunidades que surgirão em breve. O futuro reserva uma surpresa agradável.",
+      "diagonal_asc": "O caminho da sorte está aberto, levando ao crescimento e sucesso.",
+      "diagonal_desc": "Pequenos descuidos podem gerar obstáculos. Mantenha a atenção para não perder uma oportunidade."
+    }
+  }
+}
