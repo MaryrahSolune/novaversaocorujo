@@ -1,0 +1,54 @@
+
+{
+  "id": 24,
+  "name": "O Coração",
+  "meanings": {
+    "base": "Amor, paixão, sentimentos, emoções, romance, generosidade, reconciliação, alegria.",
+    "inHouse": {
+      "1": "Notícias de amor. Pensamentos focados nos sentimentos e em um relacionamento.",
+      "2": "Sorte no amor. Um pequeno gesto romântico supera qualquer obstáculo.",
+      "3": "Um amor à distância ou uma viagem romântica. Sentimentos que atravessam fronteiras.",
+      "4": "Amor e harmonia no lar. Um ambiente familiar cheio de afeto e carinho.",
+      "5": "Saúde do coração e do sistema circulatório. Um amor que traz vitalidade e bem-estar.",
+      "6": "Confusão de sentimentos. Dúvidas e incertezas no campo amoroso.",
+      "7": "Paixão intensa que pode levar a ciúmes ou traição. Sentimentos que exigem sabedoria.",
+      "8": "Fim de um amor ou uma profunda transformação nos sentimentos.",
+      "9": "Felicidade e alegria no amor. Um presente ou convite romântico.",
+      "10": "Uma decisão tomada com o coração. Um corte necessário em um relacionamento.",
+      "11": "Discussões passionais. Conflitos em um relacionamento amoroso.",
+      "12": "Conversas sobre sentimentos. Declarações de amor.",
+      "13": "Um novo amor, puro e inocente. O início de um romance.",
+      "14": "Romance no ambiente de trabalho. Sentimentos que precisam de estratégia.",
+      "15": "Amor possessivo e ciumento. Sentimentos fortes, mas que podem ser controladores.",
+      "16": "Um amor predestinado, uma alma gêmea. Um relacionamento guiado pela espiritualidade.",
+      "17": "Novidades no amor. Uma mudança que traz um novo romance ou renova o atual.",
+      "18": "Amizade que se transforma em amor, ou um amor baseado em grande companheirismo.",
+      "19": "Solidão no amor. Sentimentos guardados e não expressos.",
+      "20": "Um amor que se torna público. Encontros românticos em eventos sociais.",
+      "21": "Um grande desafio ou obstáculo no caminho do amor. Sentimentos que precisam lutar para prevalecer.",
+      "22": "A necessidade de tomar uma decisão sobre um relacionamento. Escolher entre dois amores.",
+      "23": "Desgaste emocional. Um relacionamento que está sendo corroído por estresse e preocupações.",
+      "24": "O amor em sua casa. Foco total nos sentimentos, na paixão e na generosidade do coração.",
+      "25": "Um compromisso sério. Noivado ou casamento. Uma parceria firmada no amor.",
+      "26": "Um amor secreto ou sentimentos que ainda não foram revelados.",
+      "27": "Uma carta de amor. Uma mensagem que expressa sentimentos profundos.",
+      "28": "Um homem apaixonado, romântico e generoso.",
+      "29": "Uma mulher apaixonada, romântica e generosa.",
+      "30": "Um amor maduro, tranquilo e harmonioso.",
+      "31": "Grande sucesso e felicidade no amor. Um relacionamento que brilha.",
+      "32": "Reconhecimento dos seus sentimentos. Um amor que é admirado pelos outros.",
+      "33": "A solução para um problema está em ouvir o coração e agir com amor.",
+      "34": "Generosidade. Ganhos que vêm através de atos de bondade ou de um parceiro amoroso.",
+      "35": "A segurança e a estabilidade encontradas em um amor verdadeiro.",
+      "36": "Um amor que representa um carma ou um grande desafio, mas que trará uma vitória espiritual."
+    },
+    "context": {
+      "near_querent": "Seus sentimentos estão em primeiro plano. É um momento de viver o amor, a paixão e a alegria intensamente.",
+      "above_querent": "Sua mente está cheia de pensamentos românticos e focada em quem você ama. As emoções guiam suas ideias.",
+      "left_of_querent": "Um relacionamento ou um sentimento forte do passado ainda influencia sua vida amorosa hoje.",
+      "right_of_querent": "Prepare-se para viver fortes emoções no futuro próximo. Um novo amor pode surgir ou o atual se intensificará.",
+      "diagonal_asc": "Seguir o caminho do coração levará ao crescimento pessoal, à felicidade e à realização.",
+      "diagonal_desc": "Agir apenas pela emoção, sem um pingo de razão, pode levar a desilusões. É preciso equilibrar o coração com a mente."
+    }
+  }
+}
