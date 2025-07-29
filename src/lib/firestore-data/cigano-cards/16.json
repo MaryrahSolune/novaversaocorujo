@@ -1,0 +1,53 @@
+{
+  "id": 16,
+  "name": "A Estrela",
+  "meanings": {
+    "base": "Sorte grande, espiritualidade, sucesso, destino, proteção divina, inspiração, esperança, guia, brilho pessoal, fama.",
+    "inHouse": {
+      "1": "Notícias de sucesso e boa sorte. Pensamentos inspirados e otimistas.",
+      "2": "A sorte em sua forma mais pura. Pequenos obstáculos são facilmente superados pela proteção divina.",
+      "3": "Uma viagem de destino, que trará grande crescimento espiritual e sucesso.",
+      "4": "Um lar abençoado e protegido espiritualmente. Sucesso e harmonia na família.",
+      "5": "Cura espiritual e física. Saúde protegida e vitalidade em alta.",
+      "6": "A clareza espiritual dissipa todas as dúvidas. A fé guia através da confusão.",
+      "7": "Sabedoria e inspiração divina. Proteção contra traições.",
+      "8": "Uma transformação guiada pelo destino que leva a um renascimento espiritual.",
+      "9": "Grande alegria, sucesso social e reconhecimento. Um presente do universo.",
+      "10": "Uma decisão inspirada que leva ao sucesso. A colheita é abençoada.",
+      "11": "Uso da energia espiritual para o bem. Disciplina nas práticas espirituais leva ao sucesso.",
+      "12": "Conversas inspiradoras e notícias de sucesso. Comunicação guiada pela espiritualidade.",
+      "13": "Um novo começo abençoado e promissor. Sorte e proteção para uma criança ou novo projeto.",
+      "14": "Sucesso e reconhecimento no trabalho. Estratégias inspiradas que levam à vitória.",
+      "15": "Proteção espiritual contra inveja e falsidade. Força que vem da fé.",
+      "16": "A espiritualidade em sua casa. O destino, a sorte e a proteção divina são o foco principal.",
+      "17": "Uma grande e afortunada mudança está a caminho. Novidades que são guiadas pelo destino.",
+      "18": "Proteção para os amigos. Uma amizade espiritual e abençoada.",
+      "19": "Conexão com guias espirituais no isolamento. O sucesso vem da introspecção e da fé.",
+      "20": "Brilho e sucesso na vida social. Fama e reconhecimento público.",
+      "21": "Superação de grandes desafios com a ajuda da espiritualidade. Vitória predestinada.",
+      "22": "A escolha de um caminho espiritual ou de um destino promissor.",
+      "23": "Proteção divina contra perdas e desgastes. A fé impede que a energia seja roubada.",
+      "24": "Um amor predestinado, uma alma gêmea. Felicidade e sucesso no relacionamento.",
+      "25": "Uma união ou parceria abençoada e destinada ao sucesso.",
+      "26": "A revelação de um conhecimento espiritual importante. Sucesso nos estudos esotéricos.",
+      "27": "Uma notícia muito feliz e de grande sorte. Um contrato ou documento de sucesso.",
+      "28": "Um homem de sucesso, espiritualizado e com brilho pessoal. O destino do consulente é promissor.",
+      "29": "Uma mulher de sucesso, espiritualizada e com brilho pessoal. O destino da consulente é promissor.",
+      "30": "Paz e harmonia alcançadas através da fé e da conexão espiritual.",
+      "31": "Sucesso e vitória em todas as áreas. O brilho pessoal está no seu auge.",
+      "32": "Fama, reconhecimento e honrarias. Sucesso artístico ou intelectual.",
+      "33": "A solução para um problema vem através de uma inspiração divina. A fé é a chave.",
+      "34": "Grande sorte financeira e prosperidade. Sucesso em negócios e investimentos.",
+      "35": "Estabilidade e segurança alcançadas e protegidas pela espiritualidade.",
+      "36": "A fé como guia para a vitória final. Superação de um carma através da proteção divina."
+    },
+    "context": {
+      "near_querent": "Você está sob forte proteção espiritual. É um momento de sorte, inspiração e sucesso. Siga sua intuição e seu destino.",
+      "above_querent": "Seus pensamentos estão elevados e conectados com a espiritualidade. A fé e a esperança guiam suas ideias.",
+      "left_of_querent": "Uma bênção ou um sucesso do passado ainda ilumina seu caminho presente.",
+      "right_of_querent": "O futuro reserva grande sucesso e realizações. Seu caminho está protegido e destinado a brilhar.",
+      "diagonal_asc": "Seguir o caminho da fé e da espiritualidade levará a um sucesso extraordinário e duradouro.",
+      "diagonal_desc": "A falta de fé ou o desvio do seu propósito pode trazer dificuldades. É preciso manter a esperança e a conexão espiritual."
+    }
+  }
+}
