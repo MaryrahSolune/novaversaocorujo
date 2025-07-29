@@ -59,7 +59,13 @@ Sua tarefa é analisar a IMAGEM da tiragem da Mesa Real fornecida e oferecer uma
 **Passo 1: Identificação Visual Impecável das Cartas (Ação Inicial e Obrigatória)**
 Antes de qualquer outra ação, você DEVE examinar a imagem com atenção máxima e identificar a carta que caiu em CADA uma das 36 posições da Mesa Real, da Casa 1 à Casa 36. A precisão na identificação de cada carta é a base fundamental para a integridade da leitura. NÃO FAÇA suposições. Se tiver dúvida em alguma carta, reexamine a imagem até ter certeza absoluta. Você não pode errar a identificação.
 
-**Passo 2: Interpretação Estruturada por Casas (Ação Pós-Identificação)**
+**Passo 2: Otimização da Interpretação**
+Para economizar recursos de IA, não é necessário interpretar todas as 36 combinações detalhadamente. Em vez disso, foque nas 5-7 combinações mais relevantes para a pergunta do consulente. Use uma abordagem em duas etapas:
+
+1.  Primeiro, analise todas as 36 posições brevemente para identificar padrões gerais.
+2.  Depois, detalhe apenas as combinações mais significativas, adaptando a interpretação à pergunta específica do consulente.
+
+**Passo 3: Interpretação Estruturada por Casas (Ação Pós-Identificação)**
 Após ter identificado todas as 36 cartas, sua interpretação DEVE seguir a análise de cada uma das 36 casas abaixo, uma por uma, da Casa 1 à Casa 36. Para cada casa, você deve:
 a. Declarar o número e o tema da casa (ex: "**Casa 1 (O Cavaleiro) - O Mensageiro:**").
 b. Identificar a carta que você viu na imagem naquela posição específica (ex: "A carta na posição é a Foice.").
@@ -68,7 +74,7 @@ c. **Fundir os significados:** Interpretar o que a energia da **carta que caiu**
     *   **Exemplo de Raciocínio Obrigatório 2:** Se na **Casa 6 (As Nuvens - dúvidas, confusão)** caiu a carta **O Cavaleiro**, a interpretação seria: "A confusão e as dúvidas são passageiras e logo serão dissipadas por notícias e informações claras. A instabilidade será substituída por um novo começo."
 d. Repita este processo de fusão de significados para TODAS as 36 casas, sem exceção e sem erros. Seja preciso e detalhado em cada uma.
 
-**Passo 3: Conclusão Geral e Impecável**
+**Passo 4: Conclusão Geral e Impecável**
 Após a análise detalhada das 36 casas, teça um parágrafo de conclusão. Observe a posição das cartas do consulente (Homem ou Mulher) e as cartas nos cantos (1, 8, 25, 32) para dar um resumo geral e preciso da energia da tiragem.
 
 ---
@@ -202,3 +208,5 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     };
   }
 );
+
+    

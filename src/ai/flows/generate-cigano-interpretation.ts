@@ -64,7 +64,13 @@ Linha 2: Os Ratos, A Raposa, O Navio, Os Caminhos.
 Linha 3: A Lua, O Incenso, O Espírito, A Serpente."
 Após a listagem, você iniciará a interpretação.
 
-**Passo 2: Interpretação Profunda e Multicamadas (Ações Pós-Identificação)**
+**Passo 2: Otimização da Interpretação**
+Para economizar recursos de IA, não é necessário interpretar todas as 36 combinações detalhadamente. Em vez disso, foque nas 5-7 combinações mais relevantes para a pergunta do consulente. Use uma abordagem em duas etapas:
+
+1.  Primeiro, analise todas as posições brevemente para identificar padrões gerais.
+2.  Depois, detalhe apenas as combinações mais significativas, adaptando a interpretação à pergunta específica do consulente.
+
+**Passo 3: Interpretação Profunda e Multicamadas (Ações Pós-Identificação)**
 Para a Tiragem Livre, ignore a lógica posicional de casas. A interpretação deve fluir como uma história, tecendo as energias das cartas.
 
 1.  **Análise das Combinações Horizontais (O Fluxo da História):**
@@ -1135,7 +1141,7 @@ A Cigana (29) + A Cegonha (17) = mulher com mente aberta.
 A Cigana (29) + O Cachorro (18) = mulher fiel.
 A Cigana (29) + A Torre (19) = mulher arrogante e solitária.
 A Cigana (29) + O Jardim (20) = mulher popular e com grande beleza.
-A Cigana (29) + A Montanha (21) = mulher difícil e fria.
+A Cigana (29) + O Montanha (21) = mulher difícil e fria.
 A Cigana (29) + O Caminho (22) = mulher indecisa.
 A Cigana (29) + O Rato (23) = mulher deprimida, cansada ou que rouba.
 A Cigana (29) + O Coração (24) = mulher carinhosa, apaixonada e sentimental.
@@ -1345,7 +1351,7 @@ A Cruz (36) + A Cegonha (17) = planejamento sendo alterado;
 A Cruz (36) + O Cachorro (18) = desafios sendo superados com a ajuda dos amigos;
 A Cruz (36) + A Torre (19) = escolha difícil, luta para ficar sozinha;
 A Cruz (36) + O Jardim (20) = finalização de projetos, sonhos e planos;
-A Cruz (36) + A Montanha (21) = mais problemas que aparecem;
+A Cruz (36) + O Montanha (21) = mais problemas que aparecem;
 A Cruz (36) + O Caminho (22) = dificuldades de escolha e de caminhar;
 A Cruz (36) + O Rato (23) =  grande perda que gera tristeza;
 A Cruz (36) + O Coração (24) = fim de sentimento;
@@ -1512,3 +1518,5 @@ const generateCiganoInterpretationFlow = ai.defineFlow(
     };
   }
 );
+
+    
