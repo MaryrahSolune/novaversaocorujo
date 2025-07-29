@@ -145,16 +145,20 @@ export default function MesaRealPage() {
     if (!currentUser) return;
 
     setIsDialogOpen(false);
-    setReadingStarted(true);
     setIsLoading(true);
+    setReadingStarted(true);
     setInterpretationResult(null);
     setError(null);
     
     try {
         const creditResult = await deductCredit(currentUser.uid, 1);
-        if(!creditResult.success) {
+        if (!creditResult.success) {
             // This error is now more specific and user-facing.
-            throw new Error(creditResult.message || t('creditDeductionFailedError'));
+            setError(creditResult.message || t('creditDeductionFailedError'));
+            toast({ title: t('errorGenericTitle'), description: creditResult.message || t('creditDeductionFailedError'), variant: 'destructive' });
+            setIsLoading(false);
+            setReadingStarted(false); // Allow user to try again
+            return;
         }
         refreshCredits();
 
