@@ -1,0 +1,54 @@
+
+{
+  "id": 26,
+  "name": "Os Livros",
+  "meanings": {
+    "base": "Segredos, estudos, conhecimento, trabalho oculto, cultura, documentos importantes, o desconhecido.",
+    "inHouse": {
+      "1": "Pensamentos focados em estudos ou na descoberta de um segredo. Uma notícia importante, mas confidencial.",
+      "2": "Sorte nos estudos. Um pequeno obstáculo que é superado com conhecimento.",
+      "3": "Viagem de estudos ou para um lugar que guarda muito conhecimento (biblioteca, universidade).",
+      "4": "Segredos de família. Trabalho ou estudo feito em casa. Documentos importantes sobre imóveis.",
+      "5": "Necessidade de estudar sobre a própria saúde. Um diagnóstico que ainda é um segredo.",
+      "6": "Confusão e dúvida por falta de conhecimento. Um segredo que causa incerteza.",
+      "7": "Um segredo que envolve uma traição. Conhecimento oculto que pode ser perigoso.",
+      "8": "A revelação de um segredo que causa uma grande transformação. Fim de um período de estudos.",
+      "9": "Alegria por uma conquista nos estudos ou pela descoberta de um conhecimento importante.",
+      "10": "Uma decisão que revela um segredo. Um corte necessário para acessar a verdade.",
+      "11": "Discussões sobre um segredo ou um conhecimento. Esforço e disciplina nos estudos.",
+      "12": "Conversas sobre estudos. Troca de informações confidenciais.",
+      "13": "Início de um novo curso ou estudo. Um segredo relacionado a uma criança.",
+      "14": "Trabalho que exige conhecimento especializado. Segredos profissionais.",
+      "15": "Conhecimento que traz poder. Segredos de uma figura de autoridade.",
+      "16": "Conhecimento espiritual e esotérico. O destino revelado através dos estudos.",
+      "17": "Novidades sobre os estudos. Uma mudança que revela algo que estava oculto.",
+      "18": "Um amigo que compartilha um segredo ou ajuda nos estudos. Lealdade e confiança.",
+      "19": "Estudos solitários e aprofundados. Conhecimento que vem da introspecção.",
+      "20": "Apresentação pública de um conhecimento (palestra, aula). Um segredo que se torna público.",
+      "21": "Grande desafio nos estudos. Dificuldade em acessar um conhecimento. Segredos de inimigos.",
+      "22": "A necessidade de escolher um caminho de estudos ou uma área de conhecimento.",
+      "23": "Estresse e desgaste causados por excesso de estudo ou pela dificuldade em guardar um segredo.",
+      "24": "Um amor secreto. Sentimentos que são mantidos ocultos.",
+      "25": "Um contrato ou parceria com cláusulas secretas. Um relacionamento baseado no intelecto.",
+      "26": "O conhecimento em sua casa. Foco total em estudos, segredos e na busca pela verdade.",
+      "27": "Documentos importantes, diplomas, certificados. Uma notícia que revela um segredo.",
+      "28": "Um homem estudioso, inteligente ou que guarda um segredo.",
+      "29": "Uma mulher estudiosa, inteligente ou que guarda um segredo.",
+      "30": "A paz e a harmonia encontradas no conhecimento e na verdade.",
+      "31": "Grande sucesso acadêmico ou profissional devido ao conhecimento. A revelação de um segredo que traz clareza.",
+      "32": "Reconhecimento e mérito pelos estudos e pelo conhecimento. Intuição que desvenda segredos.",
+      "33": "A chave para a solução de um problema está no conhecimento ou na revelação de um segredo.",
+      "34": "Prosperidade que vem através dos estudos e do conhecimento. Negócios baseados em informação privilegiada.",
+      "35": "Estabilidade e segurança alcançadas através do conhecimento e da educação.",
+      "36": "Um segredo que é um fardo pesado. Um grande desafio nos estudos que, uma vez superado, trará uma grande vitória."
+    },
+    "context": {
+      "near_querent": "É um momento de focar nos estudos, no trabalho intelectual ou de lidar com segredos. O conhecimento é a sua ferramenta mais poderosa agora.",
+      "above_querent": "Sua mente está curiosa, buscando respostas e novos conhecimentos. Você pode estar tentando desvendar um mistério.",
+      "left_of_querent": "Um conhecimento adquirido ou um segredo do passado ainda tem um papel importante em sua vida atual.",
+      "right_of_querent": "Prepare-se para um período de estudo intenso ou para a revelação de informações importantes no futuro próximo.",
+      "diagonal_asc": "O caminho da busca pelo conhecimento e pela verdade levará ao crescimento e ao sucesso.",
+      "diagonal_desc": "Ignorar a necessidade de estudar ou guardar segredos de forma inadequada pode levar a problemas. A honestidade intelectual é crucial."
+    }
+  }
+}
