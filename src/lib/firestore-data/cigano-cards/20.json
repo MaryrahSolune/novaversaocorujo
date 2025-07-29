@@ -1,0 +1,53 @@
+{
+  "id": 20,
+  "name": "O Jardim",
+  "meanings": {
+    "base": "Vida social, eventos, o público, encontros, criatividade, beleza, colheita pública, networking, lazer.",
+    "inHouse": {
+      "1": "Notícias sobre eventos sociais. Um convite está a caminho. Pensamentos voltados para a vida social.",
+      "2": "Sorte em encontros e eventos. Uma oportunidade que surge em um ambiente público.",
+      "3": "Viagem para um evento, show ou para encontrar um grupo de pessoas.",
+      "4": "Festa ou reunião de amigos em casa. O lar como centro da vida social.",
+      "5": "Crescimento através de contatos sociais. Saúde e bem-estar encontrados em atividades ao ar livre e em grupo.",
+      "6": "Incerteza sobre um evento ou encontro social. Dúvidas sobre a imagem pública.",
+      "7": "Fofocas e intrigas no círculo social. Pessoas falsas em eventos.",
+      "8": "Fim de um ciclo social. Cancelamento de um evento ou o afastamento de um grupo.",
+      "9": "Felicidade e celebração em público. Um evento muito agradável e bem-sucedido.",
+      "10": "Uma decisão que afeta a vida social. Um corte em um grupo de amigos ou o resultado de uma exposição pública.",
+      "11": "Debates e discussões em público. A energia da vida social pode ser desgastante.",
+      "12": "Muita conversa e comunicação em encontros sociais. A vida social está agitada.",
+      "13": "Novos contatos sociais. Um encontro leve e divertido ou um evento para crianças.",
+      "14": "Networking profissional. Contatos de trabalho feitos em eventos.",
+      "15": "Destaque e poder na vida social, o que pode atrair inveja. Proteção em ambientes públicos.",
+      "16": "Sucesso e reconhecimento público. Eventos espirituais ou artísticos.",
+      "17": "Novos círculos sociais. Uma mudança que expande a vida social.",
+      "18": "Encontros com amigos leais. A vida social é baseada na confiança.",
+      "19": "Distanciamento da vida social para focar em si mesmo. Eventos de grandes empresas.",
+      "20": "A vida social em sua casa. O foco está nos encontros, no público e na rede de contatos.",
+      "21": "Desafios na vida pública. Dificuldades em um evento ou com um grupo de pessoas.",
+      "22": "Escolha entre diferentes grupos ou eventos sociais. Oportunidades de networking.",
+      "23": "Desgaste causado por uma vida social muito agitada. Perdas em eventos públicos.",
+      "24": "Um amor que se torna público ou que começa em um evento social.",
+      "25": "Uma parceria ou relacionamento que é exposto publicamente. Um contrato social.",
+      "26": "Segredos que se tornam públicos. Conhecimento compartilhado em grupos ou palestras.",
+      "27": "Um convite para um evento, festa ou reunião.",
+      "28": "Um homem sociável, popular ou que está em um evento público.",
+      "29": "Uma mulher sociável, popular ou que está em um evento público.",
+      "30": "Harmonia e paz na vida social. Encontros tranquilos e maduros.",
+      "31": "Sucesso, fama e reconhecimento público. Brilho em eventos sociais.",
+      "32": "Fama e honrarias. A imagem pública é reconhecida e valorizada.",
+      "33": "A solução para um problema está em buscar ajuda na sua rede de contatos ou em expor a situação.",
+      "34": "Prosperidade que vem de contatos sociais. Negócios feitos em eventos.",
+      "35": "Estabilidade na vida social. Um círculo de amigos sólido e seguro.",
+      "36": "Um evento ou situação pública que é um fardo, mas que precisa ser enfrentado para alcançar a vitória."
+    },
+    "context": {
+      "near_querent": "Sua vida social está em foco. É um momento de encontros, eventos e de se conectar com outras pessoas.",
+      "above_querent": "Seus pensamentos estão voltados para sua rede de contatos, sua imagem pública e eventos futuros.",
+      "left_of_querent": "Um evento ou contato social do passado ainda influencia sua vida hoje.",
+      "right_of_querent": "Prepare-se para uma vida social mais agitada. Convites e oportunidades de networking surgirão.",
+      "diagonal_asc": "Expandir sua rede de contatos e participar de eventos levará ao crescimento e sucesso.",
+      "diagonal_desc": "Exposição excessiva ou confiar em pessoas erradas no seu círculo social pode trazer problemas. Escolha bem suas companhias."
+    }
+  }
+}
