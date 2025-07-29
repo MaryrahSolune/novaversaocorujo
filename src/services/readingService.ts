@@ -4,6 +4,8 @@
 import { rtdb } from '@/lib/firebase';
 import { ref, push, set, get, serverTimestamp, query, orderByChild, limitToLast } from 'firebase/database';
 import type { ProcessedStorySegment } from '@/ai/flows/interpret-dream-flow';
+import type { MesaRealInterpretation } from '@/app/(app)/mesa-real/page';
+import type { CiganoCard } from '@/lib/cigano-constants';
 
 export interface TarotReadingData {
   type: 'tarot';
@@ -50,8 +52,16 @@ export interface YidamsReadingData {
   interpretationTimestamp: number | object;
 }
 
+export interface MesaRealReadingData {
+    type: 'mesa_real';
+    query: string;
+    shuffledCardIds: number[];
+    interpretations: MesaRealInterpretation[];
+    interpretationTimestamp: number | object;
+}
 
-export type ReadingData = TarotReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData;
+
+export type ReadingData = TarotReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData;
 
 export async function saveReading(uid: string, readingData: Omit<ReadingData, 'interpretationTimestamp'>): Promise<string | null> {
   const readingsRef = ref(rtdb, `users/${uid}/readings`);

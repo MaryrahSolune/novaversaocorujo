@@ -10,7 +10,7 @@ import { getReadingById, type ReadingData } from '@/services/readingService';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle } from 'lucide-react';
+import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { format } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
@@ -85,6 +85,9 @@ export default function ViewReadingPage() {
                 reading.connectionToQuery,
                 reading.adviceAndMudra
             ].join('\n\n');
+            break;
+        case 'mesa_real':
+            textToNarrate = reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
             break;
     }
     
@@ -176,6 +179,9 @@ export default function ViewReadingPage() {
   } else if (reading.type === 'yidams') {
     pageTitle = t('yidamsPathTitle');
     PageIcon = Flower;
+  } else if (reading.type === 'mesa_real') {
+    pageTitle = t('mesaRealTitle');
+    PageIcon = Grid3x3;
   }
 
   return (
@@ -453,6 +459,31 @@ export default function ViewReadingPage() {
                         </div>
                     )}
                     </blockquote>
+                </div>
+              </div>
+            )}
+             {reading.type === 'mesa_real' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-xl font-bold font-serif mb-2 text-accent">{t('yourQuestionLabel')}</h3>
+                  <blockquote className="mt-2 border-l-4 border-accent pl-4 italic text-foreground/80 whitespace-pre-wrap">
+                    {reading.query}
+                  </blockquote>
+                </div>
+                 <div>
+                    <h3 className="text-xl font-bold font-serif mb-4 text-accent flex items-center">
+                      <BookOpenText className="mr-2 h-5 w-5"/> Interpretação da Mesa Real
+                    </h3>
+                    <div className="space-y-4">
+                      {reading.interpretations.map(item => (
+                          <div key={item.position} className="border-b border-border/50 pb-3 last:border-b-0">
+                              <h4 className="font-bold text-primary">
+                                  {`Casa ${item.position} (${item.house.name}) + ${item.card.name}`}
+                              </h4>
+                              <p className="text-foreground/90">{item.interpretation}</p>
+                          </div>
+                      ))}
+                    </div>
                 </div>
               </div>
             )}
