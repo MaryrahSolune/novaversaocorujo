@@ -128,6 +128,7 @@ export default function MesaRealPage() {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
+    setReadingStarted(true);
     setIsDialogOpen(true);
   };
   
@@ -152,7 +153,6 @@ export default function MesaRealPage() {
     }
 
     setIsLoading(true);
-    setReadingStarted(true);
     setInterpretationResult(null);
     setError(null);
     
@@ -162,7 +162,6 @@ export default function MesaRealPage() {
             setError(creditResult.message || t('creditDeductionFailedError'));
             toast({ title: t('errorGenericTitle'), description: creditResult.message || t('creditDeductionFailedError'), variant: 'destructive' });
             setIsLoading(false);
-            setReadingStarted(false); // Allow user to try again
             return;
         }
         refreshCredits();
@@ -184,7 +183,6 @@ export default function MesaRealPage() {
         console.error('Error interpreting Mesa Real:', err);
         const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
         setError(errorMessage);
-        setReadingStarted(false); // Permite tentar novamente em caso de erro
         toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
     } finally {
         setIsLoading(false);
@@ -260,9 +258,9 @@ export default function MesaRealPage() {
                             </div>
                         </CardContent>
                         <CardFooter>
-                              <Button type="submit" className="w-full text-lg py-6" disabled={!query.trim() || (userCredits?.balance ?? 0) < 1}>
+                              <Button type="submit" className="w-full text-lg py-6" disabled={!query.trim()}>
                                 <Wand2 className="mr-2 h-5 w-5" />
-                                Iniciar Leitura (Consome 1 Crédito)
+                                Iniciar Leitura
                             </Button>
                         </CardFooter>
                     </form>
@@ -287,10 +285,12 @@ export default function MesaRealPage() {
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
                                 <Shuffle className="mr-2 h-4 w-4" /> Embaralhar Novamente
                             </Button>
-                             <Button onClick={handleStartReading} disabled={isLoading || isShuffling}>
-                                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                                Ver Interpretação
-                            </Button>
+                             <AlertDialogTrigger asChild>
+                                <Button disabled={isLoading || isShuffling}>
+                                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                                    Ver Interpretação
+                                </Button>
+                             </AlertDialogTrigger>
                         </div>
                     </CardContent>
                 )}
