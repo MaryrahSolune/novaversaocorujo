@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { interpretDream, type InterpretDreamOutput } from '@/ai/flows/interpret-dream-flow';
-import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search } from 'lucide-react';
+import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -144,6 +144,14 @@ export default function DreamInterpretationPage() {
       setIsLoading(false);
     }
   };
+  
+  const handleReset = () => {
+    setDreamDescription('');
+    setInterpretationResult(null);
+    setIsLoading(false);
+    setError(null);
+  };
+
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -209,6 +217,9 @@ export default function DreamInterpretationPage() {
             </CardHeader>
             <CardContent>
               <p className="text-destructive-foreground">{error}</p>
+                 <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
             </CardContent>
           </Card>
         </div>
@@ -271,6 +282,11 @@ export default function DreamInterpretationPage() {
                       </Card>
                   </div>
               )}
+               <div className="text-center max-w-2xl mx-auto">
+                <Button onClick={handleReset} variant="outline" size="lg">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
+            </div>
           </div>
       )}
 
