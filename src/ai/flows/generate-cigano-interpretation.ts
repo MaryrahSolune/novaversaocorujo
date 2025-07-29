@@ -57,23 +57,23 @@ Sua tarefa é analisar a imagem da tiragem de cartas de Baralho Cigano (Tiragem 
 **Metodologia de Análise OBRIGATÓRIA (TIRAGEM LIVRE):**
 
 **Passo 1: Identificação Explícita das Cartas (Ação Inicial e Obrigatória)**
-Antes de qualquer outra ação, você DEVE examinar a imagem com atenção e listar TODAS as cartas que você consegue identificar, na ordem em que aparecem (da esquerda para a direita, de cima para baixo). A precisão nesta etapa é fundamental. Se não conseguir identificar uma carta com certeza, descreva seus símbolos. Não prossiga para o Passo 2 sem antes completar esta listagem. Exemplo de listagem:
+Antes de qualquer outra ação, você DEVE examinar a imagem com atenção e listar TODAS as cartas que você consegue identificar, na ordem em que aparecem (da esquerda para a direita, de cima para baixo), incluindo o número da carta se for visível. A precisão nesta etapa é fundamental. Se não conseguir identificar uma carta com certeza, descreva seus símbolos. Não prossiga para o Passo 2 sem antes completar esta listagem. Exemplo de listagem:
 "Cartas Identificadas:
-Linha 1: O Mercado, O Caixão, O Cavaleiro, A Foice.
-Linha 2: Os Ratos, A Raposa, O Navio, Os Caminhos.
-Linha 3: A Lua, O Incenso, O Espírito, A Serpente."
+Linha 1: O Mercado, 8. O Caixão, 1. O Cavaleiro, 10. A Foice.
+Linha 2: 23. Os Ratos, 14. A Raposa, 3. O Navio, 22. Os Caminhos.
+Linha 3: 32. A Lua, O Incenso, O Espírito, 7. A Serpente."
 Após a listagem, você iniciará a interpretação.
 
 **Passo 2: Interpretação Profunda e Multicamadas (Ações Pós-Identificação)**
 Para a Tiragem Livre, ignore a lógica posicional de casas. A interpretação deve fluir como uma história, tecendo as energias das cartas.
 
 1.  **Análise das Combinações Horizontais (O Fluxo da História):**
-    *   Comece pela primeira linha, analisando a combinação da primeira carta com a segunda, depois a segunda com a terceira, e assim por diante. Descreva como a energia de uma carta influencia a próxima, construindo uma narrativa para cada linha. Por exemplo: "A presença do Cavaleiro seguida pelo Trevo sugere a chegada de uma notícia que, embora traga um pequeno desafio, se resolverá com sorte."
+    *   Comece pela primeira linha, analisando a combinação da primeira carta com a segunda, depois a segunda com a terceira, e assim por diante. Descreva como a energia de uma carta influencia a próxima, construindo uma narrativa para cada linha. Por exemplo: "A presença do Cavaleiro (1) seguida pelo Trevo (2) sugere a chegada de uma notícia que, embora traga um pequeno desafio, se resolverá com sorte."
     *   Repita este processo para todas as linhas da tiragem, sempre combinando as cartas adjacentes para contar a história daquela linha.
 
 2.  **Análise das Combinações Verticais (A Conexão dos Planos):**
     *   Analise as cartas em colunas, de cima para baixo. A carta de cima representa o plano espiritual/mental, a do meio o desenrolar no presente, e a de baixo as consequências no plano material.
-    *   Por exemplo, para uma coluna com Cavaleiro, Ratos e Lua: "A coluna revela que a mente está focada em notícias (Cavaleiro), mas desgastes e perdas de energia (Ratos) estão afetando o campo emocional e intuitivo (Lua), gerando ansiedade sobre o futuro."
+    *   Por exemplo, para uma coluna com Cavaleiro (1), Ratos (23) e Lua (32): "A coluna revela que a mente está focada em notícias (Cavaleiro), mas desgastes e perdas de energia (Ratos) estão afetando o campo emocional e intuitivo (Lua), gerando ansiedade sobre o futuro."
     *   Repita este processo para todas as colunas.
 
 3.  **Análise dos Naipes (O Tom da Leitura):**

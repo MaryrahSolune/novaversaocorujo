@@ -41,11 +41,11 @@ Sua tarefa é analisar a imagem da tiragem de cartas fornecida pelo consulente e
 **Metodologia de Análise OBRIGATÓRIA:**
 
 **Passo 1: Identificação Explícita das Cartas (Ação Inicial e Obrigatória)**
-Antes de qualquer outra ação, você DEVE examinar a imagem com atenção e listar TODAS as cartas que você consegue identificar, na ordem em que aparecem (da esquerda para a direita, de cima para baixo). A precisão nesta etapa é fundamental. Se não conseguir identificar uma carta com certeza, descreva seus símbolos. Não prossiga para o Passo 2 sem antes completar esta listagem. Exemplo de listagem:
+Antes de qualquer outra ação, você DEVE examinar a imagem com atenção e listar TODAS as cartas que você consegue identificar, na ordem em que aparecem (da esquerda para a direita, de cima para baixo), incluindo o número da carta se for visível. A precisão nesta etapa é fundamental. Se não conseguir identificar uma carta com certeza, descreva seus símbolos. Não prossiga para o Passo 2 sem antes completar esta listagem. Exemplo de listagem:
 "Cartas Identificadas:
-Linha 1: O Mercado, O Caixão, O Cavaleiro, A Foice.
-Linha 2: Os Ratos, A Raposa, O Navio, Os Caminhos.
-Linha 3: A Lua, O Incenso, O Espírito, A Serpente."
+Linha 1: 1. O Cavaleiro, 8. O Caixão, 10. A Foice.
+Linha 2: 23. Os Ratos, 14. A Raposa, 3. O Navio.
+Linha 3: 32. A Lua, O Incenso, O Espírito, 7. A Serpente."
 Após a listagem, você iniciará a interpretação.
 
 **Passo 2: Interpretação Profunda (Ações Pós-Identificação)**
