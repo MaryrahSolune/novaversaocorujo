@@ -62,10 +62,10 @@ export default function NewReadingPage() {
       return;
     }
     
-    if ((userCredits?.balance ?? 0) < 1) {
-        toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
-        return;
-    }
+    // if ((userCredits?.balance ?? 0) < 1) {
+    //     toast({ title: t('insufficientCreditsTitle'), description: t('insufficientCreditsDescription'), variant: 'destructive' });
+    //     return;
+    // }
 
     if (!imageDataUri) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
@@ -80,17 +80,17 @@ export default function NewReadingPage() {
     setInterpretationResult(null);
 
     try {
-      const creditResult = await deductCredit(currentUser.uid, 1);
-      if (!creditResult.success) {
-          toast({
-              title: t('errorGenericTitle'),
-              description: creditResult.message || t('creditDeductionFailedError'),
-              variant: 'destructive',
-          });
-          setIsLoading(false);
-          return;
-      }
-      refreshCredits();
+      // const creditResult = await deductCredit(currentUser.uid, 1);
+      // if (!creditResult.success) {
+      //     toast({
+      //         title: t('errorGenericTitle'),
+      //         description: creditResult.message || t('creditDeductionFailedError'),
+      //         variant: 'destructive',
+      //     });
+      //     setIsLoading(false);
+      //     return;
+      // }
+      // refreshCredits();
 
       const input = { cardSpreadImage: imageDataUri, query };
       let result: InterpretationResult;
@@ -270,7 +270,7 @@ export default function NewReadingPage() {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim() || (userCredits?.balance ?? 0) < 1}>
+                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim()}>
                         {isLoading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</> : <><BookHeart className="mr-2 h-5 w-5" />{t('getYourReadingButton')}</>}
                     </Button>
                 </CardFooter>
@@ -299,5 +299,3 @@ export default function NewReadingPage() {
     </div>
   );
 }
-
-    
