@@ -144,6 +144,23 @@ export default function NewReadingPage() {
                     <CardContent><p className="text-destructive-foreground">{error}</p></CardContent>
                 </Card>
             )}
+            {imageDataUri && (
+                <div className="my-4">
+                    <h3 className="text-xl font-bold font-serif mb-3 text-accent flex items-center">
+                        <ImageUp className="mr-2 h-5 w-5"/> Sua Tiragem
+                    </h3>
+                    <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
+                        <Image
+                            src={imageDataUri}
+                            alt={t('cardSpreadPreviewAlt')}
+                            data-ai-hint="tarot card spread user upload"
+                            width={500}
+                            height={350}
+                            className="w-full h-auto object-contain relative z-10 bg-black/10"
+                        />
+                    </div>
+                </div>
+            )}
             {interpretationResult?.interpretation && (
                  <Card className="shadow-2xl bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10">
                     <CardHeader>
