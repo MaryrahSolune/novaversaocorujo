@@ -364,6 +364,7 @@ export type TranslationKey =
   | 'mesaRealTitle'
   | 'mesaRealDescription'
   | 'ciganoReadingType'
+  | 'ciganoReadingDescription'
   ;
 
 interface LanguageContextType {
@@ -727,7 +728,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     noResultsFoundForQuery: 'Nenhum resultado para "{query}".',
     mesaRealTitle: "Mesa Real Online",
     mesaRealDescription: "Todas as áreas da sua vida reveladas no Baralho Cigano de 36 cartas.",
-    ciganoReadingType: "Cigano Reading",
+    ciganoReadingType: "Seu Baralho Cigano",
+    ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e saiba o que querem dizer."
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -1083,7 +1085,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     noResultsFoundForQuery: 'Nenhum resultado para "{query}".',
     mesaRealTitle: "Mesa Real Online",
     mesaRealDescription: "Todas as áreas da sua vida reveladas no Baralho Cigano de 36 cartas.",
-    ciganoReadingType: "Leitura de Cigano",
+    ciganoReadingType: "Seu Baralho Cigano",
+    ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e saiba o que querem dizer."
   }
 };
 
