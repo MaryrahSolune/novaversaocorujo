@@ -1086,7 +1086,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     mesaRealTitle: "Mesa Real Online",
     mesaRealDescription: "Todas as áreas da sua vida reveladas no Baralho Cigano de 36 cartas.",
     ciganoReadingType: "Seu Baralho Cigano",
-    ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e saiba o que querem dizer."
+    ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e receba a mensagem com a sua Energia Personalizada."
   }
 };
 
