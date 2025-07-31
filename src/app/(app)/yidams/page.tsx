@@ -87,22 +87,24 @@ export default function YidamsPage() {
       const yidamResult = await generateYidam({ query, chosenYidam: symbol });
       setResult(yidamResult);
 
-      const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
-        type: 'yidams',
-        query,
-        deityName: yidamResult.deityName,
-        introduction: yidamResult.introduction,
-        storyAndElement: yidamResult.storyAndElement,
-        connectionToQuery: yidamResult.connectionToQuery,
-        adviceAndMudra: yidamResult.adviceAndMudra,
-        mantra: yidamResult.mantra,
-        mantraTranslation: yidamResult.mantraTranslation,
-        mantraPronunciation: yidamResult.mantraPronunciation,
-        yidamImageUri: yidamResult.imageUri,
-        mandalaCouncil: yidamResult.mandalaCouncil,
-        mandalaImageUri: yidamResult.mandalaImageUri,
-      };
-      await saveReading(currentUser.uid, readingToSave);
+      if (yidamResult) {
+        const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
+            type: 'yidams',
+            query,
+            deityName: yidamResult.deityName,
+            introduction: yidamResult.introduction,
+            storyAndElement: yidamResult.storyAndElement,
+            connectionToQuery: yidamResult.connectionToQuery,
+            adviceAndMudra: yidamResult.adviceAndMudra,
+            mantra: yidamResult.mantra,
+            mantraTranslation: yidamResult.mantraTranslation,
+            mantraPronunciation: yidamResult.mantraPronunciation,
+            yidamImageUri: yidamResult.imageUri || undefined, // handle null case
+            mandalaCouncil: yidamResult.mandalaCouncil,
+            mandalaImageUri: yidamResult.mandalaImageUri,
+        };
+        await saveReading(currentUser.uid, readingToSave);
+      }
       
       toast({ title: t('yidamsSuccessToast') });
     } catch (err: any) {
@@ -399,3 +401,5 @@ export default function YidamsPage() {
     </div>
   );
 }
+
+    

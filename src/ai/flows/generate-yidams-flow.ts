@@ -33,7 +33,7 @@ const InterpretYidamOutputSchema = z.object({
   mantra: z.string().describe('The mantra associated with the Yidam.'),
   mantraTranslation: z.string().describe("The translation or meaning of the mantra's components."),
   mantraPronunciation: z.string().describe("A simple phonetic guide to help the user pronounce the mantra."),
-  imageUri: z.string().describe('A data URI of a generated image representing the Yidam.'),
+  imageUri: z.string().nullable().describe('A data URI of a generated image representing the Yidam.'),
   mandalaCouncil: z.string().describe("A short, poetic phrase that summarizes the Yidam's advice."),
   mandalaImageUri: z.string().optional().describe('A data URI of a generated healing mandala image.'),
 });
@@ -160,9 +160,6 @@ const generateYidamFlow = ai.defineFlow(
     const yidamImageUri = (yidamImageResult.status === 'fulfilled' && yidamImageResult.value.media?.url) ? yidamImageResult.value.media.url : null;
     const mandalaImageUri = (mandalaImageResult.status === 'fulfilled' && mandalaImageResult.value.media?.url) ? mandalaImageResult.value.media.url : undefined;
 
-    if (!yidamImageUri) {
-      throw new Error('Failed to generate Yidam image.');
-    }
     if (yidamImageResult.status === 'rejected') {
       console.error("Error generating Yidam image: ", yidamImageResult.reason);
     }
@@ -187,3 +184,5 @@ const generateYidamFlow = ai.defineFlow(
     };
   }
 );
+
+    

@@ -55,7 +55,7 @@ export interface YidamsReadingData {
   mantra: string;
   mantraTranslation: string;
   mantraPronunciation: string;
-  yidamImageUri: string;
+  yidamImageUri?: string | null;
   mandalaCouncil: string;
   mandalaImageUri?: string;
   interpretationTimestamp: number | object;
@@ -132,3 +132,5 @@ export async function getReadingById(uid: string, readingId: string): Promise<(R
     throw error;
   }
 }
+
+    
