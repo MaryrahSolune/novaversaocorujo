@@ -28,6 +28,7 @@ const navLinksRegularUser: { href: string; labelKey: TranslationKey; icon: React
   { href: '/dream-interpretation', labelKey: 'dreamInterpretation', icon: <BrainCircuit className="mr-2 h-4 w-4" /> },
   { href: '/ogham', labelKey: 'oghamOracle', icon: <TreeDeciduous className="mr-2 h-4 w-4" /> },
   { href: '/yidams', labelKey: 'yidamsPath', icon: <Flower className="mr-2 h-4 w-4" /> },
+  { href: '/credits', labelKey: 'credits', icon: <CreditCard className="mr-2 h-4 w-4" /> },
 ];
 
 const navLinksAdmin: { href: string; labelKey: TranslationKey; icon: React.ReactNode }[] = [
@@ -165,6 +166,12 @@ export default function AppHeader() {
                     <span>{t('profile')}</span>
                   </Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/credits">
+                    <CreditCard className="mr-2 h-4 w-4" />
+                    <span>{t('credits')}</span>
+                  </Link>
+                </DropdownMenuItem>
                 {isAdmin && !pathname.startsWith('/admin') && (
                   <DropdownMenuItem asChild>
                     <Link href="/admin">
@@ -181,6 +188,7 @@ export default function AppHeader() {
                         </Link>
                     </DropdownMenuItem>
                 )}
+                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>{t('logout')}</span>
