@@ -28,7 +28,6 @@ const navLinksRegularUser: { href: string; labelKey: TranslationKey; icon: React
   { href: '/dream-interpretation', labelKey: 'dreamInterpretation', icon: <BrainCircuit className="mr-2 h-4 w-4" /> },
   { href: '/ogham', labelKey: 'oghamOracle', icon: <TreeDeciduous className="mr-2 h-4 w-4" /> },
   { href: '/yidams', labelKey: 'yidamsPath', icon: <Flower className="mr-2 h-4 w-4" /> },
-  { href: '/whatsapp-mode', labelKey: 'whatsappMode', icon: <MessageCircle className="mr-2 h-4 w-4" /> },
 ];
 
 const navLinksAdmin: { href: string; labelKey: TranslationKey; icon: React.ReactNode }[] = [
