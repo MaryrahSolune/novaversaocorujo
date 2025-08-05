@@ -20,6 +20,13 @@ export interface UserProfileData {
   lastClaimTimestamp: number | null; // Timestamp of the last claim, for the 24h cooldown
 }
 
+export interface UserWhatsappPreferences {
+  isEnabled: boolean;
+  phoneNumber: string;
+  frequency: '3h' | '6h' | '9h' | 'daily' | 'weekly';
+}
+
+
 export async function createUserProfile(user: User): Promise<void> {
   const userProfileRef = ref(rtdb, `users/${user.uid}/profile`);
   
@@ -101,6 +108,17 @@ export async function updateUserProfile(uid: string, data: Partial<Omit<UserProf
     throw error;
   }
 }
+
+export async function updateUserWhatsappPreferences(uid: string, preferences: UserWhatsappPreferences): Promise<void> {
+    const whatsappRef = ref(rtdb, `users/${uid}/whatsapp`);
+    try {
+        await set(whatsappRef, preferences);
+    } catch (error) {
+        console.error("Error updating WhatsApp preferences in RTDB:", error);
+        throw error;
+    }
+}
+
 
 // Admin function to get all user profiles
 export async function getAllUserProfiles(): Promise<Array<UserProfileData>> {
