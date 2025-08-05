@@ -2,7 +2,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, serverTimestamp, update, remove, runTransaction } from 'firebase/database';
+import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, orderByChild, equalTo } from 'firebase/database';
 import type { User } from 'firebase/auth';
 
 export interface UserProfileData {
@@ -140,6 +140,7 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData>> {
     throw error;
   }
 }
+
 
 // Admin function to delete a user's RTDB data
 export async function deleteUserRtdbData(uid: string): Promise<void> {
