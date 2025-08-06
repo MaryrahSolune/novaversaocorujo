@@ -73,6 +73,10 @@ export interface MesaRealReadingData {
 export type ReadingData = TarotReadingData | CiganoReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData;
 
 export async function saveReading(uid: string, readingData: Omit<ReadingData, 'interpretationTimestamp'>): Promise<string | null> {
+  // Retorna nulo para evitar salvar no banco de dados e reduzir custos.
+  return null;
+
+  /*
   const readingsRef = ref(rtdb, `users/${uid}/readings`);
   const newReadingRef = push(readingsRef); // Generates a unique ID
   
@@ -95,6 +99,7 @@ export async function saveReading(uid: string, readingData: Omit<ReadingData, 'i
     console.error("Error saving reading to RTDB:", error);
     throw error;
   }
+  */
 }
 
 export async function getUserReadings(uid: string, limit: number = 5): Promise<Array<ReadingData & { id: string }>> {
@@ -132,5 +137,3 @@ export async function getReadingById(uid: string, readingId: string): Promise<(R
     throw error;
   }
 }
-
-    
