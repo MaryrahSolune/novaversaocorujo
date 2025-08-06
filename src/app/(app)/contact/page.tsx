@@ -1,39 +1,21 @@
 // src/app/(app)/contact/page.tsx
 'use client';
 
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Mail, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Mail, Send } from 'lucide-react';
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const email = 'suportecorujamistica@gmail.com';
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    // Simulação de envio de e-mail.
-    // Em uma aplicação real, aqui você faria uma chamada para uma API de backend (Server Action, etc.)
-    // que usaria um serviço como Nodemailer, Resend, ou SendGrid para enviar o e-mail.
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    setIsLoading(false);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(email);
     toast({
-      title: 'Mensagem Enviada!',
-      description: 'Agradecemos o seu contato. Responderemos em breve.',
+      title: 'E-mail Copiado!',
+      description: 'O endereço de e-mail foi copiado para a área de transferência.',
     });
-    setName('');
-    setEmail('');
-    setMessage('');
   };
 
   return (
@@ -47,55 +29,26 @@ export default function ContactPage() {
               Tem alguma dúvida, sugestão ou feedback? Adoraríamos ouvir você.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="name" className="text-lg">Seu Nome</Label>
-                  <Input
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Ex: Juliana S."
-                    required
-                    disabled={isLoading}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-lg">Seu E-mail</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Ex: juliana.s@exemplo.com"
-                    required
-                    disabled={isLoading}
-                  />
+          <CardContent className="text-center space-y-6 py-8">
+              <p className="text-muted-foreground text-lg">
+                Para qualquer questão, envie-nos uma mensagem diretamente para o e-mail abaixo:
+              </p>
+              <div className="group relative inline-block">
+                <div 
+                  className="absolute -inset-1 rounded-lg bg-gradient-to-r from-primary via-accent to-secondary opacity-75 blur transition duration-500 group-hover:opacity-100 group-hover:duration-200"
+                ></div>
+                <div className="relative rounded-lg bg-background px-6 py-4 text-2xl font-semibold text-foreground">
+                  <a href={`mailto:${email}`} className="hover:text-primary transition-colors">
+                    {email}
+                  </a>
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="message" className="text-lg">Sua Mensagem</Label>
-                <Textarea
-                  id="message"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Escreva sua mensagem aqui..."
-                  rows={6}
-                  required
-                  disabled={isLoading}
-                  className="resize-y"
-                />
+              <div>
+                <Button onClick={handleCopyEmail} variant="outline">
+                  <Copy className="mr-2 h-4 w-4" />
+                  Copiar E-mail
+                </Button>
               </div>
-              <Button type="submit" className="w-full text-lg py-6" disabled={isLoading}>
-                {isLoading ? (
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                ) : (
-                  <Send className="mr-2 h-5 w-5" />
-                )}
-                {isLoading ? 'Enviando...' : 'Enviar Mensagem'}
-              </Button>
-            </form>
           </CardContent>
         </Card>
       </div>
