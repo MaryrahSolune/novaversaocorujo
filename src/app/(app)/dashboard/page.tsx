@@ -72,16 +72,12 @@ export default function DashboardPage() {
   }, [userProfile, dateFnsLocale]);
 
   useEffect(() => {
-    if (currentUser?.uid) {
-      setLoadingRewards(true);
-      getRewardCycle()
-        .then(cycle => setRewardCycle(cycle))
-        .catch(error => console.error("Error fetching reward cycle:", error))
-        .finally(() => setLoadingRewards(false));
-    } else {
-      setLoadingRewards(false);
-    }
-  }, [currentUser?.uid]);
+    setLoadingRewards(true);
+    getRewardCycle()
+      .then(cycle => setRewardCycle(cycle))
+      .catch(error => console.error("Error fetching reward cycle:", error))
+      .finally(() => setLoadingRewards(false));
+  }, []);
 
   useEffect(() => {
     updateDailyRewardStatus();
@@ -245,7 +241,7 @@ export default function DashboardPage() {
                         <CardDescription>{t('dailyRewardsSubtitle')}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        {loadingRewards || !userProfile ? (
+                        {loadingRewards ? (
                             <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
                                 {Array.from({length: 30}).map((_, i) => <Skeleton key={i} className="h-20 w-full rounded-md" />)}
                             </div>
@@ -253,9 +249,9 @@ export default function DashboardPage() {
                             <div className="space-y-4">
                                 <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
                                 {rewardCycle.map((reward, index) => {
-                                    const isClaimed = index < currentStreak;
-                                    const isClaimable = index === currentStreak && dailyRewardStatus.claimable;
-                                    const isLocked = index > currentStreak;
+                                    const isClaimed = userProfile ? index < userProfile.dailyRewardStreak : false;
+                                    const isClaimable = userProfile ? index === userProfile.dailyRewardStreak && dailyRewardStatus.claimable : false;
+                                    const isLocked = userProfile ? index > userProfile.dailyRewardStreak : true;
                                     const IconComponent = iconMap[reward.iconName] || Gift;
                                     
                                     let bonusTag: string | null = null;
@@ -295,13 +291,15 @@ export default function DashboardPage() {
                                     )
                                 })}
                                 </div>
-                                <div className='text-center text-sm text-muted-foreground font-semibold h-5'>
-                                  {dailyRewardStatus.claimable ? (
-                                        `${t('claimRewardButton')} - ${t('dayLabel', {day: currentStreak + 1})}`
-                                    ) : (
-                                        `${t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...'})}`
-                                    )}
-                                </div>
+                                {userProfile && (
+                                  <div className='text-center text-sm text-muted-foreground font-semibold h-5'>
+                                    {dailyRewardStatus.claimable ? (
+                                          `${t('claimRewardButton')} - ${t('dayLabel', {day: currentStreak + 1})}`
+                                      ) : (
+                                          `${t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...'})}`
+                                      )}
+                                  </div>
+                                )}
                             </div>
                         )}
                     </CardContent>
