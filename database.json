@@ -1,0 +1,172 @@
+
+{
+  "users": {
+    "user1_uid": {
+      "profile": {
+        "uid": "user1_uid",
+        "displayName": "Juliana S.",
+        "email": "juliana.s@exemplo.com",
+        "createdAt": { ".sv": "timestamp" },
+        "role": "user",
+        "dailyRewardStreak": 5,
+        "lastClaimTimestamp": 1672531200000,
+        "avatar": {
+          "iconName": "Star",
+          "gradient": "sunset"
+        }
+      },
+      "credits": {
+        "balance": 50,
+        "freeCreditClaimed": true
+      }
+    },
+    "user2_uid": {
+      "profile": {
+        "uid": "user2_uid",
+        "displayName": "Ricardo M.",
+        "email": "ricardo.m@exemplo.com",
+        "createdAt": { ".sv": "timestamp" },
+        "role": "user",
+        "dailyRewardStreak": 12,
+        "lastClaimTimestamp": 1672617600000,
+        "avatar": {
+          "iconName": "BrainCircuit",
+          "gradient": "ocean"
+        }
+      },
+      "credits": {
+        "balance": 120,
+        "freeCreditClaimed": true
+      }
+    },
+    "admin_uid": {
+      "profile": {
+        "uid": "admin_uid",
+        "displayName": "Mestra Coruja",
+        "email": "admin@corujamistica.com",
+        "createdAt": { ".sv": "timestamp" },
+        "role": "admin",
+        "dailyRewardStreak": 30,
+        "lastClaimTimestamp": 1672704000000,
+        "avatar": {
+          "iconName": "Crown",
+          "gradient": "aurora"
+        }
+      },
+      "credits": {
+        "balance": 9999,
+        "freeCreditClaimed": false
+      }
+    }
+  },
+  "dailyRewards": {
+    "cycle": {
+      "1": { "day": 1, "title": "Bênção do Viajante", "type": "credits", "value": 1, "iconName": "Gem" },
+      "2": { "day": 2, "title": "Sussurro da Sorte", "type": "credits", "value": 1, "iconName": "Sparkles" },
+      "3": { "day": 3, "title": "Dádiva da Lua", "type": "credits", "value": 1, "iconName": "Moon" },
+      "4": { "day": 4, "title": "Toque do Sol", "type": "credits", "value": 1, "iconName": "Sun" },
+      "5": { "day": 5, "title": "Brilho Estelar", "type": "credits", "value": 1, "iconName": "Star" },
+      "6": { "day": 6, "title": "Coroa do Místico", "type": "credits", "value": 1, "iconName": "Crown" },
+      "7": { "day": 7, "title": "Pena da Intuição", "type": "credits", "value": 1, "iconName": "Feather" },
+      "8": { "day": 8, "title": "Chave dos Segredos", "type": "credits", "value": 2, "iconName": "Key" },
+      "9": { "day": 9, "title": "Pergaminho da Sabedoria", "type": "credits", "value": 2, "iconName": "Scroll" },
+      "10": { "day": 10, "title": "Olho da Clarividência", "type": "credits", "value": 2, "iconName": "Eye" },
+      "11": { "day": 11, "title": "Circuito da Mente", "type": "credits", "value": 2, "iconName": "BrainCircuit" },
+      "12": { "day": 12, "title": "Escudo Protetor", "type": "credits", "value": 2, "iconName": "Shield" },
+      "13": { "day": 13, "title": "Pirâmide de Energia", "type": "credits", "value": 2, "iconName": "Pyramid" },
+      "14": { "day": 14, "title": "Símbolo do Infinito", "type": "credits", "value": 2, "iconName": "Infinity" },
+      "15": { "day": 15, "title": "Hexágono Sagrado", "type": "credits", "value": 3, "iconName": "Hexagon" },
+      "16": { "day": 16, "title": "Flor da Vida", "type": "credits", "value": 3, "iconName": "Flower" },
+      "17": { "day": 17, "title": "Chama Eterna", "type": "credits", "value": 3, "iconName": "Flame" },
+      "18": { "day": 18, "title": "Folha da Cura", "type": "credits", "value": 3, "iconName": "Leaf" },
+      "19": { "day": 19, "title": "Espírito do Gato", "type": "credits", "value": 3, "iconName": "Cat" },
+      "20": { "day": 20, "title": "Visão do Pássaro", "type": "credits", "value": 3, "iconName": "Bird" },
+      "21": { "day": 21, "title": "Mente do Autômato", "type": "credits", "value": 3, "iconName": "Bot" },
+      "22": { "day": 22, "title": "Nuvem dos Sonhos", "type": "credits", "value": 4, "iconName": "Cloud" },
+      "23": { "day": 23, "title": "DNA Cósmico", "type": "credits", "value": 4, "iconName": "Dna" },
+      "24": { "day": 24, "title": "Peixe da Abundância", "type": "credits", "value": 4, "iconName": "Fish" },
+      "25": { "day": 25, "title": "Sopro do Fantasma", "type": "credits", "value": 4, "iconName": "Ghost" },
+      "26": { "day": 26, "title": "Cacho da Celebração", "type": "credits", "value": 4, "iconName": "Grape" },
+      "27": { "day": 27, "title": "Raio da Iluminação", "type": "credits", "value": 4, "iconName": "Zap" },
+      "28": { "day": 28, "title": "Pentágono Mágico", "type": "credits", "value": 4, "iconName": "Pentagon" },
+      "29": { "day": 29, "title": "Ponte do Arco-Íris", "type": "credits", "value": 4, "iconName": "Rainbow" },
+      "30": { "day": 30, "title": "Coração Universal", "type": "credits", "value": 10, "iconName": "Heart" }
+    }
+  },
+  "dreamDictionary": {
+    "A": "Abacate — Na vida: alegrias. No amor: amor inútil. G. 2, 8, 24. D. 52, 35, 94. C. 351, 829, 796. M. 8732.",
+    "B": "BABA – Sonhar com baba pode significar falta de recursos financeiros, mas também pode ser um alerta para que evite excessos ou desperdícios.",
+    "C": "CASA – Se a casa é sua, pode representar seus próprios sentimentos e emoções. Se for uma casa desconhecida, pode simbolizar novas oportunidades ou desafios.",
+    "D": "DADO – Ver um dado em sonho pode indicar sorte ou azar, dependendo do número que aparece. Também pode ser um alerta para que não conte com a sorte e tome decisões mais conscientes."
+  },
+  "metadata": {
+    "userCount": 3
+  },
+  ".settings": {
+    "rules": {
+      "rules": {
+        "users": {
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+            ".write": "(auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin' && !newData.exists()) || (auth != null && auth.uid == $uid && newData.exists())",
+            "profile": {
+              ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.hasChildren(['uid', 'displayName', 'email', 'createdAt', 'role']) && newData.child('uid').val() === $uid && newData.child('displayName').isString() && newData.child('displayName').val().length > 0 && newData.child('displayName').val().length < 100 && newData.child('email').isString() && newData.child('email').val().contains('@') && (newData.child('createdAt').isNumber() || (newData.child('createdAt').hasChild('.sv') && newData.child('createdAt').child('.sv').val() === 'timestamp')) && newData.child('role').isString() && (newData.child('role').val() === 'user' || newData.child('role').val() === 'admin')",
+              "role": {
+                ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
+              }
+            },
+            "credits": {
+              ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              "balance": {
+                ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1 ))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+                ".validate": "newData.isNumber()"
+              },
+              "freeCreditClaimed": {
+                ".write": "auth != null && auth.uid == $uid",
+                ".validate": "newData.isBoolean()"
+              },
+              "lastFreeCreditClaimTimestamp": {
+                ".write": "auth != null && auth.uid == $uid",
+                ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+              }
+            },
+            "readings": {
+              ".read": "auth != null && auth.uid == $uid",
+              ".write": "auth != null && auth.uid == $uid",
+              ".indexOn": "interpretationTimestamp",
+              "$readingId": {
+                ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
+              }
+            }
+          }
+        },
+        "ipFreeCreditClaims": {
+          "$hashedIp": {
+            ".read": false,
+            ".write": false
+          }
+        },
+        "dailyRewards": {
+          "cycle": {
+            ".read": "auth != null",
+            ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+          }
+        },
+        "dreamDictionary": {
+          ".read": "auth != null",
+          "$letter": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+          }
+        },
+        "metadata": {
+          "userCount": {
+            ".read": true,
+            ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
+          }
+        }
+      }
+    }
+  }
+}
