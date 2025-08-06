@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -370,9 +369,17 @@ export default function HomePage() {
       </main>
       <footer className="py-8 text-center border-t border-border/20 bg-background/80 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 animated-aurora-background opacity-40"></div>
-        <p className="text-muted-foreground font-semibold relative z-10">
-          {t('footerText', { year: new Date().getFullYear() })}
-        </p>
+        <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:flex-row relative z-10">
+            <p className="text-muted-foreground font-semibold text-center md:text-left">
+              {t('footerText', { year: new Date().getFullYear() })}
+            </p>
+             <div className="flex gap-4 items-center justify-center">
+                <Link href="/about" className="text-xs hover:underline underline-offset-4">Sobre Nós</Link>
+                <Link href="/terms" className="text-xs hover:underline underline-offset-4">Termos de Serviço</Link>
+                <Link href="/privacy" className="text-xs hover:underline underline-offset-4">Política de Privacidade</Link>
+                <Link href="/contact" className="text-xs hover:underline underline-offset-4">Contato</Link>
+            </div>
+          </div>
       </footer>
     </div>
   );
