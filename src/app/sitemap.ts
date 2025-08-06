@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/dream-interpretation',
     '/credits',
     '/profile',
+    '/about',
+    '/contact',
+    '/privacy',
+    '/terms',
   ];
 
   return staticRoutes.map((route) => ({
