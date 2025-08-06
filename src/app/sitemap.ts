@@ -2,7 +2,7 @@
 import { type MetadataRoute } from 'next'
  
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = 'https://mystic-insights-g3d6e.web.app';
+  const siteUrl = 'https://corujamistica.com.br';
   
   // NOTE: For a complete sitemap, you would also fetch dynamic routes 
   // (like all user readings) from your database. This is a static sitemap.
