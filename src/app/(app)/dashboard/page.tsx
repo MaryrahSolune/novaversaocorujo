@@ -14,11 +14,10 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
-import { getUserReadings, type ReadingData } from '@/services/readingService';
 import { claimDailyReward } from '@/services/creditService';
 import { getRewardCycle, type DailyReward } from '@/services/rewardService';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatDistanceToNow, formatDuration, intervalToDuration } from 'date-fns';
+import { formatDuration, intervalToDuration } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -35,13 +34,10 @@ const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
 };
 
 export default function DashboardPage() {
-  const { currentUser, userProfile, userCredits, refreshCredits, logout, refreshUserProfile } = useAuth();
+  const { currentUser, userProfile, refreshCredits, logout, refreshUserProfile } = useAuth();
   const { t, locale } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
-
-  const [recentReadings, setRecentReadings] = useState<(ReadingData & { id: string })[]>([]);
-  const [loadingReadings, setLoadingReadings] = useState(true);
 
   const [rewardCycle, setRewardCycle] = useState<DailyReward[]>([]);
   const [loadingRewards, setLoadingRewards] = useState(true);
@@ -77,19 +73,12 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (currentUser?.uid) {
-      setLoadingReadings(true);
-      getUserReadings(currentUser.uid, 3)
-        .then(readings => setRecentReadings(readings))
-        .catch(error => console.error("Error fetching recent readings:", error))
-        .finally(() => setLoadingReadings(false));
-      
       setLoadingRewards(true);
       getRewardCycle()
         .then(cycle => setRewardCycle(cycle))
         .catch(error => console.error("Error fetching reward cycle:", error))
         .finally(() => setLoadingRewards(false));
     } else {
-      setLoadingReadings(false);
       setLoadingRewards(false);
     }
   }, [currentUser?.uid]);
@@ -138,34 +127,6 @@ export default function DashboardPage() {
     router.push('/login');
   };
   
-  const getReadingTitle = (reading: ReadingData) => {
-    const maxLength = 40;
-    let title = '';
-    if (reading.type === 'tarot') title = reading.query;
-    else if (reading.type === 'dream') title = reading.dreamDescription;
-    else if (reading.type === 'ogham') title = reading.query;
-    else if (reading.type === 'yidams') title = reading.query;
-    
-    if (!title) return t('noRecentReadings');
-    return title.substring(0, maxLength) + (title.length > maxLength ? '...' : '');
-  };
-
-  const getReadingTypeInfo = (type: ReadingData['type']): { translationKey: TranslationKey; icon: React.ReactNode } => {
-    switch (type) {
-      case 'tarot':
-        return { translationKey: 'tarotReadingType', icon: <VenetianMask className="h-5 w-5 mr-2 flex-shrink-0" /> };
-      case 'dream':
-        return { translationKey: 'dreamInterpretationType', icon: <BrainCircuit className="h-5 w-5 mr-2 flex-shrink-0" /> };
-      case 'ogham':
-        return { translationKey: 'oghamReadingType', icon: <OghamIcon className="h-5 w-5 mr-2 flex-shrink-0" /> };
-      case 'yidams':
-        return { translationKey: 'yidamsPath', icon: <Flower className="h-5 w-5 mr-2 flex-shrink-0" /> };
-      default:
-        // Fallback for any unknown types
-        return { translationKey: 'newReading', icon: <BookMarked className="h-5 w-5 mr-2 flex-shrink-0" /> };
-    }
-  };
-
   const currentStreak = userProfile?.dailyRewardStreak || 0;
 
   return (
@@ -354,76 +315,6 @@ export default function DashboardPage() {
                 </Card>
             </div>
 
-        </div>
-      </div>
-
-      <div>
-        <h2 className="text-2xl font-bold font-serif mb-4">{t('recentReadingsTitle')}</h2>
-        <div className="rounded-lg animated-aurora-background">
-          <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
-            <CardContent className="pt-6">
-              {loadingReadings ? (
-                <div className="space-y-6 py-8">
-                  {[...Array(2)].map((_, i) => (
-                    <div key={i} className="border-b border-border/50 pb-4 last:border-b-0 last:pb-0 animate-pulse">
-                        <div className="flex items-center justify-between">
-                            <Skeleton className="h-5 w-3/5 mb-1" />
-                            <Skeleton className="h-4 w-1/6" />
-                        </div>
-                        <Skeleton className="h-4 w-1/4 mt-1" />
-                        <Skeleton className="h-8 w-24 mt-3 ml-auto" />
-                    </div>
-                  ))}
-                </div>
-              ) : recentReadings.length > 0 ? (
-                <ul className="space-y-6">
-                  {recentReadings.map(reading => {
-                    const typeInfo = getReadingTypeInfo(reading.type);
-                    return (
-                        <li key={reading.id} className="border-b border-border/50 pb-4 last:border-b-0 last:pb-0">
-                          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between">
-                            <div className="flex-grow mb-2 sm:mb-0">
-                                <h3 className="text-lg font-bold text-primary flex items-center">
-                                {typeInfo.icon}
-                                <span className="truncate">
-                                    {getReadingTitle(reading)}
-                                </span>
-                                </h3>
-                                <p className="text-sm text-muted-foreground mt-1 ml-7 font-medium">
-                                  {t(typeInfo.translationKey)}
-                                </p>
-                            </div>
-                            <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 w-full sm:w-auto">
-                                <span className="text-xs text-muted-foreground whitespace-nowrap self-end sm:self-center">
-                                    {typeof reading.interpretationTimestamp === 'number' ? formatDistanceToNow(new Date(reading.interpretationTimestamp), { addSuffix: true, locale: dateFnsLocale }) : 'Recent'}
-                                </span>
-                                <Button asChild variant="outline" size="sm" className="w-full sm:w-auto">
-                                    <Link href={`/reading/${reading.id}`}>
-                                        <span className="inline-flex items-center">
-                                            <Eye className="mr-2 h-4 w-4" /> {t('viewReadingButton')}
-                                        </span>
-                                    </Link>
-                                </Button>
-                            </div>
-                          </div>
-                        </li>
-                    )
-                  })}
-                </ul>
-              ) : (
-                <div className="flex flex-col items-center justify-center text-center text-muted-foreground py-8">
-                  <BookOpen className="h-12 w-12 mb-4" />
-                  <p className="text-lg font-semibold">{t('noRecentReadings')}</p>
-                  <p className="font-medium">{t('noRecentReadingsPrompt_start')}{' '}
-                    <Link href="/new-reading" className="text-primary hover:underline font-semibold">
-                      {t('noRecentReadingsPrompt_link')}
-                    </Link>{' '}
-                    {t('noRecentReadingsPrompt_end')}
-                  </p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
         </div>
       </div>
 
