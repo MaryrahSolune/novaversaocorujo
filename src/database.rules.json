@@ -3,6 +3,7 @@
   "rules": {
     "users": {
       "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
@@ -28,7 +29,7 @@
           }
         },
         "readings": {
-          ".read": "auth != null && auth.uid == $uid",
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
           "$readingId": {
