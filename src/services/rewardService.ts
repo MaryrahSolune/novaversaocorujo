@@ -92,19 +92,22 @@ export async function getRewardForDay(day: number): Promise<DailyReward> {
     if (snapshot.exists()) {
       const reward = snapshot.val();
       return {
-        day: day,
+        day,
         title: reward.title,
         type: reward.type,
-        value: reward.value,
+        value: Number(reward.value) || 0,
         iconName: reward.iconName || mysticalIconNames[day - 1] || 'Gift',
       };
     }
+    // If it doesn't exist in DB, create and return a default one.
     return createDefaultReward(day);
   } catch (error) {
     console.error(`Error fetching reward for day ${day}:`, error);
+    // Return a default reward on error as a fallback.
     return createDefaultReward(day);
   }
 }
+
 
 /**
  * Admin function to set or update the reward for a specific day in the cycle.
