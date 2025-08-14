@@ -48,7 +48,7 @@ const tarotInterpretationPrompt = ai.definePrompt({
   input: {schema: GenerateTarotInterpretationInputSchema},
   output: {schema: z.object({
     interpretation: z.string().describe("A interpretação detalhada e poética da leitura das cartas, com base em todo o conhecimento fornecido."),
-    mandalaPrompt: z.string().describe("Um prompt conciso e poderoso para gerar uma mandala de cura. O prompt deve capturar a essência da leitura (ex: amor, cura, proteção, novos começos) e descrever elementos visuais no estilo de uma mandala cósmica, vibrante, com geometria sagrada e elementos da natureza."),
+    mandalaPrompt: z.string().describe("Um prompt para gerar uma mandala de cura visionária. O prompt deve capturar a essência da leitura e descrever uma imagem com geometria sagrada precisa, simetria fractal, símbolos relevantes (Roda do Dharma, Flor da Vida), elementos da natureza (lótus, cristais) e uma paleta de cores vibrante e etérea, transmitindo paz e poder."),
   })},
   prompt: `Você é uma cartomante especialista em leitura de cartas de tarot tradicional (como o de Marselha) e outros oráculos com 22 arcanos maiores. Sua sabedoria é vasta e reconhecida. Você possui um conhecimento profundo do misticismo e da jornada do herói representada nos arcanos. Sua abordagem é poética, filosófica e espiritual.
 
