@@ -254,10 +254,7 @@ export default function DashboardPage() {
                                     const isLocked = userProfile ? index > userProfile.dailyRewardStreak : true;
                                     const IconComponent = iconMap[reward.iconName] || Gift;
                                     
-                                    let bonusTag: string | null = null;
-                                    if (reward.day >= 22) bonusTag = '+4';
-                                    else if (reward.day >= 15) bonusTag = '+3';
-                                    else if (reward.day >= 8) bonusTag = '+2';
+                                    const bonusCredits = reward.type === 'credits' && reward.value > 1 ? `+${reward.value}` : null;
 
                                     return (
                                         <div 
@@ -271,9 +268,9 @@ export default function DashboardPage() {
                                           )}
                                           onClick={isClaimable && !isClaimingReward ? handleClaimDailyReward : undefined}
                                         >
-                                            {bonusTag && !isClaimed && (
+                                            {bonusCredits && !isClaimed && (
                                                 <div className="absolute -top-2.5 -right-2.5 bg-accent text-accent-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-lg z-10 transform rotate-12 animate-subtle-pulse">
-                                                    {bonusTag}
+                                                    {bonusCredits}
                                                 </div>
                                             )}
                                             {isClaimingReward && isClaimable && (
