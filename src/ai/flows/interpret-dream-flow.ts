@@ -75,6 +75,10 @@ const extractKeywordsPrompt = ai.definePrompt({
   Sonho: "Vi uma estrela-do-mar na praia e depois comi pão de ló. Também vi uma lebre correndo."
   Resultado: ["estrela-do-mar", "pão de ló", "praia", "lebre"]
 
+  Exemplo 3:
+  Sonho: "Muitos ratos saiam de um buraco. Eu sentia medo."
+  Resultado: ["rato", "buraco", "medo"]
+
   Sonho:
   {{{dreamDescription}}}
   `,
