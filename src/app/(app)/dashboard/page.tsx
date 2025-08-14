@@ -274,7 +274,7 @@ export default function DashboardPage() {
                                                 </div>
                                             )}
                                             {isClaimingReward && isClaimable && (
-                                              <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm rounded-md">
+                                              <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm rounded-md z-20">
                                                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
                                               </div>
                                             )}
