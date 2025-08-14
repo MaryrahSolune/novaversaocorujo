@@ -124,7 +124,7 @@ const generateYidamFlow = ai.defineFlow(
 
     // 2. Create image prompts
     const yidamImagePrompt = `Uma bela representação do Yidam **${chosenYidam.name}**, no estilo de uma pintura Thangka tradicional. A imagem deve capturar a essência de "${chosenYidam.symbolicImage}". Use cores vibrantes, simbolismo rico e um fundo sagrado e etéreo.`;
-    const mandalaPrompt = `Renderização em 8k de uma mandala de cura psicodélica e visionária, com precisão matemática e simetria fractal perfeita. A imagem deve ser uma fusão harmoniosa de geometria sagrada (como a Flor da Vida ou o Cubo de Metatron, com linhas nítidas e perfeitas), com símbolos sagrados relevantes (vajra, lótus, roda do dharma), e elementos da natureza, como flores exóticas (lótus, crisântemos) e cristais luminescentes (ametista, quartzo rosa) que brotam da própria geometria. A essência de animais de poder, como dragões de luz ou fênix, deve emergir sutilmente dos padrões. Use cores vibrantes, iridescentes e translúcidas que pareçam de 5ª ou 7ª dimensão, com um brilho etéreo e uma sensação de paz e poder transcendental. A mandala deve ser inspirada na energia do Yidam ${chosenYidam.name}.`;
+    const mandalaPrompt = `Renderização em 8k de uma Mandala Thangka visionária, inspirada pela energia de ${chosenYidam.name}. A imagem deve ser circular, com simetria perfeita e geometria sagrada complexa. No centro, um olho da providência ou símbolo de lótus. Ao redor, círculos concêntricos com padrões intrincados. Inclua figuras búdicas ou divindades em tronos de lótus, dragões guardiões, nuvens estilizadas e flores de lótus. Paleta de cores vibrantes, com detalhes em ouro.`;
 
 
     // 3. Generate both images in parallel.

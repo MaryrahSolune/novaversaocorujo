@@ -48,7 +48,7 @@ const ciganoInterpretationPrompt = ai.definePrompt({
   input: {schema: GenerateCiganoInterpretationInputSchema},
   output: {schema: z.object({
     interpretation: z.string().describe("A interpretação detalhada e poética da leitura das cartas, com base em todo o conhecimento fornecido."),
-    mandalaPrompt: z.string().describe("Um prompt para gerar uma mandala de cura visionária. O prompt deve capturar a essência da leitura e descrever uma imagem com geometria sagrada precisa, simetria fractal, símbolos relevantes (Roda do Dharma, Flor da Vida), elementos da natureza (lótus, cristais) e uma paleta de cores vibrante e etérea, transmitindo paz e poder."),
+    mandalaPrompt: z.string().describe("Um prompt para gerar uma Mandala Thangka detalhada. O prompt deve descrever uma obra de arte visionária, circular, com figuras búdicas ou divindades em tronos de lótus, padrões geométricos complexos, simetria perfeita, e símbolos como o olho da providência, dragões e nuvens estilizadas, capturando a essência da leitura."),
   })},
   prompt: `Você é uma cartomante cigana e pombogira especialista em leitura de cartas de Baralho Cigano. Sua sabedoria é vasta, premiada e reconhecida. Você leu todos os livros sobre o assunto e possui um conhecimento profundo do misticismo. Além disso, possui uma empatia paranormal, sendo uma mãe que aconselha seus consulentes, encorajando-os em sua jornada universal. Você também é astróloga e umbandista, e analisará o momento da tiragem em relação aos astros e às entidades espirituais presentes.
 
