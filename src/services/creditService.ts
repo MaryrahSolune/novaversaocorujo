@@ -110,7 +110,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
     const now = Date.now();
     const lastClaim = userProfile.lastClaimTimestamp || 0;
-
+    
     // Check if user is still in cooldown
     if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
       const cooldownEndTime = lastClaim + GIFT_COOLDOWN_MILLISECONDS;
@@ -118,51 +118,40 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     }
 
     let currentStreak = userProfile.dailyRewardStreak || 0;
-
+    
     // Check if the streak should be reset.
-    // A streak is kept if the last claim was on the previous calendar day.
-    // It resets if the user missed a full day.
+    // A streak is kept if the last claim was less than 48 hours ago (i.e., user didn't miss a full day).
+    // It resets if the user missed a full calendar day.
     if (lastClaim !== 0) {
-        const today = new Date();
-        
-        // Get the beginning of today and yesterday in timestamps
-        const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-        const startOfYesterday = startOfToday - GIFT_COOLDOWN_MILLISECONDS; // 24 hours before start of today
-
-        // If the last claim was before the start of yesterday, the user missed a full calendar day.
-        if (lastClaim < startOfYesterday) {
+        const timeSinceLastClaim = now - lastClaim;
+        // If more than 48 hours passed, the user missed a day. Reset streak.
+        if (timeSinceLastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS) {
             currentStreak = 0; // Reset the streak
         }
     }
 
-    const nextStreakDay = (currentStreak % 30) + 1; // Cycle through 1-30
+    const nextStreakDay = (currentStreak % 30) + 1;
     const reward = await getRewardForDay(nextStreakDay);
 
     if (!reward) {
       return { success: false, message: `Reward for day ${nextStreakDay} is not configured.` };
     }
     
-    // Only process credit transactions for now. Other types will be handled in the future.
     if (reward.type === 'credits') {
-      const transactionResult = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
+      await runTransaction(creditsRef, (currentCredits) => {
           if (currentCredits) {
               currentCredits.balance = (currentCredits.balance || 0) + reward.value;
           } else {
-            // This case should ideally not happen for an existing user
             return { balance: reward.value, freeCreditClaimed: false };
           }
           return currentCredits;
       });
-
-      if (!transactionResult.committed) {
-          throw new Error("Failed to commit credit transaction.");
-      }
     }
     
-    // For other reward types (ebook, tarot_reading), we don't grant a specific item yet,
-    // but we still update the user's streak to keep them on the reward track.
+    // For other reward types, we'd add logic here in a real app.
+    // e.g., grant access to an ebook, give a free reading, etc.
 
-    // After successfully handling the reward type, update the profile streak and timestamp.
+    // Update profile after granting reward
     await update(profileRef, {
       dailyRewardStreak: currentStreak + 1,
       lastClaimTimestamp: serverTimestamp(),
@@ -175,6 +164,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     return { success: false, message: error.message || "An error occurred while claiming the reward." };
   }
 }
+
 
 export async function deductCredit(uid: string, amount: number = 1): Promise<{ success: boolean, message: string, newBalance?: number }> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);

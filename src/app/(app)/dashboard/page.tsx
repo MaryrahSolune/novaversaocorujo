@@ -45,8 +45,7 @@ export default function DashboardPage() {
   const [dailyRewardStatus, setDailyRewardStatus] = useState<{
     claimable: boolean;
     timeRemaining: string | null;
-    cooldownEndTime: number | null;
-  }>({ claimable: false, timeRemaining: null, cooldownEndTime: null });
+  }>({ claimable: false, timeRemaining: null });
   const [isClaimingReward, setIsClaimingReward] = useState(false);
 
   const displayName = userProfile?.displayName || currentUser?.email?.split('@')[0] || t('defaultSeekerName');
@@ -56,20 +55,27 @@ export default function DashboardPage() {
     if (userProfile) {
       const lastClaimTimestamp = userProfile.lastClaimTimestamp || 0;
       const now = Date.now();
-      
-      if (!lastClaimTimestamp || (now - lastClaimTimestamp >= GIFT_COOLDOWN_MILLISECONDS)) {
-        setDailyRewardStatus({ claimable: true, timeRemaining: null, cooldownEndTime: null });
+      const timeSinceLastClaim = now - lastClaimTimestamp;
+
+      if (timeSinceLastClaim >= GIFT_COOLDOWN_MILLISECONDS) {
+        setDailyRewardStatus({ claimable: true, timeRemaining: null });
       } else {
-        const endTime = lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS;
-        const duration = intervalToDuration({ start: now, end: endTime });
-        const formattedTime = formatDuration(duration, { 
+        const timeRemaining = GIFT_COOLDOWN_MILLISECONDS - timeSinceLastClaim;
+        const duration = intervalToDuration({ start: 0, end: timeRemaining });
+        const formattedTime = formatDuration(duration, {
           locale: dateFnsLocale,
-          format: ['hours', 'minutes', 'seconds'] 
+          format: ['hours', 'minutes', 'seconds'],
         });
-        setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime, cooldownEndTime: endTime });
+        setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
       }
     }
   }, [userProfile, dateFnsLocale]);
+  
+  useEffect(() => {
+    updateDailyRewardStatus();
+    const interval = setInterval(updateDailyRewardStatus, 1000);
+    return () => clearInterval(interval);
+  }, [updateDailyRewardStatus]);
 
   useEffect(() => {
     setLoadingRewards(true);
@@ -79,20 +85,6 @@ export default function DashboardPage() {
       .finally(() => setLoadingRewards(false));
   }, []);
 
-  useEffect(() => {
-    updateDailyRewardStatus();
-    const intervalId = setInterval(() => {
-      if (dailyRewardStatus.cooldownEndTime && Date.now() < dailyRewardStatus.cooldownEndTime) {
-        updateDailyRewardStatus();
-      } else if (dailyRewardStatus.cooldownEndTime && Date.now() >= dailyRewardStatus.cooldownEndTime) {
-        setDailyRewardStatus({ claimable: true, timeRemaining: null, cooldownEndTime: null });
-      }
-    }, 1000); 
-
-    return () => clearInterval(intervalId); 
-  }, [userProfile, updateDailyRewardStatus, dailyRewardStatus.cooldownEndTime]);
-
-
   const handleClaimDailyReward = async () => {
     if (!currentUser?.uid || !dailyRewardStatus.claimable) return;
     setIsClaimingReward(true);
@@ -101,8 +93,8 @@ export default function DashboardPage() {
       if (result.success && result.reward) {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
-        refreshCredits(); 
-        refreshUserProfile();
+        await refreshCredits(); 
+        await refreshUserProfile();
       } else {
         toast({ 
           title: t('rewardClaimErrorTitle'), 
@@ -249,9 +241,10 @@ export default function DashboardPage() {
                             <div className="space-y-4">
                                 <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
                                 {rewardCycle.map((reward, index) => {
-                                    const isClaimed = currentStreak > index;
-                                    const isClaimable = currentStreak === index && dailyRewardStatus.claimable;
-                                    const isLocked = currentStreak < index;
+                                    const dayIndex = index;
+                                    const isClaimed = currentStreak > dayIndex;
+                                    const isClaimable = currentStreak === dayIndex && dailyRewardStatus.claimable;
+                                    const isLocked = currentStreak < dayIndex;
                                     const IconComponent = iconMap[reward.iconName] || Gift;
                                     
                                     const bonusCredits = reward.type === 'credits' && reward.value > 1 ? `+${reward.value}` : null;
@@ -291,7 +284,7 @@ export default function DashboardPage() {
                                 {userProfile && (
                                   <div className='text-center text-sm text-muted-foreground font-semibold h-5'>
                                     {dailyRewardStatus.claimable ? (
-                                          `${t('claimRewardButton')} - ${t('dayLabel', {day: currentStreak + 1})}`
+                                          `${t('claimRewardButton')} - ${t('dayLabel', {day: (currentStreak % 30) + 1})}`
                                       ) : (
                                           `${t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...'})}`
                                       )}
