@@ -11,8 +11,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { onValue, ref } from 'firebase/database';
-import { rtdb } from '@/lib/firebase';
 import { AdSlot } from '@/components/AdSlot';
 import { cn } from '@/lib/utils';
 import { OghamIcon } from '@/components/MysticIcons';
@@ -222,11 +220,6 @@ export default function HomePage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12 animate-fade-in relative" style={{animationDelay: '0.1s'}}>
               <Users className="h-12 w-12 text-accent mx-auto mb-3" />
-               <div className="relative inline-block">
-                 <div className="text-4xl font-bold text-primary">
-                    <Skeleton className="h-10 w-32 inline-block" />
-                 </div>
-               </div>
               <p className="text-lg text-muted-foreground mt-1 font-semibold">
                 {t('satisfiedClientsLabel')}
               </p>

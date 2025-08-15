@@ -133,4 +133,4 @@ export const dictionaryData: Record<string, string> = {
     Bússola — Indica que você vai entrar numa fase de transtornos domésticos e nos negócios.
     Busto — Indica sorte com dinheiro.
     Buzina — Ouvir uma buzina: notícias inesperadas. Soprar uma buzina: briga com pessoa amiga. Pessoas tocando buzina de carro: sorte nas finanças.`
-};
+}

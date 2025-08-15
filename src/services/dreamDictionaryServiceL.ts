@@ -18,7 +18,7 @@ Significado dos sonhos – Sonhar com Lago: Límpido: sucesso. Sujo: problemas n
 Significado dos sonhos – Sonhar com Lagosta: Se estiver viva, significa aproximação de dificuldades. Comer, cozinhar ou servir lagosta prediz a recuperação de algo dado como perdido.
 Significado dos sonhos – Sonhar com Lagostins: sonhar com este marisco é símbolo de segurança e de prosperidade financeira. Aproxima-se uma época de grande bem-estar que será propicia para iniciar novas gestões económicas.
 Significado dos sonhos – Sonhar com Lágrima: Conseguirá vencer oposições.
-Significado dos sonhos – Sonhar com Laia: Abrir uma: problemas com rival. jogá-la: infortúnios. Muitas latas: boas notícias.
+Significado dos sonhos – Sonhar com Lata: Abrir uma: problemas com rival. jogá-la: infortúnios. Muitas latas: boas notícias.
 Significado dos sonhos – Sonhar com Lama: Cuidado com calúnias. Pode enfrentar dificuldades.
 Significado dos sonhos – Sonhar com Lamentar: Apesar de negativo, representa alegrias. Se outras pessoas estiverem se lamentando, receberá boas notícias.
 Significado dos sonhos – Sonhar com Lâmpada: Sonhos com lâmpada referem-se à mulher do sonhador, a seus sentimentos amorosos, mas sobretudo após bens e à saúde. Uma lâmpada que difunde uma luz possante iluminando a casa do sonhador, prediz que ele se tornará rico. Se a luz se extingue e o sonhador a reacenda, sua casa mudará de ocupante. Se o próprio sonhador a apaga, será responsável por um prejuízo nos seus negócios. Podem representar também uma conversão espiritual ou religiosa. Acesa: paz de espírito, inteligência e esclarecimento de algo obscuro. Apagado: ingratidão.
@@ -54,7 +54,7 @@ A maior parte das vezes o lobo simboliza a sobrevivência, então o sonho em que
 O lobo é um animal selvagem que vive em plena liberdade, se você sonha que o amestra, pode ser interpretado como uma libertação, a procura da paz interior que será atingida. É um sonho muito positivo e anuncia dias melhores.
 Se sonhado no universo do trabalho, pode indicar êxito nos projetos, os empreendimentos serão bem sucedidos; recompensa de pessoas superiores.
 Ver lobos em redor do sonhador: equilíbrio daquele que sonha.
-Ser atacado por lobo, pode significar problemas com a lei (que tanto pode ser a lei dos homens ou a lei do Karma que exige ser  pago. Pode indicar doenças ou presença de um inimigo.
+Ser atacado por lobo, pode significar problemas com a lei (que tanto pode ser a lei dos homens ou a lei do Karma que exige ser pago. Pode indicar doenças ou presença de um inimigo.
 Enxotar ou derrotar um lobo: você vai se recuperar de um problema ou mesmo de uma doença.
 Se você vir uma loba atacando você, significa uma rivalidade feminina em sua vida. Se no sonho, vir a loba com seus filhos: deverá fazer uma escolha dolorosa.
 Significado dos sonhos – Sonhar com Locomotiva: Sonhar com locomotiva simboliza viagem agradável. Ver uma locomotiva chegando simboliza o regresso de amigos que estão longe. Sonhar com acidente de uma locomotiva simboliza perdas ou prejuízos.
@@ -68,5 +68,5 @@ Significado dos sonhos – Sonhar com Luta: assistir a uma luta, sorte nos amore
 Significado dos sonhos – Sonhar com Luto: Mau agouro, sobretudo se é a pessoa que sonha que está vestida de luto. Morte de alguém muito próximo, doença de alguém distante.
 Significado dos sonhos – Sonhar com Luxo: É sempre um bom presságio, denotando êxito nos projetos; alegria pura e agradável; ascensão social e financeira. Você poderá contar com a ajuda de seus superiores.
 Significado dos sonhos – Sonhar com Luvas: Usar: parcerias serão bem sucedidas, como você planejou. Ver alguém usando: segurança no trabalho, tenha critério na escolha de amigos.
-Significado dos sonhos – Sonhar com Luz: Entrada de dinheiro. Veja também Lâmpada.`,
+Significado dos sonhos – Sonhar com Luz: Entrada de dinheiro. Veja também Lâmpada.`
 };

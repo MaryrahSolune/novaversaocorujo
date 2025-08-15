@@ -1,3 +1,4 @@
+
 'use server';
 
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
@@ -8,10 +9,10 @@ Significado dos sonhos – Sonhar com Iate: Pode significar boa sorte. Estar em 
 Significado dos sonhos – Sonhar com Íbis: No Egipto a Íbis era considerada uma ave sagrada. Sonhar com Íbis indica que receberemos notícias felizes que nos vão tranquilizar.
 Significado dos sonhos – Sonhar com Icebergue: significa que vamos enfrentar obstáculos tanto no campo dos negócios, como no trabalho. Sonhar com um navio quebrando um iceberg é de bom augúrio, pois significa que com esforço você conseguirá vencer os obstáculos por maiores que eles sejam. Se sonhar que está num mar cheio de icebergues, anuncia que deverá pensar longamente antes de tomar uma decisão em assunto de importância para você.
 Significado dos sonhos – Sonhar com Idade: Se você estiver preocupada(o) com sua idade, pode significar problemas com doenças. Se sonhar com a idade de outras pessoas, anuncia várias amizades intimas.
-Significado dos sonhos – Sonhar com Ídolo: Vê-lo: viagens apaixonantes e inesquecíveis. Conversar com ele: obsessão. Não conseguir tocá-lo: amores proibidos.  Sonhar que está idolatrando um Santo, indica que você é muito amado.
+Significado dos sonhos – Sonhar com Ídolo: Vê-lo: viagens apaixonantes e inesquecíveis. Conversar com ele: obsessão. Não conseguir tocá-lo: amores proibidos. Sonhar que está idolatrando um Santo, indica que você é muito amado.
 Significado dos sonhos – Sonhar com Iemanjá: É um bom presságio sonhar com ela; pois indica que você está sendo protegido, e que terá grandes realizações no terreno sentimental; casamento à vista.
 Significado dos sonhos – Sonhar com Ignorância: Ser ignorante: esforços serão recompensados. Pessoas ignorantes: melhora de uma doença.
-Significado dos sonhos – Sonhar com Igreja: Entrar numa igreja: bons negócios. Sair: prejuízos nos negócios. Ver uma igreja: espere sorte nos jogos.  Ver construir uma igreja é presságio de felicidade para a pessoa que sonha e para as pessoas que lhe são chegadas.
+Significado dos sonhos – Sonhar com Igreja: Entrar numa igreja: bons negócios. Sair: prejuízos nos negócios. Ver uma igreja: espere sorte nos jogos. Ver construir uma igreja é presságio de felicidade para a pessoa que sonha e para as pessoas que lhe são chegadas.
 Significado dos sonhos – Sonhar com Iguana: Acontecimento social fora do comum ou novos amigos. Boa estabilidade familiar. Na realização dos nossos projectos vamo-nos deparar com sobressaltos que nos trarão consequências particulares.
 Significado dos sonhos – Sonhar com Ilha: Passear por uma ilha: perda da independência, mas grande tranqüilidade. Estar numa ilha com tempestades: impossibilidade de realizar seus desejos. Quem sonha com ilha pode estar querendo fugir de problemas.
 Significado dos sonhos – Sonhar com Imagem: Ver uma imagem: amor correspondido. Vê-Ia cair: desilusões ou obstáculos.

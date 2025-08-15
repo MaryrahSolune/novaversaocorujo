@@ -1,27 +1,12 @@
+
 'use server';
 
 import { rtdb } from '@/lib/firebase';
 import { ref, get, set } from 'firebase/database';
 
-// This function dynamically imports the dictionary data for a specific letter.
-// This is crucial to avoid loading all dictionaries into memory at once.
-async function getDictionaryLetterData(letter: string): Promise<Record<string, string>> {
-    try {
-        // Correctly uses a dynamic import with a template literal.
-        // The path is relative to the root, as expected by the bundler.
-        const letterModule = await import(`@/services/dreamDictionaryService${letter.toUpperCase()}.ts`);
-        return letterModule.dictionaryData;
-    } catch (e) {
-        console.error(`Could not dynamically load dictionary for letter ${letter.toUpperCase()}. It may not exist.`, e);
-        // Return a standard object indicating the entry was not found.
-        // This prevents the server from crashing if a file for a letter is missing.
-        return { [letter.toUpperCase()]: `Nenhuma entrada encontrada para a letra '${letter.toUpperCase()}'.` };
-    }
-}
-
 
 /**
- * Retrieves the dream dictionary content for a specific letter from the database or local files.
+ * Retrieves the dream dictionary content for a specific letter from the database.
  * @param letter The letter (e.g., 'A', 'B') to fetch the content for.
  * @returns The dictionary text for that letter, or a default message if not found.
  */
@@ -32,14 +17,10 @@ export async function getDreamDictionaryEntry(letter: string): Promise<string> {
         if (snapshot.exists()) {
             return snapshot.val();
         }
-        // If not found in DB, return from local fallback
-        const localData = await getDictionaryLetterData(letter);
-        return localData[letter.toUpperCase()] || 'Nenhuma entrada encontrada para esta letra.';
+        return `Nenhuma entrada encontrada para a letra '${letter.toUpperCase()}' no banco de dados.`;
     } catch (error) {
         console.error("Error fetching dream dictionary entry:", error);
-        // Fallback to local data on error
-        const localData = await getDictionaryLetterData(letter);
-        return localData[letter.toUpperCase()] || 'Erro ao buscar dados do dicionário.';
+        return 'Erro ao buscar dados do dicionário.';
     }
 }
 
@@ -72,6 +53,7 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
   }
 
   const foundEntries: string[] = [];
+  const checkedLetters: string[] = [];
 
   for (const keyword of keywords) {
     const normalizedKeyword = keyword.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -79,22 +61,29 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
     
     const firstLetter = normalizedKeyword.charAt(0).toUpperCase();
     
+    // Avoid fetching the same letter multiple times
+    if (checkedLetters.includes(firstLetter)) continue;
+    checkedLetters.push(firstLetter);
+    
     // Fetch the entire text block for the relevant letter
     const letterContent = await getDreamDictionaryEntry(firstLetter);
 
     if (letterContent && !letterContent.startsWith('Erro') && !letterContent.startsWith('Nenhuma entrada')) {
-      // Create a regex that will match lines starting with the keyword, case-insensitively,
-      // and capture until the next keyword starts or the text ends.
-      // It looks for the keyword at the beginning of a line (or after a newline).
-      const regex = new RegExp(`(^|\\n)(${keyword}\\s*—.*?)(\\n[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ]|$)`, "is");
+      // Find all keywords that start with this letter
+      const keywordsForThisLetter = keywords.filter(k => k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase() === firstLetter);
       
-      const match = letterContent.match(regex);
-      
-      if (match && match[2]) {
-        // match[2] contains our desired entry text
-        const entry = match[2].trim();
-        if (!foundEntries.includes(entry)) {
-          foundEntries.push(entry);
+      for (const specificKeyword of keywordsForThisLetter) {
+        // Create a regex that will match lines starting with the keyword, case-insensitively,
+        // and capture until the next keyword starts or the text ends.
+        const regex = new RegExp(`(^|\\n)(${specificKeyword}\\s*—.*?)(\\n[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ]|$)`, "is");
+        
+        const match = letterContent.match(regex);
+        
+        if (match && match[2]) {
+          const entry = match[2].trim();
+          if (!foundEntries.includes(entry)) {
+            foundEntries.push(entry);
+          }
         }
       }
     }
