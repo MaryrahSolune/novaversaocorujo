@@ -31,7 +31,7 @@ import { dictionaryData as dataY } from './dreamDictionaryServiceY';
 import { dictionaryData as dataZ } from './dreamDictionaryServiceZ';
 
 
-const allDictionaryData: Record<string, Record<string, string>> = {
+export const allDictionaryData: Record<string, Record<string, string>> = {
     A: dataA, B: dataB, C: dataC, D: dataD, E: dataE, F: dataF, G: dataG,
     H: dataH, I: dataI, J: dataJ, K: dataK, L: dataL, M: dataM, N: dataN,
     O: dataO, P: dataP, Q: dataQ, R: dataR, S: dataS, T: dataT, U: dataU,
@@ -46,6 +46,8 @@ const allDictionaryData: Record<string, Record<string, string>> = {
 export async function getDictionaryLetterData(letter: string): Promise<string> {
     const upperCaseLetter = letter.toUpperCase();
     if (allDictionaryData[upperCaseLetter]) {
+      // The local data is nested, e.g., dataA is { 'A': 'content...' }.
+      // We need to access the content via the letter key inside the imported object.
       return allDictionaryData[upperCaseLetter][upperCaseLetter] || `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
     }
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
