@@ -1,13 +1,10 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
-    Significado dos sonhos – Sonhar com Macaco: é um animal que, visto em sonhos, representa vigarices e desentendimentos. Em geral, é um sonho de mau agoiro. Cuidado: com inimizades, com adversários enganadores e hábeis. Cuidado com possíveis percas de dinheiro. No campo dos negócios veremos fracassar as nossas iniciativas e teremos perdas económicas, seremos vítimas de enganos, roubos e dificuldades.
+export const dictionaryData: Record<string, string> = {
+    'M': `Significado dos sonhos – Sonhar com Macaco: é um animal que, visto em sonhos, representa vigarices e desentendimentos. Em geral, é um sonho de mau agoiro. Cuidado: com inimizades, com adversários enganadores e hábeis. Cuidado com possíveis percas de dinheiro. No campo dos negócios veremos fracassar as nossas iniciativas e teremos perdas económicas, seremos vítimas de enganos, roubos e dificuldades.
 
     Ver um macaco em casa, anuncia aborrecimentos causados por pessoas amigas. Se o macaco estiver numa arvore ou subindo á arvore: alguns inimigos vão querer o seu mal, eles esforçam-se para colocar obstáculos em seu caminho, com o objetivo de provocar sua ruína. Segurar o macaco pela mão: poderá ser enganado por alguém sem escrúpulos
     
@@ -284,4 +281,5 @@ const dictionaryData: Record<string, string> = {
      
     
     Significado dos sonhos – Sonhar com Muro: Obstáculos, aborrecimento.,, financeiros ou desejo de se proteger.
-    Significado dos sonhos – Sonhar com Música: Ouvir música: grandes prazeres na vida. Pensar em música desavenças.
+    Significado dos sonhos – Sonhar com Música: Ouvir música: grandes prazeres na vida. Pensar em música desavenças.`
+};

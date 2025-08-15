@@ -1,13 +1,10 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
-    Significado dos sonhos – Sonhar com Nabo: Anuncia infidelidades e malquerenças. Sonhar que está a plantar nabos: saúde debilitada. Sonhar que está a comer nabos: terá boas perspetivas. Sonhar que está a cozinhar nabos: melhorias na saúde.
+export const dictionaryData: Record<string, string> = {
+    'N': `Significado dos sonhos – Sonhar com Nabo: Anuncia infidelidades e malquerenças. Sonhar que está a plantar nabos: saúde debilitada. Sonhar que está a comer nabos: terá boas perspetivas. Sonhar que está a cozinhar nabos: melhorias na saúde.
 
  
 
@@ -85,7 +82,7 @@ const dictionaryData: Record<string, string> = {
     
      
     
-    Significado dos sonhos – Sonhar com noz: para os antigos, a noz representava o cérebro, e conforme estivesse o fruto, assim se encontrava aquele. No geral não é um sonho de bom augúrio, pois pressagia discussões no seio familiar, invejas e esforço para superar as dificuldades.
+    Significado dos sonhos – sonhar com noz: para os antigos, a noz representava o cérebro, e conforme estivesse o fruto, assim se encontrava aquele. No geral não é um sonho de bom augúrio, pois pressagia discussões no seio familiar, invejas e esforço para superar as dificuldades.
     
      
     
@@ -126,4 +123,5 @@ const dictionaryData: Record<string, string> = {
      
     
     Significado dos sonhos – Sonhar com Núpcias: Dias felizes à frente. Você terá muitas vantagens, superando as dificuldades.
-    Significado dos sonhos – Sonhar com Nuvens: Nuvens claras: nova paixão; escuras: dificuldades financeiras, tristeza, infelicidades. Ver-se no meio das nuvens: notícias inesperadas.
+    Significado dos sonhos – Sonhar com Nuvens: Nuvens claras: nova paixão; escuras: dificuldades financeiras, tristeza, infelicidades. Ver-se no meio das nuvens: notícias inesperadas.`
+};

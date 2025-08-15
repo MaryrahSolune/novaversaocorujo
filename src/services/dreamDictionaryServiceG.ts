@@ -1,14 +1,10 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
-   
-Significado dos sonhos – Sonhar com Gado: representa a riqueza e a abundância em maior ou menor medida conforme o tamanho do rebanho e também em função do estado em que se encontrem os animais. Quando o gado está bonito e gordinho, indica ganhos e êxitos, quando o vemos doente ou com mau aspecto, prediz ganhos, mas menores do que os esperados.
+export const dictionaryData: Record<string, string> = {
+    'G': `Significado dos sonhos – Sonhar com Gado: representa a riqueza e a abundância em maior ou menor medida conforme o tamanho do rebanho e também em função do estado em que se encontrem os animais. Quando o gado está bonito e gordinho, indica ganhos e êxitos, quando o vemos doente ou com mau aspecto, prediz ganhos, mas menores do que os esperados.
 
 Ver gado significa também que a pessoa encontrará nos parentes todo o auxílio de que precisa; será amada e querida. Comprar gado: sucesso nos negócios. Vendê-lo: pequenos prejuízos. Ver gado correndo: seu segredo será revelado. Sonhar com gado negro: dificuldades nos negócios. (Ver mais em: boi e vaca)
 
@@ -78,7 +74,7 @@ Significado dos sonhos – Sonhar com Garrafa: Cheia: sucesso em pequenos negóc
 
  
 
-Significado dos sonhos – Sonhar com Gato: Este animal foi muito venerado em algumas culturas. Os egípcios consideravam um animal sagrado e adoravam gatos mortos. Na Europa medieval eram vistos como seres ligados à feitiçaria, capazes de ter sete vidas. Até hoje em várias culturas, os gatos são evocados para trazer protecção e abundância á casa. No Japão há estatuetas associadas à riqueza que mostram o gato com a pata para cima, posição que capacitaria para “chamar dinheiro”. Na Holanda funcionam como guardiões.
+Significado dos sonhos – Sonhar com Gato: Este animal foi muito venerado em algumas culturas. Os egípcios consideravam um animal sagrado e adoravam gatos mortos. Na Europa medieval eram vistos como seres ligados à feitiçaria, capazes de ter sete vidas. Até hoje em várias culturas, os gatos são evocados para trazer protecção e abundância á casa. Na Japão há estatuetas associadas à riqueza que mostram o gato com a pata para cima, posição que capacitaria para “chamar dinheiro”. Na Holanda funcionam como guardiões.
 
 O gato é um animal de espírito livre, tendo tanto de amistoso (sobretudo se servir seus interesses) como de traiçoeiro. O gato costuma ser o arquétipo do feminino, com o qual frequentemente se relaciona. Simboliza a natureza felina da mulher, a volúpia, mas também a disputa e a perfídia. Sua presença em sonho anuncia libertinagem, traição ou adultério. Os gatos nos avisam que perto de nós se pratica ou se prepara uma traição. Deve ter cuidado com os falsos amigos e com pessoas que se poderão aproveitar de si. Sonhar com gato adverte que devemos ser prudentes em todos os campos da vida, a traição e o engano espreitam o sonhador, podendo causar-lhe males irremediáveis. Por isso previna-se!
 
@@ -136,7 +132,7 @@ Significado dos sonhos – Sonhar com Girassol: Amor não correspondido. Voltado
 
  
 
-Significado dos sonhos – Sonhar com Goiaba: Perda de energia e de autoridade. 
+Significado dos sonhos – Sonhar com Goiaba: Perda de energia e de autoridade.
 
  
 
@@ -162,7 +158,7 @@ Significado dos sonhos – Sonhar com Grãos: Abundância. Semear significa que 
 
  
 
-Significado dos sonhos – Sonhar com Gravidez: Revela o medo da gravidez ou então amadurecimento de quem sonha. Homem grávido: sinal de que o se julga uma pessoa superior.  
+Significado dos sonhos – Sonhar com Gravidez: Revela o medo da gravidez ou então amadurecimento de quem sonha. Homem grávido: sinal de que o se julga uma pessoa superior.
 
  
 
@@ -179,4 +175,5 @@ Significado dos sonhos – Sonhar com Grito: Ouvi-lo: passará por situação di
  
 
 Significado dos sonhos – Sonhar com Grou: Sonhar com esse pássaro é mau augúrio, pois adverte que veremos a nossa situação financeira insegura por causa de dívidas contraídas ou de roubos de que fomos vítimas. Nessa situação contaremos com apoio.
-Significado dos sonhos – Sonhar com Guarda-Chuva: Você precisa ser mais independente. Perder um: descoberta importante. Achar: cuidado com perdas financeiras.
+Significado dos sonhos – Sonhar com Guarda-Chuva: Você precisa ser mais independente. Perder um: descoberta importante. Achar: cuidado com perdas financeiras.`
+};

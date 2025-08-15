@@ -1,14 +1,10 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
-   
-    Significado dos sonhos – Sonhar com Hadoque (peixe): Sonhar com hadoque pressagia boa saúde. Se o estiver comendo: harmonia entre amigos. Se o estiver cozinhando: você tem mais amigos do que pensa. Se o estiver pescando: caso lhe surja alguma situação perigosa para você, á sua atitude é devida.
+export const dictionaryData: Record<string, string> = {
+    'H': `Significado dos sonhos – Sonhar com Hadoque (peixe): Sonhar com hadoque pressagia boa saúde. Se o estiver comendo: harmonia entre amigos. Se o estiver cozinhando: você tem mais amigos do que pensa. Se o estiver pescando: caso lhe surja alguma situação perigosa para você, á sua atitude é devida.
 
  
 
@@ -97,6 +93,5 @@ const dictionaryData: Record<string, string> = {
      
     
     Significado dos sonhos – Sonhar com Hotel: Estar em um hotel: realização de negócio lucrativo. Sair de uni: reviravolta na vida. Vê-lo do lado de fora: boas noticias. Ser a(o) dona(o) de um: traição.
-    Significado dos sonhos – Sonhar com Humor: Estar de bom humor: desavenças e infelicidade. De mau humor: falsidades. outras pessoas com mau humor: prosperidade nos negócios.
-    
-     
+    Significado dos sonhos – Sonhar com Humor: Estar de bom humor: desavenças e infelicidade. De mau humor: falsidades. outras pessoas com mau humor: prosperidade nos negócios.`
+};

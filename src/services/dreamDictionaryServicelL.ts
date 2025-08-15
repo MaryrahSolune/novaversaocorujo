@@ -1,14 +1,10 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
-   
-Significado dos sonhos – Sonhar com Lã: Geralmente é sinal de união e afeição. Roupas de lã: seu mérito será reconhecido.
+export const dictionaryData: Record<string, string> = {
+    'L': `Significado dos sonhos – Sonhar com Lã: Geralmente é sinal de união e afeição. Roupas de lã: seu mérito será reconhecido.
 
  
 
@@ -239,4 +235,5 @@ Significado dos sonhos – Sonhar com Luxo: É sempre um bom presságio, denotan
  
 
 Significado dos sonhos – Sonhar com Luvas: Usar: parcerias serão bem sucedidas, como você planejou. Ver alguém usando: segurança no trabalho, tenha critério na escolha de amigos.
-Significado dos sonhos – Sonhar com Luz: Entrada de dinheiro. Veja também Lâmpada.
+Significado dos sonhos – Sonhar com Luz: Entrada de dinheiro. Veja também Lâmpada.`
+};

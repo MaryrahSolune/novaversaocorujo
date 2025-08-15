@@ -1,13 +1,10 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
-    Significado dos sonhos – Sonhar com Oásis: Se estamos em meio de terríveis problemas e sonhamos com um oásis significa que acabarão as dificuldades e desfrutaremos da paz e tranquilidade que merecemos. Se vemos o oásis de longe, é o anúncio de que se aproxima o fim de nossos problemas. Abandonar o oásis significa que nos veremos obrigados a enfrentar uma árdua e difícil tarefa na qual só poderemos contar com nossas forças.
+export const dictionaryData: Record<string, string> = {
+    'O': `Significado dos sonhos – Sonhar com Oásis: Se estamos em meio de terríveis problemas e sonhamos com um oásis significa que acabarão as dificuldades e desfrutaremos da paz e tranquilidade que merecemos. Se vemos o oásis de longe, é o anúncio de que se aproxima o fim de nossos problemas. Abandonar o oásis significa que nos veremos obrigados a enfrentar uma árdua e difícil tarefa na qual só poderemos contar com nossas forças.
 
  
 
@@ -131,6 +128,5 @@ const dictionaryData: Record<string, string> = {
     
     No campo profissional e negócios, indicia êxito, sucesso, melhorias financeiras. Ver ovelhas em sonhos anuncia que seus planos darão certo. Ver um rebanho de ovelhas, significa abundância. Ver um pastor conduzindo ovelhas: você vai ganhar muito dinheiro. Cortar a lã das ovelhas: ganhos importantes no ano corrente. Ver a lã da ovelha, é um sonho muito benéfico no plano material. Se no sonho vir uma pessoa a matar ovelhas, então acautele-se pois pessoas invejosas querem prejudicar você. Ouvir o balido da ovelha, notícias tristes estão para chegar.
     
-    Significado dos sonhos – Sonhar com Ovos: Suas esperanças se realizarão brevemente.
-    
-     
+    Significado dos sonhos – Sonhar com Ovos: Suas esperanças se realizarão brevemente.`
+};
