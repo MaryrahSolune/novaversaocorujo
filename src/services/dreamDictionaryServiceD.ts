@@ -1,6 +1,8 @@
-// src/services/dreamDictionaryServiceD.ts
+'use server';
 
-export const dictionaryData = {
+// NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
+// which is managed via the admin panel. Any changes here should also be reflected in the DB.
+export const dictionaryData: Record<string, string> = {
     'D': `Significado dos sonhos – Sonhar com Dados: Sonhar com dados é simbolo de que o acaso poderá mudar a nossa vida. Avisa de que devemos dirigir pessoalmente os nossos atos, sem nos deixarmos influenciar nem por pessoas, nem por circunstância. Sonhar qie está jogando com dados: a sorte mudará em breve. Ganhar nos dados: receberá herança. Outras pessoas jogando: terá recursos abundantes.
 Significado dos sonhos – Sonhar com Dálias: Anunciam boas novas, especialmente se as flores forem vistas dentro de casa, num vaso. Mas sonhar com muitas dálias num jardim, previne para evitar os rivais.
 Significado dos sonhos – Sonhar com Dama de honra: Sonhar que é uma dama de honra anuncia deceção. Sonhar com várias damas de honra, prenuncia felicidade e vida longa. Se sonhar com suas amigas sendo suas damas de honra, então se cuide, vão surgir infelicidades nos assuntos do coração.
@@ -124,109 +126,3 @@ Significado dos sonhos – Sonhar com Duende: Uma surpresa ou alguma coisa muito
 Significado dos sonhos – Sonhar com Dueto: Sonhar que canta em dueto é um presságio feliz no amor ou na vida doméstica. Sonhar com outras pessoas cantando em dueto, anuncia felicidade no lar.
 Significado dos sonhos – Sonhar com Dúvida: Significa que não se deve duvidar de pessoas que você confia. Se duvidavam de você necessitará de paciência para superar um obstáculo. Sonhar que a pessoa amada duvida de você: boa sorte. Mulher que duvida do marido, ou marido que duvida da mulher: a felicidade está assegurada.`,
 };
-```
-- src/services/dreamDictionaryService.ts:
-```ts
-'use server';
-
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
-async function getDictionaryLetterData(letter: string): Promise<Record<string, string>> {
-    try {
-        const letterModule = await import(`./dreamDictionaryService${letter.toUpperCase()}.ts`);
-        return letterModule.dictionaryData;
-    } catch (e) {
-        console.error(`Could not load dictionary for letter ${letter}`, e);
-        return { [letter.toUpperCase()]: 'Nenhuma entrada encontrada para esta letra.' };
-    }
-}
-
-
-/**
- * Retrieves the dream dictionary content for a specific letter from the database or local files.
- * @param letter The letter (e.g., 'A', 'B') to fetch the content for.
- * @returns The dictionary text for that letter, or a default message if not found.
- */
-export async function getDreamDictionaryEntry(letter: string): Promise<string> {
-    const entryRef = ref(rtdb, `dreamDictionary/${letter.toUpperCase()}`);
-    try {
-        const snapshot = await get(entryRef);
-        if (snapshot.exists()) {
-            return snapshot.val();
-        }
-        // If not found in DB, return from local fallback
-        const localData = await getDictionaryLetterData(letter);
-        return localData[letter.toUpperCase()] || 'Nenhuma entrada encontrada para esta letra.';
-    } catch (error) {
-        console.error("Error fetching dream dictionary entry:", error);
-        // Fallback to local data on error
-        const localData = await getDictionaryLetterData(letter);
-        return localData[letter.toUpperCase()] || 'Erro ao buscar dados do dicionário.';
-    }
-}
-
-/**
- * Admin function to update a dream dictionary entry in the database.
- * @param letter The letter to update.
- * @param content The new content for the letter.
- */
-export async function updateDreamDictionaryEntry(letter: string, content: string): Promise<{ success: boolean; message?: string }> {
-    const entryRef = ref(rtdb, `dreamDictionary/${letter.toUpperCase()}`);
-    try {
-        await set(entryRef, content);
-        return { success: true };
-    } catch (error: any) {
-        console.error("Error updating dream dictionary entry:", error);
-        return { success: false, message: error.message || "An unknown error occurred." };
-    }
-}
-
-
-/**
- * Searches the dictionary for entries related to a list of keywords.
- * This function is designed to be called by the interpretDream flow.
- * @param keywords An array of keywords extracted from the dream.
- * @returns A formatted string with the found dictionary entries.
- */
-export async function getDictionaryEntriesForKeywords(keywords: string[]): Promise<string> {
-  if (!keywords || keywords.length === 0) {
-    return "Nenhum símbolo principal identificado para consulta no dicionário.";
-  }
-
-  const foundEntries: string[] = [];
-
-  for (const keyword of keywords) {
-    const normalizedKeyword = keyword.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if (!normalizedKeyword) continue;
-    
-    const firstLetter = normalizedKeyword.charAt(0).toUpperCase();
-    
-    // Fetch the entire text block for the relevant letter
-    const letterContent = await getDreamDictionaryEntry(firstLetter);
-
-    if (letterContent && !letterContent.startsWith('Erro')) {
-      // Create a regex that will match lines starting with the keyword, case-insensitively,
-      // and capture until the next keyword starts or the text ends.
-      // It looks for the keyword at the beginning of a line (or after a newline).
-      const regex = new RegExp(`(^|\\n)(${keyword}\\s*—.*?)(\\n[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ]|$)`, "is");
-      
-      const match = letterContent.match(regex);
-      
-      if (match && match[2]) {
-        // match[2] contains our desired entry text
-        const entry = match[2].trim();
-        if (!foundEntries.includes(entry)) {
-          foundEntries.push(entry);
-        }
-      }
-    }
-  }
-
-  if (foundEntries.length > 0) {
-    return foundEntries.join('\n\n');
-  }
-
-  return `Nenhum dos símbolos principais ('${keywords.join("', '")}') foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
-}
-```
