@@ -20,7 +20,7 @@ export async function getDreamDictionaryEntry(letter: string): Promise<string> {
         return `Nenhuma entrada encontrada para a letra '${letter.toUpperCase()}' no banco de dados.`;
     } catch (error) {
         console.error("Error fetching dream dictionary entry:", error);
-        return 'Erro ao buscar dados do dicionário.';
+        throw new Error('Erro ao buscar dados do dicionário.');
     }
 }
 
@@ -101,3 +101,4 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
 
   return `Nenhum dos símbolos principais ('${keywords.join("', '")}') foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
 }
+
