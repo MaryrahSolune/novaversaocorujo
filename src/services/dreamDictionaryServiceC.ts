@@ -345,7 +345,5 @@ export const dictionaryData: Record<string, string> = {
     Cunhada — Ver Irmão.
     Curinga — Sua ociosidade pode enriquecer outra pessoa.
     Curvar-se — Talvez descubra novo talento ou passatempo.
-    Cutucar — Se o cutucaram significa que você cria suas próprias atrapalhações. Trate de ser mais confiante. Se sonhou que cutucava outras pessoas, seja menos agressivo.`
+    Cutucar — Se o cutucaram significa que você cria suas próprias atrapalhações. Trate de ser mais confiante. Se sonhou que cutucava outras pessoas, seja menos agressivo.`,
 };
-```
-

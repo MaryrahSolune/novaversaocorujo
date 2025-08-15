@@ -7,4 +7,7 @@ export const dictionaryData: Record<string, string> = {
 Ketchup: Este sonho representa pouca inspiração para a arte, de um modo geral. Sujar a roupa com ketchup: você se sente uma pessoa zelosa demais. Pôr muito ketchup no lanche: fome.
 Kiwi: Comer essa fruta: sorte nos negócios. Comprar: desejo realizado. Vender: cuidado com inimigos. Ver outras pessoas manuseando a fruta estragada: muita saúde para quem sonha. Fruta em bom estado: realização amorosa.
 Knock-out: Se sonharmos que pomos o nosso adversário K.O. significa que triunfaremos sobre nossos adversários de acordo com nossas condições. Se pelo contrario sofremos um KO, então avizinham-se perdas e prejuízos.`
+
+
+
 };

@@ -1,3 +1,4 @@
+
 'use server';
 
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
@@ -67,5 +68,5 @@ Significado dos sonhos – Sonhar com Luta: assistir a uma luta, sorte nos amore
 Significado dos sonhos – Sonhar com Luto: Mau agouro, sobretudo se é a pessoa que sonha que está vestida de luto. Morte de alguém muito próximo, doença de alguém distante.
 Significado dos sonhos – Sonhar com Luxo: É sempre um bom presságio, denotando êxito nos projetos; alegria pura e agradável; ascensão social e financeira. Você poderá contar com a ajuda de seus superiores.
 Significado dos sonhos – Sonhar com Luvas: Usar: parcerias serão bem sucedidas, como você planejou. Ver alguém usando: segurança no trabalho, tenha critério na escolha de amigos.
-Significado dos sonhos – Sonhar com Luz: Entrada de dinheiro. Veja também Lâmpada.`
+Significado dos sonhos – Sonhar com Luz: Entrada de dinheiro. Veja também Lâmpada.`,
 };
