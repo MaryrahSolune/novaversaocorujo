@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -25,33 +26,9 @@ const CustomSeparator = () => (
 export default function HomePage() {
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
-  const [userCount, setUserCount] = useState<number | null>(null);
-  const [showPlusOne, setShowPlusOne] = useState(false);
-
-  const INITIAL_SYMBOLIC_COUNT = 154;
-
+  
   useEffect(() => {
     setIsClient(true);
-    
-    const countRef = ref(rtdb, 'metadata/userCount');
-
-    const unsubscribe = onValue(countRef, (snapshot) => {
-      const newCount = snapshot.val() || 0;
-
-      setUserCount((prevCount) => {
-        // Only trigger animation if it's not the initial load and count has increased
-        if (prevCount !== null && newCount > prevCount) {
-          setShowPlusOne(true);
-          setTimeout(() => setShowPlusOne(false), 1500); // Animation duration
-        }
-        return newCount;
-      });
-    }, (error) => {
-      console.error("Error fetching user count from Firebase:", error);
-      setUserCount(0); // Set a fallback value on error
-    });
-
-    return () => unsubscribe();
   }, []);
 
   const testimonials = [
@@ -172,8 +149,6 @@ export default function HomePage() {
     );
   }
 
-  const displayCount = INITIAL_SYMBOLIC_COUNT + (userCount || 0);
-
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -249,13 +224,8 @@ export default function HomePage() {
               <Users className="h-12 w-12 text-accent mx-auto mb-3" />
                <div className="relative inline-block">
                  <div className="text-4xl font-bold text-primary">
-                    {userCount !== null ? `+${displayCount.toLocaleString('pt-BR')}` : <Skeleton className="h-10 w-32 inline-block" />}
+                    <Skeleton className="h-10 w-32 inline-block" />
                  </div>
-                 {showPlusOne && (
-                    <div className="absolute -top-5 -right-8 text-green-400 font-bold text-3xl animate-float-up pointer-events-none">
-                        +1
-                    </div>
-                 )}
                </div>
               <p className="text-lg text-muted-foreground mt-1 font-semibold">
                 {t('satisfiedClientsLabel')}

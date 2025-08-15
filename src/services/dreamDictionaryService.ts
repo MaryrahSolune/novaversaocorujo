@@ -1,21 +1,18 @@
-
 'use server';
 
 import { rtdb } from '@/lib/firebase';
 import { ref, get, set } from 'firebase/database';
 
+// This function now dynamically imports the required letter module at runtime.
+// This prevents Next.js from trying to bundle all possible (even non-existent)
+// files at build time, which was causing the "Internal Server Error".
 async function getDictionaryLetterData(letter: string): Promise<Record<string, string>> {
     const upperCaseLetter = letter.toUpperCase();
     try {
-        // Using a dynamic import with a template literal to fetch the correct module.
-        // The `webpackChunkName` magic comment can help in debugging bundles.
-        const letterModule = await import(
-            /* webpackChunkName: "dream-dictionary-[request]" */ 
-            `./dreamDictionaryService${upperCaseLetter}`
-        );
+        const letterModule = await import(`./dreamDictionaryService${upperCaseLetter}.ts`);
         return letterModule.dictionaryData;
     } catch (e) {
-        console.warn(`Could not load dictionary module for letter ${upperCaseLetter}. It might not exist yet.`, e);
+        console.warn(`Could not load dictionary module for letter ${upperCaseLetter}. It might not exist yet.`);
         // Return a standard object indicating the entry was not found.
         // This prevents the server from crashing if a file for a letter is missing.
         return { [upperCaseLetter]: `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.` };

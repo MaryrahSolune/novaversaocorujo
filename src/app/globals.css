@@ -107,26 +107,6 @@
     color: hsl(var(--primary-foreground)) !important;
   }
 
-  @keyframes subtle-breathing-glow {
-    0% {
-      opacity: 0.3;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    100% {
-      opacity: 0.6;
-      transform: translate(-50%, -50%) scale(1.03);
-    }
-  }
-
-  @keyframes spin-aura {
-    0% {
-      transform: translate(-50%, -50%) rotate(0deg);
-    }
-    100% {
-      transform: translate(-50%, -50%) rotate(360deg);
-    }
-  }
-
   .hero-background-section {
       background-image: url('/img/4Q46.gif');
       background-size: 80% auto;
@@ -142,7 +122,7 @@
   }
 
   .cta-gif-background {
-    background-image: url('https://i.gifer.com/37Es.gif');
+    background-image: url('/img/coruja.gif');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
