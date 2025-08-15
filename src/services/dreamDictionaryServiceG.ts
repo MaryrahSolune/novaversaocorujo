@@ -175,5 +175,5 @@ Significado dos sonhos – Sonhar com Grito: Ouvi-lo: passará por situação di
  
 
 Significado dos sonhos – Sonhar com Grou: Sonhar com esse pássaro é mau augúrio, pois adverte que veremos a nossa situação financeira insegura por causa de dívidas contraídas ou de roubos de que fomos vítimas. Nessa situação contaremos com apoio.
-Significado dos sonhos – Sonhar com Guarda-Chuva: Você precisa ser mais independente. Perder um: descoberta importante. Achar: cuidado com perdas financeiras.`
+Significado dos sonhos – Sonhar com Guarda-Chuva: Você precisa ser mais independente. Perder um: descoberta importante. Achar: cuidado com perdas financeiras.`,
 };
