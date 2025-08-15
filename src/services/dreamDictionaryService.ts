@@ -44,6 +44,7 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
 /**
  * Searches the dictionary for entries related to a list of keywords.
  * This function is designed to be called by the interpretDream flow.
+ * It fetches the entire dictionary entry for the first letter of each keyword and then searches within it.
  * @param keywords An array of keywords extracted from the dream.
  * @returns A formatted string with the found dictionary entries.
  */
@@ -53,39 +54,44 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
   }
 
   const foundEntries: string[] = [];
-  const checkedLetters: string[] = [];
+  const checkedLetters = new Set<string>();
+  const normalizeText = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   for (const keyword of keywords) {
-    const normalizedKeyword = keyword.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const normalizedKeyword = normalizeText(keyword);
     if (!normalizedKeyword) continue;
     
     const firstLetter = normalizedKeyword.charAt(0).toUpperCase();
     
     // Avoid fetching the same letter multiple times
-    if (checkedLetters.includes(firstLetter)) continue;
-    checkedLetters.push(firstLetter);
+    if (checkedLetters.has(firstLetter)) continue;
     
-    // Fetch the entire text block for the relevant letter
-    const letterContent = await getDreamDictionaryEntry(firstLetter);
-
-    if (letterContent && !letterContent.startsWith('Erro') && !letterContent.startsWith('Nenhuma entrada')) {
-      // Find all keywords that start with this letter
-      const keywordsForThisLetter = keywords.filter(k => k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase() === firstLetter);
+    try {
+      const letterContent = await getDreamDictionaryEntry(firstLetter);
+      checkedLetters.add(firstLetter);
       
-      for (const specificKeyword of keywordsForThisLetter) {
-        // Create a regex that will match lines starting with the keyword, case-insensitively,
-        // and capture until the next keyword starts or the text ends.
-        const regex = new RegExp(`(^|\\n)(${specificKeyword}\\s*—.*?)(\\n[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ]|$)`, "is");
+      if (letterContent && !letterContent.startsWith('Nenhuma entrada encontrada')) {
+        // Find all keywords that start with this letter
+        const keywordsForThisLetter = keywords.filter(k => normalizeText(k).charAt(0).toUpperCase() === firstLetter);
         
-        const match = letterContent.match(regex);
-        
-        if (match && match[2]) {
-          const entry = match[2].trim();
-          if (!foundEntries.includes(entry)) {
-            foundEntries.push(entry);
+        for (const specificKeyword of keywordsForThisLetter) {
+          // Regex to find lines starting with the keyword (case-insensitive and ignoring accents).
+          // This looks for the keyword at the beginning of a line, followed by a dash or space.
+          const normalizedSpecificKeyword = normalizeText(specificKeyword);
+          const regex = new RegExp(`(^|\\r?\\n)(${specificKeyword}.*?)(?=\\r?\\n[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ]|$)`, "is");
+          const match = letterContent.match(regex);
+          
+          if (match && match[2]) {
+            const entry = match[2].trim();
+            if (!foundEntries.includes(entry)) {
+              foundEntries.push(entry);
+            }
           }
         }
       }
+    } catch (error) {
+        console.error(`Error processing dictionary for letter '${firstLetter}':`, error);
+        checkedLetters.add(firstLetter); // Mark as checked to avoid re-attempts on error
     }
   }
 

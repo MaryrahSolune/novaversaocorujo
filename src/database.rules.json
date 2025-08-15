@@ -46,13 +46,13 @@
       }
     },
     "dailyRewards": {
+      ".read": true,
       "cycle": {
-        ".read": "auth != null",
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
      "dreamDictionary": {
-      ".read": "auth != null",
+      ".read": true,
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
@@ -65,4 +65,5 @@
     }
   }
 }
+
 
