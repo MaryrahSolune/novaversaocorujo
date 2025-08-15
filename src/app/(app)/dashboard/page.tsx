@@ -49,7 +49,7 @@ export default function DashboardPage() {
   }>({ claimable: false, timeRemaining: null, cooldownEndTime: null });
   const [isClaimingReward, setIsClaimingReward] = useState(false);
 
-  const displayName = currentUser?.displayName || currentUser?.email?.split('@')[0] || t('defaultSeekerName');
+  const displayName = userProfile?.displayName || currentUser?.email?.split('@')[0] || t('defaultSeekerName');
   const dateFnsLocale = locale === 'pt-BR' ? ptBR : enUS;
 
   const updateDailyRewardStatus = useCallback(() => {
@@ -249,9 +249,9 @@ export default function DashboardPage() {
                             <div className="space-y-4">
                                 <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
                                 {rewardCycle.map((reward, index) => {
-                                    const isClaimed = userProfile ? index < userProfile.dailyRewardStreak : false;
-                                    const isClaimable = userProfile ? index === userProfile.dailyRewardStreak && dailyRewardStatus.claimable : false;
-                                    const isLocked = userProfile ? index > userProfile.dailyRewardStreak : true;
+                                    const isClaimed = currentStreak > index;
+                                    const isClaimable = currentStreak === index && dailyRewardStatus.claimable;
+                                    const isLocked = currentStreak < index;
                                     const IconComponent = iconMap[reward.iconName] || Gift;
                                     
                                     const bonusCredits = reward.type === 'credits' && reward.value > 1 ? `+${reward.value}` : null;
