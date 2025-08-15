@@ -14,7 +14,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type DreamInterpretationData } from '@/services/readingService';
-import { getDreamDictionaryEntry } from '@/services/dreamDictionaryService';
+import { getDictionaryLetterData } from '@/services/dreamDictionaryService';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -52,7 +52,7 @@ export default function DreamInterpretationPage() {
     setIsLoadingDictionary(true);
     setSearchQuery(''); // Reset search on letter change
     try {
-      const content = await getDreamDictionaryEntry(letter);
+      const content = await getDictionaryLetterData(letter);
       setDictionaryContent(content);
       setFilteredContent(content);
     } catch (error) {
@@ -361,5 +361,3 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
-
-    
