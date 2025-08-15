@@ -3,12 +3,16 @@
 import { rtdb } from '@/lib/firebase';
 import { ref, get, set } from 'firebase/database';
 
+// This function dynamically imports the dictionary data for a specific letter.
+// This is crucial to avoid loading all dictionaries into memory at once.
 async function getDictionaryLetterData(letter: string): Promise<Record<string, string>> {
     try {
+        // Correctly uses a dynamic import with a template literal.
+        // The path is relative to the root, as expected by the bundler.
         const letterModule = await import(`@/services/dreamDictionaryService${letter.toUpperCase()}.ts`);
         return letterModule.dictionaryData;
     } catch (e) {
-        console.warn(`Could not load dictionary module for letter ${letter.toUpperCase()}. It might not exist yet.`);
+        console.error(`Could not dynamically load dictionary for letter ${letter.toUpperCase()}. It may not exist.`, e);
         // Return a standard object indicating the entry was not found.
         // This prevents the server from crashing if a file for a letter is missing.
         return { [letter.toUpperCase()]: `Nenhuma entrada encontrada para a letra '${letter.toUpperCase()}'.` };
