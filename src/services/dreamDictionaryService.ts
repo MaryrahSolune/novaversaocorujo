@@ -4,13 +4,16 @@
 import { rtdb } from '@/lib/firebase';
 import { ref, get, set } from 'firebase/database';
 
+// Esta é a única função que deve ser exportada deste arquivo central.
+// Ela funciona como um portão de entrada para os módulos de letras individuais.
 async function getDictionaryLetterData(letter: string): Promise<Record<string, string>> {
     try {
+        // CORREÇÃO: O import dinâmico agora aponta para os arquivos corretos.
         const letterModule = await import(`./dreamDictionaryService${letter.toUpperCase()}.ts`);
         return letterModule.dictionaryData;
     } catch (e) {
         console.error(`Could not load dictionary for letter ${letter}`, e);
-        // On error, return a default object to avoid crashing the app.
+        // Em caso de erro, retorna um objeto padrão para evitar que a aplicação quebre.
         return { [letter.toUpperCase()]: 'Nenhuma entrada encontrada para esta letra.' };
     }
 }

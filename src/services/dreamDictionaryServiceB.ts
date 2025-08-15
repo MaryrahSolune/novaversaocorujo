@@ -1,12 +1,9 @@
 
 'use server';
 
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
-
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
+export const dictionaryData: Record<string, string> = {
     'B': `Babar — Se você bancou o bebê em seu sonho, terá a oportunidade de extraordinário prazer sexual.
     Babuíno — No geral, representa sorte. Se é solteiro, não tardará a fazer um casamento feliz. Se não é, pode melhorar de status. Se a sua maior preocupação são os negócios, então terá sorte em tudo o que fizer.
     Bacia — Se a bacia estava cheia, espere brigas de família e decepções amorosas. Se estava vazia ou estragada, êxito.
@@ -15,7 +12,7 @@ const dictionaryData: Record<string, string> = {
     Baia — Ver Cavalo.
     Baile — O sonho com baile tem duplo sentido, podendo indicar infortúnio se quem sonha se encontrava dançando com pessoa desconhecida. Pode também indicar alegria, prazeres, prosperidade. Um baile de confraternização, por acontecimento meritório, é indicação de vitórias e conquistas.
     Bainha de roupa — Ver Roupa.
-    Balde — Tirar água de um poço com um balde para servir alguém, matar a sede de gente ou de animais, regar plantas é sinal de vida altruísta, prática do bem. Mas se a pessoa usa a água somente para si, é sinal de egoísmo. A mulher que sonhou que regava um formoso jardim, com certeza tem o seu amor correspondido. Tirar água de um poço com um balde e passá-la para uma caixa de água de propriedade da pessoa que sonhou, é sinal de atividade ilícita ou egoísta.
+    Balde — Tirar água de um poço com um balde para servir alguém, matar a sede de gente ou de animais, regar plantas é sinal de vida altruísta, prática do bem. Mas se a pessoa usa a água somente para si, é sinal de egoísmo. A mulher que sonhou que regava um formoso jardim, com certeza tem o seu amor correspondido. Tirar água de um poço com um balde e passá-la para uma caixa de água de propriedade da pessoa que sonha, é sinal de atividade ilícita ou egoísta.
     Baleia — a baleia representa uma grande força da natureza. Terá energia redobrada para enfrentar a luta, os problemas da vida. Tenha força e confiança no futuro. A baleia presente no sonho revela que uma página de sua vida vai ser virada, e você vai poder recomeçar com novas bases, bases sãs e boas. Deve fixar novos objectivos em sua vida e ter um moral de ferro. Uma nova motivação vai habitar você, e estará de novo pronto/a para conquistar o mundo! Assim ver uma baleia em seu sonho é de bom augúrio, anuncia que bons tempos estão chegando. Poderá receber brevemente uma ajuda inesperada. Nadar com a baleia: ajuda de uma pessoa bem posicionada. Indica sucesso para artistas e intelectuais. Mas se você estiver apenas observando a baleia, você tem uma inimizade secreta…
     Banana — Banana é sempre sinal de dinheiro para o que sonha. Pode significar também um símbolo fálico, força sexual contida, ejaculação noturna para o homem, desejo sexual para a mulher. Erotismo em geral. Se um comerciante sonhar que está comendo banana, ou mesmo vê-la, é sinal de prosperidade nos negócios.
     Banco — Banco vazio indica perdas. Se sonhou com um funcionário em um caixa de banco é aviso contra descuidos em assuntos comerciais. Se você estiver depositando ou recebendo dinheiro, pode esperar sorte nos negócios.
@@ -136,4 +133,4 @@ const dictionaryData: Record<string, string> = {
     Bússola — Indica que você vai entrar numa fase de transtornos domésticos e nos negócios.
     Busto — Indica sorte com dinheiro.
     Buzina — Ouvir uma buzina: notícias inesperadas. Soprar uma buzina: briga com pessoa amiga. Pessoas tocando buzina de carro: sorte nas finanças.`,
-       
+};
