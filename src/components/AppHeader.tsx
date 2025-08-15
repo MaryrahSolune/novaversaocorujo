@@ -95,7 +95,7 @@ export default function AppHeader() {
 
   const isAdmin = userProfile?.role === 'admin';
   const currentNavLinks = isAdmin ? navLinksAdmin : navLinksRegularUser;
-  const logoLink = isLandingPage || isAuthPage ? "/" : (isAdmin ? "/admin" : "/dashboard");
+  const logoLink = isAuthPage ? "/" : (isAdmin ? "/admin" : (currentUser ? "/dashboard" : "/"));
  
   const showAuthLinks = !currentUser && (isLandingPage || isAuthPage);
 
@@ -127,7 +127,7 @@ export default function AppHeader() {
             ))}
           </nav>
         )}
-         {(isAuthPage || isLandingPage) && <div className="flex-grow"></div>}
+         {(isAuthPage || (isLandingPage && !currentUser)) && <div className="flex-grow"></div>}
 
 
         <div className="flex items-center gap-2">

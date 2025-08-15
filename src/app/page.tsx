@@ -4,17 +4,15 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library } from 'lucide-react';
+import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2 } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/AppHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AdSlot } from '@/components/AdSlot';
 import { cn } from '@/lib/utils';
 import { OghamIcon } from '@/components/MysticIcons';
-import { VenetianMask, BookHeart, Grid3x3, Wand2 } from 'lucide-react';
 
 // Custom Separator Component
 const CustomSeparator = () => (
@@ -288,15 +286,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-      {/* Ad Spaces */}
-      <div className="container mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <AdSlot id="ad-slot-1" />
-        <AdSlot id="ad-slot-2" />
-        <AdSlot id="ad-slot-3" />
-        <AdSlot id="ad-slot-4" />
-      </div>
-      {/* End Ad Spaces */}
 
 
       {/* Added the Woman Smoke GIF at the end */}
