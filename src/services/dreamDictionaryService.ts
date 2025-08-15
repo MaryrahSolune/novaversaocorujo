@@ -4,17 +4,21 @@
 import { rtdb } from '@/lib/firebase';
 import { ref, get, set } from 'firebase/database';
 
-// Esta é a única função que deve ser exportada deste arquivo central.
-// Ela funciona como um portão de entrada para os módulos de letras individuais.
 async function getDictionaryLetterData(letter: string): Promise<Record<string, string>> {
+    const upperCaseLetter = letter.toUpperCase();
     try {
-        // CORREÇÃO: O import dinâmico agora aponta para os arquivos corretos.
-        const letterModule = await import(`./dreamDictionaryService${letter.toUpperCase()}.ts`);
+        // Using a dynamic import with a template literal to fetch the correct module.
+        // The `webpackChunkName` magic comment can help in debugging bundles.
+        const letterModule = await import(
+            /* webpackChunkName: "dream-dictionary-[request]" */ 
+            `./dreamDictionaryService${upperCaseLetter}`
+        );
         return letterModule.dictionaryData;
     } catch (e) {
-        console.error(`Could not load dictionary for letter ${letter}`, e);
-        // Em caso de erro, retorna um objeto padrão para evitar que a aplicação quebre.
-        return { [letter.toUpperCase()]: 'Nenhuma entrada encontrada para esta letra.' };
+        console.warn(`Could not load dictionary module for letter ${upperCaseLetter}. It might not exist yet.`, e);
+        // Return a standard object indicating the entry was not found.
+        // This prevents the server from crashing if a file for a letter is missing.
+        return { [upperCaseLetter]: `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.` };
     }
 }
 
@@ -81,7 +85,7 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
     // Fetch the entire text block for the relevant letter
     const letterContent = await getDreamDictionaryEntry(firstLetter);
 
-    if (letterContent && !letterContent.startsWith('Erro')) {
+    if (letterContent && !letterContent.startsWith('Erro') && !letterContent.startsWith('Nenhuma entrada')) {
       // Create a regex that will match lines starting with the keyword, case-insensitively,
       // and capture until the next keyword starts or the text ends.
       // It looks for the keyword at the beginning of a line (or after a newline).

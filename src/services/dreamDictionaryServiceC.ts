@@ -4,7 +4,7 @@
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
 export const dictionaryData: Record<string, string> = {
-    'C': `Cabelos — Ver uma cabeleira comprida pressagia vida longa. Se fez tranças com os cabelos significa dívidas. Se a mulher sonha que está com os cabelos revoltos ou soltos, sinal de fuga do marido.
+    'C': `Significado dos sonhos – Sonhar com Cabelos — Ver uma cabeleira comprida pressagia vida longa. Se fez tranças com os cabelos significa dívidas. Se a mulher sonha que está com os cabelos revoltos ou soltos, sinal de fuga do marido.
     Cabaça — Prediz bons companheiros.
     Cabana — Quanto mais humilde a cabana, mais assegurado está o seu futuro.
     Cabeça — Se a pessoa sonha que tem a cabeça erguida, voltada para frente, confiante, é sinal de vitória nos próximos dias. Ter a cabeça maior do que o normal é bom presságio, fortuna, progresso. Se lhe aparece menor, é sinal de perigo, perda de prestígio ou da fortuna.
@@ -119,8 +119,6 @@ export const dictionaryData: Record<string, string> = {
     Catedral — Vista por fora, é presságio de realização de sua mais lata aspiração. Vista por dentro, significa fracasso.
     Cativeiro — Sobrecarga emocional e tensão nervosa.
     Cauda — Cauda de animais domésticos indica felicidade. As dos animais selvagens, prenuncia lucros. Cauda de peixe indica especulações bem sucedidas.
-    Cavalo — o cavalo é o símbolo da força e da paixão. Este sonho tem múltiplos significados, consoante as relações que estabelecemos nele, com o cavalo. Se o conduzirmos pelas rédeas, significa que somos capazes de levar a nossa vida pelos caminhos que mais nos convêm. Quando descemos de um cavalo porque sentimos que ele está cansado, indica-nos que se avizinha uma longa época de espera para os nossos projectos e que devemos agir com prudência com os outros. A cor do cavalo é igualmente de grande importância. Se o cavalo se empina, revela uma perturbação nas relações do “eu” e seus instintos, que se traduz num desarranjo da vida erótica. Um cavalo alado, representa uma força espiritual e criadora que sabe elevar-se acima das contingências. Galopando, evidencia o instinto erótico que o sonhador não consegue dominar. Um cavalo que pertença a outra pessoa faz prever adultério e se, é montado por outro, prova que se será enganado. Um cavaleiro anuncia a morte, assim como se o animal falar. Um doente que monta a cavalo verá seu estado agravar-se. Um cavalo indócil: dificuldades á vista. Se o cavalo cair: luto próximo. Se vir um cavalo sendo ferrado, ou colocar ferraduras em seu próprio cavalo: ganhos financeiros. Ver cavalos selvagens: brevemente realizará boas transacções comerciais. Se sonhar que perdeu um cavalo: perca de amizades. Ver cavalo de corrida: brigas com pessoas de seu círculo de amizades. Se sonha que está montando um cavalo de corrida: aguarde, não especule nos negócios, pois não é momento para isso. Deverá atender á cor do cavalo: um cavalo negro relaciona-se com ataques, com a morte; branco, indica falta de realismo, compensada por uma espiritualidade intensa. Castanho ou baio, prova a existência de sólido instinto de humanidade, alegrias. Cavalo vermelho: grande prosperidade. Cavalo marrom claro: realizará suas ambições. Cavalo cinzento: ao longo da vida o dinheiro virá com facilidade.
-    Cavanhaque — Advertência no sentido de não arriscar nada no que diz respeito à saúde ou à reputação.
     Cavar — Cavar a terra é sinal de dinheiro chegando. Se que quem sonha fica dentro da cova, é sinal de prisão ou perda. Se sai, é bom presságio: liberdade para o prisioneiro, lucros para o negociante, saída de situação difícil.
     Caveira — Ver uma caveira: descoberta de segredo. A caveira de um conhecido: sorte e prosperidade.
     Caverna — Se encontrou a saída, vencerá as dificuldades. Se não conseguiu, prepare-se para uma escalada de apuros que durará muito tempo. Quando o sonho tem a ver com habitantes pressagia felicidade conjugal.
@@ -163,7 +161,7 @@ export const dictionaryData: Record<string, string> = {
     Cheque — No geral, sonhar com cheques, indicia ganhos financeiros. Se assinou um grande número de cheques, terá sorte com dinheiro. Se sonhou receber pagamento em cheque, seja cauteloso nas atuais transações. Perder um cheque: aviso de problemas.
     Chibata — Sonho que aparece um animal chicoteado dá a entender que você praticou alguma injustiça e lhe pesa na consciência.
     Chiclete — Mascar chiclete é aviso que não se deve confiar em novas amizades.
-    Chifres — Sonhar com chifres é de bom agouro. Vê-los saindo de nossa cabeça indica vitória em qualquer empreendimento ou sobre adversários. Comprar chifres: boas transações comerciais.
+    Chifres — Sonhar com chifres é de bom augúrio. Vê-los saindo de nossa cabeça indica vitória em qualquer empreendimento ou sobre adversários. Comprar chifres: boas transações comerciais.
     Chimpanzé — geralmente o significado do sonho com este animal depende do sonhador, ié, se for uma pessoa pobre a sonhar com chimpanzé, augura bons rendimentos, se pelo contrário for uma pessoa rica, então augura problemas e doenças.
     Chinelo — Chinelos confortáveis significam contentamento. Se os chinelos estiverem desconfortáveis indicam problemas domésticos.
     Chocolate — Vê-lo: pessoa negra enamorada. Comê-lo: sinal de casamento e sucesso.
@@ -262,7 +260,7 @@ export const dictionaryData: Record<string, string> = {
     Congresso — Sonhar que participa de um congresso como conferencista é sinal de que está envolvido em negócio estéril. Assistir a uma conferência quer dizer que está sendo enganado por alguém.
     Conhaque — Sinal de que está sendo materialista demais. Se comprou um conhaque, seus negócios pessoais tomarão melhor rumo.
     Conhecido — Indicação de que recuperará dinheiro. Se houve um desentendimento com o desconhecido, é uma insinuação para que consulte um médico, pois pode haver um pequeno problema de saúde.
-    Conselho — Se deu conselho a alguém, cuide para não entrar em brigas com os amigos. Se recebeu conselhos, encontrará novos amigos.
+    Conselho — Se deu conselho a alguém, cuide para não entrar em brigas com os amigos. Se recebeu conselhos, encontrará new friends.
     Consertos — Prediz uma série de dificuldades em sua residência.
     Conservas — Prenunciam satisfação geral.
     Consolo — Apresentar condolências a alguém é sempre interpretado como sinal de alegria e sucesso na vida. Ser consolada, a mulher, quer dizer casamento próximo.
@@ -347,5 +345,7 @@ export const dictionaryData: Record<string, string> = {
     Cunhada — Ver Irmão.
     Curinga — Sua ociosidade pode enriquecer outra pessoa.
     Curvar-se — Talvez descubra novo talento ou passatempo.
-    Cutucar — Se o cutucaram significa que você cria suas próprias atrapalhações. Trate de ser mais confiante. Se sonhou que cutucava outras pessoas, seja menos agressivo.`,
+    Cutucar — Se o cutucaram significa que você cria suas próprias atrapalhações. Trate de ser mais confiante. Se sonhou que cutucava outras pessoas, seja menos agressivo.`
 };
+```
+
