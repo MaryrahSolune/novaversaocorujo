@@ -1,12 +1,8 @@
 
-'use server';
-
-import { rtdb } from '@/lib/firebase';
-import { ref, get, set } from 'firebase/database';
 
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
-const dictionaryData: Record<string, string> = {
+export const dictionaryData: Record<string, string> = {
     'A': `A — Sonhar com a letra A impressa ou escrita é augúrio de bons negócios. Se o sonhador se vir no sonho escrevendo ou imprimindo a letra A: felicidade na vida.
 Abacate — Sonho que traz sempre bom agouro. Vê-los aos montes: amor em esperança. Comê-los: alegria, felicidade, possível visita de uma pessoa que você ama. Maduros: prosperidade, esperança, dias melhores vão chegar. Verdes: contrariedades, tristeza na família. No pé: transformações no seu modo de vida; bom augúrio. Comê-lo: ambições elevadas, futuro interessante. Vê-lo com outra fruta: fofocas em família; cuidado com as tias. Fazer uma salada com abacate: indica que bons tempos estão chegando.
 Abacateiro — Sonhar com abacateiro mostra que as coisas poderão fluir melhor e mais rápido por agora. Assim como o abacateiro que em comparação a muitas árvores, cresce bem rápido e possui um grande porte, ele no sonho deixa bem representado este seu crescimento. O que já vem acontecendo de forma gradativa, mas que agora será percebido por você e pelas pessoas a sua volta. Afinal é preciso ter solidez e segurança para assim se manter firme e não cair depois conforme sua jornada. Confiança e força de vontade o levam a lugares melhores, e se por acaso fraquejar ou até se acomodar as coisas certamente podem voltar ao começo, onde o caminho é mais longo e difícil.
@@ -100,7 +96,7 @@ Algodão — É sinal de vida modesta, luta, esforço pessoal o sonho com algod�
 Alho — Símbolo da maldade humana. Comer alho cozido, no sonho, quer dizer arrependimento; se o alho está cru, é recuperação da saúde.
 Aliança, anel — Se estiver numa vitrine: casamento próximo. Ganhar um: amor correspondido. Achar: novos amores. Dar a alguém: amor não correspondido.
 Alicate — Você encontrará um modo de contornar seus problemas.
-Alimento — Sonhar com banquetes, festas de aniversário, muita comida significa abundância. Fazer no transcurso do sonho a própria comida é melhoria no cargo. Comer com sábio é sinal de sabedoria ou que vai passar nos exames. Sentar à mesa com autoridades ou gente importante é sucesso na vida social ou profissional. Se a comida é de cor branca, a indicação é de que terá êxito, mas se na cor prevalece o amarelo, há sinal de sofrimento para o que sonha.
+Alimento — Sonhar com banquetes, festas de aniversário, muita comida significa abundância. Fazer no transcurso do sonho a própria comida é melhoria no cargo. Comer com sábio é sinal de sabedoria ou que vai passar nos exames. Sentar à mesa com autoridades ou gente importante é sucesso na vida social ou profissional. Se a comida é de cor branca, a indicação é de que terá êxito, mas se na cor prevalece o amarelo, é sinal de sofrimento para o que sonha.
 Alistamento — Esse sonho indica que você reluta em se estabelecer na vida ou em aceitar a disciplina indispensável ao desenrolar do drama cotidiano.
 Alma — Pode indicar que estamos apegados demais aos valores materiais.
 Almirante — Êxito em sua vida pessoal e carreira.
@@ -156,111 +152,4 @@ Ano-Novo — Sonho com qualquer data é sinal de satisfação, devido ao bom des
 Ânsia — Prepare-se para uma lisonjeira oferta.
 Antena — Prenúncio de boas novas, ligadas a um bônus ou a lucros. Se você sonhar que estava instalando uma antena, há de recuperar algo que julgava irremediavelmente perdido.
 Antídoto — Quem sonha que tomou um antídoto pode esperar aborrecimentos graves ou mesmo escândalos por suas indiscrições.
-Antiguidade — Se sonhou que estava admirando antiguidades, terá um lar feliz. Se as comprou, demorará mais do que esperava para alcançar independência financeira, mas uma herança o auxiliará. Se vendeu antiguidade, não empreste nem tome emprestado dinheiro algum.
-Antílope — ver um antílope em sonho, significa que alguém que você estima deposita confiança em você e está contando consigo. Ter algo de antílope (sapatos, bolsa, etc…) anuncia prosperidade em questões financeiras.
-Anúncio — Se você anunciou alguma coisa, evite planos comerciais. Se você leu algum anúncio, seus planos se concretizarão.
-Apagador — No papel ou no quadro, usar um apagador significa possível constrangimento em sociedade.
-Apagar — Apagar uma vela, um fogo: tempos difíceis virão.
-Apaixonar-se — Apaixonar-se por alguém que sua consciência desaprova é sinal de que pode cometer erros e injustiças. Do contrário é sinal de sorte e conquista.
-Apanhar — Apanhar uma fruta ou objeto: conquistará promoção. Apanhar de pessoa desconhecida: obstáculos financeiros. Conhecida: infortúnios.
-Aparição — De um morto que seja parente, amigo ou amiga: dever a cumprir. Examine a expressão da pessoa: se for dolorosa, reze por ela. Se ela estiver sorridente, pode pedir-lhe proteção ou favor especial. Se a pessoa que aparecer-lhe falar, guarde com cuidado tudo o que disser e siga seus conselhos.
-Apartamento — Se o apartamento era pequeno e desconfortável, trate de ser perseverante e evitar brigas de família. Se era grande e luxuoso, espere aumento de prosperidade.
-Apelido — Ter apelido: dinheiro em breve. Dar apelido a alguém: receberá presente.
-Apendicite — Tenha mais cuidado com suas confidências.
-Apertar — Uma extraordinária surpresa o aguarda.
-Apetite — É recomendável um exame médico.
-Aplauso — É sinal de que existem ciúmes ou maus sentimentos a sua volta.
-Apoderar-se — Se no sonho você se apoderou de algo, é um aviso que deve abandonar por enquanto questões importantes para que não comprometa suas ambições. Se foram outras pessoas que se apoderaram de algo, significa êxito.
-Aposentadoria — Sonho de sentido contrário. Se sonhou que se aposentava, logo virão atividades novas e extraordinárias.
-Apreciação — Se você apreciou alguma coisa, significa que terá sorte. Mas se foi apreciado, poderá ser criticado.
-Aprender — Aprender alguma coisa nova no trabalho: boa sorte. Outras pessoas que aprendem: dificuldades.
-Aprovação — É um feliz presságio. Mas se você deu uma aprovação que normalmente não daria, deve tomar cuidado, pois um amigo lhe engana.
-Ar — Se for puro: prosperidade, achado de coisas perdidas, viagens felizes, ganhará um processo ou algo parecido. Ar frio: problemas com amigos. Ar quente: suas paixões o atormentam.
-Arado — Se sonhou com um arado por cavalos, o significado é de que algo que você espera será lento, mas em constante progresso. Se o arado era motorizado o significa realização.
-Aranha — a aranha está relacionada com as armadilhas, devemos ter cuidado com as que nos podem armar mas também com aquelas que podemos estender a nós mesmos. No geral, sonhar com aranhas é muito desfavorável. Também significa que vamos ter problemas com a justiça. A aranha representa igualmente o medo da sexualidade. Aranhas grandes e negras: é um sinal de mau agouro; traição e rivalidade; cuidado com mulheres morenas. Aranhas pequenas: sua situação financeira melhorará, com a ajuda de parentes próximos. Ver uma aranha tecer a teia representa uma armadilha preparada pelos inimigos. Devemos ter cuidado com nossos adversários, pois estão nos preparando uma boa! Ver-se preso numa teia deve-se deduzir que certas pessoas espreitam o primeiro erro que se cometa. Se conseguirmos desprender-nos da sua teia, isso significa que nos vamos sair bem dos problemas. Matar a aranha significa libertação de um obstáculo. Comer aranha é presságio de ruína completa. Uma mulher solteira sonhando com uma aranha: será pedida em casamento. Ser picado por uma aranha: infidelidade conjugal.
-Arara — Ver uma arara: intriga e inveja, alguma falsidade da parte de amigos, cuidado com certos vizinhos pois poderão complicar a sua vida conjugal. Arara voando: um mal entendido antigo, será desfeito, e tudo voltará ao normal. Maior cuidado com o próprio corpo, a aparência. Moderação na bebida e no jogo. Harmonia no lar e entre os parentes.
-Arbitragem — Se eram suas reivindicações ou negócios que estão sob arbitragem, receberá algo que deseja. Se era você o árbitro terá de lançar mão de todo o tato para se livrar de uma situação embaraçosa.
-Arbusto — Se os arbustos estavam saudáveis, significa paz de espírito e prosperidade. Se os arbustos estiverem mortos, significa dificuldades em suas relações pessoais.
-Arco — Símbolo de energia. Estender o arco é estar preparado para grandes realizações; ter a corda rompida é mau presságio - perda ou separação. Sonhar que luta com um arco, por uma causa justa, quer dizer vitória, honras ou glórias.
-Arco-Íris — Símbolo da paz e dos mistérios. Indica surpresa, especialmente se no sonho ele aparece em cores bem nítidas: o amarelo indica enfermidade próxima; o vermelho quer dizer contenda; o verde expressa segurança.
-Areia — Sonhar com pouca areia significa fortuna; com muita, falta de imaginação.
-Arena — Seja prudente ao recusar negócios ou cargos oferecidos.
-Argila — Se você sonhou que estava modelando a argila, significa que fará progressos satisfatórios em relação a suas metas.
-Argola — Colocada em uma porta, sugere proteção; duas argolas é sinal de dívidas. Sonhar que arrancou a argola de uma porta significa separação.
-Aritmética — Ver números.
-Armadilha — Ser alvo de armadilhas: mudança de vida. Prepará-la para alguém: inimizades. Para animais ou pássaros: entrada de dinheiro.
-Armário — Sonhar com armário vazio significa que você precisa se controlar para não contrair dividas. Armário cheio significa grandes lucros comerciais. Armário de roupas brancas cheio significa futuro familar feliz. Mas se esse último armário estiver vazio, significa ruputuras na famila.
-Armas — Sonhar com armas significa triunfo sobre as adversidades. Estar armado quer dizer posição de destaque: você será respeitado e será bem-sucedido em qualquer situação difícil. Ser desarmado, em luta, significa perdas.
-Arquiteto — Êxito num plano difícil.
-Arrancar — Perda de prestígio ou insucesso no amor.
-Arranhão — Se os arranhões forem sangrentos, advertem contra hostilidade oculta. Se não forem, indicam influencia protetoras. Se você se arranhou, o presságio é de que vai cair dinheiro do céu.
-Arrependimento — É sempre sinal de vitória na adversidade, a liberdade conquistada após longo esforço, saída de uma prisão ou de uma situação de dificuldade. Indica alegria, felicidade e bem-estar.
-Arrepio — Se você sentiu que se arrepiava é que está prejudicando um relacionamento pelo fato de considerá-lo garantido.
-Arrogância — Se encontrou alguém arrogante, terá grandes satisfações de caráter social.
-Arroto — Sonho que o adverte para se mais circunspecto em seu comportamento.
-Arroz — Sonhar com arroz significa luta pela sobrevivência, ganhar dinheiro com o esforço pessoal, o suor do rosto. Se o arroz está cozido, é sinal de dinheiro.
-Arrumar malas — Significa período de espera na via cotidiana.
-Arte — Significa melhora nos negócios ou na profissão.
-Artéria — Se você tinha as artérias cortadas ou fracas, gozará de honrarias entre os amigos. Veja Veia.
-Ártico — Significa que alcançará suas ambições. Veja Neve.
-Articulações — Indicam que está perdendo tempo e gastando energia com futilidades.
-Artista — Cuidado para não se enganar com as pessoas.
-Artrite — Suas doenças são realmente de menor importância.
-Árvores — Sonhar com árvores frutíferas indica fartura e abundância; com árvore que tem perfume, sabedoria e generosidade, lealdade e bondade. As árvores sem aroma ou sem frutos indicam ignorância ou avareza, pobreza, perda de dinheiro. Sonhar com as raízes significa ponderação; com o tronco, fortaleza; com as flores, é o amor chegando; com as folhas, emoção; com os frutos, fartura.
-Asa — Ter asas: melhora de situação. Ver-se voando: ambição. Voar sem asas: esgotamento nervoso ou sucesso, de curta duração. Ver asas de pássaros: fuja de pessoas pessimistas ou maldosas.
-Ascensão — Significa êxito final.
-Asfixia — Sonhar que está sendo estrangulado é sinal de perda, de possibilidade de prisão por ato indigno. Pode também significar falsificação de documentos ou estelionato.
-Asfixia, sufocação, enforcamento — Sinal de perda, de possibilidade de prisão por ato indigno. Pode também significar falsificação de documentos ou estelionato que será punido com a prisão do que sonha. Se morre, quer dizer perda da fortuna seguindo-se aos eventos. Se ressuscita, quer dizer elevação, reconhecimento público, perdão, dignidades. Se é o próprio que sonha que se enforca, é sinal de grandes aflições.
-Ásia — Sonhar com esse continente quer dizer que você terá uma surpresa romântica.
-Asilo — Receberá dinheiro inesperado. Estar num asilo: sorte. Outras pessoas num asilo: encontrará objetos perdidos.
-Asma — Sonho sem significação, no caso de você sofrer de asma. Quando outra pessoa passar mal, é advertência contra perdas por descuido ou especulações arriscadas.
-Asno — Ver uma mula parindo, significa grande prosperidade. Se um asno persegue o sonhador, ele terá que defender-se de calúnias, mas se ele escoiceia, estará em perigo de perder sua situação. Quando ele zurra, ter-se-á decepções amorosas, vergonha na família. Sonhar que compra um asno, anuncia alegria na família. Se estiver pondo carga no asno, bons negócios se avizinham. Se vir o asno já carregado, vai ganhar muito dinheiro. Cair de um asno, significa um fracasso, mas montá-lo mostra que se atingirá o objetivo lentamente, mas de modo seguro. Se vir muitos asnos ao mesmo tempo, está sujeito a ser abandonado pela pessoa amada. Ver um asno morto, prenuncia vida longa. Um asno cinza visto em sonho dá a entrever êxito sentimental. Se for branco, ter-se-á um atraso nos negócios. Negro, deve-se recear a doença de um conhecido. Vermelho, é sinal de que o sonhador será enganado.
-Aspargo — Resista à inclinação de ceder à influência alheia.
-Aspirador de pó — Prenuncia êxito com o sexo oposto. Se tiver quebrado, deve se abster de misturar o amor e os negócios.
-Aspirina — Tenha cuidado especial e não repita confidências que lhe fizeram. Ver Remédio.
-Assado — Cortar, servir ou comprar um assado é augúrio de celebração familiar. Um peixe assado é sinal de conciliação.
-Assaltante — Diz respeito a problemas do coração e corre perigo de perder a cabeça por causa de pessoa indigna.
-Assalto — É preciso que você esteja mais atento às coisas do lar.
-Assar no forno — Significa que o futuro lhe reserva uma elevação de status.
-Assassinato — Ver um: mudança de residência. Ser o assassino: desavença em família ou injustiça próxima.
-Assembléia — Sinal de progresso, êxito, fortuna. Se a assembléia se realiza, a indicação é sempre positiva. Se a assembléia é tumultuada ou evitada por meios violentos, então os presságios são negativos, podendo significar perdas, danos, tanto de ordem moral como material.
-Assinar — Assinatura é a confirmação de realização de negócio ou velho sonho.
-Assistência — Se recebe assistência de alguém, indica que precisará de ajuda. Se deu assistência a alguém, quer dizer que não precisará de ajuda de ninguém.
-Assobio — Se você assobiava, pode ser que você venha a se defrontar com críticas injustas. Se ouviu alguém assobiar, terá de rever ou adiar um plano ou projeto.
-Astrologia — Significa mudanças importantes em sua vida.
-Astrônomo — Precisará esforçar-se e ter muita paciência para alcançar sua mais alta ambição.
-Ataduras — Significa influências favoráveis.
-Ataúde — Ver-se dentro de um ataúde quer dizer proteção, aumento de força e conquista de fortuna. O ataúde pode estar ligado também a acontecimentos da vida passada. Em certos casos, significa mudanças de opinião ou de conduta, emprego ou residência.
-Ataque — Ver qualquer animal sofrendo um ataque, indica que pode encontrar frustrações em sua carreira.
-Atirar — Ver canhão.
-Atletismo — Se pratica esse esporte na vida real, significa repetição da realidade. Se não, pode insinuar grande tensão.
-Atmosfera — Uma atmosfera clara é sinal de prosperidade e amigos fiéis. Céus nublados advertem contra relações sexuais tempestuosas.
-Atoleiro — Sinal de experiência social desagradável. Se escapou do atoleiro, pode contar com auxílio de outras pessoas.
-Átomos — Significa quebra de relações de longa data. Se apenas falava sobre o assunto, indica que você terá de economizar por algum tempo.
-Atração — Aumento de status social.
-Atraso — Significa que você faz promessas sem poder cumprir. Se outras pessoas atrasam, deve economizar para evitar dificuldades financeiras.
-Audiência — Receberá presentes.
-Auréola — Ver alguém com uma, indica más notícias. Se era você que a usava, presságio de viagem para o exterior.
-Aurora — Sonhar com a aurora é sempre um bom presságio: o reencontro na vida, novos caminhos a trilhar com segurança. Significa também iluminação, sabedoria, a certeza de que o que estamos realizando é promissor. Encontrar à luz da aurora algo que se havia perdido quer dizer fortuna.
-Austrália — Ponha seus negócios em ordem.
-Autógrafo — Presságio de êxito em seu trabalho favorito.
-Automação — Terá uma surpresa com a solução de uma série de acontecimentos misteriosos.
-Automóvel — Desejo de viagens ou aventuras.
-Avareza — Sonhar que comete um ato de avareza ou usura é sempre mau sinal. O ato avaro realizado no sonho, como, por exemplo, ser impelido a gastar um dinheiro mesmo com bons propósitos, mas evitá-lo ou fazê-lo com má vontade, significa que você vai mal em conduta moral, é um hipócrita ou escravo da matéria, e deve corrigir-se. Este sonho significa que você está engendrando uma mentira para tirar proveito dela.
-Aveia — Se a viu na colheita, indica lucros financeiros. Se ainda está verde, passará por um período de aborrecimento.
-Avelãs — Viagem atribulada.
-Avental — Indício de ganho ou mudança material para melhor.
-Aventura — Poderá ser enganado e brigará em breve com a pessoa de quem está gostando. Insegurança em relação ao seu ambiente ou a uma pessoa.
-Aversão — Superará seus problemas.
-Avestruz — Sonhar com avestruz é vida longa para quem sonha; ver um ovo de avestruz significa que arranjará emprego; plumas de avestruz indicam dinheiro.
-Aviador — Deve voar muito alto socialmente.
-Avião — Receberá notícia de parente ou amigo distante. Avião caindo: medo de acidente ou más notícias.
-Avisos — Representa ambições ou desejos protelados.
-Avó, avô — Sinal de proteção, desde que você sinta no olhar ou gesto dela (e) um certo afeto. Herança próxima.
-Azedo — Corre perigo de sacrificar sua própria felicidade pelo êxito material.
-Azeite — Em geral o azeite significa sabedoria, iluminação, paz espiritual. Solução inteligente de grandes problemas. Ser untado com azeite indica cura de uma enfermidade. Sonhar com azeite quer dizer também ganhar muito dinheiro.
-Azeitonas — Ganhos ou gravidez próxima.
-Azia — Deve cortar as despesas com os prazeres da vida em lugares poucos recomendáveis.`,
-
-}
-   
+Antiguidade — Se sonhou que estava admirando antiguidades, terá um lar feliz. Se as comprou, demorará mais do que esperava para alcançar independência financeira, mas uma herança o auxiliará.
