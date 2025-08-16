@@ -152,4 +152,5 @@ Ano-Novo — Sonho com qualquer data é sinal de satisfação, devido ao bom des
 Ânsia — Prepare-se para uma lisonjeira oferta.
 Antena — Prenúncio de boas novas, ligadas a um bônus ou a lucros. Se você sonhar que estava instalando uma antena, há de recuperar algo que julgava irremediavelmente perdido.
 Antídoto — Quem sonha que tomou um antídoto pode esperar aborrecimentos graves ou mesmo escândalos por suas indiscrições.
-Antiguidade — Se sonhou que estava admirando antiguidades, terá um lar feliz. Se as comprou, demorará mais do que esperava para alcançar independência financeira, mas uma herança o auxiliará.
+Antiguidade — Se sonhou que estava admirando antiguidades, terá um lar feliz. Se as comprou, demorará mais do que esperava para alcançar independência financeira, mas uma herança o auxiliará.`// Adicione a crase aqui
+}; 
