@@ -14,7 +14,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type DreamInterpretationData } from '@/services/readingService';
-import { allDictionaryData } from '@/services/dreamDictionaryService';
+import { getDictionaryLetterData } from '@/services/dreamDictionaryService';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -52,16 +52,10 @@ export default function DreamInterpretationPage() {
     setIsLoadingDictionary(true);
     setSearchQuery(''); // Reset search on letter change
     try {
-        const upperCaseLetter = letter.toUpperCase();
-        if (allDictionaryData[upperCaseLetter]) {
-            const content = allDictionaryData[upperCaseLetter][upperCaseLetter] || `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
-            setDictionaryContent(content);
-            setFilteredContent(content);
-        } else {
-             const errorMsg = t('dictionaryFetchError');
-             setDictionaryContent(errorMsg);
-             setFilteredContent(errorMsg);
-        }
+        // Call the server action to fetch the dictionary content
+        const content = await getDictionaryLetterData(letter);
+        setDictionaryContent(content);
+        setFilteredContent(content);
     } catch (error) {
       toast({ title: t('errorGenericTitle'), description: t('dictionaryFetchError'), variant: 'destructive' });
       const errorMsg = t('dictionaryFetchError');
