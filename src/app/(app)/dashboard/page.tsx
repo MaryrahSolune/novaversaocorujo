@@ -98,7 +98,7 @@ export default function DashboardPage() {
       } else {
         toast({ 
           title: t('rewardClaimErrorTitle'), 
-          description: result.cooldownEndTime ? t('rewardClaimErrorCooldown') : t('rewardClaimErrorGeneric'), 
+          description: result.cooldownEndTime ? t('rewardClaimErrorCooldown') : (result.message || t('rewardClaimErrorGeneric')), 
           variant: 'destructive' 
         });
       }

@@ -99,63 +99,64 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number; }> {
   const profileRef = ref(rtdb, `users/${uid}/profile`);
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
-
+  
   try {
-    const profileSnapshot = await get(profileRef);
-    if (!profileSnapshot.exists()) {
-      return { success: false, message: "User profile not found." };
-    }
-    const userProfile: UserProfileData = profileSnapshot.val();
+    const result = await runTransaction(profileRef, (currentProfile: UserProfileData | null) => {
+      if (!currentProfile) {
+        // This will abort the transaction
+        return; 
+      }
 
-    const now = Date.now();
-    const lastClaim = userProfile.lastClaimTimestamp || 0;
-    
-    // Check if user is still in cooldown
-    if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-      const cooldownEndTime = lastClaim + GIFT_COOLDOWN_MILLISECONDS;
-      return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
+      const now = Date.now();
+      const lastClaim = currentProfile.lastClaimTimestamp || 0;
+
+      // Check if user is still in cooldown
+      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+        // Abort transaction - user is on cooldown. We'll handle the message on the client.
+        return;
+      }
+
+      let currentStreak = currentProfile.dailyRewardStreak || 0;
+      
+      // Reset streak if more than 48 hours have passed (missed a full day)
+      if (lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
+        currentStreak = 0; // Reset
+      }
+
+      const nextStreakDay = (currentStreak % 30) + 1;
+      
+      // We cannot call async functions inside a transaction.
+      // So we optimistically update the profile. The reward logic itself is deterministic.
+      
+      currentProfile.dailyRewardStreak = currentStreak + 1;
+      currentProfile.lastClaimTimestamp = serverTimestamp();
+
+      return currentProfile;
+    });
+
+    if (!result.committed) {
+       // Transaction aborted, likely due to cooldown or no profile.
+       const finalProfileSnapshot = await get(profileRef);
+       const finalProfile = finalProfileSnapshot.val();
+       const cooldownEndTime = (finalProfile?.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS;
+       return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
     }
 
-    let currentStreak = userProfile.dailyRewardStreak || 0;
-    
-    // Check if the streak should be reset.
-    // A streak is kept if the last claim was less than 48 hours ago (i.e., user didn't miss a full day).
-    // It resets if the user missed a full calendar day.
-    if (lastClaim !== 0) {
-        const timeSinceLastClaim = now - lastClaim;
-        // If more than 48 hours passed, the user missed a day. Reset streak.
-        if (timeSinceLastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS) {
-            currentStreak = 0; // Reset the streak
-        }
-    }
-
-    const nextStreakDay = (currentStreak % 30) + 1;
-    const reward = await getRewardForDay(nextStreakDay);
-
-    if (!reward) {
-      return { success: false, message: `Reward for day ${nextStreakDay} is not configured.` };
-    }
+    // After successfully updating the profile, determine and grant the reward.
+    const newProfile = result.snapshot.val() as UserProfileData;
+    const claimedDay = newProfile.dailyRewardStreak % 30 === 0 ? 30 : newProfile.dailyRewardStreak % 30; // Handle day 30 correctly
+    const reward = await getRewardForDay(claimedDay);
     
     if (reward.type === 'credits') {
+      const creditsRef = ref(rtdb, `users/${uid}/credits`);
       await runTransaction(creditsRef, (currentCredits) => {
           if (currentCredits) {
               currentCredits.balance = (currentCredits.balance || 0) + reward.value;
-          } else {
-            return { balance: reward.value, freeCreditClaimed: false };
           }
           return currentCredits;
       });
     }
-    
-    // For other reward types, we'd add logic here in a real app.
-    // e.g., grant access to an ebook, give a free reading, etc.
-
-    // Update profile after granting reward
-    await update(profileRef, {
-      dailyRewardStreak: currentStreak + 1,
-      lastClaimTimestamp: serverTimestamp(),
-    });
+    // For other reward types, add logic here.
 
     return { success: true, message: "Reward claimed!", reward };
 

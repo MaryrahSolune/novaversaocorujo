@@ -17,7 +17,7 @@ interface AuthContextType {
   loading: boolean;
   logout: () => Promise<void>;
   refreshCredits: () => void;
-  refreshUserProfile: () => void;
+  refreshUserProfile: () => Promise<void>; // Make it async
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
