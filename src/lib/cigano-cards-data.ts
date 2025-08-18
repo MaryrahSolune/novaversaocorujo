@@ -1,40 +1,69 @@
 // src/lib/cigano-cards-data.ts
+// Este arquivo agrega todos os dados de interpretação das cartas ciganas
+// para evitar múltiplas importações dinâmicas no lado do cliente.
 
-export const ciganoCards = [
-    { id: 1, name: "O Cavaleiro", image: "/taro/cavaleiro.png", keywords: "movimento novidades" },
-    { id: 2, name: "O Trevo", image: "/taro/trevo.png", keywords: "sorte contratempos" },
-    { id: 3, name: "O Navio", image: "/taro/navio.png", keywords: "mudancas viagens" },
-    { id: 4, name: "A Casa", image: "/taro/casa.png", keywords: "estabilidade familia" },
-    { id: 5, name: "A Árvore", image: "/taro/arvore.png", keywords: "saude ancestralidade" },
-    { id: 6, name: "As Nuvens", image: "/taro/nuvens.png", keywords: "confusao clareza" },
-    { id: 7, name: "A Serpente", image: "/taro/serpente.png", keywords: "mentiras renovacao" },
-    { id: 8, name: "O Caixão", image: "/taro/caixao.png", keywords: "encerramento ciclos" },
-    { id: 9, name: "O Buquê", image: "/taro/buque.png", keywords: "criatividade alegria" },
-    { id: 10, name: "A Foice", image: "/taro/foice.png", keywords: "cortes colheita" },
-    { id: 11, name: "O Chicote", image: "/taro/chicote.png", keywords: "brigas energia" },
-    { id: 12, name: "Os Pássaros", image: "/taro/passaros.png", keywords: "comunicacao leveza" },
-    { id: 13, name: "A Criança", image: "/taro/criança.png", keywords: "espontaneidade imaturidade" },
-    { id: 14, name: "A Raposa", image: "/taro/raposa.png", keywords: "estrategia cautela" },
-    { id: 15, name: "O Urso", image: "/taro/urso.png", keywords: "superprotecao apego" },
-    { id: 16, name: "A Estrela", image: "/taro/estrela.png", keywords: "proposito destino" },
-    { id: 17, name: "A Cegonha", image: "/taro/cegonha.png", keywords: "cocriacao novidades" },
-    { id: 18, name: "O Cão", image: "/taro/cao.png", keywords: "companheirismo lealdade" },
-    { id: 19, name: "A Torre", image: "/taro/torre.png", keywords: "autoconhecimento distanciamento" },
-    { id: 20, name: "O Jardim", image: "/taro/jardim.png", keywords: "vida social" },
-    { id: 21, name: "A Montanha", image: "/taro/montanha.png", keywords: "desafios obstaculos" },
-    { id: 22, name: "O Caminho", image: "/taro/caminho.png", keywords: "decisoes escolhas" },
-    { id: 23, name: "O Rato", image: "/taro/rato.png", keywords: "desgaste perdas" },
-    { id: 24, name: "O Coração", image: "/taro/coração.png", keywords: "amor genuino" },
-    { id: 25, name: "O Anel", image: "/taro/anel.png", keywords: "compromissos ligacao" },
-    { id: 26, name: "Os Livros", image: "/taro/livros.png", keywords: "estudos segredos" },
-    { id: 27, name: "A Carta", image: "/taro/carta.png", keywords: "comunicacao contratos" },
-    { id: 28, name: "O Cigano", image: "/taro/cigano.png", keywords: "homem consulente" },
-    { id: 29, name: "A Cigana", image: "/taro/cigana.png", keywords: "mulher consulente" },
-    { id: 30, name: "Os Lírios", image: "/taro/lirios.png", keywords: "paz tranquilidade" },
-    { id: 31, name: "O Sol", image: "/taro/sol.png", keywords: "alegria brilho" },
-    { id: 32, name: "A Lua", image: "/taro/lua.png", keywords: "emocoes interior" },
-    { id: 33, name: "A Chave", image: "/taro/chave.png", keywords: "solucoes oportunidades" },
-    { id: 34, name: "Os Peixes", image: "/taro/peixes.png", keywords: "dinheiro abundancia" },
-    { id: 35, name: "A Âncora", image: "/taro/ancora.png", keywords: "firmeza seguranca" },
-    { id: 36, name: "A Cruz", image: "/taro/cruz.png", keywords: "vitoria peso" },
-];
+import card1 from './firestore-data/cigano-cards/1.json';
+import card2 from './firestore-data/cigano-cards/2.json';
+import card3 from './firestore-data/cigano-cards/3.json';
+import card4 from './firestore-data/cigano-cards/4.json';
+import card5 from './firestore-data/cigano-cards/5.json';
+import card6 from './firestore-data/cigano-cards/6.json';
+import card7 from './firestore-data/cigano-cards/7.json';
+import card8 from './firestore-data/cigano-cards/8.json';
+import card9 from './firestore-data/cigano-cards/9.json';
+import card10 from './firestore-data/cigano-cards/10.json';
+import card11 from './firestore-data/cigano-cards/11.json';
+import card12 from './firestore-data/cigano-cards/12.json';
+import card13 from './firestore-data/cigano-cards/13.json';
+import card14 from './firestore-data/cigano-cards/14.json';
+import card15 from './firestore-data/cigano-cards/15.json';
+import card16 from './firestore-data/cigano-cards/16.json';
+import card17 from './firestore-data/cigano-cards/17.json';
+import card18 from './firestore-data/cigano-cards/18.json';
+import card19 from './firestore-data/cigano-cards/19.json';
+import card20 from './firestore-data/cigano-cards/20.json';
+import card21 from './firestore-data/cigano-cards/21.json';
+import card22 from './firestore-data/cigano-cards/22.json';
+import card23 from './firestore-data/cigano-cards/23.json';
+import card24 from './firestore-data/cigano-cards/24.json';
+import card25 from './firestore-data/cigano-cards/25.json';
+import card26 from './firestore-data/cigano-cards/26.json';
+import card27 from './firestore-data/cigano-cards/27.json';
+import card28 from './firestore-data/cigano-cards/28.json';
+import card29 from './firestore-data/cigano-cards/29.json';
+import card30 from './firestore-data/cigano-cards/30.json';
+import card31 from './firestore-data/cigano-cards/31.json';
+import card32 from './firestore-data/cigano-cards/32.json';
+import card33 from './firestore-data/cigano-cards/33.json';
+import card34 from './firestore-data/cigano-cards/34.json';
+import card35 from './firestore-data/cigano-cards/35.json';
+import card36 from './firestore-data/cigano-cards/36.json';
+
+interface CardData {
+    id: number;
+    name: string;
+    meanings: {
+        base: string;
+        inHouse: {
+            [key: number]: string;
+        };
+        context: {
+            near_querent: string;
+            above_querent: string;
+            left_of_querent: string;
+            right_of_querent: string;
+            diagonal_asc: string;
+            diagonal_desc: string;
+        }
+    }
+}
+
+// Criando um mapa de ID para dados da carta
+export const GRANDE_TOMO_CIGANO: Record<number, CardData> = {
+    1: card1, 2: card2, 3: card3, 4: card4, 5: card5, 6: card6,
+    7: card7, 8: card8, 9: card9, 10: card10, 11: card11, 12: card12,
+    13: card13, 14: card14, 15: card15, 16: card16, 17: card17, 18: card18,
+    19: card19, 20: card20, 21: card21, 22: card22, 23: card23, 24: card24,
+    25: card25, 26: card26, 27: card27, 28: card28, 29: card29, 30: card30,
+    31: card31, 32: card32, 33: card33, 34: card34, 35: card35, 36: card36,
+};

@@ -16,6 +16,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { FallingPetals } from '@/components/FallingPetals';
 import { cn } from '@/lib/utils';
 import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
+import { GRANDE_TOMO_CIGANO } from '@/lib/cigano-cards-data';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   AlertDialog,
@@ -64,35 +65,23 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
     }
     
     console.log(`[Posição ${position}] Buscando interpretação para a carta ${drawnCard.name} (ID: ${cardIdInHouse}) na casa ${position}`);
-
-    try {
-        const cardDataModule = await import(`@/lib/firestore-data/cigano-cards/${cardIdInHouse}.json`);
-        const cardData = cardDataModule.default;
-
-        let interpretationText: string;
-        if (cardData && cardData.meanings && cardData.meanings.inHouse && cardData.meanings.inHouse[position]) {
-            interpretationText = cardData.meanings.inHouse[position];
-            console.log(`[Posição ${position}] Interpretação encontrada: "${interpretationText.substring(0, 50)}..."`);
-        } else {
-             interpretationText = `A interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
-             console.warn(`[Posição ${position}] Nenhuma interpretação encontrada para a casa ${position} no arquivo da carta ${cardIdInHouse}.json`);
-        }
-        results.push({
-            position,
-            house: houseCard,
-            card: drawnCard,
-            interpretation: interpretationText,
-        });
-
-    } catch (error) {
-        console.error(`[Posição ${position}] Erro ao carregar o arquivo da carta ${cardIdInHouse}.json:`, error);
-         results.push({
-            position,
-            house: houseCard,
-            card: drawnCard,
-            interpretation: `Erro ao carregar interpretação.`
-        });
+    
+    const cardData = GRANDE_TOMO_CIGANO[cardIdInHouse];
+    
+    let interpretationText: string;
+    if (cardData && cardData.meanings && cardData.meanings.inHouse && cardData.meanings.inHouse[position]) {
+        interpretationText = cardData.meanings.inHouse[position];
+        console.log(`[Posição ${position}] Interpretação encontrada: "${interpretationText.substring(0, 50)}..."`);
+    } else {
+         interpretationText = `A interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
+         console.warn(`[Posição ${position}] Nenhuma interpretação encontrada para a casa ${position} no grande tomo para a carta ${cardIdInHouse}.`);
     }
+    results.push({
+        position,
+        house: houseCard,
+        card: drawnCard,
+        interpretation: interpretationText,
+    });
   }
   console.log("Busca de interpretações finalizada. Resultados encontrados:", results.length);
   return results;
