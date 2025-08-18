@@ -19,7 +19,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 
-const READING_COST = 6;
+const READING_COST = 7;
 
 export default function YidamsPage() {
   const [query, setQuery] = useState('');
@@ -424,4 +424,3 @@ export default function YidamsPage() {
     </div>
   );
 }
-
