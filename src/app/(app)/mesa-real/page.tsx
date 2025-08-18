@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -29,6 +29,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import Link from 'next/link';
+import { deductCredit } from '@/services/creditService';
 
 // Função para embaralhar o baralho (Fisher-Yates)
 function shuffleDeck(): number[] {
@@ -47,9 +49,10 @@ export interface MesaRealInterpretation {
   interpretation: string;
 }
 
+const READING_COST = 3;
+
 // Função para buscar as interpretações no banco de dados
 async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<MesaRealInterpretation[]> {
-  console.log("Iniciando busca de interpretações para a Mesa Real...");
   const results: MesaRealInterpretation[] = [];
 
   for (let i = 0; i < shuffledCardIds.length; i++) {
@@ -64,17 +67,13 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
       continue;
     }
     
-    console.log(`[Posição ${position}] Buscando interpretação para a carta ${drawnCard.name} (ID: ${cardIdInHouse}) na casa ${position}`);
-    
     const cardData = GRANDE_TOMO_CIGANO[cardIdInHouse];
     
     let interpretationText: string;
     if (cardData && cardData.meanings && cardData.meanings.inHouse && cardData.meanings.inHouse[position]) {
         interpretationText = cardData.meanings.inHouse[position];
-        console.log(`[Posição ${position}] Interpretação encontrada: "${interpretationText.substring(0, 50)}..."`);
     } else {
          interpretationText = `A interpretação para a combinação da Casa ${houseCard.name} com a carta ${drawnCard.name} não foi encontrada.`;
-         console.warn(`[Posição ${position}] Nenhuma interpretação encontrada para a casa ${position} no grande tomo para a carta ${cardIdInHouse}.`);
     }
     results.push({
         position,
@@ -83,7 +82,6 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
         interpretation: interpretationText,
     });
   }
-  console.log("Busca de interpretações finalizada. Resultados encontrados:", results.length);
   return results;
 }
 
@@ -148,12 +146,27 @@ export default function MesaRealPage() {
 
   const handleInterpretation = async () => {
     if (!currentUser) return;
+     if (!userCredits || userCredits.balance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
     
     setIsLoading(true);
     setInterpretationResult(null);
     setError(null);
     
     try {
+        const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+        if (!deductionResult.success) {
+            throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+        }
+        await refreshCredits();
+
         const results = await getMesaRealInterpretations(shuffledCardIds);
         setInterpretationResult(results);
         
@@ -174,6 +187,7 @@ export default function MesaRealPage() {
         toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
     } finally {
         setIsLoading(false);
+        setIsDialogOpen(false);
     }
   };
   
@@ -216,10 +230,11 @@ export default function MesaRealPage() {
         </AnimatePresence>
     )
   }
+  
+  const creditsBalance = userCredits?.balance ?? 0;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-      <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
             <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
             <CardHeader>
@@ -271,32 +286,41 @@ export default function MesaRealPage() {
                             )
                          })}
                         </div>
+                         <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
+                           {t('creditsAvailable', { count: creditsBalance })}
+                        </div>
                         <div className="flex justify-center gap-4 mt-6">
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
                                 <Shuffle className="mr-2 h-4 w-4" /> Embaralhar Novamente
                             </Button>
-                            <Button onClick={handleInterpretation} disabled={isLoading || isShuffling}>
-                                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                                    Ver Interpretação
-                            </Button>
+                             <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                              <AlertDialogTrigger asChild>
+                                  <Button disabled={isLoading || isShuffling}>
+                                      <Sparkles className="mr-2 h-4 w-4" />
+                                      Ver Interpretação (-{READING_COST} {t('creditsUnit')})
+                                  </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                  <AlertDialogTitle>Confirmar Leitura da Mesa Real</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                     Esta ação usará {READING_COST} créditos. Você tem {creditsBalance} créditos. Deseja continuar?
+                                  </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                  <AlertDialogCancel disabled={isLoading}>Cancelar</AlertDialogCancel>
+                                  <AlertDialogAction onClick={handleInterpretation} disabled={isLoading}>
+                                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                    Confirmar e Ler
+                                  </AlertDialogAction>
+                                  </AlertDialogFooter>
+                              </AlertDialogContent>
+                             </AlertDialog>
                         </div>
                     </CardContent>
                 )}
             </Card>
         </div>
-        <AlertDialogContent>
-            <AlertDialogHeader>
-            <AlertDialogTitle>Confirmar Leitura da Mesa Real</AlertDialogTitle>
-            <AlertDialogDescription>
-                A leitura da Mesa Real está disponível sem custo no momento. Deseja continuar?
-            </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleInterpretation}>Continuar</AlertDialogAction>
-            </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
       
       {!readingStarted && (
           <div className="relative flex justify-center -mt-8">
