@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { interpretOghamReading, type InterpretOghamReadingOutput } from '@/ai/flows/interpret-ogham-reading';
 import { oghamLetters, type OghamLetterData } from '@/lib/ogham-data';
-import { Loader2, BookOpenText, Leaf, Sparkles, BookHeart, TreeDeciduous, RefreshCw, Hand } from 'lucide-react';
+import { Loader2, BookOpenText, Leaf, Sparkles, BookHeart, TreeDeciduous, RefreshCw, Hand, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -19,7 +19,10 @@ import { AdSlot } from '@/components/AdSlot';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Separator } from '@/components/ui/separator';
+import { deductCredit } from '@/services/creditService';
+import Link from 'next/link';
 
+const READING_COST = 4;
 
 // New component for dynamic leaf animation
 const FallingLeaves = ({ count = 20 }) => {
@@ -64,7 +67,7 @@ export default function OghamPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t, locale } = useLanguage();
-  const { currentUser } = useAuth();
+  const { currentUser, userCredits, refreshCredits } = useAuth();
   
   const [readingStarted, setReadingStarted] = useState(false);
   const [selectedStick, setSelectedStick] = useState<OghamLetterData | null>(null);
@@ -80,17 +83,26 @@ export default function OghamPage() {
   const handleStickClick = async (stick: OghamLetterData) => {
     if (isLoading || readingStarted || isShuffling) return;
     
-    if (isShuffling) {
-        setIsShuffling(false);
-    }
-
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
+    if (!userCredits || userCredits.balance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
+    }
+
+    if (isShuffling) {
+        setIsShuffling(false);
     }
 
     setIsLoading(true);
@@ -100,6 +112,12 @@ export default function OghamPage() {
     setError(null);
 
     try {
+      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+      if (!deductionResult.success) {
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+      }
+      await refreshCredits();
+
       const result = await interpretOghamReading({ query, chosenLetter: stick, locale });
       setInterpretationResult(result);
 
@@ -122,6 +140,8 @@ export default function OghamPage() {
       const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
       setError(errorMessage);
       toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
+      setReadingStarted(false); // Allow user to try again
+      setSelectedStick(null);
     } finally {
       setIsLoading(false);
     }
@@ -148,8 +168,9 @@ export default function OghamPage() {
     }, 5000); // Animation duration
   };
 
-
   const boardRadius = 200; // in pixels
+  const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
 
   return (
       <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -182,6 +203,9 @@ export default function OghamPage() {
 
                 <div>
                     <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
+                    <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
+                      Custo: {READING_COST} {t('creditsUnit')} | {t('creditsAvailable', { count: creditsBalance })}
+                    </div>
                     
                     <div className="relative flex justify-center items-center w-full min-h-[450px]">
                     {/* Static central element */}
@@ -218,14 +242,14 @@ export default function OghamPage() {
                             <button
                             key={`${shuffleCount}-${stick.letter}`}
                             onClick={() => handleStickClick(stick)}
-                            disabled={readingStarted || isLoading || isShuffling}
+                            disabled={readingStarted || isLoading || isShuffling || !query.trim() || !hasSufficientCredits}
                             style={{
                                 transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
                                 transformOrigin: 'center center',
                             }}
                             className={cn(
                                 "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out animate-fade-in",
-                                !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer",
+                                !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
                                 readingStarted && !isSelected && "opacity-20 blur-sm scale-90",
                                 isSelected && "scale-125 shadow-lg shadow-accent/50 z-10"
                             )}
@@ -281,6 +305,9 @@ export default function OghamPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-destructive-foreground">{error}</p>
+                 <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Tentar Novamente
+                </Button>
               </CardContent>
             </Card>
           </div>
