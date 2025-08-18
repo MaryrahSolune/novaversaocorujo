@@ -1,28 +1,54 @@
-import { rtdb } from '@/lib/firebase';
-import { ref, set } from 'firebase/database';
 
-// Importa dados apenas do arquivo Z, como instruído.
+'use server';
+
+import { rtdb } from '@/lib/firebase';
+import { ref, set, get } from 'firebase/database';
+
+// Importa dados de todos os arquivos de letras
+import { dictionaryData as dataA } from './dreamDictionaryServiceA';
+import { dictionaryData as dataB } from './dreamDictionaryServiceB';
+import { dictionaryData as dataC } from './dreamDictionaryServiceC';
+import { dictionaryData as dataD } from './dreamDictionaryServiceD';
+import { dictionaryData as dataE } from './dreamDictionaryServiceE';
+import { dictionaryData as dataF } from './dreamDictionaryServiceF';
+import { dictionaryData as dataG } from './dreamDictionaryServiceG';
+import { dictionaryData as dataH } from './dreamDictionaryServiceH';
+import { dictionaryData as dataI } from './dreamDictionaryServiceI';
+import { dictionaryData as dataJ } from './dreamDictionaryServiceJ';
+import { dictionaryData as dataK } from './dreamDictionaryServiceK';
+import { dictionaryData as dataL } from './dreamDictionaryServiceL';
+import { dictionaryData as dataM } from './dreamDictionaryServiceM';
+import { dictionaryData as dataN } from './dreamDictionaryServiceN';
+import { dictionaryData as dataO } from './dreamDictionaryServiceO';
+import { dictionaryData as dataP } from './dreamDictionaryServiceP';
+import { dictionaryData as dataQ } from './dreamDictionaryServiceQ';
+import { dictionaryData as dataR } from './dreamDictionaryServiceR';
+import { dictionaryData as dataS } from './dreamDictionaryServiceS';
+import { dictionaryData as dataT } from './dreamDictionaryServiceT';
+import { dictionaryData as dataU } from './dreamDictionaryServiceU';
+import { dictionaryData as dataV } from './dreamDictionaryServiceV';
+import { dictionaryData as dataW } from './dreamDictionaryServiceW';
+import { dictionaryData as dataX } from './dreamDictionaryServiceX';
+import { dictionaryData as dataY } from './dreamDictionaryServiceY';
 import { dictionaryData as dataZ } from './dreamDictionaryServiceZ';
 
-// O mapa de dados agora contém apenas a letra Z.
+
+// O mapa de dados agora contém todas as letras.
 export const allDictionaryData: Record<string, Record<string, string>> = {
-    Z: dataZ
+    A: dataA, B: dataB, C: dataC, D: dataD, E: dataE, F: dataF, G: dataG, H: dataH, I: dataI, J: dataJ, K: dataK, L: dataL, M: dataM, N: dataN, O: dataO, P: dataP, Q: dataQ, R: dataR, S: dataS, T: dataT, U: dataU, V: dataV, W: dataW, X: dataX, Y: dataY, Z: dataZ
 };
 
 /**
  * Retrieves the dream dictionary content for a specific letter from the local files.
- * @param letter The letter (e.g., 'Z') to fetch the content for.
+ * @param letter The letter (e.g., 'A', 'B') to fetch the content for.
  * @returns The dictionary text for that letter, or a default message if not found.
  */
 export async function getDictionaryLetterData(letter: string): Promise<string> {
     const upperCaseLetter = letter.toUpperCase();
-    
-    // Procura nos dados locais disponíveis
     const letterData = allDictionaryData[upperCaseLetter];
     if (letterData && letterData[upperCaseLetter]) {
       return letterData[upperCaseLetter];
     }
-    
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
 }
 
@@ -67,7 +93,6 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
         
         if (checkedLetters.has(firstLetter)) continue;
         
-        // Usa os dados locais agregados (que agora só contêm 'Z')
         const letterContent = allDictionaryData[firstLetter]?.[firstLetter] || '';
         checkedLetters.add(firstLetter);
         
