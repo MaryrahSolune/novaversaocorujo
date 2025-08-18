@@ -25,7 +25,7 @@ import Link from 'next/link';
 import { deductCredit } from '@/services/creditService';
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
-const READING_COST = 10;
+const READING_COST = 2;
 
 export default function DreamInterpretationPage() {
   const [dreamDescription, setDreamDescription] = useState<string>('');
@@ -386,5 +386,3 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
-
-    
