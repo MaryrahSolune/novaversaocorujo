@@ -1,6 +1,3 @@
-
-'use server';
-
 import { rtdb } from '@/lib/firebase';
 import { ref, set } from 'firebase/database';
 
