@@ -1,10 +1,12 @@
+// Este arquivo serve como um oráculo central, agregando dados de todos os
+// tomos de dicionário locais (A-Z) para uso no frontend.
 
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get } from 'firebase/database';
+import { ref, set } from 'firebase/database';
 
-// Importa dados de todos os arquivos de letras
+// Importa os dados de cada letra de seus respectivos arquivos.
 import { dictionaryData as dataA } from './dreamDictionaryServiceA';
 import { dictionaryData as dataB } from './dreamDictionaryServiceB';
 import { dictionaryData as dataC } from './dreamDictionaryServiceC';
@@ -32,16 +34,15 @@ import { dictionaryData as dataX } from './dreamDictionaryServiceX';
 import { dictionaryData as dataY } from './dreamDictionaryServiceY';
 import { dictionaryData as dataZ } from './dreamDictionaryServiceZ';
 
-
-// O mapa de dados agora contém todas as letras.
+// Unifica todos os dados importados em um único objeto para consulta.
 export const allDictionaryData: Record<string, Record<string, string>> = {
     A: dataA, B: dataB, C: dataC, D: dataD, E: dataE, F: dataF, G: dataG, H: dataH, I: dataI, J: dataJ, K: dataK, L: dataL, M: dataM, N: dataN, O: dataO, P: dataP, Q: dataQ, R: dataR, S: dataS, T: dataT, U: dataU, V: dataV, W: dataW, X: dataX, Y: dataY, Z: dataZ
 };
 
 /**
- * Retrieves the dream dictionary content for a specific letter from the local files.
- * @param letter The letter (e.g., 'A', 'B') to fetch the content for.
- * @returns The dictionary text for that letter, or a default message if not found.
+ * Recupera o conteúdo do dicionário de sonhos para uma letra específica dos arquivos locais.
+ * @param letter A letra (ex: 'A', 'B') para buscar o conteúdo.
+ * @returns O texto do dicionário para essa letra, ou uma mensagem padrão se não for encontrado.
  */
 export async function getDictionaryLetterData(letter: string): Promise<string> {
     const upperCaseLetter = letter.toUpperCase();
@@ -52,11 +53,10 @@ export async function getDictionaryLetterData(letter: string): Promise<string> {
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
 }
 
-
 /**
- * Admin function to update a dream dictionary entry in the database.
- * @param letter The letter to update.
- * @param content The new content for the letter.
+ * Função de administrador para atualizar uma entrada do dicionário de sonhos no banco de dados.
+ * @param letter A letra a ser atualizada.
+ * @param content O novo conteúdo para a letra.
  */
 export async function updateDreamDictionaryEntry(letter: string, content: string): Promise<{ success: boolean; message?: string }> {
     const entryRef = ref(rtdb, `dreamDictionary/${letter.toUpperCase()}`);
@@ -69,12 +69,10 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
     }
 }
 
-
 /**
- * Searches the local dictionary for entries related to a list of keywords.
- * This function is designed to be called by the interpretDream flow.
- * @param keywords An array of keywords extracted from the dream.
- * @returns A formatted string with the found dictionary entries.
+ * Pesquisa no dicionário local por entradas relacionadas a uma lista de palavras-chave.
+ * @param keywords Uma matriz de palavras-chave extraídas do sonho.
+ * @returns Uma string formatada com as entradas do dicionário encontradas.
  */
 export async function getDictionaryEntriesForKeywords(keywords: string[]): Promise<string> {
     if (!keywords || keywords.length === 0) {
@@ -93,21 +91,28 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
         
         if (checkedLetters.has(firstLetter)) continue;
         
+        // Usa os dados locais agregados
         const letterContent = allDictionaryData[firstLetter]?.[firstLetter] || '';
         checkedLetters.add(firstLetter);
         
         if (letterContent) {
-            // Regex para encontrar linhas que começam com a palavra-chave
-            const regex = new RegExp(`(^|\\r?\\n)(${keyword}\\s*—.*)`, "i");
-            const matches = letterContent.match(regex);
+            // Encontra todas as palavras-chave que começam com esta letra
+            const keywordsForThisLetter = keywords.filter(k => normalizeText(k).charAt(0).toUpperCase() === firstLetter);
             
-            if (matches) {
-                matches.forEach(match => {
-                    const entry = match.trim();
-                    if (!foundEntries.includes(entry)) {
-                        foundEntries.push(entry);
-                    }
-                });
+            for (const specificKeyword of keywordsForThisLetter) {
+                 // Regex para encontrar linhas que começam com a palavra-chave (case-insensitive)
+                 // e capturar a definição completa até o próximo termo ou fim do texto.
+                 const regex = new RegExp(`(^|\\r?\\n)(${specificKeyword}[^\\r\\n]*)`, "i");
+                 const matches = letterContent.match(regex);
+            
+                if (matches) {
+                    matches.forEach(match => {
+                        const entry = match.trim();
+                        if (entry && !foundEntries.includes(entry) && normalizeText(entry).startsWith(normalizeText(specificKeyword))) {
+                            foundEntries.push(entry);
+                        }
+                    });
+                }
             }
         }
     }
