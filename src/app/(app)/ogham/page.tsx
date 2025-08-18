@@ -80,8 +80,16 @@ export default function OghamPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shuffleCount]);
 
-  const handleStickClick = async (stick: OghamLetterData) => {
+  const handleStickClick = (stick: OghamLetterData) => {
     if (isLoading || readingStarted || isShuffling) return;
+    setSelectedStick(stick);
+  }
+
+  const handleInitiateReading = async () => {
+    if (!selectedStick) {
+        toast({ title: t('errorGenericTitle'), description: t('chooseOghamStickLabel'), variant: 'destructive' });
+        return;
+    }
     
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
@@ -101,13 +109,8 @@ export default function OghamPage() {
       return;
     }
 
-    if (isShuffling) {
-        setIsShuffling(false);
-    }
-
     setIsLoading(true);
     setReadingStarted(true);
-    setSelectedStick(stick);
     setInterpretationResult(null);
     setError(null);
 
@@ -118,7 +121,7 @@ export default function OghamPage() {
       }
       await refreshCredits();
 
-      const result = await interpretOghamReading({ query, chosenLetter: stick, locale });
+      const result = await interpretOghamReading({ query, chosenLetter: selectedStick, locale });
       setInterpretationResult(result);
 
       if (result && result.interpretation) {
@@ -139,7 +142,6 @@ export default function OghamPage() {
       console.error('Error interpreting Ogham reading:', err);
       const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
       setError(errorMessage);
-      toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
       setReadingStarted(false); // Allow user to try again
       setSelectedStick(null);
     } finally {
@@ -159,7 +161,7 @@ export default function OghamPage() {
   
   const handleShuffleClick = () => {
     if (readingStarted || isLoading || isShuffling) return;
-  
+    setSelectedStick(null);
     setIsShuffling(true);
     setShuffleCount(prev => prev + 1); // Get a new layout of sticks
 
@@ -203,9 +205,6 @@ export default function OghamPage() {
 
                 <div>
                     <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
-                    <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                      Custo: {READING_COST} {t('creditsUnit')} | {t('creditsAvailable', { count: creditsBalance })}
-                    </div>
                     
                     <div className="relative flex justify-center items-center w-full min-h-[450px]">
                     {/* Static central element */}
@@ -236,35 +235,26 @@ export default function OghamPage() {
                         const y = boardRadius * Math.sin((angle - 90) * (Math.PI / 180));
                         
                         const isSelected = selectedStick?.letter === stick.letter;
-                        const isRevealed = readingStarted && isSelected;
 
                         return (
                             <button
                             key={`${shuffleCount}-${stick.letter}`}
                             onClick={() => handleStickClick(stick)}
-                            disabled={readingStarted || isLoading || isShuffling || !query.trim() || !hasSufficientCredits}
+                            disabled={readingStarted || isLoading || isShuffling}
                             style={{
                                 transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
                                 transformOrigin: 'center center',
                             }}
                             className={cn(
                                 "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out animate-fade-in",
-                                !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
-                                readingStarted && !isSelected && "opacity-20 blur-sm scale-90",
-                                isSelected && "scale-125 shadow-lg shadow-accent/50 z-10"
+                                !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
+                                isSelected && "scale-125 shadow-lg shadow-accent/50 z-10 border-2 border-primary"
                             )}
-                            aria-label={`Escolher Ogham oculto ${index + 1}`}
+                            aria-label={`Escolher Ogham ${stick.letter}`}
                             >
-                            <div className={cn("relative w-full h-full [transform-style:preserve-3d] transition-transform duration-700", isRevealed && "[transform:rotateY(180deg)]")}>
-                                {/* Back of the card (hidden) */}
-                                <div className="absolute w-full h-full [backface-visibility:hidden] bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black">
+                             <div className="relative w-full h-full bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black">
                                 <OghamIcon className="w-5 h-5 text-amber-300/50" />
-                                </div>
-                                {/* Front of the card (revealed) */}
-                                <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br from-amber-600 via-amber-800 to-amber-950 shadow-lg border-2 border-amber-400/80 rounded-md flex flex-col items-center justify-center p-1">
-                                    <span className="font-sans text-xl font-black text-amber-100">{stick.symbol}</span>
-                                </div>
-                            </div>
+                             </div>
                             </button>
                         );
                         })}
@@ -283,15 +273,30 @@ export default function OghamPage() {
                         <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
                     </div>
                     </div>
-
-                    {isLoading && (
-                        <div className="flex items-center justify-center text-primary mt-4">
-                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                            <span>{t('oghamConsultingTrees')}</span>
-                        </div>
-                    )}
+                    <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
+                      {t('creditsAvailable', { count: creditsBalance })}
+                    </div>
                 </div>
                 </CardContent>
+                <CardFooter>
+                  <Button 
+                      onClick={handleInitiateReading}
+                      className="w-full text-lg py-6"
+                      disabled={isLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
+                  >
+                      {isLoading ? (
+                          <>
+                              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                              {t('generatingOghamReadingButton')}
+                          </>
+                      ) : (
+                          <>
+                              <BookHeart className="mr-2 h-5 w-5" />
+                              {t('getYourOghamReadingButton')} (-{READING_COST} {t('creditsUnit')})
+                          </>
+                      )}
+                  </Button>
+                </CardFooter>
             </Card>
             </div>
         )}
