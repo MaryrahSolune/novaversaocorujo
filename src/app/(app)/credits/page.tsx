@@ -17,7 +17,6 @@ const creditPackagesData = (t: Function) => [
   { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 10, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" /> },
   { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" /> },
   { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" /> },
-  { id: 5, name: "Tesouro do Místico", credits: 250, priceBRL: 100, description: "Para o buscador dedicado de sabedoria.", popular: false, icon: <Zap className="h-5 w-5 text-red-500" /> },
 ];
 
 export default function CreditsPage() {
@@ -109,7 +108,7 @@ export default function CreditsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {creditPackages.map((pkg) => (
             <div key={pkg.id} className="relative">
               <div className={`animated-aurora-background rounded-lg ${pkg.popular ? 'p-0.5' : ''}`}>
@@ -188,5 +187,3 @@ export default function CreditsPage() {
     </div>
   );
 }
-
-    
