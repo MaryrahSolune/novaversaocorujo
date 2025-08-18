@@ -100,12 +100,22 @@ export default function MesaRealPage() {
   const [shuffledCardIds, setShuffledCardIds] = useState<number[]>([]);
   const [isShuffling, setIsShuffling] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [visibleCardCount, setVisibleCardCount] = useState(0);
 
 
   useEffect(() => {
     // Pré-embaralha as cartas ao carregar a página
     setShuffledCardIds(shuffleDeck());
   }, []);
+
+  useEffect(() => {
+    if (readingStarted && visibleCardCount < 36) {
+      const timer = setTimeout(() => {
+        setVisibleCardCount(prevCount => prevCount + 1);
+      }, 75); // Intervalo de 75ms para aparecer cada carta
+      return () => clearTimeout(timer);
+    }
+  }, [readingStarted, visibleCardCount]);
 
 
   const handleStartReading = () => {
@@ -117,23 +127,27 @@ export default function MesaRealPage() {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
-    setIsDialogOpen(true);
+    setReadingStarted(true);
   };
   
   const handleShuffle = () => {
     setIsShuffling(true);
     setInterpretationResult(null);
     setError(null);
+    setVisibleCardCount(0);
     setTimeout(() => {
         setShuffledCardIds(shuffleDeck());
         setIsShuffling(false);
+        // Reinicia a animação de "virar" as cartas uma a uma
+        const timer = setTimeout(() => {
+            setVisibleCardCount(1);
+        }, 100);
+        return () => clearTimeout(timer);
     }, 1000);
   }
 
   const handleInterpretation = async () => {
     if (!currentUser) return;
-
-    setIsDialogOpen(false);
     
     setIsLoading(true);
     setInterpretationResult(null);
@@ -142,7 +156,6 @@ export default function MesaRealPage() {
     try {
         const results = await getMesaRealInterpretations(shuffledCardIds);
         setInterpretationResult(results);
-        setReadingStarted(true);
         
         const readingToSave: Omit<MesaRealReadingData, 'interpretationTimestamp'> = {
             type: 'mesa_real',
@@ -170,6 +183,7 @@ export default function MesaRealPage() {
       setError(null);
       setReadingStarted(false);
       setIsLoading(false);
+      setVisibleCardCount(0);
       handleShuffle(); // Re-shuffle for a new reading
   }
 
@@ -248,9 +262,10 @@ export default function MesaRealPage() {
                         <div className="grid grid-cols-9 gap-1 sm:gap-2 w-full">
                          {Array.from({ length: 36 }).map((_, index) => {
                             const position = index + 1;
+                            const isVisible = index < visibleCardCount;
                             return (
                                 <div key={`slot-${position}`} className="aspect-[2/3] border border-primary/20 rounded-md flex items-center justify-center relative bg-muted/20">
-                                   {renderCardInPosition(position)}
+                                   {isVisible && renderCardInPosition(position)}
                                    <div className="absolute -top-1 -right-1 text-[9px] font-bold bg-background/70 text-foreground rounded-full h-4 w-4 flex items-center justify-center">{position}</div>
                                 </div>
                             )
@@ -260,12 +275,10 @@ export default function MesaRealPage() {
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
                                 <Shuffle className="mr-2 h-4 w-4" /> Embaralhar Novamente
                             </Button>
-                             <AlertDialogTrigger asChild>
-                                <Button disabled={isLoading || isShuffling}>
+                            <Button onClick={handleInterpretation} disabled={isLoading || isShuffling}>
                                     {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
                                     Ver Interpretação
-                                </Button>
-                             </AlertDialogTrigger>
+                            </Button>
                         </div>
                     </CardContent>
                 )}
