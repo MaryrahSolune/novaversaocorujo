@@ -68,8 +68,16 @@ export default function YidamsPage() {
   };
 
 
-  const handleSymbolClick = async (symbol: YidamData) => {
+  const handleSymbolClick = (symbol: YidamData) => {
     if (isLoading || readingStarted) return;
+    setSelectedSymbol(symbol);
+  }
+
+  const handleInitiateReading = async () => {
+    if (!selectedSymbol) {
+        toast({ title: t('errorGenericTitle'), description: "Por favor, escolha um símbolo.", variant: 'destructive' });
+        return;
+    }
 
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
@@ -91,7 +99,6 @@ export default function YidamsPage() {
 
     setIsLoading(true);
     setReadingStarted(true);
-    setSelectedSymbol(symbol);
     setResult(null);
     setError(null);
 
@@ -102,7 +109,7 @@ export default function YidamsPage() {
       }
       await refreshCredits();
 
-      const yidamResult = await generateYidam({ query, chosenYidam: symbol });
+      const yidamResult = await generateYidam({ query, chosenYidam: selectedSymbol });
       setResult(yidamResult);
 
       if (yidamResult) {
@@ -161,7 +168,7 @@ export default function YidamsPage() {
         <button
           key={symbol.name}
           onClick={() => handleSymbolClick(symbol)}
-          disabled={readingStarted || isLoading || !query.trim() || !hasSufficientCredits}
+          disabled={readingStarted || isLoading || !query.trim()}
           style={{
             transform: `translate(${x}px, ${y}px)`,
             transformOrigin: 'center center',
@@ -263,6 +270,25 @@ export default function YidamsPage() {
                 )}
               </div>
             </CardContent>
+            <CardFooter>
+                <Button 
+                    onClick={handleInitiateReading}
+                    className="w-full text-lg py-6"
+                    disabled={isLoading || !query.trim() || !selectedSymbol || !hasSufficientCredits}
+                >
+                    {isLoading ? (
+                        <>
+                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            {t('yidamsRevealingButton')}
+                        </>
+                    ) : (
+                        <>
+                            <Flower className="mr-2 h-5 w-5" />
+                            {t('yidamsRevealButton')} (-{READING_COST} {t('creditsUnit')})
+                        </>
+                    )}
+                </Button>
+            </CardFooter>
           </Card>
         </div>
       )}
