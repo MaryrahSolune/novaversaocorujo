@@ -11,16 +11,20 @@ import { useToast } from '@/hooks/use-toast';
 import { generateTarotInterpretation, type GenerateTarotInterpretationOutput } from '@/ai/flows/generate-tarot-interpretation';
 import { generateCiganoInterpretation, type GenerateCiganoInterpretationOutput } from '@/ai/flows/generate-cigano-interpretation';
 import Image from 'next/image';
-import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw } from 'lucide-react';
+import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type TarotReadingData, type CiganoReadingData } from '@/services/readingService';
+import { deductCredit } from '@/services/creditService';
 import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import Link from 'next/link';
 
 type ReadingType = 'tarot' | 'cigano';
 type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoInterpretationOutput;
+
+const READING_COST = 10;
 
 export default function NewReadingPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -60,6 +64,16 @@ export default function NewReadingPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' }); 
       return;
     }
+    
+    if (!userCredits || userCredits.balance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
 
     if (!imageDataUri) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
@@ -74,6 +88,12 @@ export default function NewReadingPage() {
     setInterpretationResult(null);
 
     try {
+      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+      if (!deductionResult.success) {
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+      }
+      await refreshCredits();
+
       const input = { cardSpreadImage: imageDataUri, query };
       let result: InterpretationResult;
 
@@ -201,6 +221,9 @@ export default function NewReadingPage() {
      )
   }
 
+  const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
+
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-12">
       <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl">
@@ -270,10 +293,20 @@ export default function NewReadingPage() {
                         placeholder={t('questionPlaceholder')} rows={4} className="resize-none" disabled={isLoading}
                         />
                     </div>
+                     <div className="text-center text-sm font-semibold text-muted-foreground">
+                        {t('creditsAvailable', { count: creditsBalance })}
+                    </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim()}>
-                        {isLoading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</> : <><BookHeart className="mr-2 h-5 w-5" />{t('getYourReadingButton')}</>}
+                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim() || !hasSufficientCredits}>
+                        {isLoading ? (
+                            <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</>
+                        ) : (
+                            <>
+                                <BookHeart className="mr-2 h-5 w-5" />
+                                {t('getYourReadingButton')} (-{READING_COST} {t('creditsUnit')})
+                            </>
+                        )}
                     </Button>
                 </CardFooter>
             </form>

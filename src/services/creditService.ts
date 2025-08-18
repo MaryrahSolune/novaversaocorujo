@@ -167,21 +167,21 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 }
 
 
-export async function deductCredit(uid: string, amount: number = 1): Promise<{ success: boolean, message: string, newBalance?: number }> {
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
+export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
+  const creditsRef = ref(rtdb, `users/${uid}/credits/balance`);
   try {
-    const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      if (currentData === null || (currentData.balance || 0) < amount) {
+    const result = await runTransaction(creditsRef, (currentBalance) => {
+      if (currentBalance === null || currentBalance < amount) {
+        // Abort the transaction by returning undefined
         return; 
       }
-      currentData.balance = currentData.balance - amount;
-      return currentData;
+      return currentBalance - amount;
     });
 
-    if (result.committed && result.snapshot.exists()) {
-      return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val().balance };
+    if (result.committed) {
+        return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
     } else {
-      return { success: false, message: "Insufficient credits or failed to deduct." };
+        return { success: false, message: "Insufficient credits." };
     }
   } catch (error: any) {
     console.error("Error deducting credit:", error);

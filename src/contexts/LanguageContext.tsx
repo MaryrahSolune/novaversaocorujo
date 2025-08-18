@@ -116,7 +116,7 @@ export type TranslationKey =
   | 'getDreamInterpretationButton'
   | 'dreamIllustrationAlt' // Params: { number: number }
   | 'mustBeLoggedInToRead'
-  | 'insufficientCreditsDescription'
+  | 'insufficientCreditsDescription' // Params: { cost: number }
   | 'noImageErrorTitle'
   | 'noImageErrorDescription'
   | 'noQueryErrorTitle'
@@ -462,7 +462,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     getDreamInterpretationButton: 'Get Interpretation',
     dreamIllustrationAlt: 'Dream illustration {number}',
     mustBeLoggedInToRead: 'You must be logged in to request a reading.',
-    insufficientCreditsDescription: 'You need at least 1 credit for a reading. Please purchase more.',
+    insufficientCreditsDescription: 'You need at least {cost} credits for a reading. Please purchase more.',
     noImageErrorTitle: 'No Image Selected',
     noImageErrorDescription: 'Please upload an image of your card spread.',
     noQueryErrorTitle: 'No Question Asked',
@@ -800,7 +800,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     getDreamInterpretationButton: 'Obter Interpretação',
     dreamIllustrationAlt: 'Ilustração do sonho {number}',
     mustBeLoggedInToRead: 'Você precisa estar logado para solicitar uma leitura.',
-    insufficientCreditsDescription: 'Você precisa de pelo menos 1 crédito para uma leitura. Por favor, compre mais.',
+    insufficientCreditsDescription: 'Você precisa de pelo menos {cost} créditos para uma leitura. Por favor, compre mais.',
     noImageErrorTitle: 'Nenhuma Imagem Selecionada',
     noImageErrorDescription: 'Por favor, envie uma imagem da sua tiragem de cartas.',
     noQueryErrorTitle: 'Nenhuma Pergunta Feita',
@@ -814,7 +814,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     yourQuestionLabel: 'Sua Pergunta',
     questionPlaceholder: 'O que as cartas dizem sobre meu caminho atual?',
     generatingInterpretationButton: 'Gerando Interpretação...',
-    getYourReadingButton: 'Obter Sua Leitura',
+    getYourReadingButton: 'Obter Leitura',
     yourMysticalInterpretationTitle: 'Sua Interpretação Mística',
     yourVisualBlessingTitle: 'Sua Bênção Visual',
     summaryImageAlt: 'Imagem resumo gerada por IA para sua leitura',
