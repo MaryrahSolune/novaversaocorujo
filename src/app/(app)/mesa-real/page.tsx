@@ -126,6 +126,7 @@ export default function MesaRealPage() {
       return;
     }
     setReadingStarted(true);
+    setVisibleCardCount(1); // Inicia a animação
   };
   
   const handleShuffle = () => {
@@ -232,6 +233,7 @@ export default function MesaRealPage() {
   }
   
   const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -286,8 +288,8 @@ export default function MesaRealPage() {
                             )
                          })}
                         </div>
-                         <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                           {t('creditsAvailable', { count: creditsBalance })}
+                        <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
+                           Custo: {READING_COST} {t('creditsUnit')} | {t('creditsAvailable', { count: creditsBalance })}
                         </div>
                         <div className="flex justify-center gap-4 mt-6">
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
@@ -295,9 +297,9 @@ export default function MesaRealPage() {
                             </Button>
                              <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                               <AlertDialogTrigger asChild>
-                                  <Button disabled={isLoading || isShuffling}>
+                                  <Button disabled={isLoading || isShuffling || !hasSufficientCredits}>
                                       <Sparkles className="mr-2 h-4 w-4" />
-                                      Ver Interpretação (-{READING_COST} {t('creditsUnit')})
+                                      Ver Interpretação
                                   </Button>
                               </AlertDialogTrigger>
                               <AlertDialogContent>
