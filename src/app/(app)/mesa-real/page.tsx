@@ -1,3 +1,4 @@
+
 // src/app/(app)/mesa-real/page.tsx
 'use client';
 
@@ -289,7 +290,7 @@ export default function MesaRealPage() {
                          })}
                         </div>
                         <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                           Custo: {READING_COST} Créditos | ({creditsBalance} créditos disponíveis)
+                           Custo da leitura: {READING_COST} créditos | Saldo atual: {creditsBalance} {t('creditsUnit')}
                         </div>
                         <div className="flex justify-center gap-4 mt-6">
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
@@ -395,3 +396,4 @@ export default function MesaRealPage() {
     </div>
   );
 }
+
