@@ -1,4 +1,3 @@
-
 // src/app/(app)/mesa-real/page.tsx
 'use client';
 
@@ -121,6 +120,15 @@ export default function MesaRealPage() {
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
+    }
+     if (!userCredits || userCredits.balance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
     }
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
@@ -263,11 +271,14 @@ export default function MesaRealPage() {
                                     className="resize-none"
                                 />
                             </div>
+                             <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
+                                {t('creditsAvailable', { count: creditsBalance })}
+                            </div>
                         </CardContent>
                         <CardFooter>
-                              <Button type="submit" className="w-full text-lg py-6" disabled={!query.trim()}>
+                              <Button type="submit" className="w-full text-lg py-6" disabled={!query.trim() || !hasSufficientCredits}>
                                 <Wand2 className="mr-2 h-5 w-5" />
-                                Iniciar Leitura
+                                {t('startNewReadingButton')} (-{READING_COST} {t('creditsUnit')})
                             </Button>
                         </CardFooter>
                     </form>
@@ -396,4 +407,3 @@ export default function MesaRealPage() {
     </div>
   );
 }
-
