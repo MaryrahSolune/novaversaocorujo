@@ -1,8 +1,6 @@
 // Este arquivo serve como um oráculo central, agregando dados de todos os
 // tomos de dicionário locais (A-Z) para uso no frontend.
 
-'use server';
-
 import { rtdb } from '@/lib/firebase';
 import { ref, set } from 'firebase/database';
 
@@ -40,9 +38,9 @@ export const allDictionaryData: Record<string, Record<string, string>> = {
 };
 
 /**
- * Recupera o conteúdo do dicionário de sonhos para uma letra específica dos arquivos locais.
- * @param letter A letra (ex: 'A', 'B') para buscar o conteúdo.
- * @returns O texto do dicionário para essa letra, ou uma mensagem padrão se não for encontrado.
+ * Retrieves the dream dictionary content for a specific letter from the local files.
+ * @param letter The letter (e.g., 'A', 'B') to fetch the content for.
+ * @returns The dictionary text for that letter, or a default message if not found.
  */
 export async function getDictionaryLetterData(letter: string): Promise<string> {
     const upperCaseLetter = letter.toUpperCase();
@@ -54,9 +52,9 @@ export async function getDictionaryLetterData(letter: string): Promise<string> {
 }
 
 /**
- * Função de administrador para atualizar uma entrada do dicionário de sonhos no banco de dados.
- * @param letter A letra a ser atualizada.
- * @param content O novo conteúdo para a letra.
+ * Admin function to update a dream dictionary entry in the database.
+ * @param letter The letter to update.
+ * @param content The new content for the letter.
  */
 export async function updateDreamDictionaryEntry(letter: string, content: string): Promise<{ success: boolean; message?: string }> {
     const entryRef = ref(rtdb, `dreamDictionary/${letter.toUpperCase()}`);
@@ -70,9 +68,9 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
 }
 
 /**
- * Pesquisa no dicionário local por entradas relacionadas a uma lista de palavras-chave.
- * @param keywords Uma matriz de palavras-chave extraídas do sonho.
- * @returns Uma string formatada com as entradas do dicionário encontradas.
+ * Searches the local dictionary for entries related to a list of keywords.
+ * @param keywords An array of keywords extracted from the dream.
+ * @returns A formatted string with the found dictionary entries.
  */
 export async function getDictionaryEntriesForKeywords(keywords: string[]): Promise<string> {
     if (!keywords || keywords.length === 0) {
