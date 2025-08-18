@@ -289,7 +289,7 @@ export default function MesaRealPage() {
                          })}
                         </div>
                         <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                           Custo: {READING_COST} {t('creditsUnit')} | {t('creditsAvailable', { count: creditsBalance })}
+                           Custo: {READING_COST} Créditos | ({creditsBalance} créditos disponíveis)
                         </div>
                         <div className="flex justify-center gap-4 mt-6">
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
