@@ -233,7 +233,7 @@ export default function YidamsPage() {
               <div className="relative">
                 <Label className="text-lg mb-2 block text-center">Escolha um símbolo para revelar seu Yidam</Label>
                  <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                  Custo: {READING_COST} {t('creditsUnit')} | {t('creditsAvailable', { count: creditsBalance })}
+                  {t('creditsAvailable', { count: creditsBalance })}
                 </div>
                 
                 <div className="relative flex justify-center items-center w-full min-h-[550px]">
