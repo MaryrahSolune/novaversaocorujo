@@ -65,6 +65,8 @@ export default function CreditsPage() {
       // In a real app, you'd call a backend function to create a payment session.
       // The link below is for demonstration purposes using a test Stripe link.
       setRedirecting(true);
+      setPurchasingPackageId(pkgId);
+      
       let redirectUrl = 'https://buy.stripe.com/test_28E7sLbgO0VobAg4XO6Na00'; // Default for package 1 (Seeker's Pack)
       if (pkgId === 2) {
         redirectUrl = 'https://buy.stripe.com/test_bJecN54Sq7jM8o4cqg6Na01'; // Link for package 2 (Oracle's Bundle)
@@ -74,7 +76,7 @@ export default function CreditsPage() {
       }
       window.location.href = redirectUrl;
       // Note: The actual addition of credits should happen via a webhook after a successful payment.
-      setPurchasingPackageId(null);
+      // We don't reset the state here because the page will redirect away.
     }
   };
 
@@ -82,7 +84,10 @@ export default function CreditsPage() {
     if (priceBRL === 0) {
       return 'GRÁTIS';
     }
-    return `R$ ${priceBRL.toFixed(2).replace('.', ',')}`;
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: 'BRL',
+    }).format(priceBRL);
   };
   
   const handlePixPurchase = () => {
@@ -131,13 +136,12 @@ export default function CreditsPage() {
                       className="w-full text-lg py-3"
                       variant={'default'}
                       disabled={
-                        redirecting || // Disable while redirecting
-                        (pkg.priceBRL === 0 && (claimingFreeCredit || !!userCredits?.freeCreditClaimed)) ||
-                        (pkg.priceBRL !== 0 && claimingFreeCredit)
+                        (purchasingPackageId !== null || claimingFreeCredit) ||
+                        (pkg.priceBRL === 0 && !!userCredits?.freeCreditClaimed)
                       }
                     >
-                      {pkg.priceBRL === 0 && claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                      {(pkg.priceBRL !== 0 && redirecting) && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                      {claimingFreeCredit && pkg.priceBRL === 0 && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                      {redirecting && purchasingPackageId === pkg.id && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
 
                       {pkg.priceBRL === 0 ? (userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')) : t('purchaseNowButton')}
                     </Button>
@@ -184,3 +188,5 @@ export default function CreditsPage() {
     </div>
   );
 }
+
+    

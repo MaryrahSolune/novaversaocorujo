@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { getAllUserProfiles, deleteUserRtdbData, type UserProfileData } from '@/services/userService';
 import { adminAddCredits, getUserCredits, type UserCreditsData } from '@/services/creditService';
 import { getRewardCycle, setRewardForDay, type DailyReward } from '@/services/rewardService';
-import { getDreamDictionaryEntry, updateDreamDictionaryEntry } from '@/services/dreamDictionaryService';
+import { getDictionaryLetterData, updateDreamDictionaryEntry } from '@/services/dreamDictionaryService';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -17,11 +17,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart } from 'lucide-react';
+import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import Link from 'next/link';
 
 interface UserWithCredits extends UserProfileData {
   credits?: UserCreditsData | null;
@@ -49,12 +50,6 @@ export default function AdminDashboardPage() {
   const [creditsToAdd, setCreditsToAdd] = useState<number>(0);
   const [isAddingCredits, setIsAddingCredits] = useState(false);
 
-  const [cardReadingPrompt, setCardReadingPrompt] = useState('');
-  const [dreamInterpretationPrompt, setDreamInterpretationPrompt] = useState('');
-  const [isLoadingPrompts, setIsLoadingPrompts] = useState(true);
-  const [isSavingCardPrompt, setIsSavingCardPrompt] = useState(false);
-  const [isSavingDreamPrompt, setIsSavingDreamPrompt] = useState(false);
-  
   const [rewardCycle, setRewardCycle] = useState<DailyReward[]>([]);
   const [isLoadingRewards, setIsLoadingRewards] = useState(true);
   const [editingReward, setEditingReward] = useState<DailyReward | null>(null);
@@ -99,7 +94,7 @@ export default function AdminDashboardPage() {
   const fetchDictionaryEntry = useCallback(async (letter: string) => {
     setIsLoadingDictionary(true);
     try {
-      const content = await getDreamDictionaryEntry(letter);
+      const content = await getDictionaryLetterData(letter);
       setDictionaryContent(content);
     } catch (error) {
       toast({ title: t('errorGenericTitle'), description: t('dictionaryFetchError'), variant: 'destructive' });
@@ -213,11 +208,20 @@ export default function AdminDashboardPage() {
       <Card className="shadow-xl animated-aurora-background">
         <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
           <CardHeader className="p-8 sm:p-10">
-            <CardTitle className="text-3xl font-serif flex items-center">
-              <ShieldCheck className="h-8 w-8 mr-3 text-primary" />
-              {t('adminDashboardTitle')}
-            </CardTitle>
-            <CardDescription>{t('adminDashboardDescription')}</CardDescription>
+             <div className="flex justify-between items-start">
+              <div>
+                <CardTitle className="text-3xl font-serif flex items-center">
+                  <ShieldCheck className="h-8 w-8 mr-3 text-primary" />
+                  {t('adminDashboardTitle')}
+                </CardTitle>
+                <CardDescription>{t('adminDashboardDescription')}</CardDescription>
+              </div>
+              <Button asChild variant="outline">
+                <Link href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">
+                  Ver Custos (GCP) <ExternalLink className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
           </CardHeader>
         </div>
       </Card>
