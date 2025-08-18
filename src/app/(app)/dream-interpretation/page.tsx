@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { interpretDream, type InterpretDreamOutput } from '@/ai/flows/interpret-dream-flow';
-import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw } from 'lucide-react';
+import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -21,8 +21,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { AdSlot } from '@/components/AdSlot';
 import { Input } from '@/components/ui/input';
+import Link from 'next/link';
+import { deductCredit } from '@/services/creditService';
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
+const READING_COST = 10;
 
 export default function DreamInterpretationPage() {
   const [dreamDescription, setDreamDescription] = useState<string>('');
@@ -31,7 +34,7 @@ export default function DreamInterpretationPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser } = useAuth();
+  const { currentUser, userCredits, refreshCredits } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -101,10 +104,20 @@ export default function DreamInterpretationPage() {
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    setError(null);
 
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToInterpret'), variant: 'destructive' });
       return;
+    }
+    if (!userCredits || userCredits.balance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
     }
     if (!dreamDescription.trim()) {
       toast({ title: t('noDreamErrorTitle'), description: t('noDreamErrorDescription'), variant: 'destructive' });
@@ -117,9 +130,14 @@ export default function DreamInterpretationPage() {
 
     setIsLoading(true);
     setInterpretationResult(null);
-    setError(null);
 
     try {
+      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+      if (!deductionResult.success) {
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+      }
+      await refreshCredits();
+
       // Interpret dream. The flow now returns both parts of the interpretation.
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
@@ -152,7 +170,9 @@ export default function DreamInterpretationPage() {
     setIsLoading(false);
     setError(null);
   };
-
+  
+  const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -182,6 +202,9 @@ export default function DreamInterpretationPage() {
                   disabled={isLoading}
                 />
               </div>
+              <div className="text-center text-sm font-semibold text-muted-foreground">
+                {t('creditsAvailable', { count: creditsBalance })}
+              </div>
             </CardContent>
             <CardFooter>
               <Button 
@@ -190,7 +213,8 @@ export default function DreamInterpretationPage() {
                 disabled={
                   isLoading ||
                   !dreamDescription.trim() || 
-                  dreamDescription.trim().length < 10
+                  dreamDescription.trim().length < 10 ||
+                  !hasSufficientCredits
                 }
               >
                 {isLoading ? (
@@ -201,7 +225,7 @@ export default function DreamInterpretationPage() {
                 ) : (
                   <>
                     <BrainCircuit className="mr-2 h-5 w-5" />
-                    {t('getDreamInterpretationButton')}
+                    {t('getDreamInterpretationButton')} (-{READING_COST} {t('creditsUnit')})
                   </>
                 )}
               </Button>
@@ -362,3 +386,5 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
+
+    
