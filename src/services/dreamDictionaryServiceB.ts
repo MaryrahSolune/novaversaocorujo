@@ -2,11 +2,17 @@
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
 export const dictionaryData: Record<string, string> = {
     'B': `Babar — Se você bancou o bebê em seu sonho, terá a oportunidade de extraordinário prazer sexual.
+    
     Babuíno — No geral, representa sorte. Se é solteiro, não tardará a fazer um casamento feliz. Se não é, pode melhorar de status. Se a sua maior preocupação são os negócios, então terá sorte em tudo o que fizer.
+    
     Bacia — Se a bacia estava cheia, espere brigas de família e decepções amorosas. Se estava vazia ou estragada, êxito.
+   
     Bagagem — Bagagem pesada: perda de dinheiro. Leve: receberá dinheiro atrasado. Perder a bagagem: brigas em família. Parentes com bagagem: cautela comercial.
+   
     Bagos de uva — Ver Uva.
+   
     Baia — Ver Cavalo.
+   
     Baile — O sonho com baile tem duplo sentido, podendo indicar infortúnio se quem sonha se encontrava dançando com pessoa desconhecida. Pode também indicar alegria, prazeres, prosperidade. Um baile de confraternização, por acontecimento meritório, é indicação de vitórias e conquistas.
     Bainha de roupa — Ver Roupa.
     Balde — Tirar água de um poço com um balde para servir alguém, matar a sede de gente ou de animais, regar plantas é sinal de vida altruísta, prática do bem. Mas se a pessoa usa a água somente para si, é sinal de egoísmo. A mulher que sonhou que regava um formoso jardim, com certeza tem o seu amor correspondido. Tirar água de um poço com um balde e passá-la para uma caixa de água de propriedade da pessoa que sonha, é sinal de atividade ilícita ou egoísta.
