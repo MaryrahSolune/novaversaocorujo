@@ -12,13 +12,12 @@ import { claimFreeCredit } from '@/services/creditService'; // Import claimFreeC
 import { useState } from 'react';
 
 
-const USD_TO_BRL_RATE = 5.0; // Fixed conversion rate: 1 USD = 5 BRL
-
 const creditPackagesData = (t: Function) => [
-  { id: 4, name: t('freeTrialPack'), credits: 1, priceUSD: 0, description: t('freeTrialPackDescription'), popular: false, icon: <Gift className="h-5 w-5 text-green-500" /> },
-  { id: 1, name: t('seekersPack'), credits: 50, priceUSD: 5, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" /> },
-  { id: 2, name: t('oraclesBundle'), credits: 120, priceUSD: 10, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" /> },
-  { id: 3, name: t('mysticsTrove'), credits: 250, priceUSD: 20, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" /> },
+  { id: 4, name: t('freeTrialPack'), credits: 1, priceBRL: 0, description: t('freeTrialPackDescription'), popular: false, icon: <Gift className="h-5 w-5 text-green-500" /> },
+  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 10, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" /> },
+  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" /> },
+  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" /> },
+  { id: 5, name: "Tesouro do Místico", credits: 250, priceBRL: 100, description: "Para o buscador dedicado de sabedoria.", popular: false, icon: <Zap className="h-5 w-5 text-red-500" /> },
 ];
 
 export default function CreditsPage() {
@@ -79,15 +78,11 @@ export default function CreditsPage() {
     }
   };
 
-  const getDisplayPrice = (priceUSD: number) => {
-    if (priceUSD === 0) {
-      return locale === 'pt-BR' ? 'GRÁTIS' : 'FREE';
+  const getDisplayPrice = (priceBRL: number) => {
+    if (priceBRL === 0) {
+      return 'GRÁTIS';
     }
-    if (locale === 'pt-BR') {
-      const priceBRL = priceUSD * USD_TO_BRL_RATE;
-      return `R$ ${priceBRL.toFixed(2).replace('.', ',')}`;
-    }
-    return `$${priceUSD.toFixed(2)}`;
+    return `R$ ${priceBRL.toFixed(2).replace('.', ',')}`;
   };
   
   const handlePixPurchase = () => {
@@ -109,7 +104,7 @@ export default function CreditsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {creditPackages.map((pkg) => (
             <div key={pkg.id} className="relative">
               <div className={`animated-aurora-background rounded-lg ${pkg.popular ? 'p-0.5' : ''}`}>
@@ -126,28 +121,28 @@ export default function CreditsPage() {
                       <span className="text-5xl font-bold text-primary">{pkg.credits}</span>
                       <span className="text-muted-foreground"> {t('creditsUnit')}</span>
                     </div>
-                    <p className={`text-center text-3xl font-semibold ${pkg.priceUSD === 0 ? 'text-green-600 dark:text-green-500' : ''}`}>
-                      {getDisplayPrice(pkg.priceUSD)}
+                    <p className={`text-center text-3xl font-semibold ${pkg.priceBRL === 0 ? 'text-green-600 dark:text-green-500' : ''}`}>
+                      {getDisplayPrice(pkg.priceBRL)}
                     </p>
                   </CardContent>
                   <CardFooter className="mt-auto">
                     <Button
-                      onClick={() => handlePurchase(pkg.id, pkg.priceUSD === 0, pkg.credits)}
+                      onClick={() => handlePurchase(pkg.id, pkg.priceBRL === 0, pkg.credits)}
                       className="w-full text-lg py-3"
                       variant={'default'}
                       disabled={
                         redirecting || // Disable while redirecting
-                        (pkg.priceUSD === 0 && (claimingFreeCredit || !!userCredits?.freeCreditClaimed)) ||
-                        (pkg.priceUSD !== 0 && claimingFreeCredit)
+                        (pkg.priceBRL === 0 && (claimingFreeCredit || !!userCredits?.freeCreditClaimed)) ||
+                        (pkg.priceBRL !== 0 && claimingFreeCredit)
                       }
                     >
-                      {pkg.priceUSD === 0 && claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                      {(pkg.priceUSD !== 0 && redirecting) && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                      {pkg.priceBRL === 0 && claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                      {(pkg.priceBRL !== 0 && redirecting) && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
 
-                      {pkg.priceUSD === 0 ? (userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')) : t('purchaseNowButton')}
+                      {pkg.priceBRL === 0 ? (userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')) : t('purchaseNowButton')}
                     </Button>
                   </CardFooter>
-                  {(pkg.id === 1 || pkg.id === 2 || pkg.id === 3) && ( 
+                  {(pkg.id !== 4) && ( 
                     <CardFooter className="mt-2">
                       <Button
                         onClick={handlePixPurchase}
