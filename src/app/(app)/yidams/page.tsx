@@ -9,14 +9,17 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { generateYidam, type InterpretYidamOutput } from '@/ai/flows/generate-yidams-flow';
 import { yidams, type YidamData } from '@/lib/yidams-data';
-import { Loader2, Sparkles, Hand, BrainCircuit, Flower, Book, Mic2, Pyramid, BookHeart, Wand2, Star, RefreshCw } from 'lucide-react';
+import { Loader2, Sparkles, Hand, BrainCircuit, Flower, Book, Mic2, Pyramid, BookHeart, Wand2, Star, RefreshCw, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type ReadingData } from '@/services/readingService';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { deductCredit } from '@/services/creditService';
+import Link from 'next/link';
 
+const READING_COST = 6;
 
 export default function YidamsPage() {
   const [query, setQuery] = useState('');
@@ -30,7 +33,7 @@ export default function YidamsPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser } = useAuth();
+  const { currentUser, userCredits, refreshCredits } = useAuth();
 
   const shuffledYidams = useMemo(() => {
     // This will re-run every time shuffleCount changes
@@ -72,6 +75,15 @@ export default function YidamsPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
+     if (!userCredits || userCredits.balance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
@@ -84,6 +96,12 @@ export default function YidamsPage() {
     setError(null);
 
     try {
+      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+      if (!deductionResult.success) {
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+      }
+      await refreshCredits();
+
       const yidamResult = await generateYidam({ query, chosenYidam: symbol });
       setResult(yidamResult);
 
@@ -111,7 +129,6 @@ export default function YidamsPage() {
       console.error('Error generating Yidam:', err);
       const errorMessage = err.message || t('yidamsErrorGenerating');
       setError(errorMessage);
-      toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
@@ -125,6 +142,9 @@ export default function YidamsPage() {
     setSelectedSymbol(null);
     setShuffleCount(prev => prev + 1); // Also reshuffle on reset
   };
+  
+  const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
   
   const renderSymbolRing = (symbols: YidamData[], radius: number, startAngle = 0) => {
     return symbols.map((symbol, index) => {
@@ -141,7 +161,7 @@ export default function YidamsPage() {
         <button
           key={symbol.name}
           onClick={() => handleSymbolClick(symbol)}
-          disabled={readingStarted || isLoading}
+          disabled={readingStarted || isLoading || !query.trim() || !hasSufficientCredits}
           style={{
             transform: `translate(${x}px, ${y}px)`,
             transformOrigin: 'center center',
@@ -150,7 +170,7 @@ export default function YidamsPage() {
           }}
           className={cn(
             "absolute w-[60px] h-[80px] flex items-center justify-center transition-all duration-700 ease-in-out group animate-fade-in",
-            !readingStarted && "hover:scale-125 hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer",
+            !readingStarted && "hover:scale-125 hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
             readingStarted && !isSelected && "opacity-0 scale-90",
             isSelected && "scale-[1.75] shadow-lg shadow-accent/50 z-30"
           )}
@@ -204,7 +224,10 @@ export default function YidamsPage() {
               </div>
 
               <div className="relative">
-                <Label className="text-lg mb-4 block text-center">Escolha um símbolo para revelar seu Yidam</Label>
+                <Label className="text-lg mb-2 block text-center">Escolha um símbolo para revelar seu Yidam</Label>
+                 <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
+                  Custo: {READING_COST} {t('creditsUnit')} | {t('creditsAvailable', { count: creditsBalance })}
+                </div>
                 
                 <div className="relative flex justify-center items-center w-full min-h-[550px]">
                    <div 
@@ -402,4 +425,3 @@ export default function YidamsPage() {
   );
 }
 
-    
