@@ -2,12 +2,19 @@
 "use client"; // Added to make this a Client Component
 
 import type { ReactNode } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { LanguageSwitcher } from '@/components/AppHeader';
 import { useLanguage } from '@/contexts/LanguageContext'; // Import useLanguage
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage(); // Get the t function
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-black p-4 relative overflow-hidden">
@@ -26,10 +33,10 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           data-ai-hint="mystical owl logo"
         />
         <h1 className="text-4xl sm:text-5xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
-          {t('mysticInsights')}
+          {isClient ? t('mysticInsights') : "Coruja Mística"}
         </h1>
         <p className="text-muted-foreground mt-2 text-md sm:text-lg">
-          {t('authLayoutSubtitle')}
+          {isClient ? t('authLayoutSubtitle') : "Desvende os segredos do seu caminho com interpretações de Tarot e Sonhos por IA."}
         </p>
       </div>
 

@@ -1092,50 +1092,38 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [locale, setLocaleState] = useState<Locale>('pt-BR');
+  
+  // This state now correctly starts with a single default value.
   const [currentTranslations, setCurrentTranslations] = useState<Record<TranslationKey, string>>(() => translationsData['pt-BR']);
-  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
+    // This effect runs only on the client, after the initial render.
     let initialLocale: Locale = 'pt-BR';
-    const storedLocale = typeof window !== 'undefined' ? localStorage.getItem('locale') as Locale | null : null;
+    const storedLocale = localStorage.getItem('locale') as Locale | null;
 
     if (storedLocale && translationsData[storedLocale]) {
       initialLocale = storedLocale;
-    } else if (typeof navigator !== 'undefined') {
-      const browserLang = navigator.language.slice(0, 2); // Get 'en' from 'en-US'
+    } else {
+      const browserLang = navigator.language.slice(0, 2);
       if (browserLang === 'en' && translationsData.hasOwnProperty('en')) {
         initialLocale = 'en';
       }
     }
     
+    // Set the "real" locale and translations after mounting.
     setLocaleState(initialLocale);
     setCurrentTranslations(translationsData[initialLocale]);
-    setIsInitialized(true);
   }, []);
 
   const setLocale = useCallback((newLocale: Locale) => {
     if (translationsData[newLocale]) {
       setLocaleState(newLocale);
       setCurrentTranslations(translationsData[newLocale]);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('locale', newLocale);
-      }
+      localStorage.setItem('locale', newLocale);
     }
   }, []);
 
   const t = useCallback((key: TranslationKey, params?: Record<string, string | number>): string => {
-    if (!isInitialized && typeof window !== 'undefined') { 
-        const storedLocale = localStorage.getItem('locale') as Locale | null;
-        const initialLoadLocale = storedLocale && translationsData[storedLocale] ? storedLocale : 'pt-BR';
-        let fallbackTranslation = translationsData[initialLoadLocale]?.[key] || key;
-        if (params) {
-            Object.keys(params).forEach(paramKey => {
-                fallbackTranslation = fallbackTranslation.replace(`{${paramKey}}`, String(params[paramKey]));
-            });
-        }
-        return fallbackTranslation;
-    }
-    
     let translation = currentTranslations[key] || key;
     if (params) {
       Object.keys(params).forEach(paramKey => {
@@ -1143,7 +1131,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       });
     }
     return translation;
-  }, [currentTranslations, isInitialized]);
+  }, [currentTranslations]);
 
   return (
     <LanguageContext.Provider value={{ locale, setLocale, t }}>
@@ -1159,4 +1147,3 @@ export const useLanguage = (): LanguageContextType => {
   }
   return context;
 };
-
