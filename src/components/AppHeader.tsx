@@ -32,7 +32,7 @@ const navLinksRegularUser: { href: string; labelKey: TranslationKey; icon: React
 ];
 
 const navLinksAdmin: { href: string; labelKey: TranslationKey; icon: React.ReactNode }[] = [
-  { href: '/admin', labelKey: 'adminPanel', icon: <ShieldCheck className="mr-2 h-4 w-4" /> },
+  // Admin links can be added here if needed in the main nav area
 ];
 
 export const LanguageSwitcher = () => {
@@ -133,68 +133,70 @@ export default function AppHeader() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           {isClient && currentUser && !isAuthPage && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                  <Avatar className="h-8 w-8">
-                    {userProfile?.avatar ? (
-                       <IconAvatar iconName={userProfile.avatar.iconName} gradientName={userProfile.avatar.gradient} className="h-full w-full" />
-                    ) : (
-                      <>
-                        <AvatarImage src={currentUser.photoURL || userProfile?.photoURL || undefined} alt={userProfile?.displayName || currentUser.email || 'User'} />
-                        <AvatarFallback>{getInitials(userProfile?.displayName || currentUser.displayName, currentUser.email)}</AvatarFallback>
-                      </>
-                    )}
-                  </Avatar>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">
-                      {userProfile?.displayName || currentUser.displayName || currentUser.email?.split('@')[0]}
-                    </p>
-                    <p className="text-xs leading-none text-muted-foreground">
-                      {currentUser.email}
-                    </p>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/profile">
-                    <UserCircle2 className="mr-2 h-4 w-4" />
-                    <span>{t('profile')}</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/credits">
-                    <CreditCard className="mr-2 h-4 w-4" />
-                    <span>{t('credits')}</span>
-                  </Link>
-                </DropdownMenuItem>
-                {isAdmin && !pathname.startsWith('/admin') && (
-                  <DropdownMenuItem asChild>
+            <>
+              {isAdmin && (
+                  <Button asChild variant="outline" size="sm">
                     <Link href="/admin">
                       <ShieldCheck className="mr-2 h-4 w-4" />
-                       <span>{t('adminPanel')}</span>
+                       <span className="hidden md:inline">{t('adminPanel')}</span>
+                    </Link>
+                  </Button>
+              )}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                      {userProfile?.avatar ? (
+                        <IconAvatar iconName={userProfile.avatar.iconName} gradientName={userProfile.avatar.gradient} className="h-full w-full" />
+                      ) : (
+                        <>
+                          <AvatarImage src={currentUser.photoURL || userProfile?.photoURL || undefined} alt={userProfile?.displayName || currentUser.email || 'User'} />
+                          <AvatarFallback>{getInitials(userProfile?.displayName || currentUser.displayName, currentUser.email)}</AvatarFallback>
+                        </>
+                      )}
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">
+                        {userProfile?.displayName || currentUser.displayName || currentUser.email?.split('@')[0]}
+                      </p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {currentUser.email}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile">
+                      <UserCircle2 className="mr-2 h-4 w-4" />
+                      <span>{t('profile')}</span>
                     </Link>
                   </DropdownMenuItem>
-                )}
-                 {!isAdmin && pathname.startsWith('/admin') && (
+                  <DropdownMenuItem asChild>
+                    <Link href="/credits">
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      <span>{t('credits')}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                   {!isAdmin && (
                     <DropdownMenuItem asChild>
                         <Link href="/dashboard">
                         <LayoutDashboard className="mr-2 h-4 w-4" />
                         <span>{t('dashboard')}</span>
                         </Link>
                     </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={logout}>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>{t('logout')}</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                   )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={logout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>{t('logout')}</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
           )}
           {isClient && showAuthLinks && (
              <div className="flex items-center space-x-1 sm:space-x-2">
