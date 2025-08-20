@@ -67,7 +67,7 @@ export const LanguageSwitcher = () => {
 
 
 export default function AppHeader() {
-  const { currentUser, userProfile, logout } = useAuth();
+  const { currentUser, userProfile, logout, loading: authLoading } = useAuth();
   const { t } = useLanguage();
   const pathname = usePathname();
 
@@ -132,7 +132,7 @@ export default function AppHeader() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          {isClient && currentUser && !isAuthPage && (
+          {isClient && !authLoading && currentUser && !isAuthPage && (
             <>
               {isAdmin && (
                   <Button asChild variant="outline" size="sm">
