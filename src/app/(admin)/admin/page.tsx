@@ -17,7 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink } from 'lucide-react';
+import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -208,7 +208,7 @@ export default function AdminDashboardPage() {
       <Card className="shadow-xl animated-aurora-background">
         <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
           <CardHeader className="p-8 sm:p-10">
-             <div className="flex justify-between items-start">
+             <div className="flex justify-between items-start flex-wrap gap-4">
               <div>
                 <CardTitle className="text-3xl font-serif flex items-center">
                   <ShieldCheck className="h-8 w-8 mr-3 text-primary" />
@@ -216,11 +216,18 @@ export default function AdminDashboardPage() {
                 </CardTitle>
                 <CardDescription>{t('adminDashboardDescription')}</CardDescription>
               </div>
-              <Button asChild variant="outline">
-                <Link href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">
-                  Ver Custos (GCP) <ExternalLink className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+              <div className='flex gap-2'>
+                <Button asChild variant="outline">
+                    <Link href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">
+                    Firebase <ExternalLink className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+                <Button asChild variant="outline">
+                    <Link href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">
+                    Ver Custos (GCP) <ExternalLink className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+              </div>
             </div>
           </CardHeader>
         </div>
@@ -393,7 +400,7 @@ export default function AdminDashboardPage() {
                                         <DialogClose asChild>
                                         <Button variant="outline" type="button">{t('cancelButton')}</Button>
                                         </DialogClose>
-                                        <Button type="submit" disabled={isAddingCredits || creditsToAdd <=0}>
+                                        <Button type="submit" disabled={isAddingCredits || creditsToAdd <= 0}>
                                         {isAddingCredits && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                         {t('addCreditsSubmitButton')}
                                         </Button>
@@ -598,5 +605,7 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+
+    
 
     
