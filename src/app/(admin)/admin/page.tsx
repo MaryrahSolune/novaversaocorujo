@@ -559,7 +559,7 @@ export default function AdminDashboardPage() {
                           <Input id="reward-value" type="number" value={editingReward.value} onChange={(e) => setEditingReward({...editingReward, value: parseInt(e.target.value, 10) || 0})} placeholder={t('rewardValuePlaceholder')}/>
                         </div>
                          <div className="space-y-1">
-                          <Label htmlFor="reward-icon">{t('rewardIconLabel', { defaultValue: 'rewardIconLabel'})}</Label>
+                          <Label htmlFor="reward-icon">{t('rewardIconLabel')}</Label>
                            <Select
                             value={editingReward.iconName}
                             onValueChange={(value) => setEditingReward({ ...editingReward, iconName: value })}
