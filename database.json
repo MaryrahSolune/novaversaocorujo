@@ -39,23 +39,23 @@
         "freeCreditClaimed": true
       }
     },
-    "admin_uid": {
+    "new_admin_uid": {
       "profile": {
-        "uid": "admin_uid",
-        "displayName": "Mestra Coruja",
-        "email": "varnierecrema.adv@gmail.com",
+        "uid": "new_admin_uid",
+        "displayName": "Admin Coruja",
+        "email": "admin@corujamistica.com",
         "createdAt": { ".sv": "timestamp" },
         "role": "admin",
-        "dailyRewardStreak": 30,
-        "lastClaimTimestamp": 1672704000000,
+        "dailyRewardStreak": 0,
+        "lastClaimTimestamp": null,
         "avatar": {
-          "iconName": "Crown",
+          "iconName": "ShieldCheck",
           "gradient": "aurora"
         }
       },
       "credits": {
         "balance": 9999,
-        "freeCreditClaimed": false
+        "freeCreditClaimed": true
       }
     }
   },
@@ -100,6 +100,6 @@
     "D": "DADO – Ver um dado em sonho pode indicar sorte ou azar, dependendo do número que aparece. Também pode ser um alerta para que não conte com a sorte e tome decisões mais conscientes."
   },
   "metadata": {
-    "userCount": 3
+    "userCount": 4
   }
 }
