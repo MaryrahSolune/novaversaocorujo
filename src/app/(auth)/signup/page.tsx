@@ -51,10 +51,16 @@ export default function SignupPage() {
   const onSubmit: SubmitHandler<SignupFormInputs> = async (data) => {
     setLoading(true);
     try {
+      // 1. Create user in Firebase Auth
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+      
+      // 2. Update Firebase Auth profile
       await updateFirebaseAuthProfile(userCredential.user, { displayName: data.displayName });
       
+      // 3. Create user profile in Realtime Database
       await createUserProfile(userCredential.user);
+
+      // 4. Initialize credits for the new user
       await initializeUserCredits(userCredential.user.uid);
       
       toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
@@ -157,5 +163,3 @@ export default function SignupPage() {
     </Card>
   );
 }
-
-    

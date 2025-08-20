@@ -30,22 +30,19 @@ export interface UserWhatsappPreferences {
 export async function createUserProfile(user: User): Promise<void> {
   const userProfileRef = ref(rtdb, `users/${user.uid}/profile`);
   
-  // Increment total user count in a transaction
-  const userCountRef = ref(rtdb, 'metadata/userCount');
-  runTransaction(userCountRef, (currentCount) => {
-    return (currentCount || 0) + 1;
-  });
-
   const snapshot = await get(userProfileRef);
+  
   if (snapshot.exists()) {
-    // Profile exists, update specific fields but preserve role and reward progress
+    // Profile already exists, likely from a social login.
+    // Update it with any new info from the auth provider but preserve existing data.
     const existingProfile = snapshot.val() as UserProfileData;
     const updates: Partial<UserProfileData> = {
         displayName: user.displayName || existingProfile.displayName,
         email: user.email || existingProfile.email,
         photoURL: user.photoURL || existingProfile.photoURL,
     };
-     if (existingProfile.createdAt === undefined) {
+    // Ensure essential fields from the original profile are kept if they exist
+    if (existingProfile.createdAt === undefined) {
       updates.createdAt = serverTimestamp();
     }
     if (existingProfile.dailyRewardStreak === undefined) {
@@ -54,11 +51,14 @@ export async function createUserProfile(user: User): Promise<void> {
     if (existingProfile.lastClaimTimestamp === undefined) {
       updates.lastClaimTimestamp = null;
     }
-    await update(userProfileRef, updates);
+    // Only update if there are changes
+    if (Object.keys(updates).length > 0) {
+        await update(userProfileRef, updates);
+    }
     return;
   }
 
-  // Create new profile
+  // Profile doesn't exist, create a new one.
   const profileData: UserProfileData = {
     uid: user.uid,
     displayName: user.displayName,
@@ -72,8 +72,14 @@ export async function createUserProfile(user: User): Promise<void> {
   if (user.photoURL) {
     profileData.photoURL = user.photoURL;
   }
+  
   try {
     await set(userProfileRef, profileData);
+    // Increment total user count in a transaction only when a new user is truly created
+    const userCountRef = ref(rtdb, 'metadata/userCount');
+    runTransaction(userCountRef, (currentCount) => {
+        return (currentCount || 0) + 1;
+    });
   } catch (error) {
     console.error("Error creating user profile in RTDB:", error);
     throw error;

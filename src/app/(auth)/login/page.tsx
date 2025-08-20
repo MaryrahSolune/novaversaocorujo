@@ -111,7 +111,7 @@ export default function LoginPage() {
     try {
       const userCredential = await signInWithPopup(auth, googleProvider);
       
-      // On first login with Google, create user profile and initialize credits
+      // On first login with Google, create/update user profile and initialize credits if needed
       await createUserProfile(userCredential.user);
       await initializeUserCredits(userCredential.user.uid);
       
