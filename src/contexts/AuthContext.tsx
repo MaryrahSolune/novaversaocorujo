@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 import { auth, rtdb } from '@/lib/firebase';
 import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { ref, onValue, off, get } from 'firebase/database'; // Added get
+import { ref, onValue, off, get } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
 import { getUserProfile, type UserProfileData } from '@/services/userService';
 
@@ -17,7 +17,7 @@ interface AuthContextType {
   loading: boolean;
   logout: () => Promise<void>;
   refreshCredits: () => void;
-  refreshUserProfile: () => Promise<void>; // Make it async
+  refreshUserProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -30,36 +30,36 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
 
   const fetchUserData = useCallback(async (uid: string) => {
-    let profileData: UserProfileData | null = null;
     try {
-      profileData = await getUserProfile(uid);
+      const profileData = await getUserProfile(uid);
       setUserProfile(profileData);
-    } catch (error) {
-      console.error("Error fetching user profile:", error);
-      setUserProfile(null);
-    }
 
-    const creditsRef = ref(rtdb, `users/${uid}/credits`);
-    const creditsListener = onValue(creditsRef, (snapshot) => {
-      setUserCredits(snapshot.val() as UserCreditsData);
-    }, (error) => {
-      console.error("Error fetching user credits:", error);
+      const creditsRef = ref(rtdb, `users/${uid}/credits`);
+      const creditsListener = onValue(creditsRef, (snapshot) => {
+        setUserCredits(snapshot.val() as UserCreditsData);
+      }, (error) => {
+        console.error("Error fetching user credits:", error);
+        setUserCredits(null);
+      });
+      return () => off(creditsRef, 'value', creditsListener);
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+      setUserProfile(null);
       setUserCredits(null);
-    });
-    return () => off(creditsRef, 'value', creditsListener);
+      return () => {};
+    }
   }, []);
 
-
   useEffect(() => {
-    setLoading(true);
     const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
+      setLoading(true);
       setCurrentUser(user);
       let creditsCleanup: (() => void) | null = null;
       if (user) {
         creditsCleanup = await fetchUserData(user.uid);
       } else {
-        setUserProfile(null); // Explicitly clear profile on logout
-        setUserCredits(null); // Explicitly clear credits on logout
+        setUserProfile(null);
+        setUserCredits(null);
       }
       setLoading(false);
       
@@ -78,9 +78,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const logout = async () => {
     try {
       await firebaseSignOut(auth);
-      setUserProfile(null); // Clear profile immediately on logout action
-      setUserCredits(null); // Clear credits immediately on logout action
-      // router.push('/login'); // Handled by AuthGuard or layout effects
+      setUserProfile(null);
+      setUserCredits(null);
+      // O redirecionamento é tratado pelos layouts/guards
     } catch (error) {
       console.error('Error signing out:', error);
     }
@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const refreshCredits = useCallback(async () => {
     if (currentUser) {
-      const creditsRef = ref(rtdb, `users/${currentUser.uid}/credits`);
+       const creditsRef = ref(rtdb, `users/${currentUser.uid}/credits`);
        try {
           const snapshot = await get(creditsRef);
           setUserCredits(snapshot.val() as UserCreditsData);
