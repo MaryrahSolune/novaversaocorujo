@@ -71,9 +71,6 @@ export default function AppHeader() {
   const { t } = useLanguage();
   const pathname = usePathname();
 
-  const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
-  const isLandingPage = pathname === '/';
-
   const [isClient, setIsClient] = React.useState(false);
 
   React.useEffect(() => {
@@ -95,9 +92,18 @@ export default function AppHeader() {
 
   const isAdmin = userProfile?.role === 'admin';
   const currentNavLinks = isAdmin ? navLinksAdmin : navLinksRegularUser;
-  const logoLink = isAuthPage ? "/" : (isAdmin ? "/admin" : (currentUser ? "/dashboard" : "/"));
+  
+  // Dynamic logo link logic
+  let logoLink = "/"; // Default for logged-out users
+  if (currentUser) {
+    logoLink = isAdmin ? "/admin" : "/dashboard";
+  }
+  if (pathname.startsWith('/login') || pathname.startsWith('/signup')) {
+    logoLink = "/";
+  }
+
  
-  const showAuthLinks = !currentUser && (isLandingPage || isAuthPage);
+  const showAuthLinks = !currentUser && (pathname === '/' || pathname.startsWith('/login') || pathname.startsWith('/signup'));
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -109,7 +115,7 @@ export default function AppHeader() {
           </span>
         </Link>
 
-        {!isAuthPage && !isLandingPage && currentUser && !isAdmin && (
+        {!pathname.startsWith('/login') && !pathname.startsWith('/signup') && pathname !== '/' && currentUser && !isAdmin && (
           <nav className="flex items-center gap-4 text-sm lg:gap-6 flex-grow">
             {currentNavLinks.map((link) => (
               <Link
@@ -127,13 +133,13 @@ export default function AppHeader() {
             ))}
           </nav>
         )}
-         { (isAuthPage || (isLandingPage && !currentUser) || (currentUser && isAdmin)) && <div className="flex-grow"></div> }
+         { (pathname.startsWith('/login') || pathname.startsWith('/signup') || (pathname === '/' && !currentUser) || (currentUser && isAdmin)) && <div className="flex-grow"></div> }
 
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           {isClient && authLoading && <Loader2 className="h-6 w-6 animate-spin text-primary"/>}
-          {isClient && !authLoading && currentUser && !isAuthPage && (
+          {isClient && !authLoading && currentUser && !pathname.startsWith('/login') && !pathname.startsWith('/signup') && (
             <>
               {isAdmin && (
                   <Button asChild variant="outline" size="sm">
