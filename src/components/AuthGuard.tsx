@@ -17,15 +17,15 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const { t } = useLanguage(); // Get the t function
 
   useEffect(() => {
+    // Only redirect if loading is complete and there is no user.
     if (!loading && !currentUser) {
       router.push('/login');
     }
   }, [currentUser, loading, router]);
 
   if (loading) {
-    // Skeleton text can also be translated if needed, but for a loading state,
-    // it might be acceptable to keep it minimal or not explicitly translate the placeholder shapes.
-    // If actual text was here, it would be t('loadingMessage') for example.
+    // While loading, show a skeleton screen to prevent rendering child components
+    // that might also have auth logic. This is a safe loading state.
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <Skeleton className="h-12 w-12 rounded-full mb-4" />
@@ -36,13 +36,11 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   }
 
   if (!currentUser) {
-    // This part is usually not rendered as the useEffect redirects.
-    // If it were, this message should also be translated.
-    // For now, relying on redirect. If a message is to be shown, it would be:
-    // <p>{t('pleaseLoginToContinue')}</p> 
+    // This state is briefly hit before the useEffect redirects.
+    // Returning null prevents any rendering of the children components.
     return null; 
   }
 
+  // If loading is finished and there is a user, render the children.
   return <>{children}</>;
 }
-
