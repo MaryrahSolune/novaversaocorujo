@@ -17,11 +17,19 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Wait until authentication is resolved AND we have a user profile.
-    if (!authLoading && userProfile) {
-      // If the user is an admin and they are NOT in an admin page, redirect them.
-      if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
-        router.push('/admin');
+    // This effect is the definitive guard for admin redirection.
+    // It will run whenever the authentication state or the user profile data changes.
+    
+    // We wait until the authentication process is fully resolved (`authLoading` is false).
+    if (!authLoading) {
+      // Once auth is resolved, we check if we have a user profile.
+      if (userProfile) {
+        // If the profile is loaded and the role is 'admin',
+        // and the user is NOT already in an admin-related page,
+        // we redirect them to the admin dashboard.
+        if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
+          router.replace('/admin');
+        }
       }
     }
   }, [userProfile, authLoading, router, pathname]);
