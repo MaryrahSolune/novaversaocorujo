@@ -1,11 +1,10 @@
-
 'use client';
 
 import type { ReactNode } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import AppHeader from '@/components/AppHeader'; 
 
@@ -13,18 +12,25 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const { userProfile, loading: authLoading, currentUser } = useAuth();
   const { t } = useLanguage();
   const router = useRouter();
+  const [isAuthorized, setIsAuthorized] = useState(false);
 
   useEffect(() => {
     if (!authLoading) {
       if (!currentUser) {
         router.push('/login'); 
-      } else if (userProfile && userProfile.role !== 'admin') {
-        router.push('/dashboard'); 
+      } else if (userProfile) {
+          if (userProfile.role === 'admin') {
+            setIsAuthorized(true);
+          } else {
+             router.push('/dashboard'); 
+          }
       }
+      // If userProfile is not yet loaded but currentUser exists, we wait.
     }
   }, [currentUser, userProfile, authLoading, router]);
 
-  if (authLoading || (currentUser && !userProfile)) {
+  // This loading state covers both authLoading and the period where we're waiting for the userProfile.
+  if (authLoading || !userProfile || !isAuthorized) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -33,10 +39,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!currentUser || (userProfile && userProfile.role !== 'admin')) {
-    return null;
-  }
-
+  // Once authorization is confirmed, render the layout
   return (
     <div className="flex min-h-screen flex-col">
       <AppHeader /> 
@@ -44,7 +47,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="py-6 md:px-8 md:py-0 bg-background border-t">
-        <div className="container flex flex-col items-center justify-center gap-4 md:h-20 md:flex-row"> {/* Centered footer text */}
+        <div className="container flex flex-col items-center justify-center gap-4 md:h-20 md:flex-row">
           <p className="text-balance text-center text-sm leading-loose text-muted-foreground">
             {t('footerText', { year: new Date().getFullYear() })} - {t('adminPanel')}
           </p>

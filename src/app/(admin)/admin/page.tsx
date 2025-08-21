@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useEffect, useState, type ChangeEvent, useCallback } from 'react';
+import { useEffect, useState, type ChangeEvent, useCallback, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getAllUserProfiles, deleteUserRtdbData, type UserProfileData } from '@/services/userService';
@@ -59,6 +58,7 @@ export default function AdminDashboardPage() {
   const [dictionaryContent, setDictionaryContent] = useState('');
   const [isLoadingDictionary, setIsLoadingDictionary] = useState(false);
   const [isSavingDictionary, setIsSavingDictionary] = useState(false);
+  const creditsInputRef = useRef<HTMLInputElement>(null);
 
   const fetchUsersAndCredits = useCallback(async () => {
     setIsLoadingUsers(true);
@@ -115,6 +115,15 @@ export default function AdminDashboardPage() {
       fetchDictionaryEntry(selectedDictionaryLetter);
     }
   }, [adminProfile, fetchDictionaryEntry, selectedDictionaryLetter]);
+
+  useEffect(() => {
+    if (selectedUserForCredits && creditsInputRef.current) {
+        setTimeout(() => {
+            creditsInputRef.current?.focus();
+            creditsInputRef.current?.select();
+        }, 100);
+    }
+  }, [selectedUserForCredits]);
 
 
   const handleAddCredits = async (e: React.FormEvent) => {
@@ -273,28 +282,28 @@ export default function AdminDashboardPage() {
                       <div className="mt-4 pt-4 border-t flex justify-between items-center">
                         <p className="text-sm">Créditos: <span className="font-bold">{user.credits?.balance ?? t('creditsCouldNotBeFetched')}</span></p>
                         <div className="flex space-x-2">
-                          <Dialog>
+                          <Dialog onOpenChange={(open) => { if (open) { setSelectedUserForCredits(user); setCreditsToAdd(0); } else { setSelectedUserForCredits(null); } }}>
                             <DialogTrigger asChild>
-                              <Button variant="outline" size="icon" onClick={() => setSelectedUserForCredits(user)}>
+                              <Button variant="outline" size="icon">
                                 <Coins className="h-4 w-4" />
                               </Button>
                             </DialogTrigger>
-                             {selectedUserForCredits?.uid === user.uid && (
-                              <DialogContent>
+                             <DialogContent>
                                 <form onSubmit={handleAddCredits}>
                                   <DialogHeader>
                                     <DialogTitle>{t('addCreditsModalTitle')}</DialogTitle>
                                     <DialogDescription>
-                                      {t('manageUserLabel')}: {selectedUserForCredits.email}
+                                      {t('manageUserLabel')}: {selectedUserForCredits?.email}
                                     </DialogDescription>
                                   </DialogHeader>
                                   <div className="grid gap-4 py-4">
                                     <div className="grid grid-cols-4 items-center gap-4">
-                                      <Label htmlFor="credits-amount" className="text-right col-span-1">
+                                      <Label htmlFor="credits-amount-mobile" className="text-right col-span-1">
                                         {t('creditsAmountLabel')}
                                       </Label>
                                       <Input
-                                        id="credits-amount"
+                                        id="credits-amount-mobile"
+                                        ref={creditsInputRef}
                                         type="number"
                                         value={creditsToAdd}
                                         onChange={(e) => setCreditsToAdd(parseInt(e.target.value, 10) || 0)}
@@ -314,7 +323,6 @@ export default function AdminDashboardPage() {
                                   </DialogFooter>
                                 </form>
                               </DialogContent>
-                            )}
                           </Dialog>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
@@ -366,19 +374,18 @@ export default function AdminDashboardPage() {
                             </TableCell>
                             <TableCell className="text-center">{user.credits?.balance ?? t('creditsCouldNotBeFetched')}</TableCell>
                             <TableCell className="text-right space-x-2">
-                            <Dialog>
+                            <Dialog onOpenChange={(open) => { if (open) { setSelectedUserForCredits(user); setCreditsToAdd(0); } else { setSelectedUserForCredits(null); } }}>
                                 <DialogTrigger asChild>
-                                <Button variant="outline" size="sm" onClick={() => setSelectedUserForCredits(user)}>
+                                <Button variant="outline" size="sm">
                                     <Coins className="mr-1 h-4 w-4" /> {t('addCreditsButton')}
                                 </Button>
                                 </DialogTrigger>
-                                {selectedUserForCredits?.uid === user.uid && (
                                 <DialogContent>
                                     <form onSubmit={handleAddCredits}>
                                     <DialogHeader>
                                         <DialogTitle>{t('addCreditsModalTitle')}</DialogTitle>
                                         <DialogDescription>
-                                        {t('manageUserLabel')}: {selectedUserForCredits.email}
+                                        {t('manageUserLabel')}: {selectedUserForCredits?.email}
                                         </DialogDescription>
                                     </DialogHeader>
                                     <div className="grid gap-4 py-4">
@@ -388,6 +395,7 @@ export default function AdminDashboardPage() {
                                         </Label>
                                         <Input
                                             id="credits-amount"
+                                            ref={creditsInputRef}
                                             type="number"
                                             value={creditsToAdd}
                                             onChange={(e) => setCreditsToAdd(parseInt(e.target.value, 10) || 0)}
@@ -407,7 +415,6 @@ export default function AdminDashboardPage() {
                                     </DialogFooter>
                                     </form>
                                 </DialogContent>
-                                )}
                             </Dialog>
 
                             <AlertDialog>
@@ -605,7 +612,3 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
-
-    
-
-    
