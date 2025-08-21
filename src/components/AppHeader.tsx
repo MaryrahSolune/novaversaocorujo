@@ -17,7 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage, type Locale, type TranslationKey } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, Globe, BrainCircuit, ShieldCheck, UserPlus, LogIn, MessageCircle, TreeDeciduous, Flower, Grid3x3 } from 'lucide-react';
+import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, Globe, BrainCircuit, ShieldCheck, UserPlus, LogIn, MessageCircle, TreeDeciduous, Flower, Grid3x3, Loader2 } from 'lucide-react';
 import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
 
@@ -109,7 +109,7 @@ export default function AppHeader() {
           </span>
         </Link>
 
-        {!isAuthPage && !isLandingPage && currentUser && (
+        {!isAuthPage && !isLandingPage && currentUser && !isAdmin && (
           <nav className="flex items-center gap-4 text-sm lg:gap-6 flex-grow">
             {currentNavLinks.map((link) => (
               <Link
@@ -127,11 +127,12 @@ export default function AppHeader() {
             ))}
           </nav>
         )}
-         {(isAuthPage || (isLandingPage && !currentUser)) && <div className="flex-grow"></div>}
+         { (isAuthPage || (isLandingPage && !currentUser) || (currentUser && isAdmin)) && <div className="flex-grow"></div> }
 
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
+          {isClient && authLoading && <Loader2 className="h-6 w-6 animate-spin text-primary"/>}
           {isClient && !authLoading && currentUser && !isAuthPage && (
             <>
               {isAdmin && (

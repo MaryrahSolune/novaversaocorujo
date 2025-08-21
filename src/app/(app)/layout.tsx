@@ -12,20 +12,18 @@ import Link from 'next/link';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
-  const { userProfile, loading: authLoading, currentUser } = useAuth();
+  const { userProfile, loading: authLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
     // Wait until authentication is resolved and we have a user profile.
-    if (!authLoading && currentUser && userProfile) {
+    if (!authLoading && userProfile) {
       if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
         router.push('/admin');
-      } else if (userProfile.role === 'user' && pathname.startsWith('/admin')) {
-        router.push('/dashboard');
       }
     }
-  }, [userProfile, authLoading, currentUser, router, pathname]);
+  }, [userProfile, authLoading, router, pathname]);
 
   return (
     <AuthGuard>

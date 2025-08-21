@@ -5,7 +5,6 @@ import type { User } from 'firebase/auth';
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { auth, rtdb } from '@/lib/firebase';
 import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth';
-import { useRouter } from 'next/navigation';
 import { ref, onValue, off, get } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
 import { getUserProfile, type UserProfileData } from '@/services/userService';
@@ -27,7 +26,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [userProfile, setUserProfile] = useState<UserProfileData | null>(null);
   const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
 
   const fetchUserData = useCallback(async (uid: string) => {
     try {
@@ -54,13 +52,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
       setLoading(true);
       setCurrentUser(user);
+      
       let creditsCleanup: (() => void) | null = null;
+      
       if (user) {
-        creditsCleanup = await fetchUserData(user.uid);
+        // Fetch profile and credits data together
+        const profileData = await getUserProfile(user.uid);
+        setUserProfile(profileData);
+        
+        const creditsRef = ref(rtdb, `users/${user.uid}/credits`);
+        creditsCleanup = onValue(creditsRef, (snapshot) => {
+          setUserCredits(snapshot.val() as UserCreditsData);
+        });
+
       } else {
+        // Clear all user data on logout
         setUserProfile(null);
         setUserCredits(null);
       }
+      
       setLoading(false);
       
       return () => {
@@ -73,14 +83,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => {
       unsubscribeAuth();
     };
-  }, [fetchUserData]);
+  }, []);
+
 
   const logout = async () => {
     try {
       await firebaseSignOut(auth);
       setUserProfile(null);
       setUserCredits(null);
-      // O redirecionamento é tratado pelos layouts/guards
     } catch (error) {
       console.error('Error signing out:', error);
     }
