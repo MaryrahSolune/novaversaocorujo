@@ -17,8 +17,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Wait until authentication is resolved and we have a user profile.
+    // Wait until authentication is resolved AND we have a user profile.
     if (!authLoading && userProfile) {
+      // If the user is an admin and they are NOT in an admin page, redirect them.
       if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
         router.push('/admin');
       }
