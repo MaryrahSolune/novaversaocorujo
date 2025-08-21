@@ -14,32 +14,26 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
   const router = useRouter();
 
-  // This state will be true only after we have confirmed the user is an admin.
   const [isAuthorized, setIsAuthorized] = useState(false);
 
   useEffect(() => {
-    // This effect will run whenever the auth state changes.
     if (!authLoading) {
-      // If auth is resolved but there's no user profile, they are not logged in or data is missing.
       if (!userProfile) {
-        router.push('/login');
+        // Not logged in, send to login page.
+        router.replace('/login');
         return;
       }
       
-      // If we have a user profile, check the role.
       if (userProfile.role === 'admin') {
         setIsAuthorized(true);
       } else {
-        // If they are a regular user, send them to their own dashboard.
-        router.push('/dashboard');
+        // Logged in, but not an admin. Send to user dashboard.
+        router.replace('/dashboard');
       }
     }
-    // Key dependencies: rerunning when auth state is resolved or when the profile is loaded.
   }, [userProfile, authLoading, router]);
 
-  // The loading screen will show under two conditions:
-  // 1. authLoading is true (Firebase is still checking who the user is).
-  // 2. Auth is loaded, but we haven't yet confirmed they are an authorized admin.
+  // Show a loading screen while auth is loading or authorization is being confirmed.
   if (authLoading || !isAuthorized) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center">
@@ -49,7 +43,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  // Only when loading is false AND authorization is confirmed, render the admin layout.
+  // Only render the admin layout when authorization is confirmed.
   return (
     <div className="flex min-h-screen flex-col">
       <AppHeader /> 

@@ -17,22 +17,20 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // This effect is the definitive guard for admin redirection.
-    // It will run whenever the authentication state or the user profile data changes.
-    
-    // We wait until the authentication process is fully resolved (`authLoading` is false).
-    if (!authLoading) {
-      // Once auth is resolved, we check if we have a user profile.
-      if (userProfile) {
-        // If the profile is loaded and the role is 'admin',
-        // and the user is NOT already in an admin-related page,
-        // we redirect them to the admin dashboard.
-        if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
-          router.replace('/admin');
-        }
+    // Redirect admin users to the admin panel.
+    // This check runs when auth state is resolved and a user profile is available.
+    if (!authLoading && userProfile) {
+      if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
+        router.replace('/admin');
       }
     }
   }, [userProfile, authLoading, router, pathname]);
+
+  // Render children only if the user is not an admin, or if the redirection hasn't happened yet.
+  // This prevents briefly showing user content to an admin before redirection.
+  if (userProfile?.role === 'admin') {
+    return null; 
+  }
 
   return (
     <AuthGuard>
