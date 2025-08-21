@@ -27,24 +27,21 @@ export default function WelcomeSplashPage() {
         setStatusMessage('Acesso de Consulente Verificado. Redirecionando...');
       }
 
-      // Redirect after a short delay to allow the user to see the message.
-      const timer = setTimeout(() => {
-        if (isAdmin) {
-          router.replace('/admin');
-        } else {
-          router.replace('/dashboard');
-        }
-      }, 1500); // 1.5 second delay for the message
-
-      return () => clearTimeout(timer);
+      // Redirect based on the role as soon as the profile is confirmed.
+      if (isAdmin) {
+        router.replace('/admin');
+      } else {
+        router.replace('/dashboard');
+      }
+      return; // Stop the effect here
     }
 
-    // Handle case where user is not logged in after loading
+    // Handle case where user is not logged in after loading has completed.
     if (!authLoading && !userProfile) {
         router.replace('/login');
     }
 
-  }, [userProfile, authLoading, router]);
+  }, [userProfile, authLoading, router, t]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 relative overflow-hidden animated-aurora-background">
