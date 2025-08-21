@@ -64,7 +64,7 @@ export default function SignupPage() {
       await initializeUserCredits(userCredential.user.uid);
       
       toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
-      router.push('/dashboard');
+      router.push('/welcome-splash');
     } catch (error) {
       let toastDescription = t('genericErrorDescription');
       let logErrorToConsole = true;

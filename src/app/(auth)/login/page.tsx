@@ -93,7 +93,7 @@ export default function LoginPage() {
       }
 
       toast({ title: t('loginSuccessTitle'), description: t('loginSuccessDescription') });
-      router.push('/dashboard'); // Redirect directly to dashboard
+      router.push('/welcome-splash');
     } catch (error: any) {
       console.error('Login error:', error);
       toast({
@@ -116,7 +116,7 @@ export default function LoginPage() {
       await initializeUserCredits(userCredential.user.uid);
       
       toast({ title: t('loginSuccessTitle'), description: t('loginSuccessDescription') });
-      router.push('/dashboard'); // Redirect directly to dashboard
+      router.push('/welcome-splash');
     } catch (error: any) {
       console.error('Google login error:', error);
       toast({
