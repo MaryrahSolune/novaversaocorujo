@@ -9,28 +9,37 @@ import { Loader2 } from 'lucide-react';
 import AppHeader from '@/components/AppHeader'; 
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  const { userProfile, loading: authLoading, currentUser } = useAuth();
+  const { userProfile, loading: authLoading } = useAuth();
   const { t } = useLanguage();
   const router = useRouter();
+
+  // This state will be true only after we have confirmed the user is an admin.
   const [isAuthorized, setIsAuthorized] = useState(false);
 
   useEffect(() => {
+    // This effect will run whenever the auth state changes.
     if (!authLoading) {
-      if (!currentUser) {
-        router.push('/login'); 
-      } else if (userProfile) {
-          if (userProfile.role === 'admin') {
-            setIsAuthorized(true);
-          } else {
-             router.push('/dashboard'); 
-          }
+      // If auth is resolved but there's no user profile, they are not logged in or data is missing.
+      if (!userProfile) {
+        router.push('/login');
+        return;
       }
-      // If userProfile is not yet loaded but currentUser exists, we wait.
+      
+      // If we have a user profile, check the role.
+      if (userProfile.role === 'admin') {
+        setIsAuthorized(true);
+      } else {
+        // If they are a regular user, send them to their own dashboard.
+        router.push('/dashboard');
+      }
     }
-  }, [currentUser, userProfile, authLoading, router]);
+    // Key dependencies: rerunning when auth state is resolved or when the profile is loaded.
+  }, [userProfile, authLoading, router]);
 
-  // This loading state covers both authLoading and the period where we're waiting for the userProfile.
-  if (authLoading || !userProfile || !isAuthorized) {
+  // The loading screen will show under two conditions:
+  // 1. authLoading is true (Firebase is still checking who the user is).
+  // 2. Auth is loaded, but we haven't yet confirmed they are an authorized admin.
+  if (authLoading || !isAuthorized) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -39,7 +48,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  // Once authorization is confirmed, render the layout
+  // Only when loading is false AND authorization is confirmed, render the admin layout.
   return (
     <div className="flex min-h-screen flex-col">
       <AppHeader /> 
