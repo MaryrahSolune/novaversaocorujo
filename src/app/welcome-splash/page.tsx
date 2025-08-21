@@ -1,46 +1,81 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext'; 
-
-const SPLASH_DURATION = 1500; // 1.5 seconds, adjust as needed for your GIF's length
+import { useAuth } from '@/contexts/AuthContext';
+import { Card, CardContent } from '@/components/ui/card';
+import { Loader2, ShieldCheck, User } from 'lucide-react';
 
 export default function WelcomeSplashPage() {
   const router = useRouter();
   const { t } = useLanguage(); 
+  const { userProfile, loading: authLoading } = useAuth();
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace('/dashboard'); 
-    }, SPLASH_DURATION);
+    // This effect runs when the user's profile is loaded or the loading state changes.
+    if (!authLoading && userProfile) {
+      const isAdmin = userProfile.role === 'admin';
+      
+      // Set the status message to be displayed to the user.
+      if (isAdmin) {
+        setStatusMessage('Acesso de Administrador Concedido. Redirecionando...');
+      } else {
+        setStatusMessage('Acesso de Consulente Verificado. Redirecionando...');
+      }
 
-    return () => clearTimeout(timer); 
-  }, [router]);
+      // Redirect after a short delay to allow the user to see the message.
+      const timer = setTimeout(() => {
+        if (isAdmin) {
+          router.replace('/admin');
+        } else {
+          router.replace('/dashboard');
+        }
+      }, 1500); // 1.5 second delay for the message
+
+      return () => clearTimeout(timer);
+    }
+
+    // Handle case where user is not logged in after loading
+    if (!authLoading && !userProfile) {
+        router.replace('/login');
+    }
+
+  }, [userProfile, authLoading, router]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 relative overflow-hidden animated-aurora-background">
-      {/* Central background elements removed */}
-      
       <div className="z-10 text-center">
         <Image
-          src="/img/gato_copy.gif" 
+          src="/img/espiral.gif" 
           alt={t('mysticInsights') + " - Loading"} 
-          data-ai-hint="mystical loading cat animation" 
+          data-ai-hint="mystical spiral loading animation" 
           width={400} 
-          height={300} 
+          height={400} 
           unoptimized={true} 
           priority 
         />
-        <p className="mt-4 text-lg text-primary animate-pulse">{t('loadingMysticalSpace')}</p>
+        <div className="mt-6 h-16 flex items-center justify-center">
+          {statusMessage ? (
+              <Card className='bg-background/70 backdrop-blur-sm animate-fade-in'>
+                  <CardContent className='p-4'>
+                      <p className="text-lg text-primary font-semibold flex items-center gap-2">
+                         {userProfile?.role === 'admin' ? <ShieldCheck className='h-5 w-5' /> : <User className='h-5 w-5' />}
+                         {statusMessage}
+                      </p>
+                  </CardContent>
+              </Card>
+          ) : (
+             <p className="text-lg text-primary animate-pulse flex items-center gap-2">
+                <Loader2 className="h-5 w-5 animate-spin" />
+                {t('loadingMysticalSpace')}
+             </p>
+          )}
+        </div>
       </div>
-      
-      <style jsx global>{`
-        /* Keyframes for animations like animate-pulse are in globals.css or Tailwind config */
-        /* No local keyframes needed here if they are globally defined and used via Tailwind classes */
-      `}</style>
     </div>
   );
 }
