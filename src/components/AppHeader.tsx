@@ -67,7 +67,8 @@ export const LanguageSwitcher = () => {
 
 
 export default function AppHeader() {
-  const { currentUser, userProfile, logout, loading: authLoading } = useAuth();
+  const { currentUser, logout, loading: authLoading } = useAuth();
+  const userProfile = currentUser; // Simplificação
   const { t } = useLanguage();
   const pathname = usePathname();
 
@@ -157,8 +158,8 @@ export default function AppHeader() {
                         <IconAvatar iconName={userProfile.avatar.iconName} gradientName={userProfile.avatar.gradient} className="h-full w-full" />
                       ) : (
                         <>
-                          <AvatarImage src={currentUser.photoURL || userProfile?.photoURL || undefined} alt={userProfile?.displayName || currentUser.email || 'User'} />
-                          <AvatarFallback>{getInitials(userProfile?.displayName || currentUser.displayName, currentUser.email)}</AvatarFallback>
+                          <AvatarImage src={userProfile?.photoURL || undefined} alt={userProfile?.displayName || userProfile?.email || 'User'} />
+                          <AvatarFallback>{getInitials(userProfile?.displayName, userProfile?.email)}</AvatarFallback>
                         </>
                       )}
                     </Avatar>
@@ -168,10 +169,10 @@ export default function AppHeader() {
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-medium leading-none">
-                        {userProfile?.displayName || currentUser.displayName || currentUser.email?.split('@')[0]}
+                        {userProfile?.displayName || userProfile?.email?.split('@')[0]}
                       </p>
                       <p className="text-xs leading-none text-muted-foreground">
-                        {currentUser.email}
+                        {userProfile?.email}
                       </p>
                     </div>
                   </DropdownMenuLabel>
@@ -236,3 +237,4 @@ export default function AppHeader() {
     </header>
   );
 }
+

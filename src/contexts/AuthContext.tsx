@@ -1,19 +1,25 @@
 
 'use client';
 
-import type { User } from 'firebase/auth';
+import type { User } from 'firebase/auth'; // Mantido para tipagem, mas não para funcionalidade
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { auth, rtdb } from '@/lib/firebase';
-import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth';
-import { ref, onValue, off, get } from 'firebase/database';
+import { rtdb } from '@/lib/firebase';
+import { ref, onValue, off, get, set, serverTimestamp, query, orderByChild, equalTo } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
-import { getUserProfile, type UserProfileData } from '@/services/userService';
+import { getUserProfileByEmail, type UserProfileData, createUserProfileWithPassword } from '@/services/userService';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+
+// Simplificando o currentUser para ser apenas o nosso perfil do RTDB
+type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
-  currentUser: User | null;
+  currentUser: CurrentUserType | null;
   userProfile: UserProfileData | null;
   userCredits: UserCreditsData | null;
   loading: boolean;
+  login: (email: string, password_DO_NOT_USE: string) => Promise<boolean>;
+  signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshCredits: () => void;
   refreshUserProfile: () => Promise<void>;
@@ -22,78 +28,95 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [userProfile, setUserProfile] = useState<UserProfileData | null>(null);
+  const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
+  const { toast } = useToast();
 
-  const fetchUserData = useCallback(async (uid: string) => {
+  // Função para carregar os dados do usuário a partir do sessionStorage ao iniciar
+  useEffect(() => {
     try {
-      const profileData = await getUserProfile(uid);
-      setUserProfile(profileData);
-
-      const creditsRef = ref(rtdb, `users/${uid}/credits`);
-      const creditsListener = onValue(creditsRef, (snapshot) => {
-        setUserCredits(snapshot.val() as UserCreditsData);
-      }, (error) => {
-        console.error("Error fetching user credits:", error);
-        setUserCredits(null);
-      });
-      return () => off(creditsRef, 'value', creditsListener);
+      const storedUser = sessionStorage.getItem('currentUser');
+      if (storedUser) {
+        const userData: CurrentUserType = JSON.parse(storedUser);
+        setCurrentUser(userData);
+        fetchUserSpecificData(userData.uid);
+      }
     } catch (error) {
-      console.error("Error fetching user data:", error);
-      setUserProfile(null);
-      setUserCredits(null);
-      return () => {};
+      console.error("Failed to parse user from sessionStorage", error);
+      sessionStorage.removeItem('currentUser');
+    } finally {
+        setLoading(false);
     }
   }, []);
 
-  useEffect(() => {
-    const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
-      setLoading(true);
-      setCurrentUser(user);
-      
-      let creditsCleanup: (() => void) | null = null;
-      
-      if (user) {
-        // Fetch profile and credits data together
-        const profileData = await getUserProfile(user.uid);
-        setUserProfile(profileData);
-        
-        const creditsRef = ref(rtdb, `users/${user.uid}/credits`);
-        creditsCleanup = onValue(creditsRef, (snapshot) => {
-          setUserCredits(snapshot.val() as UserCreditsData);
-        });
-
-      } else {
-        // Clear all user data on logout
-        setUserProfile(null);
-        setUserCredits(null);
-      }
-      
-      setLoading(false);
-      
-      return () => {
-        if (creditsCleanup) {
-          creditsCleanup();
-        }
-      };
+  const fetchUserSpecificData = useCallback((uid: string) => {
+    const creditsRef = ref(rtdb, `users/${uid}/credits`);
+    onValue(creditsRef, (snapshot) => {
+        setUserCredits(snapshot.val() as UserCreditsData);
     });
-
-    return () => {
-      unsubscribeAuth();
-    };
   }, []);
 
+  const login = async (email: string, password_DO_NOT_USE: string): Promise<boolean> => {
+    setLoading(true);
+    try {
+      const userRecord = await getUserProfileByEmail(email);
+
+      if (userRecord && userRecord.password === password_DO_NOT_USE) {
+        const loggedInUser: CurrentUserType = {
+          ...userRecord.profile,
+          uid: userRecord.uid,
+        };
+        setCurrentUser(loggedInUser);
+        sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser)); // Armazenar no session storage
+        await fetchUserSpecificData(loggedInUser.uid);
+        return true;
+      } else {
+        return false; // Senha incorreta ou usuário não encontrado
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<boolean> => {
+    setLoading(true);
+    try {
+        const existingUser = await getUserProfileByEmail(email);
+        if (existingUser) {
+            toast({ title: "Erro de Cadastro", description: "Este e-mail já está em uso.", variant: "destructive"});
+            return false;
+        }
+
+        const newUser = await createUserProfileWithPassword(displayName, email, password_DO_NOT_USE);
+        if(newUser) {
+            const loggedInUser: CurrentUserType = {
+                ...newUser.profile,
+                uid: newUser.uid
+            };
+            setCurrentUser(loggedInUser);
+            sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
+            await fetchUserSpecificData(loggedInUser.uid);
+            return true;
+        }
+        return false;
+    } catch (error) {
+        console.error("Signup error:", error);
+        return false;
+    } finally {
+        setLoading(false);
+    }
+  };
 
   const logout = async () => {
-    try {
-      await firebaseSignOut(auth);
-      setUserProfile(null);
-      setUserCredits(null);
-    } catch (error) {
-      console.error('Error signing out:', error);
-    }
+    setCurrentUser(null);
+    setUserCredits(null);
+    sessionStorage.removeItem('currentUser');
+    router.push('/login');
   };
 
   const refreshCredits = useCallback(async () => {
@@ -109,21 +132,32 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [currentUser]);
 
   const refreshUserProfile = useCallback(async () => {
-    if (currentUser) {
+     if (currentUser) {
       try {
-        const profile = await getUserProfile(currentUser.uid);
-        setUserProfile(profile);
+        const userRef = ref(rtdb, `users/${currentUser.uid}`);
+        const snapshot = await get(userRef);
+        if (snapshot.exists()) {
+            const fullUserData = snapshot.val();
+            const loggedInUser: CurrentUserType = {
+                ...fullUserData.profile,
+                uid: currentUser.uid,
+            };
+             setCurrentUser(loggedInUser);
+             sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
+        }
       } catch (error) {
         console.error("Error refreshing user profile:", error);
       }
     }
   }, [currentUser]);
-  
-  const value = {
+
+  const value: AuthContextType = {
     currentUser,
-    userProfile,
+    userProfile: currentUser, // userProfile é agora o mesmo que currentUser
     userCredits,
     loading,
+    login,
+    signup,
     logout,
     refreshCredits,
     refreshUserProfile,

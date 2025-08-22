@@ -7,8 +7,6 @@ import Link from 'next/link';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { createUserWithEmailAndPassword, updateProfile as updateFirebaseAuthProfile } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,8 +14,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { createUserProfile } from '@/services/userService';
-import { initializeUserCredits } from '@/services/creditService';
+import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -34,6 +31,7 @@ export default function SignupPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const { t } = useLanguage();
+  const { signup } = useAuth();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -51,42 +49,20 @@ export default function SignupPage() {
   const onSubmit: SubmitHandler<SignupFormInputs> = async (data) => {
     setLoading(true);
     try {
-      // 1. Create user in Firebase Auth
-      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      
-      // 2. Update Firebase Auth profile
-      await updateFirebaseAuthProfile(userCredential.user, { displayName: data.displayName });
-      
-      // 3. Create user profile in Realtime Database
-      await createUserProfile(userCredential.user);
-
-      // 4. Initialize credits for the new user
-      await initializeUserCredits(userCredential.user.uid);
-      
-      toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
-      // Redirect to dashboard, as new users are always 'user' role.
-      router.push('/dashboard');
-    } catch (error) {
-      let toastDescription = t('genericErrorDescription');
-      let logErrorToConsole = true;
-
-      if (typeof error === 'object' && error !== null && 'code' in error && typeof (error as any).code === 'string') {
-        const firebaseError = error as { code: string; message: string };
-        if (firebaseError.code === 'auth/email-already-in-use') {
-          toastDescription = t('emailAlreadyInUseErrorDescription');
-          logErrorToConsole = false; 
+        const signupSuccess = await signup(data.displayName, data.email, data.password);
+        if(signupSuccess) {
+            toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
+            router.push('/dashboard'); // New users are always 'user' role.
+        } else {
+            // Error toast is handled within the signup function in AuthContext
         }
-      }
-
-      if (logErrorToConsole) {
-        console.error('Signup error:', error);
-      }
-
-      toast({
-        title: t('signupFailedTitle'),
-        description: toastDescription,
-        variant: 'destructive',
-      });
+    } catch (error: any) {
+        console.error('Signup page error:', error);
+        toast({
+            title: t('signupFailedTitle'),
+            description: error.message || t('genericErrorDescription'),
+            variant: 'destructive',
+        });
     } finally {
       setLoading(false);
     }
@@ -164,3 +140,4 @@ export default function SignupPage() {
     </Card>
   );
 }
+

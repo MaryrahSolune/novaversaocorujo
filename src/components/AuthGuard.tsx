@@ -2,7 +2,7 @@
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -14,13 +14,15 @@ interface AuthGuardProps {
 export default function AuthGuard({ children }: AuthGuardProps) {
   const { currentUser, loading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   const { t } = useLanguage();
 
   useEffect(() => {
+    // Se não estiver carregando, e não houver usuário, redirecione para o login
     if (!loading && !currentUser) {
       router.push('/login');
     }
-  }, [currentUser, loading, router]);
+  }, [currentUser, loading, router, pathname]);
 
   if (loading) {
     return (
@@ -32,9 +34,12 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
+  // Se a verificação terminou e não há usuário, não renderize nada,
+  // pois o useEffect já terá iniciado o redirecionamento.
   if (!currentUser) {
     return null;
   }
 
+  // Se há um usuário, mostre o conteúdo protegido.
   return <>{children}</>;
 }

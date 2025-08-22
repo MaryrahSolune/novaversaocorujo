@@ -1,9 +1,7 @@
 
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
-import { getAuth, type Auth, GoogleAuthProvider } from 'firebase/auth';
-import { getFirestore, type Firestore } from 'firebase/firestore'; // Habilitado para o Firestore
-import { getDatabase, type Database } from 'firebase/database'; // Adicionado para Realtime Database
+import { getDatabase, type Database } from 'firebase/database';
 
 // Your web app's Firebase configuration from environment variables
 const firebaseConfig = {
@@ -14,7 +12,6 @@ const firebaseConfig = {
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
-  // measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID // Descomente se você usar o Analytics
 };
 
 // Initialize Firebase
@@ -25,9 +22,6 @@ if (!getApps().length) {
   app = getApp();
 }
 
-const auth: Auth = getAuth(app);
-const firestoreDb: Firestore = getFirestore(app); // Habilitado para o Firestore
 const rtdb: Database = getDatabase(app); // Inicializa o Realtime Database
 
-const googleProvider = new GoogleAuthProvider();
-export { app, auth, rtdb, firestoreDb, googleProvider };
+export { app, rtdb };

@@ -12,7 +12,6 @@ import { useToast } from '@/hooks/use-toast';
 import { updateUserProfile as updateUserProfileInRtdb, getUserProfile } from '@/services/userService';
 import { Loader2, Edit3, UserCircle2, Palette, Check, Phone } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { auth } from '@/lib/firebase';
 import { IconAvatar, availableIcons, gradientMap } from '@/components/IconAvatar';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -20,10 +19,11 @@ import { cn } from '@/lib/utils';
 import { icons } from 'lucide-react';
 
 export default function ProfilePage() {
-  const { userProfile, loading: authLoading, refreshUserProfile } = useAuth();
+  const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
   const { toast } = useToast();
   const { t } = useLanguage();
-  
+  const userProfile = currentUser; // Simplificado
+
   const [displayName, setDisplayName] = useState('');
   const [selectedIcon, setSelectedIcon] = useState('UserCircle2');
   const [selectedGradient, setSelectedGradient] = useState('aurora');
@@ -38,43 +38,26 @@ export default function ProfilePage() {
   const [tempGradient, setTempGradient] = useState(selectedGradient);
 
   useEffect(() => {
-    const user = auth.currentUser; 
-    if (user) {
-      setIsFetchingProfile(true);
-      getUserProfile(user.uid)
-        .then(profile => {
-          if (profile) {
-            setDisplayName(profile.displayName || user.displayName || '');
-            if (profile.avatar) {
-              const icon = profile.avatar.iconName || 'UserCircle2';
-              const gradient = profile.avatar.gradient || 'aurora';
-              setSelectedIcon(icon);
-              setSelectedGradient(gradient);
-              setTempIcon(icon);
-              setTempGradient(gradient);
-            }
-          } else {
-            setDisplayName(user.displayName || '');
-          }
-        })
-        .catch(error => {
-          console.error("Failed to fetch RTDB profile:", error);
-          if(user) {
-            setDisplayName(user.displayName || '');
-          }
-          toast({ title: "Error", description: "Could not fetch profile details.", variant: "destructive" });
-        })
-        .finally(() => setIsFetchingProfile(false));
+    if (userProfile) {
+      setDisplayName(userProfile.displayName || '');
+      if (userProfile.avatar) {
+        const icon = userProfile.avatar.iconName || 'UserCircle2';
+        const gradient = userProfile.avatar.gradient || 'aurora';
+        setSelectedIcon(icon);
+        setSelectedGradient(gradient);
+        setTempIcon(icon);
+        setTempGradient(gradient);
+      }
+      setIsFetchingProfile(false);
     } else if (!authLoading) {
-        setIsFetchingProfile(false);
+      setIsFetchingProfile(false);
     }
-  }, [authLoading, toast]);
+  }, [userProfile, authLoading]);
 
 
   const handleProfileUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    const user = auth.currentUser;
-    if (!user || !userProfile) return;
+    if (!userProfile) return;
 
     const nameChanged = displayName !== userProfile.displayName;
     const iconChanged = selectedIcon !== (userProfile.avatar?.iconName || 'UserCircle2');
@@ -88,18 +71,14 @@ export default function ProfilePage() {
     setIsLoading(true);
 
     try {
-      const rtdbUpdates: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt'>> = {};
+      const rtdbUpdates: any = {};
 
-      if (nameChanged) {
-        rtdbUpdates.displayName = displayName;
-      }
-      if (iconChanged || gradientChanged) {
-        rtdbUpdates.avatar = { iconName: selectedIcon, gradient: selectedGradient };
-      }
+      if (nameChanged) rtdbUpdates.displayName = displayName;
+      if (iconChanged || gradientChanged) rtdbUpdates.avatar = { iconName: selectedIcon, gradient: selectedGradient };
       
-      await updateUserProfileInRtdb(user.uid, rtdbUpdates);
+      await updateUserProfileInRtdb(userProfile.uid, rtdbUpdates);
       
-      refreshUserProfile();
+      await refreshUserProfile();
       
       toast({ title: t('profileUpdatedTitle'), description: t('profileUpdatedDescription') });
       setIsEditing(false);
@@ -129,9 +108,7 @@ export default function ProfilePage() {
     );
   }
 
-  const userForDisplay = auth.currentUser;
-
-  if (!userForDisplay) {
+  if (!userProfile) {
     return (
       <div className="container mx-auto p-8 text-center">
         <p>{t('pleaseLoginToViewProfile')}</p>
@@ -139,12 +116,12 @@ export default function ProfilePage() {
     );
   }
 
-  const hasChanges = displayName !== (userProfile?.displayName || '') || 
-                     selectedIcon !== (userProfile?.avatar?.iconName || 'UserCircle2') ||
-                     selectedGradient !== (userProfile?.avatar?.gradient || 'aurora');
+  const hasChanges = displayName !== (userProfile.displayName || '') || 
+                     selectedIcon !== (userProfile.avatar?.iconName || 'UserCircle2') ||
+                     selectedGradient !== (userProfile.avatar?.gradient || 'aurora');
   
-  const currentAvatar = userProfile?.avatar;
-  const currentPhotoUrl = userProfile?.photoURL;
+  const currentAvatar = userProfile.avatar;
+  const currentPhotoUrl = userProfile.photoURL;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -161,7 +138,7 @@ export default function ProfilePage() {
                         <AvatarImage src={currentPhotoUrl} alt={displayName || 'Usuário'} />
                     ) : (
                         <AvatarFallback className="text-3xl bg-accent text-accent-foreground">
-                            {getInitials(displayName, userForDisplay.email)}
+                            {getInitials(displayName, userProfile.email)}
                         </AvatarFallback>
                     )}
                 </Avatar>
@@ -191,7 +168,7 @@ export default function ProfilePage() {
                 <Input
                   id="email"
                   type="email"
-                  value={userForDisplay.email || ''}
+                  value={userProfile.email || ''}
                   disabled 
                   readOnly
                 />
@@ -280,9 +257,9 @@ export default function ProfilePage() {
                   </Button>
                   <Button type="button" variant="outline" onClick={() => {
                     setIsEditing(false);
-                    setDisplayName(userProfile?.displayName || '');
-                    setSelectedIcon(userProfile?.avatar?.iconName || 'UserCircle2');
-                    setSelectedGradient(userProfile?.avatar?.gradient || 'aurora');
+                    setDisplayName(userProfile.displayName || '');
+                    setSelectedIcon(userProfile.avatar?.iconName || 'UserCircle2');
+                    setSelectedGradient(userProfile.avatar?.gradient || 'aurora');
                   }} className="flex-1" disabled={isLoading}>
                     {t('cancelButton')}
                   </Button>
@@ -299,3 +276,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+

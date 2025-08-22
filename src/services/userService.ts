@@ -2,13 +2,15 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, orderByChild, equalTo } from 'firebase/database';
-import type { User } from 'firebase/auth';
+import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, orderByChild, equalTo, push } from 'firebase/database';
 
+// A senha não deve ser armazenada aqui na vida real.
+// Isto é apenas para seguir a instrução explícita do usuário.
 export interface UserProfileData {
   uid: string;
   displayName: string | null;
   email: string | null;
+  password_DO_NOT_USE?: string; // Campo para a senha
   createdAt: number | object;
   photoURL?: string | null;
   avatar?: {
@@ -16,8 +18,8 @@ export interface UserProfileData {
     gradient: string;
   } | null;
   role: 'user' | 'admin';
-  dailyRewardStreak: number; // User's current position in the 30-day cycle
-  lastClaimTimestamp: number | null; // Timestamp of the last claim, for the 24h cooldown
+  dailyRewardStreak: number;
+  lastClaimTimestamp: number | null;
 }
 
 export interface UserWhatsappPreferences {
@@ -26,83 +28,68 @@ export interface UserWhatsappPreferences {
   frequency: '3h' | '6h' | '9h' | 'daily' | 'weekly';
 }
 
+export async function createUserProfileWithPassword(displayName: string, email: string, password_DO_NOT_USE: string): Promise<{uid: string, profile: UserProfileData} | null> {
+    const usersRef = ref(rtdb, 'users');
+    const newUserRef = push(usersRef); // Gera um UID único
+    const uid = newUserRef.key;
 
-export async function createUserProfile(user: User): Promise<void> {
-  const userProfileRef = ref(rtdb, `users/${user.uid}/profile`);
-  
-  const snapshot = await get(userProfileRef);
-  
-  // If a profile already exists, do nothing.
-  // This is the key change to ensure the admin role from the seed is not overwritten.
-  if (snapshot.exists()) {
-    console.log(`Profile for UID ${user.uid} already exists. Skipping creation.`);
-    return;
-  }
-
-  // Profile doesn't exist, create a new one.
-  console.log(`Profile for UID ${user.uid} does not exist. Creating new profile.`);
-  const profileData: UserProfileData = {
-    uid: user.uid,
-    displayName: user.displayName,
-    email: user.email,
-    createdAt: serverTimestamp(),
-    role: 'user', // Default role for all new sign-ups is 'user'
-    dailyRewardStreak: 0,
-    lastClaimTimestamp: null,
-    avatar: null, // Initialize avatar
-  };
-  if (user.photoURL) {
-    profileData.photoURL = user.photoURL;
-  }
-  
-  try {
-    await set(userProfileRef, profileData);
-    // Increment total user count in a transaction only when a new user is truly created
-    const userCountRef = ref(rtdb, 'metadata/userCount');
-    runTransaction(userCountRef, (currentCount) => {
-        return (currentCount || 0) + 1;
-    });
-  } catch (error) {
-    console.error("Error creating user profile in RTDB:", error);
-    throw error;
-  }
-}
-
-export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
-  try {
-    const snapshot = await get(userProfileRef);
-    if (snapshot.exists()) {
-      return { uid, ...snapshot.val() } as UserProfileData;
+    if (!uid) {
+        throw new Error("Failed to generate a unique user ID.");
     }
-    return null;
-  } catch (error) {
-    console.error("Error fetching user profile from RTDB:", error);
-    throw error;
-  }
-}
 
-export async function updateUserProfile(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt'>>): Promise<void> {
-  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
-  try {
-    const updates = { ...data };
-    if (data.role && !['user', 'admin'].includes(data.role)) {
-        delete updates.role;
-    }
-    
-    await update(userProfileRef, updates);
-  } catch (error) {
-    console.error("Error updating user profile in RTDB:", error);
-    throw error;
-  }
-}
+    const profileData: UserProfileData = {
+        uid: uid,
+        displayName: displayName,
+        email: email,
+        password_DO_NOT_USE: password_DO_NOT_USE, // **RISCO DE SEGURANÇA**
+        createdAt: serverTimestamp(),
+        role: 'user',
+        dailyRewardStreak: 0,
+        lastClaimTimestamp: null,
+        avatar: null,
+    };
 
-export async function updateUserWhatsappPreferences(uid: string, preferences: UserWhatsappPreferences): Promise<void> {
-    const whatsappRef = ref(rtdb, `users/${uid}/whatsapp`);
     try {
-        await set(whatsappRef, preferences);
+        await set(newUserRef, { profile: profileData });
+        
+        // Inicializa créditos para o novo usuário
+        const creditsRef = ref(rtdb, `users/${uid}/credits`);
+        await set(creditsRef, { balance: 3, freeCreditClaimed: false });
+
+        // Incrementa contador de usuários
+        const userCountRef = ref(rtdb, 'metadata/userCount');
+        await runTransaction(userCountRef, (currentCount) => {
+            return (currentCount || 0) + 1;
+        });
+
+        return { uid, profile: profileData };
     } catch (error) {
-        console.error("Error updating WhatsApp preferences in RTDB:", error);
+        console.error("Error creating user profile in RTDB:", error);
+        throw error;
+    }
+}
+
+
+export async function getUserProfileByEmail(email: string): Promise<{ uid: string, profile: UserProfileData, password?: string } | null> {
+    const usersRef = ref(rtdb, 'users');
+    const emailQuery = query(usersRef, orderByChild('profile/email'), equalTo(email));
+    try {
+        const snapshot = await get(emailQuery);
+        if (snapshot.exists()) {
+            let userData: { uid: string, profile: UserProfileData, password?: string } | null = null;
+            snapshot.forEach((childSnapshot) => {
+                const userVal = childSnapshot.val();
+                userData = {
+                    uid: childSnapshot.key!,
+                    profile: userVal.profile,
+                    password: userVal.profile.password_DO_NOT_USE
+                };
+            });
+            return userData;
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching user by email from RTDB:", error);
         throw error;
     }
 }
@@ -129,7 +116,6 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData>> {
   }
 }
 
-
 // Admin function to delete a user's RTDB data
 export async function deleteUserRtdbData(uid: string): Promise<void> {
   const userRef = ref(rtdb, `users/${uid}`);
@@ -139,4 +125,41 @@ export async function deleteUserRtdbData(uid: string): Promise<void> {
     console.error("Error deleting user RTDB data:", error);
     throw error;
   }
+}
+
+// Get User Profile by UID
+export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
+  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
+  try {
+    const snapshot = await get(userProfileRef);
+    if (snapshot.exists()) {
+      return { uid, ...snapshot.val() } as UserProfileData;
+    }
+    return null;
+  } catch (error) {
+    console.error("Error fetching user profile from RTDB:", error);
+    throw error;
+  }
+}
+
+// Update User Profile
+export async function updateUserProfile(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt' | 'password_DO_NOT_USE'>>): Promise<void> {
+  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
+  try {
+    await update(userProfileRef, data);
+  } catch (error) {
+    console.error("Error updating user profile in RTDB:", error);
+    throw error;
+  }
+}
+
+// Update WhatsApp Preferences
+export async function updateUserWhatsappPreferences(uid: string, preferences: UserWhatsappPreferences): Promise<void> {
+    const whatsappRef = ref(rtdb, `users/${uid}/whatsapp`);
+    try {
+        await set(whatsappRef, preferences);
+    } catch (error) {
+        console.error("Error updating WhatsApp preferences in RTDB:", error);
+        throw error;
+    }
 }

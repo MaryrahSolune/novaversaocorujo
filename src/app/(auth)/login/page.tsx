@@ -7,8 +7,6 @@ import Link from 'next/link';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { signInWithEmailAndPassword, signInWithPopup, type User } from 'firebase/auth';
-import { auth, googleProvider } from '@/lib/firebase';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,8 +17,8 @@ import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
-import { createUserProfile, getUserProfile } from '@/services/userService';
-import { initializeUserCredits } from '@/services/creditService';
+import { useAuth } from '@/contexts/AuthContext';
+
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Endereço de e-mail inválido' }),
@@ -29,36 +27,15 @@ const loginSchema = z.object({
 
 type LoginFormInputs = z.infer<typeof loginSchema>;
 
-const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" {...props}>
-    <path
-      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-.97 2.56-2.05 3.35v2.79h3.58c2.08-1.92 3.28-4.74 3.28-8.15z"
-      fill="#4285F4"
-    />
-    <path
-      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.58-2.79c-.98.66-2.23 1.06-3.7 1.06-2.83 0-5.22-1.9-6.08-4.44H2.34v2.88C4.13 20.98 7.79 23 12 23z"
-      fill="#34A853"
-    />
-    <path
-      d="M5.92 14.41c-.15-.45-.24-.92-.24-1.41s.09-.96.24-1.41V8.71H2.34c-.77 1.52-1.24 3.24-1.24 5.17s.47 3.65 1.24 5.17l3.58-2.88z"
-      fill="#FBBC05"
-    />
-    <path
-      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.79 1 4.13 3.02 2.34 5.83l3.58 2.88c.86-2.54 3.25-4.44 6.08-4.44z"
-      fill="#EA4335"
-    />
-    <path d="M0 0h24v24H0z" fill="none" />
-  </svg>
-);
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
+  const { login } = useAuth();
 
   const {
     register,
@@ -78,34 +55,39 @@ export default function LoginPage() {
     }
   }, [setValue]);
 
-  const handleLoginSuccess = async (user: User) => {
-    // Fetch user profile to check the role
-    const profile = await getUserProfile(user.uid);
-    
-    toast({ 
-      title: t('loginSuccessTitle'), 
-      description: t('loginSuccessDescriptionWithRole', { role: profile?.role || 'user' }) 
-    });
-
-    if (profile && profile.role === 'admin') {
-      router.push('/admin');
-    } else {
-      router.push('/dashboard');
-    }
-  };
-
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
+      const loginSuccess = await login(data.email, data.password);
 
-      if (rememberMe) {
-        localStorage.setItem('rememberedEmail', data.email);
+      if (loginSuccess) {
+         if (rememberMe) {
+            localStorage.setItem('rememberedEmail', data.email);
+          } else {
+            localStorage.removeItem('rememberedEmail');
+          }
+        // A lógica de redirecionamento agora está dentro do AuthContext ou em um guardião que usa o novo estado.
+        // Vamos buscar o perfil após o login para decidir para onde ir.
+        const userProfile = await (await import('@/services/userService')).getUserProfileByEmail(data.email);
+        
+        toast({
+          title: t('loginSuccessTitle'),
+          description: t('loginSuccessDescriptionWithRole', { role: userProfile?.profile.role || 'user' }),
+        });
+        
+        if (userProfile?.profile.role === 'admin') {
+            router.push('/admin');
+        } else {
+            router.push('/dashboard');
+        }
+
       } else {
-        localStorage.removeItem('rememberedEmail');
+         toast({
+          title: t('loginFailedTitle'),
+          description: "E-mail ou senha inválidos.",
+          variant: 'destructive',
+        });
       }
-      
-      await handleLoginSuccess(userCredential.user);
 
     } catch (error: any) {
       console.error('Login error:', error);
@@ -119,28 +101,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleLogin = async () => {
-    setLoadingGoogle(true);
-    try {
-      const userCredential = await signInWithPopup(auth, googleProvider);
-      
-      // On first login with Google, create/update user profile and initialize credits if needed
-      await createUserProfile(userCredential.user);
-      await initializeUserCredits(userCredential.user.uid);
-      
-      await handleLoginSuccess(userCredential.user);
-      
-    } catch (error: any) {
-      console.error('Google login error:', error);
-      toast({
-        title: t('loginFailedTitle'),
-        description: error.message || t('genericErrorDescription'),
-        variant: 'destructive',
-      });
-    } finally {
-      setLoadingGoogle(false);
-    }
-  };
 
   if (!isClient) {
     return (
@@ -209,18 +169,6 @@ export default function LoginPage() {
               {t('loginButton')}
             </Button>
           </form>
-
-          {/* OU Separator */}
-          <div className="flex items-center my-4">
-            <div className="flex-grow border-t border-gray-300 dark:border-gray-600"></div>
-            <span className="flex-shrink mx-4 text-gray-500 dark:text-gray-400">{t('orSeparator')}</span>
-            <div className="flex-grow border-t border-gray-300 dark:border-gray-600"></div>
-          </div>
-
-          <Button variant="outline" onClick={handleGoogleLogin} className="w-full" disabled={loading || loadingGoogle}>
-             {loadingGoogle ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon className="mr-2 h-4 w-4" />}
-            Entrar com Google
-          </Button>
         </CardContent>
         <CardFooter className="flex flex-col items-center space-y-2">
           <p className="text-sm text-muted-foreground">
@@ -238,3 +186,4 @@ export default function LoginPage() {
     </>
   );
 }
+

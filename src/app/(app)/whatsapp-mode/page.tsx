@@ -1,3 +1,4 @@
+
 // src/app/(app)/whatsapp-mode/page.tsx
 'use client';
 
@@ -25,11 +26,7 @@ export default function WhatsappModePage() {
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    if (userProfile?.whatsapp) {
-      setIsEnabled(userProfile.whatsapp.isEnabled || false);
-      setPhoneNumber(userProfile.whatsapp.phoneNumber || '');
-      setFrequency(userProfile.whatsapp.frequency || 'daily');
-    }
+    // A logica para buscar as preferencias do whatsapp deve ser refeita
   }, [userProfile]);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -71,9 +68,7 @@ export default function WhatsappModePage() {
     }
   };
 
-  const hasChanges = isEnabled !== (userProfile?.whatsapp?.isEnabled ?? false) ||
-                     phoneNumber !== (userProfile?.whatsapp?.phoneNumber ?? '') ||
-                     frequency !== (userProfile?.whatsapp?.frequency ?? 'daily');
+  const hasChanges = false; // A logica para verificar mudanças deve ser refeita
 
   if (authLoading) {
     return (
@@ -166,3 +161,4 @@ export default function WhatsappModePage() {
     </div>
   );
 }
+

@@ -34,7 +34,8 @@ const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
 };
 
 export default function DashboardPage() {
-  const { currentUser, userProfile, refreshCredits, logout, refreshUserProfile } = useAuth();
+  const { currentUser, refreshCredits, logout, refreshUserProfile } = useAuth();
+  const userProfile = currentUser;
   const { t, locale } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function DashboardPage() {
   }>({ claimable: false, timeRemaining: null });
   const [isClaimingReward, setIsClaimingReward] = useState(false);
 
-  const displayName = userProfile?.displayName || currentUser?.email?.split('@')[0] || t('defaultSeekerName');
+  const displayName = userProfile?.displayName || userProfile?.email?.split('@')[0] || t('defaultSeekerName');
   const dateFnsLocale = locale === 'pt-BR' ? ptBR : enUS;
 
   const updateDailyRewardStatus = useCallback(() => {

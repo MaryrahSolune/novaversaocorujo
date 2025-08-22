@@ -43,11 +43,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       <div className="w-full max-w-md z-10">
         {children}
       </div>
-      
-      <style jsx global>{`
-        /* Keyframes for animations like subtle-pulse are in globals.css or Tailwind config */
-        /* No local keyframes needed here if they are globally defined and used via Tailwind classes */
-      `}</style>
     </div>
   );
 }
+

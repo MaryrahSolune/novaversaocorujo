@@ -10,7 +10,8 @@ import { Loader2 } from 'lucide-react';
 import AppHeader from '@/components/AppHeader'; 
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  const { userProfile, loading: authLoading } = useAuth();
+  const { currentUser, loading: authLoading } = useAuth();
+  const userProfile = currentUser;
   const { t } = useLanguage();
   const router = useRouter();
 
@@ -60,3 +61,4 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
