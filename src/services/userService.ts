@@ -32,10 +32,9 @@ export async function createUserProfile(user: User): Promise<void> {
   
   const snapshot = await get(userProfileRef);
   
+  // If a profile already exists, do nothing.
+  // This is the key change to ensure the admin role from the seed is not overwritten.
   if (snapshot.exists()) {
-    // Profile already exists. Do nothing.
-    // This ensures that an existing profile (e.g., an admin created manually)
-    // is not overwritten with default values on a social login.
     return;
   }
 
