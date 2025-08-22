@@ -18,6 +18,7 @@ interface AuthContextType {
   userProfile: UserProfileData | null;
   userCredits: UserCreditsData | null;
   loading: boolean;
+  creditsLoading: boolean; // Novo estado para carregamento de créditos
   login: (email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   logout: () => Promise<void>;
@@ -31,10 +32,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [creditsLoading, setCreditsLoading] = useState(true); // Inicializa como true
   const router = useRouter();
   const { toast } = useToast();
 
   const fetchUserSpecificData = useCallback((uid: string) => {
+    setCreditsLoading(true); // Inicia o carregamento dos créditos
     const profileRef = ref(rtdb, `users/${uid}/profile`);
     const creditsRef = ref(rtdb, `users/${uid}/credits`);
     
@@ -54,6 +57,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     // Listen for real-time updates on credits
     const creditsListener = onValue(creditsRef, (snapshot) => {
         setUserCredits(snapshot.val() as UserCreditsData);
+        setCreditsLoading(false); // Finaliza o carregamento dos créditos
     });
 
     // Return a cleanup function to detach listeners
@@ -73,18 +77,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const storedUser = sessionStorage.getItem('currentUser');
         if (storedUser) {
           const userData: CurrentUserType = JSON.parse(storedUser);
+          setCurrentUser(userData);
           if (userData && userData.uid) {
-            // CORREÇÃO: Buscar créditos imediatamente ao restaurar a sessão.
-            const creditsSnapshot = await get(ref(rtdb, `users/${userData.uid}/credits`));
-            setUserCredits(creditsSnapshot.exists() ? creditsSnapshot.val() : { balance: 0, freeCreditClaimed: false });
-            
             // Iniciar listeners para atualizações em tempo real
             cleanupListeners = fetchUserSpecificData(userData.uid);
+          } else {
+             setCreditsLoading(false);
           }
+        } else {
+            setCreditsLoading(false);
         }
       } catch (error) {
         console.error("Failed to parse user from sessionStorage", error);
         sessionStorage.removeItem('currentUser');
+        setCreditsLoading(false);
       } finally {
         setLoading(false);
       }
@@ -99,6 +105,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<boolean> => {
     setLoading(true);
+    setCreditsLoading(true);
     try {
       const userRecord = await getUserProfileByEmail(email);
 
@@ -108,8 +115,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           uid: userRecord.uid,
         };
         
-        // CORREÇÃO: Buscar créditos e perfil imediatamente após o login.
-        // Isso garante que o AuthContext tenha os dados mais recentes ANTES do redirecionamento.
         const creditsSnapshot = await get(ref(rtdb, `users/${loggedInUser.uid}/credits`));
         setUserCredits(creditsSnapshot.exists() ? creditsSnapshot.val() : { balance: 0, freeCreditClaimed: false });
         
@@ -129,11 +134,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       return false;
     } finally {
       setLoading(false);
+      setCreditsLoading(false);
     }
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<boolean> => {
     setLoading(true);
+    setCreditsLoading(true);
     try {
         const existingUser = await getUserProfileByEmail(email);
         if (existingUser) {
@@ -148,7 +155,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 uid: newUser.uid
             };
             
-            // CORREÇÃO: Definir créditos iniciais no estado do contexto
             const creditsSnapshot = await get(ref(rtdb, `users/${loggedInUser.uid}/credits`));
             setUserCredits(creditsSnapshot.exists() ? creditsSnapshot.val() : { balance: 0, freeCreditClaimed: false });
 
@@ -169,12 +175,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return false;
     } finally {
         setLoading(false);
+        setCreditsLoading(false);
     }
   };
 
   const logout = async () => {
     setCurrentUser(null);
     setUserCredits(null);
+    setCreditsLoading(false);
     sessionStorage.removeItem('currentUser');
     router.push('/login');
   };
@@ -194,12 +202,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const refreshCredits = useCallback(async () => {
     if (currentUser?.uid) {
+       setCreditsLoading(true);
        const creditsRef = ref(rtdb, `users/${currentUser.uid}/credits`);
        try {
           const snapshot = await get(creditsRef);
           setUserCredits(snapshot.val() as UserCreditsData);
        } catch (error) {
           console.error("Error refreshing credits manually:", error);
+       } finally {
+          setCreditsLoading(false);
        }
     }
   }, [currentUser?.uid]);
@@ -210,6 +221,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     userProfile: currentUser, // userProfile é agora o mesmo que currentUser
     userCredits,
     loading,
+    creditsLoading,
     login,
     signup,
     logout,

@@ -20,6 +20,8 @@ import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from 'next/link';
+import { Skeleton } from '@/components/ui/skeleton';
+
 
 type ReadingType = 'tarot' | 'cigano';
 type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoInterpretationOutput;
@@ -39,7 +41,7 @@ export default function NewReadingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
 
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
@@ -65,6 +67,8 @@ export default function NewReadingPage() {
       return;
     }
     
+    if (creditsLoading) return; // Não faz nada se os créditos ainda estiverem carregando
+
     if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -301,12 +305,16 @@ export default function NewReadingPage() {
                         />
                     </div>
                      <div className="text-center text-sm font-semibold text-muted-foreground">
-                        {t('creditsAvailable', { count: creditsBalance })}
+                        {creditsLoading ? (
+                           <Skeleton className="h-5 w-40 mx-auto" />
+                        ) : (
+                           t('creditsAvailable', { count: creditsBalance })
+                        )}
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || !imageDataUri || !query.trim() || !hasSufficientCredits}>
-                        {isLoading ? (
+                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || creditsLoading || !imageDataUri || !query.trim() || !hasSufficientCredits}>
+                        {isLoading || creditsLoading ? (
                             <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</>
                         ) : (
                             <>

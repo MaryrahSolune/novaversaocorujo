@@ -21,6 +21,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Separator } from '@/components/ui/separator';
 import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const READING_COST = 4;
 
@@ -67,7 +68,7 @@ export default function OghamPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t, locale } = useLanguage();
-  const { currentUser, userCredits, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   
   const [readingStarted, setReadingStarted] = useState(false);
   const [selectedStick, setSelectedStick] = useState<OghamLetterData | null>(null);
@@ -95,6 +96,9 @@ export default function OghamPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
+
+    if (creditsLoading) return;
+
     if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -282,7 +286,11 @@ export default function OghamPage() {
                     </div>
                     </div>
                     <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                      {t('creditsAvailable', { count: creditsBalance })}
+                        {creditsLoading ? (
+                          <Skeleton className="h-5 w-40 mx-auto" />
+                        ) : (
+                          t('creditsAvailable', { count: creditsBalance })
+                        )}
                     </div>
                 </div>
                 </CardContent>
@@ -290,9 +298,9 @@ export default function OghamPage() {
                   <Button 
                       onClick={handleInitiateReading}
                       className="w-full text-lg py-6"
-                      disabled={isLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
+                      disabled={isLoading || creditsLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
                   >
-                      {isLoading ? (
+                      {isLoading || creditsLoading ? (
                           <>
                               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                               {t('generatingOghamReadingButton')}

@@ -34,7 +34,7 @@ export default function DreamInterpretationPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -110,6 +110,9 @@ export default function DreamInterpretationPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToInterpret'), variant: 'destructive' });
       return;
     }
+
+    if(creditsLoading) return;
+
     if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -210,7 +213,11 @@ export default function DreamInterpretationPage() {
                 />
               </div>
               <div className="text-center text-sm font-semibold text-muted-foreground">
-                {t('creditsAvailable', { count: creditsBalance })}
+                {creditsLoading ? (
+                  <Skeleton className="h-5 w-40 mx-auto" />
+                ) : (
+                  t('creditsAvailable', { count: creditsBalance })
+                )}
               </div>
             </CardContent>
             <CardFooter>
@@ -219,12 +226,13 @@ export default function DreamInterpretationPage() {
                 className="w-full text-lg py-6"
                 disabled={
                   isLoading ||
+                  creditsLoading ||
                   !dreamDescription.trim() || 
                   dreamDescription.trim().length < 10 ||
                   !hasSufficientCredits
                 }
               >
-                {isLoading ? (
+                {isLoading || creditsLoading ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     {t('generatingDreamInterpretationButton')}

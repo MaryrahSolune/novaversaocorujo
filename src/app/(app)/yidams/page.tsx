@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const READING_COST = 7;
 
@@ -33,7 +34,7 @@ export default function YidamsPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
 
   const shuffledYidams = useMemo(() => {
     // This will re-run every time shuffleCount changes
@@ -83,6 +84,9 @@ export default function YidamsPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
+
+    if (creditsLoading) return;
+
      if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -241,7 +245,11 @@ export default function YidamsPage() {
               <div className="relative">
                 <Label className="text-lg mb-2 block text-center">Escolha um símbolo para revelar seu Yidam</Label>
                  <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                  {t('creditsAvailable', { count: creditsBalance })}
+                  {creditsLoading ? (
+                    <Skeleton className="h-5 w-40 mx-auto" />
+                  ) : (
+                    t('creditsAvailable', { count: creditsBalance })
+                  )}
                 </div>
                 
                 <div className="relative flex justify-center items-center w-full min-h-[550px]">
@@ -282,9 +290,9 @@ export default function YidamsPage() {
                 <Button 
                     onClick={handleInitiateReading}
                     className="w-full text-lg py-6"
-                    disabled={isLoading || !query.trim() || !selectedSymbol || !hasSufficientCredits}
+                    disabled={isLoading || creditsLoading || !query.trim() || !selectedSymbol || !hasSufficientCredits}
                 >
-                    {isLoading ? (
+                    {isLoading || creditsLoading ? (
                         <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             {t('yidamsRevealingButton')}

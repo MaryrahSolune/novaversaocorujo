@@ -1,3 +1,4 @@
+
 // src/app/(app)/mesa-real/page.tsx
 'use client';
 
@@ -31,6 +32,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import Link from 'next/link';
 import { deductCredit } from '@/services/creditService';
+import { Skeleton } from '@/components/ui/skeleton';
 
 // Função para embaralhar o baralho (Fisher-Yates)
 function shuffleDeck(): number[] {
@@ -94,7 +96,7 @@ export default function MesaRealPage() {
   const [readingStarted, setReadingStarted] = useState(false);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   const [shuffledCardIds, setShuffledCardIds] = useState<number[]>([]);
   const [isShuffling, setIsShuffling] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -121,6 +123,9 @@ export default function MesaRealPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
+
+    if (creditsLoading) return;
+
      if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -156,6 +161,8 @@ export default function MesaRealPage() {
 
   const handleInterpretation = async () => {
     if (!currentUser) return;
+    if (creditsLoading) return;
+
      if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -163,6 +170,7 @@ export default function MesaRealPage() {
             variant: "destructive",
             action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
         });
+        setIsDialogOpen(false);
         return;
     }
     
@@ -280,11 +288,15 @@ export default function MesaRealPage() {
                                 />
                             </div>
                              <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                                {t('creditsAvailable', { count: creditsBalance })}
+                                {creditsLoading ? (
+                                    <Skeleton className="h-5 w-40 mx-auto" />
+                                ) : (
+                                    t('creditsAvailable', { count: creditsBalance })
+                                )}
                             </div>
                         </CardContent>
                         <CardFooter>
-                              <Button type="submit" className="w-full text-lg py-6" disabled={!query.trim() || !hasSufficientCredits}>
+                              <Button type="submit" className="w-full text-lg py-6" disabled={creditsLoading || !query.trim() || !hasSufficientCredits}>
                                 <Wand2 className="mr-2 h-5 w-5" />
                                 {t('startNewReadingButton')} (-{READING_COST} {t('creditsUnit')})
                             </Button>
@@ -309,7 +321,11 @@ export default function MesaRealPage() {
                          })}
                         </div>
                         <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                           Custo da leitura: {READING_COST} créditos | Saldo atual: {creditsBalance} {t('creditsUnit')}
+                            {creditsLoading ? (
+                                <Skeleton className="h-5 w-40 mx-auto" />
+                            ) : (
+                               `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
+                            )}
                         </div>
                         <div className="flex justify-center gap-4 mt-6">
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
@@ -317,7 +333,7 @@ export default function MesaRealPage() {
                             </Button>
                              <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                               <AlertDialogTrigger asChild>
-                                  <Button disabled={isLoading || isShuffling || !hasSufficientCredits}>
+                                  <Button disabled={isLoading || isShuffling || creditsLoading || !hasSufficientCredits}>
                                       <Sparkles className="mr-2 h-4 w-4" />
                                       Ver Interpretação
                                   </Button>
