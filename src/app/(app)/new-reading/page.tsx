@@ -58,18 +58,34 @@ export default function NewReadingPage() {
     setIsLoading(false);
   }
 
+  const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
+
+    // Console log para depuração
+    console.log("---[ Mystic Debug | Botão Obter Leitura Clicado ]---");
+    console.log("1. Estado do Usuário (currentUser):", currentUser ? `Logado como ${currentUser.email}` : "Não logado");
+    console.log("2. Objeto de Créditos (userCredits):", userCredits);
+    console.log("3. Saldo de Créditos (creditsBalance):", creditsBalance);
+    console.log("4. Carregando Créditos? (creditsLoading):", creditsLoading);
+    console.log("5. Custo da Leitura (READING_COST):", READING_COST);
+    console.log("6. Tem Créditos Suficientes? (hasSufficientCredits):", hasSufficientCredits);
+    console.log("-----------------------------------------------------");
 
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' }); 
       return;
     }
     
-    if (creditsLoading) return; // Não faz nada se os créditos ainda estiverem carregando
+    if (creditsLoading) {
+        toast({ title: "Aguarde", description: "Aguardando a confirmação do seu saldo de créditos...", variant: "default"});
+        return;
+    }
 
-    if (!userCredits || userCredits.balance < READING_COST) {
+    if (!hasSufficientCredits) {
         toast({
             title: t('insufficientCreditsTitle'),
             description: t('insufficientCreditsDescription', { cost: READING_COST }),
@@ -231,9 +247,6 @@ export default function NewReadingPage() {
         </div>
      )
   }
-
-  const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-12">
