@@ -35,10 +35,12 @@ export async function createUserProfile(user: User): Promise<void> {
   // If a profile already exists, do nothing.
   // This is the key change to ensure the admin role from the seed is not overwritten.
   if (snapshot.exists()) {
+    console.log(`Profile for UID ${user.uid} already exists. Skipping creation.`);
     return;
   }
 
   // Profile doesn't exist, create a new one.
+  console.log(`Profile for UID ${user.uid} does not exist. Creating new profile.`);
   const profileData: UserProfileData = {
     uid: user.uid,
     displayName: user.displayName,
