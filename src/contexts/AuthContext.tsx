@@ -44,7 +44,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const profileData = snapshot.val();
         const fullProfile = { uid, ...profileData };
         setCurrentUser(fullProfile);
-        // sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
       } else {
         // Handle case where profile is deleted while user is logged in
         logout();
@@ -99,6 +98,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         };
         setCurrentUser(loggedInUser);
         sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser)); // Armazenar no session storage
+        
+        // CORREÇÃO: Buscar créditos imediatamente após o login.
+        const creditsSnapshot = await get(ref(rtdb, `users/${loggedInUser.uid}/credits`));
+        if (creditsSnapshot.exists()) {
+            setUserCredits(creditsSnapshot.val());
+        }
+        
+        // Inicia os listeners em tempo real para futuras atualizações
         fetchUserSpecificData(loggedInUser.uid);
         return true;
       } else {
@@ -131,6 +138,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             };
             setCurrentUser(loggedInUser);
             sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
+
+            // CORREÇÃO: Definir créditos iniciais no estado do contexto
+            const creditsSnapshot = await get(ref(rtdb, `users/${loggedInUser.uid}/credits`));
+            if (creditsSnapshot.exists()) {
+                setUserCredits(creditsSnapshot.val());
+            }
+
             fetchUserSpecificData(loggedInUser.uid);
             return true;
         }
@@ -158,7 +172,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             const profileData = snapshot.val();
             const fullProfile = { uid: currentUser.uid, ...profileData };
             setCurrentUser(fullProfile);
-            // No need to update sessionStorage here as the listener will handle it.
         }
      }
   }, [currentUser?.uid]);
@@ -198,4 +211,3 @@ export const useAuth = (): AuthContextType => {
   }
   return context;
 };
-
