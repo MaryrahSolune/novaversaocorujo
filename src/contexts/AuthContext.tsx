@@ -44,6 +44,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const profileData = snapshot.val();
         const fullProfile = { uid, ...profileData };
         setCurrentUser(fullProfile);
+        sessionStorage.setItem('currentUser', JSON.stringify(fullProfile)); // Keep session storage in sync
       } else {
         // Handle case where profile is deleted while user is logged in
         logout();
@@ -60,7 +61,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       off(profileRef, 'value', profileListener);
       off(creditsRef, 'value', creditsListener);
     };
-  }, []); // 'logout' is now a dependency
+  }, []); // 'logout' is a dependency that will be handled by the context re-render
 
   // Effect to handle initial auth state from sessionStorage and setup listeners
   useEffect(() => {
@@ -71,7 +72,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (storedUser) {
         const userData: CurrentUserType = JSON.parse(storedUser);
         if (userData && userData.uid) {
-            setCurrentUser(userData);
+            // No need to set currentUser here, fetchUserSpecificData will do it
             cleanupListeners = fetchUserSpecificData(userData.uid);
         }
       }
@@ -96,14 +97,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           ...userRecord.profile,
           uid: userRecord.uid,
         };
-        setCurrentUser(loggedInUser);
-        sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser)); // Armazenar no session storage
         
-        // CORREÇÃO: Buscar créditos imediatamente após o login.
+        // CORREÇÃO: Buscar créditos e perfil imediatamente após o login.
+        // Isso garante que o AuthContext tenha os dados mais recentes ANTES do redirecionamento.
         const creditsSnapshot = await get(ref(rtdb, `users/${loggedInUser.uid}/credits`));
-        if (creditsSnapshot.exists()) {
-            setUserCredits(creditsSnapshot.val());
-        }
+        setUserCredits(creditsSnapshot.exists() ? creditsSnapshot.val() : { balance: 0, freeCreditClaimed: false });
+        
+        setCurrentUser(loggedInUser);
+        sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
         
         // Inicia os listeners em tempo real para futuras atualizações
         fetchUserSpecificData(loggedInUser.uid);
@@ -136,21 +137,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 ...newUser.profile,
                 uid: newUser.uid
             };
-            setCurrentUser(loggedInUser);
-            sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
-
+            
             // CORREÇÃO: Definir créditos iniciais no estado do contexto
             const creditsSnapshot = await get(ref(rtdb, `users/${loggedInUser.uid}/credits`));
-            if (creditsSnapshot.exists()) {
-                setUserCredits(creditsSnapshot.val());
-            }
+            setUserCredits(creditsSnapshot.exists() ? creditsSnapshot.val() : { balance: 0, freeCreditClaimed: false });
+
+            setCurrentUser(loggedInUser);
+            sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
 
             fetchUserSpecificData(loggedInUser.uid);
             return true;
         }
         return false;
     } catch (error) {
-        console.error("Signup error:", error);
+        console.error("Signup page error:", error);
+        toast({
+            title: "Falha no Cadastro",
+            description: (error as Error).message || "Ocorreu um erro desconhecido.",
+            variant: "destructive",
+        });
         return false;
     } finally {
         setLoading(false);
@@ -172,6 +177,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             const profileData = snapshot.val();
             const fullProfile = { uid: currentUser.uid, ...profileData };
             setCurrentUser(fullProfile);
+             sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
         }
      }
   }, [currentUser?.uid]);
