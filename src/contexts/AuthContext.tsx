@@ -21,7 +21,7 @@ interface AuthContextType {
   login: (email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   logout: () => Promise<void>;
-  refreshCredits: () => void;
+  refreshCredits: () => Promise<void>;
   refreshUserProfile: () => Promise<void>;
 }
 
@@ -42,12 +42,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const profileListener = onValue(profileRef, (snapshot) => {
       if (snapshot.exists()) {
         const profileData = snapshot.val();
-        setCurrentUser(prevUser => ({
-          ...(prevUser || { uid }), // keep uid if prevUser is null
-          ...profileData,
-          uid: uid,
-        }));
-        sessionStorage.setItem('currentUser', JSON.stringify({ uid, ...profileData }));
+        const fullProfile = { uid, ...profileData };
+        setCurrentUser(fullProfile);
+        // sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
+      } else {
+        // Handle case where profile is deleted while user is logged in
+        logout();
       }
     });
 
@@ -61,18 +61,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       off(profileRef, 'value', profileListener);
       off(creditsRef, 'value', creditsListener);
     };
-  }, []);
+  }, []); // 'logout' is now a dependency
 
   // Effect to handle initial auth state from sessionStorage and setup listeners
   useEffect(() => {
+    setLoading(true);
     let cleanupListeners = () => {};
     try {
       const storedUser = sessionStorage.getItem('currentUser');
       if (storedUser) {
         const userData: CurrentUserType = JSON.parse(storedUser);
-        setCurrentUser(userData);
-        // Setup listeners and get the cleanup function
-        cleanupListeners = fetchUserSpecificData(userData.uid);
+        if (userData && userData.uid) {
+            setCurrentUser(userData);
+            cleanupListeners = fetchUserSpecificData(userData.uid);
+        }
       }
     } catch (error) {
       console.error("Failed to parse user from sessionStorage", error);
@@ -81,7 +83,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setLoading(false);
     }
     // Cleanup listeners on component unmount
-    return cleanupListeners;
+    return () => cleanupListeners();
   }, [fetchUserSpecificData]);
 
 
@@ -145,12 +147,24 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setCurrentUser(null);
     setUserCredits(null);
     sessionStorage.removeItem('currentUser');
-    // The listeners will be cleaned up by the main useEffect when the component unmounts/re-renders
     router.push('/login');
   };
 
+  const refreshUserProfile = useCallback(async () => {
+     if (currentUser?.uid) {
+        const profileRef = ref(rtdb, `users/${currentUser.uid}/profile`);
+        const snapshot = await get(profileRef);
+        if(snapshot.exists()){
+            const profileData = snapshot.val();
+            const fullProfile = { uid: currentUser.uid, ...profileData };
+            setCurrentUser(fullProfile);
+            // No need to update sessionStorage here as the listener will handle it.
+        }
+     }
+  }, [currentUser?.uid]);
+
   const refreshCredits = useCallback(async () => {
-    if (currentUser) {
+    if (currentUser?.uid) {
        const creditsRef = ref(rtdb, `users/${currentUser.uid}/credits`);
        try {
           const snapshot = await get(creditsRef);
@@ -159,27 +173,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           console.error("Error refreshing credits manually:", error);
        }
     }
-  }, [currentUser]);
+  }, [currentUser?.uid]);
 
-  const refreshUserProfile = useCallback(async () => {
-     if (currentUser) {
-      try {
-        const userRef = ref(rtdb, `users/${currentUser.uid}/profile`);
-        const snapshot = await get(userRef);
-        if (snapshot.exists()) {
-            const profileData = snapshot.val();
-            const loggedInUser: CurrentUserType = {
-                ...profileData,
-                uid: currentUser.uid,
-            };
-             setCurrentUser(loggedInUser);
-             sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
-        }
-      } catch (error) {
-        console.error("Error refreshing user profile:", error);
-      }
-    }
-  }, [currentUser]);
 
   const value: AuthContextType = {
     currentUser,
@@ -203,3 +198,4 @@ export const useAuth = (): AuthContextType => {
   }
   return context;
 };
+

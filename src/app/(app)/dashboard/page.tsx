@@ -34,8 +34,7 @@ const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
 };
 
 export default function DashboardPage() {
-  const { currentUser, refreshCredits, logout, refreshUserProfile } = useAuth();
-  const userProfile = currentUser;
+  const { currentUser, refreshCredits, logout, userProfile, refreshUserProfile } = useAuth();
   const { t, locale } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
@@ -104,6 +103,7 @@ export default function DashboardPage() {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
         // The real-time listener in AuthContext will handle the profile update.
+        await refreshUserProfile(); // Force refresh to ensure context is up-to-date
         await refreshCredits(); 
       } else {
         const cooldownEndTime = result.cooldownEndTime || 0;
@@ -354,3 +354,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
