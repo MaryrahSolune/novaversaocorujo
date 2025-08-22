@@ -62,12 +62,16 @@ export default function DashboardPage() {
         setDailyRewardStatus({ claimable: true, timeRemaining: null });
       } else {
         const timeRemaining = GIFT_COOLDOWN_MILLISECONDS - timeSinceLastClaim;
-        const duration = intervalToDuration({ start: 0, end: timeRemaining });
-        const formattedTime = formatDuration(duration, {
-          locale: dateFnsLocale,
-          format: ['hours', 'minutes', 'seconds'],
-        });
-        setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
+        if (timeRemaining > 0) {
+            const duration = intervalToDuration({ start: 0, end: timeRemaining });
+            const formattedTime = formatDuration(duration, {
+                locale: dateFnsLocale,
+                format: ['hours', 'minutes', 'seconds'],
+            });
+            setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
+        } else {
+            setDailyRewardStatus({ claimable: true, timeRemaining: null });
+        }
       }
     }
   }, [userProfile, dateFnsLocale]);
@@ -100,12 +104,19 @@ export default function DashboardPage() {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
         // The real-time listener in AuthContext will handle the profile update.
-        // We still refresh credits separately if needed.
         await refreshCredits(); 
       } else {
+        const cooldownEndTime = result.cooldownEndTime || 0;
+        const timeRemaining = cooldownEndTime - Date.now();
+        const duration = intervalToDuration({ start: 0, end: timeRemaining > 0 ? timeRemaining : 0 });
+        const formattedTime = formatDuration(duration, {
+          locale: dateFnsLocale,
+          format: ['hours', 'minutes', 'seconds'],
+        });
+
         toast({ 
           title: t('rewardClaimErrorTitle'), 
-          description: result.cooldownEndTime ? t('rewardClaimErrorCooldown') : (result.message || t('rewardClaimErrorGeneric')), 
+          description: result.cooldownEndTime ? t('rewardClaimErrorCooldown', { time: formattedTime }) : (result.message || t('rewardClaimErrorGeneric')), 
           variant: 'destructive' 
         });
       }

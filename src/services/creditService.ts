@@ -119,7 +119,8 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     if (!result.committed) {
        // Transaction aborted, likely due to cooldown or no profile.
        const finalProfileSnapshot = await get(profileRef);
-       const finalProfile = finalProfileSnapshot.val();
+       const finalProfile = finalProfileSnapshot.val() as UserProfileData | null;
+       // Return the server-calculated time when the cooldown should end
        const cooldownEndTime = (finalProfile?.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS;
        return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
     }
