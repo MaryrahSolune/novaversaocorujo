@@ -64,7 +64,8 @@ export default function SignupPage() {
       await initializeUserCredits(userCredential.user.uid);
       
       toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
-      router.push('/welcome-splash');
+      // Redirect to dashboard, as new users are always 'user' role.
+      router.push('/dashboard');
     } catch (error) {
       let toastDescription = t('genericErrorDescription');
       let logErrorToConsole = true;

@@ -2,7 +2,7 @@
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -14,15 +14,13 @@ interface AuthGuardProps {
 export default function AuthGuard({ children }: AuthGuardProps) {
   const { currentUser, loading } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
   const { t } = useLanguage();
 
   useEffect(() => {
-    // This is the new logic. We add an exception for the welcome splash page.
-    if (!loading && !currentUser && pathname !== '/welcome-splash') {
+    if (!loading && !currentUser) {
       router.push('/login');
     }
-  }, [currentUser, loading, router, pathname]);
+  }, [currentUser, loading, router]);
 
   if (loading) {
     return (

@@ -6,8 +6,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod'; // Keep existing import
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
+import * as z from 'zod';
+import { signInWithEmailAndPassword, signInWithPopup, type User } from 'firebase/auth';
 import { auth, googleProvider } from '@/lib/firebase';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,12 +19,11 @@ import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
-import { createUserProfile } from '@/services/userService';
+import { createUserProfile, getUserProfile } from '@/services/userService';
 import { initializeUserCredits } from '@/services/creditService';
 
-
 const loginSchema = z.object({
-  email: z.string().email({ message: 'Endereço de e-mail inválido' }), 
+  email: z.string().email({ message: 'Endereço de e-mail inválido' }),
   password: z.string().min(6, { message: 'A senha deve ter pelo menos 6 caracteres' }),
 });
 
@@ -52,12 +51,11 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [loadingGoogle, setLoadingGoogle] = useState(false); // Loading state for Google login
+  const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
@@ -80,20 +78,32 @@ export default function LoginPage() {
     }
   }, [setValue]);
 
+  const handleLoginSuccess = async (user: User) => {
+    toast({ title: t('loginSuccessTitle'), description: t('loginSuccessDescription') });
+    
+    // Fetch user profile to check the role
+    const profile = await getUserProfile(user.uid);
+
+    if (profile && profile.role === 'admin') {
+      router.push('/admin');
+    } else {
+      router.push('/dashboard');
+    }
+  };
 
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, data.email, data.password);
+      const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
 
       if (rememberMe) {
         localStorage.setItem('rememberedEmail', data.email);
       } else {
         localStorage.removeItem('rememberedEmail');
       }
+      
+      await handleLoginSuccess(userCredential.user);
 
-      toast({ title: t('loginSuccessTitle'), description: t('loginSuccessDescription') });
-      router.push('/welcome-splash');
     } catch (error: any) {
       console.error('Login error:', error);
       toast({
@@ -115,13 +125,13 @@ export default function LoginPage() {
       await createUserProfile(userCredential.user);
       await initializeUserCredits(userCredential.user.uid);
       
-      toast({ title: t('loginSuccessTitle'), description: t('loginSuccessDescription') });
-      router.push('/welcome-splash');
+      await handleLoginSuccess(userCredential.user);
+      
     } catch (error: any) {
       console.error('Google login error:', error);
       toast({
         title: t('loginFailedTitle'),
-        description: error.message || t('genericErrorDescription'), // Use a generic error message if none provided
+        description: error.message || t('genericErrorDescription'),
         variant: 'destructive',
       });
     } finally {

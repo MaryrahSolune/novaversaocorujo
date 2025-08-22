@@ -5,32 +5,10 @@ import AuthGuard from '@/components/AuthGuard';
 import AppHeader from '@/components/AppHeader';
 import type { ReactNode } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useAuth } from '@/contexts/AuthContext';
-import { useRouter, usePathname } from 'next/navigation';
-import { useEffect } from 'react';
 import Link from 'next/link';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
-  const { userProfile, loading: authLoading } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  useEffect(() => {
-    // Redirect admin users to the admin panel.
-    // This check runs when auth state is resolved and a user profile is available.
-    if (!authLoading && userProfile) {
-      if (userProfile.role === 'admin' && !pathname.startsWith('/admin')) {
-        router.replace('/admin');
-      }
-    }
-  }, [userProfile, authLoading, router, pathname]);
-
-  // Render children only if the user is not an admin, or if the redirection hasn't happened yet.
-  // This prevents briefly showing user content to an admin before redirection.
-  if (userProfile?.role === 'admin') {
-    return null; 
-  }
 
   return (
     <AuthGuard>
