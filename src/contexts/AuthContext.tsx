@@ -67,21 +67,31 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     setLoading(true);
     let cleanupListeners = () => {};
-    try {
-      const storedUser = sessionStorage.getItem('currentUser');
-      if (storedUser) {
-        const userData: CurrentUserType = JSON.parse(storedUser);
-        if (userData && userData.uid) {
-            // No need to set currentUser here, fetchUserSpecificData will do it
+    
+    const initializeSession = async () => {
+      try {
+        const storedUser = sessionStorage.getItem('currentUser');
+        if (storedUser) {
+          const userData: CurrentUserType = JSON.parse(storedUser);
+          if (userData && userData.uid) {
+            // CORREÇÃO: Buscar créditos imediatamente ao restaurar a sessão.
+            const creditsSnapshot = await get(ref(rtdb, `users/${userData.uid}/credits`));
+            setUserCredits(creditsSnapshot.exists() ? creditsSnapshot.val() : { balance: 0, freeCreditClaimed: false });
+            
+            // Iniciar listeners para atualizações em tempo real
             cleanupListeners = fetchUserSpecificData(userData.uid);
+          }
         }
+      } catch (error) {
+        console.error("Failed to parse user from sessionStorage", error);
+        sessionStorage.removeItem('currentUser');
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error("Failed to parse user from sessionStorage", error);
-      sessionStorage.removeItem('currentUser');
-    } finally {
-      setLoading(false);
-    }
+    };
+
+    initializeSession();
+    
     // Cleanup listeners on component unmount
     return () => cleanupListeners();
   }, [fetchUserSpecificData]);
