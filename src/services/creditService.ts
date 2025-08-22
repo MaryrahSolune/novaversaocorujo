@@ -156,13 +156,14 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
-    const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
-      if (!currentCredits || currentCredits.balance < amount) {
-        // Abort the transaction by returning undefined
+    const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
+      // If there's no data or the balance is insufficient, abort.
+      if (!currentData || currentData.balance < amount) {
         return; 
       }
-      currentCredits.balance = currentCredits.balance - amount;
-      return currentCredits;
+      // Otherwise, perform the deduction and return the updated data.
+      currentData.balance -= amount;
+      return currentData;
     });
 
     if (result.committed) {

@@ -20,6 +20,7 @@ export interface UserProfileData {
   role: 'user' | 'admin';
   dailyRewardStreak: number;
   lastClaimTimestamp: number | null;
+  whatsapp?: UserWhatsappPreferences; // Adicionado
 }
 
 export interface UserWhatsappPreferences {
@@ -141,11 +142,26 @@ export async function updateUserProfile(uid: string, data: Partial<Omit<UserProf
 
 // Update WhatsApp Preferences
 export async function updateUserWhatsappPreferences(uid: string, preferences: UserWhatsappPreferences): Promise<void> {
-    const whatsappRef = ref(rtdb, `users/${uid}/whatsapp`);
+    const whatsappRef = ref(rtdb, `users/${uid}/profile/whatsapp`);
     try {
         await set(whatsappRef, preferences);
     } catch (error) {
         console.error("Error updating WhatsApp preferences in RTDB:", error);
         throw error;
     }
+}
+
+
+export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
+  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
+  try {
+    const snapshot = await get(userProfileRef);
+    if (snapshot.exists()) {
+      return snapshot.val() as UserProfileData;
+    }
+    return null;
+  } catch (error) {
+    console.error("Error fetching user profile from RTDB:", error);
+    throw error;
+  }
 }

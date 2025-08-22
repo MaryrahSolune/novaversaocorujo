@@ -59,13 +59,13 @@ export default function NewReadingPage() {
   }
 
   const creditsBalance = userCredits?.balance ?? 0;
+  // A verificação de crédito será feita principalmente no backend, mas mantemos uma no frontend para feedback visual.
   const hasSufficientCredits = creditsBalance >= READING_COST;
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
 
-    // Console log para depuração
     console.log("---[ Mystic Debug | Botão Obter Leitura Clicado ]---");
     console.log("1. Estado do Usuário (currentUser):", currentUser ? `Logado como ${currentUser.email}` : "Não logado");
     console.log("2. Objeto de Créditos (userCredits):", userCredits);
@@ -85,16 +85,6 @@ export default function NewReadingPage() {
         return;
     }
 
-    if (!hasSufficientCredits) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
-
     if (!imageDataUri) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
       return;
@@ -108,17 +98,19 @@ export default function NewReadingPage() {
     setInterpretationResult(null);
 
     try {
+      // A lógica de dedução de crédito agora centraliza a verificação.
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
           toast({
               title: t('insufficientCreditsTitle'),
-              description: deductionResult.message || t('creditDeductionFailedError'),
+              description: deductionResult.message || t('insufficientCreditsDescription', { cost: READING_COST }),
               variant: "destructive",
               action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
           return;
       }
+      // Se a dedução foi bem-sucedida, atualizamos o saldo no frontend.
       await refreshCredits();
 
       const input = { cardSpreadImage: imageDataUri, query };
