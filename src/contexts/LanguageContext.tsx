@@ -35,6 +35,7 @@ export type TranslationKey =
   | 'signUpLink'
   | 'loginSuccessTitle'
   | 'loginSuccessDescription'
+  | 'loginSuccessDescriptionWithRole' // Params: { role: string }
   | 'loginFailedTitle'
   | 'genericErrorDescription'
   | 'createAccountTitle'
@@ -399,6 +400,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     signUpLink: 'Sign up here',
     loginSuccessTitle: 'Login Successful',
     loginSuccessDescription: 'Welcome back to Coruja Mística!',
+    loginSuccessDescriptionWithRole: 'Welcome back to Coruja Mística! Role: {role}',
     loginFailedTitle: 'Login Failed',
     genericErrorDescription: 'An unexpected error occurred. Please try again.',
     createAccountTitle: 'Create Your Account',
@@ -755,6 +757,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     signUpLink: 'Cadastre-se aqui',
     loginSuccessTitle: 'Login Bem-sucedido',
     loginSuccessDescription: 'Bem-vindo(a) de volta à Coruja Mística!',
+    loginSuccessDescriptionWithRole: 'Bem-vinda de volta à Coruja Mística! Role: {role}',
     loginFailedTitle: 'Falha no Login',
     genericErrorDescription: 'Ocorreu um erro inesperado. Por favor, tente novamente.',
     createAccountTitle: 'Crie Sua Conta',

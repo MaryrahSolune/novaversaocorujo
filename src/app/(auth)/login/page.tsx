@@ -79,10 +79,13 @@ export default function LoginPage() {
   }, [setValue]);
 
   const handleLoginSuccess = async (user: User) => {
-    toast({ title: t('loginSuccessTitle'), description: t('loginSuccessDescription') });
-    
     // Fetch user profile to check the role
     const profile = await getUserProfile(user.uid);
+    
+    toast({ 
+      title: t('loginSuccessTitle'), 
+      description: t('loginSuccessDescriptionWithRole', { role: profile?.role || 'user' }) 
+    });
 
     if (profile && profile.role === 'admin') {
       router.push('/admin');
