@@ -282,15 +282,18 @@ export default function DashboardPage() {
                                     )
                                 })}
                                 </div>
-                                {userProfile && (
-                                  <div className='text-center text-sm text-muted-foreground font-semibold h-5'>
+                                <div className='text-center text-sm text-muted-foreground font-semibold h-5'>
                                     {dailyRewardStatus.claimable ? (
-                                          `${t('claimRewardButton')} - ${t('dayLabel', {day: (currentStreak % 30) + 1})}`
+                                        <span 
+                                            className="cursor-pointer hover:text-primary transition-colors"
+                                            onClick={handleClaimDailyReward}
+                                        >
+                                           {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
+                                        </span>
                                       ) : (
-                                          `${t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...'})}`
+                                          <span>{t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...' })}</span>
                                       )}
-                                  </div>
-                                )}
+                                </div>
                             </div>
                         )}
                     </CardContent>
