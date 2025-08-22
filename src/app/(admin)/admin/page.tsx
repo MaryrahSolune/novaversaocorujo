@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, type ChangeEvent, useCallback, useRef } from 'react';
@@ -16,7 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library } from 'lucide-react';
+import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library, LogOut } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -39,7 +40,7 @@ const mysticalIconNames = [
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
 
 export default function AdminDashboardPage() {
-  const { userProfile: adminProfile } = useAuth();
+  const { userProfile: adminProfile, logout } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
@@ -197,6 +198,9 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleLogout = async () => {
+    await logout();
+  };
 
   if (adminProfile?.role !== 'admin') {
     return ( 
@@ -235,6 +239,9 @@ export default function AdminDashboardPage() {
                     <Link href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">
                     Ver Custos (GCP) <ExternalLink className="ml-2 h-4 w-4" />
                     </Link>
+                </Button>
+                <Button variant="destructive" onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" /> Sair
                 </Button>
               </div>
             </div>
