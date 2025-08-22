@@ -127,20 +127,6 @@ export async function deleteUserRtdbData(uid: string): Promise<void> {
   }
 }
 
-// Get User Profile by UID
-export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
-  try {
-    const snapshot = await get(userProfileRef);
-    if (snapshot.exists()) {
-      return { uid, ...snapshot.val() } as UserProfileData;
-    }
-    return null;
-  } catch (error) {
-    console.error("Error fetching user profile from RTDB:", error);
-    throw error;
-  }
-}
 
 // Update User Profile
 export async function updateUserProfile(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt' | 'password_DO_NOT_USE'>>): Promise<void> {
