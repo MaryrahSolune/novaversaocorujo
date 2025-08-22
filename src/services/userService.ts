@@ -33,28 +33,9 @@ export async function createUserProfile(user: User): Promise<void> {
   const snapshot = await get(userProfileRef);
   
   if (snapshot.exists()) {
-    // Profile already exists, likely from a social login.
-    // Update it with any new info from the auth provider but preserve existing data.
-    const existingProfile = snapshot.val() as UserProfileData;
-    const updates: Partial<UserProfileData> = {
-        displayName: user.displayName || existingProfile.displayName,
-        email: user.email || existingProfile.email,
-        photoURL: user.photoURL || existingProfile.photoURL,
-    };
-    // Ensure essential fields from the original profile are kept if they exist
-    if (existingProfile.createdAt === undefined) {
-      updates.createdAt = serverTimestamp();
-    }
-    if (existingProfile.dailyRewardStreak === undefined) {
-      updates.dailyRewardStreak = 0;
-    }
-    if (existingProfile.lastClaimTimestamp === undefined) {
-      updates.lastClaimTimestamp = null;
-    }
-    // Only update if there are changes
-    if (Object.keys(updates).length > 0) {
-        await update(userProfileRef, updates);
-    }
+    // Profile already exists. Do nothing.
+    // This ensures that an existing profile (e.g., an admin created manually)
+    // is not overwritten with default values on a social login.
     return;
   }
 
@@ -64,7 +45,7 @@ export async function createUserProfile(user: User): Promise<void> {
     displayName: user.displayName,
     email: user.email,
     createdAt: serverTimestamp(),
-    role: 'user', // Default role is 'user'
+    role: 'user', // Default role for all new sign-ups is 'user'
     dailyRewardStreak: 0,
     lastClaimTimestamp: null,
     avatar: null, // Initialize avatar
