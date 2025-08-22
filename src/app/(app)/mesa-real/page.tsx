@@ -173,7 +173,15 @@ export default function MesaRealPage() {
     try {
         const deductionResult = await deductCredit(currentUser.uid, READING_COST);
         if (!deductionResult.success) {
-            throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+            toast({
+                title: t('insufficientCreditsTitle'),
+                description: deductionResult.message || t('creditDeductionFailedError'),
+                variant: "destructive",
+                action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+            });
+            setIsLoading(false);
+            setIsDialogOpen(false);
+            return;
         }
         await refreshCredits();
 
