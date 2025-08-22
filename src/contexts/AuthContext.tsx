@@ -34,29 +34,56 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
   const { toast } = useToast();
 
-  // Função para carregar os dados do usuário a partir do sessionStorage ao iniciar
+  const fetchUserSpecificData = useCallback((uid: string) => {
+    const profileRef = ref(rtdb, `users/${uid}/profile`);
+    const creditsRef = ref(rtdb, `users/${uid}/credits`);
+    
+    // Listen for real-time updates on profile
+    const profileListener = onValue(profileRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const profileData = snapshot.val();
+        setCurrentUser(prevUser => ({
+          ...(prevUser || { uid }), // keep uid if prevUser is null
+          ...profileData,
+          uid: uid,
+        }));
+        sessionStorage.setItem('currentUser', JSON.stringify({ uid, ...profileData }));
+      }
+    });
+
+    // Listen for real-time updates on credits
+    const creditsListener = onValue(creditsRef, (snapshot) => {
+        setUserCredits(snapshot.val() as UserCreditsData);
+    });
+
+    // Return a cleanup function to detach listeners
+    return () => {
+      off(profileRef, 'value', profileListener);
+      off(creditsRef, 'value', creditsListener);
+    };
+  }, []);
+
+  // Effect to handle initial auth state from sessionStorage and setup listeners
   useEffect(() => {
+    let cleanupListeners = () => {};
     try {
       const storedUser = sessionStorage.getItem('currentUser');
       if (storedUser) {
         const userData: CurrentUserType = JSON.parse(storedUser);
         setCurrentUser(userData);
-        fetchUserSpecificData(userData.uid);
+        // Setup listeners and get the cleanup function
+        cleanupListeners = fetchUserSpecificData(userData.uid);
       }
     } catch (error) {
       console.error("Failed to parse user from sessionStorage", error);
       sessionStorage.removeItem('currentUser');
     } finally {
-        setLoading(false);
+      setLoading(false);
     }
-  }, []);
+    // Cleanup listeners on component unmount
+    return cleanupListeners;
+  }, [fetchUserSpecificData]);
 
-  const fetchUserSpecificData = useCallback((uid: string) => {
-    const creditsRef = ref(rtdb, `users/${uid}/credits`);
-    onValue(creditsRef, (snapshot) => {
-        setUserCredits(snapshot.val() as UserCreditsData);
-    });
-  }, []);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<boolean> => {
     setLoading(true);
@@ -70,13 +97,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         };
         setCurrentUser(loggedInUser);
         sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser)); // Armazenar no session storage
-        await fetchUserSpecificData(loggedInUser.uid);
+        fetchUserSpecificData(loggedInUser.uid);
         return true;
       } else {
-        return false; // Senha incorreta ou usuário não encontrado
+        toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive"});
+        return false; 
       }
     } catch (error) {
       console.error("Login error:", error);
+      toast({ title: "Falha no Login", description: "Ocorreu um erro ao tentar fazer login.", variant: "destructive"});
       return false;
     } finally {
       setLoading(false);
@@ -100,7 +129,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             };
             setCurrentUser(loggedInUser);
             sessionStorage.setItem('currentUser', JSON.stringify(loggedInUser));
-            await fetchUserSpecificData(loggedInUser.uid);
+            fetchUserSpecificData(loggedInUser.uid);
             return true;
         }
         return false;
@@ -116,6 +145,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setCurrentUser(null);
     setUserCredits(null);
     sessionStorage.removeItem('currentUser');
+    // The listeners will be cleaned up by the main useEffect when the component unmounts/re-renders
     router.push('/login');
   };
 
@@ -134,12 +164,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const refreshUserProfile = useCallback(async () => {
      if (currentUser) {
       try {
-        const userRef = ref(rtdb, `users/${currentUser.uid}`);
+        const userRef = ref(rtdb, `users/${currentUser.uid}/profile`);
         const snapshot = await get(userRef);
         if (snapshot.exists()) {
-            const fullUserData = snapshot.val();
+            const profileData = snapshot.val();
             const loggedInUser: CurrentUserType = {
-                ...fullUserData.profile,
+                ...profileData,
                 uid: currentUser.uid,
             };
              setCurrentUser(loggedInUser);
