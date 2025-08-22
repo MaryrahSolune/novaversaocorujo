@@ -157,13 +157,20 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      // If there's no data or the balance is insufficient, abort.
-      if (!currentData || currentData.balance < amount) {
-        return; 
+      // Treat null data as a balance of 0 to prevent transaction abortion.
+      const currentBalance = currentData?.balance || 0;
+
+      // If the balance is insufficient, abort.
+      if (currentBalance < amount) {
+        return; // Aborts the transaction
       }
-      // Otherwise, perform the deduction and return the updated data.
-      currentData.balance -= amount;
-      return currentData;
+      
+      // Create a default object if currentData is null to avoid errors.
+      const dataToUpdate = currentData || { balance: 0, freeCreditClaimed: false };
+      
+      // Perform the deduction and return the updated data.
+      dataToUpdate.balance -= amount;
+      return dataToUpdate;
     });
 
     if (result.committed) {
