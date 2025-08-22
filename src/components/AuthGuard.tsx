@@ -2,10 +2,10 @@
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useLanguage } from '@/contexts/LanguageContext'; // Import useLanguage
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -14,18 +14,17 @@ interface AuthGuardProps {
 export default function AuthGuard({ children }: AuthGuardProps) {
   const { currentUser, loading } = useAuth();
   const router = useRouter();
-  const { t } = useLanguage(); // Get the t function
+  const pathname = usePathname();
+  const { t } = useLanguage();
 
   useEffect(() => {
-    // Only redirect if loading is complete and there is no user.
-    if (!loading && !currentUser) {
+    // This is the new logic. We add an exception for the welcome splash page.
+    if (!loading && !currentUser && pathname !== '/welcome-splash') {
       router.push('/login');
     }
-  }, [currentUser, loading, router]);
+  }, [currentUser, loading, router, pathname]);
 
   if (loading) {
-    // While loading, show a skeleton screen to prevent rendering child components
-    // that might also have auth logic. This is a safe loading state.
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <Skeleton className="h-12 w-12 rounded-full mb-4" />
@@ -36,11 +35,8 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   }
 
   if (!currentUser) {
-    // This state is briefly hit before the useEffect redirects.
-    // Returning null prevents any rendering of the children components.
-    return null; 
+    return null;
   }
 
-  // If loading is finished and there is a user, render the children.
   return <>{children}</>;
 }
