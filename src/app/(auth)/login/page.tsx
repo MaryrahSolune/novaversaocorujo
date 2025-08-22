@@ -72,7 +72,7 @@ export default function LoginPage() {
         
         toast({
           title: t('loginSuccessTitle'),
-          description: t('loginSuccessDescriptionWithRole', { role: userProfile?.profile.role || 'user' }),
+          description: t('loginSuccessDescription'),
         });
         
         if (userProfile?.profile.role === 'admin') {
@@ -186,4 +186,3 @@ export default function LoginPage() {
     </>
   );
 }
-
