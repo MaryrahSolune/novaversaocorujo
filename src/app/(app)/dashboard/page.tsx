@@ -77,6 +77,11 @@ export default function DashboardPage() {
     const interval = setInterval(updateDailyRewardStatus, 1000);
     return () => clearInterval(interval);
   }, [updateDailyRewardStatus]);
+  
+  // This effect ensures the timer state is re-evaluated whenever the userProfile from the context changes.
+  useEffect(() => {
+    updateDailyRewardStatus();
+  }, [userProfile, updateDailyRewardStatus]);
 
   useEffect(() => {
     setLoadingRewards(true);
@@ -94,8 +99,9 @@ export default function DashboardPage() {
       if (result.success && result.reward) {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
+        // The real-time listener in AuthContext will handle the profile update.
+        // We still refresh credits separately if needed.
         await refreshCredits(); 
-        await refreshUserProfile();
       } else {
         toast({ 
           title: t('rewardClaimErrorTitle'), 
