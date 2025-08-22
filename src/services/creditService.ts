@@ -157,7 +157,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
-      if (currentCredits === null || currentCredits.balance < amount) {
+      if (!currentCredits || currentCredits.balance < amount) {
         // Abort the transaction by returning undefined
         return; 
       }
