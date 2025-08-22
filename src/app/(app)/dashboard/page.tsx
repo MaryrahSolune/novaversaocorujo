@@ -102,21 +102,24 @@ export default function DashboardPage() {
       if (result.success && result.reward) {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
-        // The real-time listener in AuthContext will handle the profile update.
-        await refreshUserProfile(); // Force refresh to ensure context is up-to-date
+        await refreshUserProfile();
         await refreshCredits(); 
       } else {
-        const cooldownEndTime = result.cooldownEndTime || 0;
-        const timeRemaining = cooldownEndTime - Date.now();
-        const duration = intervalToDuration({ start: 0, end: timeRemaining > 0 ? timeRemaining : 0 });
-        const formattedTime = formatDuration(duration, {
-          locale: dateFnsLocale,
-          format: ['hours', 'minutes', 'seconds'],
-        });
-
+        let timeString = '...';
+        if (result.cooldownEndTime) {
+            const timeRemaining = result.cooldownEndTime - Date.now();
+            if (timeRemaining > 0) {
+                 const duration = intervalToDuration({ start: 0, end: timeRemaining });
+                 timeString = formatDuration(duration, {
+                    locale: dateFnsLocale,
+                    format: ['hours', 'minutes', 'seconds'],
+                });
+            }
+        }
+        
         toast({ 
           title: t('rewardClaimErrorTitle'), 
-          description: result.cooldownEndTime ? t('rewardClaimErrorCooldown', { time: formattedTime }) : (result.message || t('rewardClaimErrorGeneric')), 
+          description: t('rewardClaimErrorCooldown', { time: timeString }), 
           variant: 'destructive' 
         });
       }
@@ -354,4 +357,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
