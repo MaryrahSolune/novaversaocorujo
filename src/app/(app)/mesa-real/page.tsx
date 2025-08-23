@@ -51,7 +51,7 @@ export interface MesaRealInterpretation {
   interpretation: string;
 }
 
-const READING_COST = 1;
+const READING_COST = 3;
 
 // Função para buscar as interpretações no banco de dados
 async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<MesaRealInterpretation[]> {
