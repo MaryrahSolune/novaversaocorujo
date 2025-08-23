@@ -85,32 +85,22 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   try {
     const result = await runTransaction(profileRef, (currentProfile: UserProfileData | null) => {
       if (!currentProfile) {
-        // This will abort the transaction
         return; 
       }
 
       const now = Date.now();
       const lastClaim = currentProfile.lastClaimTimestamp || 0;
 
-      // Check if user is still in cooldown
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        // Abort transaction - user is on cooldown.
-        // We will return the specific cooldown time below.
         return;
       }
 
       let currentStreak = currentProfile.dailyRewardStreak || 0;
       
-      // Reset streak if more than 48 hours have passed (missed a full day)
       if (lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
-        currentStreak = 0; // Reset
+        currentStreak = 0; 
       }
 
-      const nextStreakDay = (currentStreak % 30) + 1;
-      
-      // We cannot call async functions inside a transaction.
-      // So we optimistically update the profile. The reward logic is deterministic.
-      
       currentProfile.dailyRewardStreak = currentStreak + 1;
       currentProfile.lastClaimTimestamp = serverTimestamp();
 
@@ -118,19 +108,17 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     });
 
     if (!result.committed) {
-       // Transaction aborted, likely due to cooldown or no profile.
        const finalProfileSnapshot = await get(profileRef);
-       if (!finalProfileSnapshot.exists()) {
-           return { success: false, message: "User profile not found." };
+       if (finalProfileSnapshot.exists()) {
+           const finalProfile = finalProfileSnapshot.val() as UserProfileData;
+           const cooldownEndTime = (finalProfile.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS;
+           return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
        }
-       const finalProfile = finalProfileSnapshot.val() as UserProfileData;
-       const cooldownEndTime = (finalProfile?.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS;
-       return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
+       return { success: false, message: "User profile not found." };
     }
 
-    // After successfully updating the profile, determine and grant the reward.
     const newProfile = result.snapshot.val() as UserProfileData;
-    const newStreak = newProfile.dailyRewardStreak || 1; // Fallback to 1 if something is wrong
+    const newStreak = newProfile.dailyRewardStreak || 1;
     const claimedDay = (newStreak - 1) % 30 + 1;
     const reward = await getRewardForDay(claimedDay);
     
@@ -143,7 +131,6 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
           return currentCredits;
       });
     }
-    // For other reward types, add logic here.
 
     return { success: true, message: "Reward claimed!", reward };
 
@@ -158,18 +145,14 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      // Treat null data as a balance of 0 to prevent transaction abortion.
       const currentBalance = currentData?.balance || 0;
 
-      // If the balance is insufficient, abort.
       if (currentBalance < amount) {
-        return; // Aborts the transaction
+        return; 
       }
       
-      // Create a default object if currentData is null to avoid errors.
       const dataToUpdate = currentData || { balance: 0, freeCreditClaimed: false };
       
-      // Perform the deduction and return the updated data.
       dataToUpdate.balance -= amount;
       return dataToUpdate;
     });
@@ -211,4 +194,3 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     return { success: false, message: error.message || "An error occurred while adding credits." };
   }
 }
-

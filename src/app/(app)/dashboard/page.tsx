@@ -102,9 +102,8 @@ export default function DashboardPage() {
       if (result.success && result.reward) {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
-        await refreshUserProfile();
+        await refreshUserProfile(); // Isso vai disparar a reavaliação do timer
         await refreshCredits(); 
-        updateDailyRewardStatus();
       } else {
         let timeString = '...';
         if (result.cooldownEndTime) {
@@ -115,17 +114,17 @@ export default function DashboardPage() {
                     locale: dateFnsLocale,
                     format: ['hours', 'minutes', 'seconds'],
                 });
-                 setDailyRewardStatus({ claimable: false, timeRemaining: timeString });
-            } else {
-               setDailyRewardStatus({ claimable: true, timeRemaining: null });
             }
         }
-        
+        // Exibe o toast de erro
         toast({ 
           title: t('rewardClaimErrorTitle'), 
           description: t('rewardClaimErrorCooldown', { time: timeString }), 
           variant: 'destructive' 
         });
+        // Força a atualização do estado local para garantir que o timer seja exibido
+        await refreshUserProfile();
+        updateDailyRewardStatus();
       }
     } catch (error) {
       toast({ title: t('rewardClaimErrorTitle'), description: t('rewardClaimErrorGeneric'), variant: 'destructive' });
@@ -141,6 +140,8 @@ export default function DashboardPage() {
   };
   
   const currentStreak = userProfile?.dailyRewardStreak || 0;
+  const isRewardClaimableToday = (userProfile?.dailyRewardStreak || 0) < 30;
+
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -306,17 +307,19 @@ export default function DashboardPage() {
                                     )
                                 })}
                                 </div>
-                                <div className='text-center text-sm text-muted-foreground font-semibold h-5'>
-                                    {dailyRewardStatus.claimable ? (
-                                        <span 
-                                            className="cursor-pointer hover:text-primary transition-colors"
-                                            onClick={handleClaimDailyReward}
-                                        >
-                                           {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
-                                        </span>
-                                      ) : (
-                                          <span>{t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...' })}</span>
-                                      )}
+                                <div className='text-center text-sm font-semibold h-5'>
+                                    {isRewardClaimableToday ? (
+                                        dailyRewardStatus.claimable ? (
+                                             <Button onClick={handleClaimDailyReward} disabled={isClaimingReward} size="sm" className="w-full sm:w-auto">
+                                                {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                                                {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
+                                            </Button>
+                                          ) : (
+                                              <span className="text-muted-foreground">{t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...' })}</span>
+                                          )
+                                    ) : (
+                                       <span className="text-primary">{t('dailyGiftClaimed')}</span>
+                                    )}
                                 </div>
                             </div>
                         )}
@@ -361,4 +364,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
