@@ -104,6 +104,7 @@ export default function DashboardPage() {
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
         await refreshUserProfile();
         await refreshCredits(); 
+        updateDailyRewardStatus();
       } else {
         let timeString = '...';
         if (result.cooldownEndTime) {
@@ -114,6 +115,9 @@ export default function DashboardPage() {
                     locale: dateFnsLocale,
                     format: ['hours', 'minutes', 'seconds'],
                 });
+                 setDailyRewardStatus({ claimable: false, timeRemaining: timeString });
+            } else {
+               setDailyRewardStatus({ claimable: true, timeRemaining: null });
             }
         }
         
@@ -264,7 +268,7 @@ export default function DashboardPage() {
                                 {rewardCycle.map((reward, index) => {
                                     const dayIndex = index;
                                     const isClaimed = currentStreak > dayIndex;
-                                    const isClaimable = currentStreak === dayIndex && dailyRewardStatus.claimable;
+                                    const isClaimableToday = currentStreak === dayIndex;
                                     const isLocked = currentStreak < dayIndex;
                                     const IconComponent = iconMap[reward.iconName] || Gift;
                                     
@@ -275,26 +279,26 @@ export default function DashboardPage() {
                                           key={reward.day} 
                                           className={cn("relative p-2 border rounded-md flex flex-col items-center justify-center aspect-square transition-all",
                                             isClaimed && "bg-primary/20 border-primary/30",
-                                            isClaimable && "border-primary border-2 shadow-lg shadow-primary/50",
+                                            isClaimableToday && dailyRewardStatus.claimable && "border-primary border-2 shadow-lg shadow-primary/50",
                                             isLocked && "bg-muted/50 border-border/50 opacity-60",
-                                            isClaimable && !isClaimingReward && "cursor-pointer hover:scale-105 hover:shadow-accent/50",
-                                            isClaimable && isClaimingReward && "cursor-wait"
+                                            isClaimableToday && dailyRewardStatus.claimable && !isClaimingReward && "cursor-pointer hover:scale-105 hover:shadow-accent/50",
+                                            isClaimingReward && "cursor-wait"
                                           )}
-                                          onClick={isClaimable && !isClaimingReward ? handleClaimDailyReward : undefined}
+                                          onClick={isClaimableToday && dailyRewardStatus.claimable && !isClaimingReward ? handleClaimDailyReward : undefined}
                                         >
                                             {bonusCredits && !isClaimed && (
                                                 <div className="absolute -top-2.5 -right-2.5 bg-accent text-accent-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-lg z-10 transform rotate-12 animate-subtle-pulse">
                                                     {bonusCredits}
                                                 </div>
                                             )}
-                                            {isClaimingReward && isClaimable && (
+                                            {isClaimingReward && isClaimableToday && (
                                               <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm rounded-md z-20">
                                                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
                                               </div>
                                             )}
                                             <p className="text-xs font-bold text-center absolute top-1 right-1">{reward.day}</p>
                                             <div className="flex-grow flex items-center justify-center">
-                                                <IconComponent className={cn("h-8 w-8", isLocked ? "opacity-50" : "animate-icon-flow", isClaimable && "animate-subtle-pulse")} />
+                                                <IconComponent className={cn("h-8 w-8", isLocked ? "opacity-50" : "animate-icon-flow", isClaimableToday && dailyRewardStatus.claimable && "animate-subtle-pulse")} />
                                             </div>
                                             {isClaimed && <CheckCircle2 className="absolute bottom-1 right-1 h-4 w-4 text-green-500"/>}
                                             {isLocked && <Lock className="absolute bottom-1 right-1 h-3 w-3 text-muted-foreground"/>}
@@ -357,3 +361,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+

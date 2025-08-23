@@ -109,7 +109,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       const nextStreakDay = (currentStreak % 30) + 1;
       
       // We cannot call async functions inside a transaction.
-      // So we optimistically update the profile. The reward logic itself is deterministic.
+      // So we optimistically update the profile. The reward logic is deterministic.
       
       currentProfile.dailyRewardStreak = currentStreak + 1;
       currentProfile.lastClaimTimestamp = serverTimestamp();
@@ -130,7 +130,8 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
     // After successfully updating the profile, determine and grant the reward.
     const newProfile = result.snapshot.val() as UserProfileData;
-    const claimedDay = newProfile.dailyRewardStreak % 30 === 0 ? 30 : newProfile.dailyRewardStreak % 30; // Handle day 30 correctly
+    const newStreak = newProfile.dailyRewardStreak || 1; // Fallback to 1 if something is wrong
+    const claimedDay = (newStreak - 1) % 30 + 1;
     const reward = await getRewardForDay(claimedDay);
     
     if (reward.type === 'credits') {
@@ -210,3 +211,4 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     return { success: false, message: error.message || "An error occurred while adding credits." };
   }
 }
+
