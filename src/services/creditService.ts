@@ -148,12 +148,15 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
+      // Treat null data as a zero-balance user, but don't let it go negative.
       const currentBalance = currentData?.balance || 0;
-
+      
       if (currentBalance < amount) {
+        // Explicitly abort by returning undefined if credits are insufficient.
         return; 
       }
       
+      // If we reach here, credits are sufficient.
       const dataToUpdate = currentData || { balance: 0, freeCreditClaimed: false };
       
       dataToUpdate.balance -= amount;
@@ -163,6 +166,8 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
     if (result.committed) {
         return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val().balance };
     } else {
+        // This block now correctly handles the insufficient funds case,
+        // as the transaction was aborted because balance was less than amount.
         const finalCreditsSnapshot = await get(creditsRef);
         const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val().balance : 0;
         return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}.`, newBalance: finalBalance };
