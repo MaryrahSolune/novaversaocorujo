@@ -102,7 +102,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       }
 
       currentProfile.dailyRewardStreak = currentStreak + 1;
-      currentProfile.lastClaimTimestamp = serverTimestamp();
+      currentProfile.lastClaimTimestamp = now; // Use current client time for immediate calculation
 
       return currentProfile;
     });
@@ -116,6 +116,9 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
        }
        return { success: false, message: "User profile not found." };
     }
+    
+    // After successful transaction, update timestamp with server value for precision
+    await update(profileRef, { lastClaimTimestamp: serverTimestamp() });
 
     const newProfile = result.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak || 1;

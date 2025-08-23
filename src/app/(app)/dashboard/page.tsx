@@ -102,7 +102,7 @@ export default function DashboardPage() {
       if (result.success && result.reward) {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
-        await refreshUserProfile(); // Isso vai disparar a reavaliação do timer
+        await refreshUserProfile(); 
         await refreshCredits(); 
       } else {
         let timeString = '...';
@@ -116,15 +116,14 @@ export default function DashboardPage() {
                 });
             }
         }
-        // Exibe o toast de erro
+        
         toast({ 
           title: t('rewardClaimErrorTitle'), 
           description: t('rewardClaimErrorCooldown', { time: timeString }), 
           variant: 'destructive' 
         });
-        // Força a atualização do estado local para garantir que o timer seja exibido
+        
         await refreshUserProfile();
-        updateDailyRewardStatus();
       }
     } catch (error) {
       toast({ title: t('rewardClaimErrorTitle'), description: t('rewardClaimErrorGeneric'), variant: 'destructive' });
@@ -307,19 +306,19 @@ export default function DashboardPage() {
                                     )
                                 })}
                                 </div>
-                                <div className='text-center text-sm font-semibold h-5'>
-                                    {isRewardClaimableToday ? (
-                                        dailyRewardStatus.claimable ? (
-                                             <Button onClick={handleClaimDailyReward} disabled={isClaimingReward} size="sm" className="w-full sm:w-auto">
-                                                {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                                                {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
-                                            </Button>
-                                          ) : (
-                                              <span className="text-muted-foreground">{t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...' })}</span>
-                                          )
-                                    ) : (
-                                       <span className="text-primary">{t('dailyGiftClaimed')}</span>
-                                    )}
+                                <div className='text-center text-sm font-semibold h-9 flex items-center justify-center'>
+                                  {isRewardClaimableToday ? (
+                                      dailyRewardStatus.claimable ? (
+                                          <Button onClick={handleClaimDailyReward} disabled={isClaimingReward} size="sm" className="w-full sm:w-auto animate-fade-in">
+                                              {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                                              {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
+                                          </Button>
+                                      ) : (
+                                          <span className="text-muted-foreground animate-fade-in">{t('comeBackIn', {time: dailyRewardStatus.timeRemaining || '...' })}</span>
+                                      )
+                                  ) : (
+                                     <span className="text-primary animate-fade-in">{t('dailyGiftClaimed')}</span>
+                                  )}
                                 </div>
                             </div>
                         )}
