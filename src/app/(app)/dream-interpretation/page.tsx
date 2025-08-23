@@ -25,7 +25,7 @@ import Link from 'next/link';
 import { deductCredit } from '@/services/creditService';
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
-const READING_COST = 1;
+const READING_COST = 10;
 
 export default function DreamInterpretationPage() {
   const [dreamDescription, setDreamDescription] = useState<string>('');
@@ -113,15 +113,6 @@ export default function DreamInterpretationPage() {
 
     if(creditsLoading) return;
 
-    if (!userCredits || userCredits.balance < READING_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
     if (!dreamDescription.trim()) {
       toast({ title: t('noDreamErrorTitle'), description: t('noDreamErrorDescription'), variant: 'destructive' });
       return;
@@ -148,11 +139,9 @@ export default function DreamInterpretationPage() {
       }
       await refreshCredits();
 
-      // Interpret dream. The flow now returns both parts of the interpretation.
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
 
-      // Save dream interpretation to DB
       if (result && (result.storySegments.length > 0 || result.dictionaryInterpretation)) {
         const dreamToSave: Omit<DreamInterpretationData, 'interpretationTimestamp'> = {
           type: 'dream',

@@ -102,7 +102,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       }
 
       currentProfile.dailyRewardStreak = currentStreak + 1;
-      currentProfile.lastClaimTimestamp = now; // Use current client time for immediate calculation
+      currentProfile.lastClaimTimestamp = now;
 
       return currentProfile;
     });
@@ -117,7 +117,6 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
        return { success: false, message: "User profile not found." };
     }
     
-    // After successful transaction, update timestamp with server value for precision
     await update(profileRef, { lastClaimTimestamp: serverTimestamp() });
 
     const newProfile = result.snapshot.val() as UserProfileData;
@@ -143,12 +142,10 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   }
 }
 
-
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      // Treat null data as a zero-balance user, but don't let it go negative.
       const currentBalance = currentData?.balance || 0;
       
       if (currentBalance < amount) {
@@ -156,8 +153,6 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
         return; 
       }
       
-      // If we reach here, credits are sufficient.
-      // Make sure we have a valid object to work with, even if it was null initially.
       const dataToUpdate = currentData || { balance: 0, freeCreditClaimed: false };
       
       dataToUpdate.balance -= amount;
@@ -168,8 +163,6 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
         const finalBalance = result.snapshot.exists() ? result.snapshot.val().balance : 0;
         return { success: true, message: "Credit deducted successfully.", newBalance: finalBalance };
     } else {
-        // This block now correctly handles the insufficient funds case,
-        // as the transaction was aborted because balance was less than amount.
         const finalCreditsSnapshot = await get(creditsRef);
         const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val().balance : 0;
         return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}.`, newBalance: finalBalance };

@@ -26,7 +26,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 type ReadingType = 'tarot' | 'cigano';
 type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoInterpretationOutput;
 
-const READING_COST = 1;
+const READING_COST = 10;
 
 export default function NewReadingPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -59,21 +59,11 @@ export default function NewReadingPage() {
   }
 
   const creditsBalance = userCredits?.balance ?? 0;
-  // A verificação de crédito será feita principalmente no backend, mas mantemos uma no frontend para feedback visual.
   const hasSufficientCredits = creditsBalance >= READING_COST;
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
-
-    console.log("---[ Mystic Debug | Botão Obter Leitura Clicado ]---");
-    console.log("1. Estado do Usuário (currentUser):", currentUser ? `Logado como ${currentUser.email}` : "Não logado");
-    console.log("2. Objeto de Créditos (userCredits):", userCredits);
-    console.log("3. Saldo de Créditos (creditsBalance):", creditsBalance);
-    console.log("4. Carregando Créditos? (creditsLoading):", creditsLoading);
-    console.log("5. Custo da Leitura (READING_COST):", READING_COST);
-    console.log("6. Tem Créditos Suficientes? (hasSufficientCredits):", hasSufficientCredits);
-    console.log("-----------------------------------------------------");
 
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' }); 
@@ -98,7 +88,6 @@ export default function NewReadingPage() {
     setInterpretationResult(null);
 
     try {
-      // A lógica de dedução de crédito agora centraliza a verificação.
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
           toast({
@@ -110,7 +99,6 @@ export default function NewReadingPage() {
           setIsLoading(false);
           return;
       }
-      // Se a dedução foi bem-sucedida, atualizamos o saldo no frontend.
       await refreshCredits();
 
       const input = { cardSpreadImage: imageDataUri, query };
