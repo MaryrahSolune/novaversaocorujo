@@ -157,6 +157,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
       }
       
       // If we reach here, credits are sufficient.
+      // Make sure we have a valid object to work with, even if it was null initially.
       const dataToUpdate = currentData || { balance: 0, freeCreditClaimed: false };
       
       dataToUpdate.balance -= amount;
