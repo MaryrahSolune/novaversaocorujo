@@ -26,7 +26,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 type ReadingType = 'tarot' | 'cigano';
 type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoInterpretationOutput;
 
-const READING_COST = 1;
+const READING_COST = 10;
 
 export default function NewReadingPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
