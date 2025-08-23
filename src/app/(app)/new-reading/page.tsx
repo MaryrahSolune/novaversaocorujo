@@ -26,7 +26,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 type ReadingType = 'tarot' | 'cigano';
 type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoInterpretationOutput;
 
-const READING_COST = 10;
+const READING_COST = 1;
 
 export default function NewReadingPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -174,7 +174,7 @@ export default function NewReadingPage() {
      return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-2xl space-y-8">
             {error && (
-                <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-sm shadow-lg border-destructive">
+                <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-md shadow-lg border-destructive">
                     <CardHeader><CardTitle className="text-destructive-foreground font-serif">{t('errorOccurredCardTitle')}</CardTitle></CardHeader>
                     <CardContent><p className="text-destructive-foreground">{error}</p></CardContent>
                 </Card>
