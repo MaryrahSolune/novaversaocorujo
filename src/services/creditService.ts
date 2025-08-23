@@ -176,7 +176,9 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
     if (result.committed) {
         return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val().balance };
     } else {
-        return { success: false, message: "Insufficient credits." };
+        const finalCreditsSnapshot = await get(creditsRef);
+        const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val().balance : 0;
+        return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}.`, newBalance: finalBalance };
     }
   } catch (error: any) {
     console.error("Error deducting credit:", error);
