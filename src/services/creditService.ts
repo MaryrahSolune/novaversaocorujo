@@ -146,26 +146,31 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      const currentBalance = currentData?.balance || 0;
+      // If no data exists, treat as 0 balance.
+      if (currentData === null) {
+        return { balance: 0, freeCreditClaimed: false }; 
+      }
       
+      const currentBalance = currentData.balance || 0;
+      
+      // If balance is insufficient, abort the transaction by returning undefined.
       if (currentBalance < amount) {
-        // Explicitly abort by returning undefined if credits are insufficient.
         return; 
       }
       
-      const dataToUpdate = currentData || { balance: 0, freeCreditClaimed: false };
-      
-      dataToUpdate.balance -= amount;
-      return dataToUpdate;
+      // If sufficient, deduct the amount and return the updated data.
+      currentData.balance -= amount;
+      return currentData;
     });
 
     if (result.committed) {
         const finalBalance = result.snapshot.exists() ? result.snapshot.val().balance : 0;
         return { success: true, message: "Credit deducted successfully.", newBalance: finalBalance };
     } else {
+        // Transaction was aborted, likely due to insufficient funds.
         const finalCreditsSnapshot = await get(creditsRef);
         const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val().balance : 0;
-        return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}.`, newBalance: finalBalance };
+        return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}. Required: ${amount}.`, newBalance: finalBalance };
     }
   } catch (error: any) {
     console.error("Error deducting credit:", error);
