@@ -165,7 +165,8 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
     });
 
     if (result.committed) {
-        return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val().balance };
+        const finalBalance = result.snapshot.exists() ? result.snapshot.val().balance : 0;
+        return { success: true, message: "Credit deducted successfully.", newBalance: finalBalance };
     } else {
         // This block now correctly handles the insufficient funds case,
         // as the transaction was aborted because balance was less than amount.
