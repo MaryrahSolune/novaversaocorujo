@@ -49,8 +49,7 @@ export async function getDictionaryLetterData(letter: string): Promise<string> {
     if (content) {
         return content;
     }
-    // Optional: You might still want to check the DB as a fallback or for dynamic overrides
-    // For now, per instruction, we only use the local files.
+    // Fallback to RTDB if needed, though local files are the primary source now.
     const entryRef = ref(rtdb, `dreamDictionary/${upperCaseLetter}`);
     try {
         const snapshot = await get(entryRef);
@@ -58,7 +57,7 @@ export async function getDictionaryLetterData(letter: string): Promise<string> {
             return snapshot.val();
         }
     } catch (error) {
-        console.error("Error fetching from RTDB, relying solely on local data. Error:", error);
+        console.error("Error fetching from RTDB, relying on local data. Error:", error);
     }
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
 }
@@ -82,16 +81,18 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
 }
 
 
-const normalizeText = (text: string) => {
-    return text
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+const normalizeText = (text: string): string => {
+  if (!text) return '';
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 };
 
 
 /**
  * Searches the local dictionary for entries related to keywords in the user's dream description.
+ * This function now robustly searches for whole word matches in the dictionary definitions.
  * @param dreamDescription The full text of the user's dream.
  * @returns A formatted string with the found dictionary entries, or a message if none were found.
  */
@@ -100,45 +101,33 @@ export async function getDictionaryEntriesForKeywords(dreamDescription: string):
         return "Nenhum símbolo principal identificado para consulta no dicionário.";
     }
 
-    // Get unique words from the dream description, longer than 2 characters
-    const uniqueWords = new Set(
-        dreamDescription
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[.,!?;:()]/g, '')
-            .split(/\s+/)
-            .filter(word => word.length > 2)
-    );
-
+    const uniqueWords = new Set(normalizeText(dreamDescription).split(/\s+/).filter(word => word.length > 2));
     const foundEntries = new Set<string>();
 
-    // Iterate through all entries in the unified local dictionary
-    for (const letter in allDictionaryData) {
-        const dictionaryForLetter = allDictionaryData[letter];
-        
-        // This regex splits the text into definitions. It looks for a pattern that is likely to be a new term:
-        // A word (or multi-word term) starting with a capital letter, followed by " — ".
-        const definitions = dictionaryForLetter.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]+—)/);
-        
+    const allEntries = Object.values(allDictionaryData).join('\n');
+    
+    // Split the entire dictionary text into individual definitions.
+    // This regex looks for a term starting with a capital letter followed by '—'.
+    const definitions = allEntries.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]+—)/);
+
+    for (const word of uniqueWords) {
+        // Find definitions where the term (the part before '—') matches the word from the dream.
+        const normalizedWord = normalizeText(word);
         for (const definition of definitions) {
             const match = definition.trim().match(/^([a-zA-Záéíóúàâêôãõç\s-]+?)—/);
             if (match) {
                 const term = normalizeText(match[1].trim());
-                // Check if any of the unique words from the dream match the dictionary term
-                for (const word of uniqueWords) {
-                     if (term === word || `${term}s` === word || term === `${word}s`) {
-                        foundEntries.add(definition.trim());
-                        break; // Move to the next definition once a match is found
-                    }
+                 // Check for exact match or simple plural 's'. A more robust pluralization library could be used here if needed.
+                if (term === normalizedWord || `${term}s` === normalizedWord || term === `${normalizedWord}s`) {
+                    foundEntries.add(definition.trim());
                 }
             }
         }
     }
-
+    
     if (foundEntries.size > 0) {
         return Array.from(foundEntries).join('\n\n');
     }
 
-    return `Nenhum dos símbolos principais ('${Array.from(uniqueWords).join("', '")}') foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
+    return `Nenhum dos símbolos principais do seu sonho foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
 }
