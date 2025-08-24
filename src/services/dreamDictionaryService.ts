@@ -1,3 +1,4 @@
+
 // Este arquivo serve como um oráculo central, agregando dados de todos os
 // tomos de dicionário locais (A-Z) para uso no frontend.
 
