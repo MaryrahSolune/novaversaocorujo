@@ -1,0 +1,19 @@
+
+{
+    "number": 12,
+    "name_chinese": "否",
+    "name_portuguese": "A Estagnação",
+    "symbol": "䷋",
+    "binary": "000111",
+    "lines": [0, 0, 0, 1, 1, 1],
+    "judgment": "A Estagnação. Pessoas más não favorecem a perseverança do homem superior. O grande parte e o pequeno se aproxima.",
+    "image": "Céu e terra não se unem: a imagem da Estagnação. Assim, o homem superior se retira para seu valor interior a fim de escapar das dificuldades. Ele não se permite ser honrado com rendimentos.",
+    "lines": {
+        "1": "Ao arrancar o capim, o emaranhado de raízes vem junto. Cada um de acordo com sua espécie. A perseverança traz boa fortuna e sucesso.",
+        "2": "Eles suportam e toleram, o que significa boa fortuna para os homens inferiores. A estagnação serve para promover o sucesso do grande homem.",
+        "3": "Eles carregam a vergonha.",
+        "4": "Aquele que age sob o comando do Altíssimo permanece sem culpa. Aqueles de sua espécie participam da bênção.",
+        "5": "A estagnação cede. Boa fortuna para o grande homem. 'E se falhar, e se falhar?' Assim, ele a amarra a um amontoado de amoreiras.",
+        "6": "A estagnação chega ao fim. Primeiro estagnação, depois boa fortuna."
+    }
+}

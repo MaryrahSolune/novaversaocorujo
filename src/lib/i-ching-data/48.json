@@ -1,0 +1,19 @@
+
+{
+    "number": 48,
+    "name_chinese": "井",
+    "name_portuguese": "O Poço",
+    "symbol": "䷯",
+    "binary": "010110",
+    "lines": [0, 1, 0, 1, 1, 0],
+    "judgment": "O Poço. A cidade pode ser mudada, mas o poço não pode ser mudado. Ele não diminui nem aumenta. Eles vêm e vão e usam o poço. Se alguém chega quase à água e a corda não alcança, ou se o cântaro quebra, isso traz infortúnio.",
+    "image": "Água sobre madeira: a imagem do Poço. Assim, o homem superior incentiva o povo no trabalho e os exorta a se ajudarem mutuamente.",
+    "lines": {
+        "1": "Não se bebe a lama do poço. Nenhum animal vem a um poço antigo.",
+        "2": "Atira-se em enguias no poço. O cântaro está quebrado e vaza.",
+        "3": "O poço é limpo, mas ninguém bebe dele. Este é o pesar do meu coração, pois se poderia tirar água dele. Se o rei fosse inteligente, ambos poderiam ter boa fortuna.",
+        "4": "O poço é revestido. Nenhuma culpa.",
+        "5": "No poço há uma nascente límpida e fresca da qual se pode beber.",
+        "6": "Tira-se água do poço sem impedimento. É confiável. Suprema boa fortuna."
+    }
+}

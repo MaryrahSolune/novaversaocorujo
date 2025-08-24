@@ -1,0 +1,19 @@
+
+{
+    "number": 53,
+    "name_chinese": "漸",
+    "name_portuguese": "O Desenvolvimento (Progresso Gradual)",
+    "symbol": "䷴",
+    "binary": "110001",
+    "lines": [1, 1, 0, 0, 0, 1],
+    "judgment": "Desenvolvimento. A donzela é dada em casamento. Boa fortuna. A perseverança favorece.",
+    "image": "Na montanha, uma árvore: a imagem do Desenvolvimento. Assim, o homem superior habita em dignidade e virtude para melhorar os costumes.",
+    "lines": {
+        "1": "O ganso selvagem se aproxima gradualmente da margem. O jovem filho está em perigo. Há conversa. Nenhuma culpa.",
+        "2": "O ganso selvagem se aproxima gradualmente do penhasco. Comendo e bebendo em paz e concórdia. Boa fortuna.",
+        "3": "O ganso selvagem se aproxima gradualmente do planalto. O homem vai e não volta. A mulher está grávida, mas não dá à luz. Infortúnio. É favorável lutar contra ladrões.",
+        "4": "O ganso selvagem se aproxima gradualmente da árvore. Talvez encontre um galho plano. Nenhuma culpa.",
+        "5": "O ganso selvagem se aproxima gradualmente do cume. Por três anos a mulher não tem filhos. No final, nada pode impedi-la. Boa fortuna.",
+        "6": "O ganso selvagem se aproxima gradualmente das alturas celestiais. Suas penas podem ser usadas para a dança sagrada. Boa fortuna."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 7,
+    "name_chinese": "師",
+    "name_portuguese": "O Exército",
+    "symbol": "䷆",
+    "binary": "000010",
+    "lines": [0, 0, 0, 0, 1, 0],
+    "judgment": "O Exército. O exército precisa de perseverança e de um homem forte. Boa fortuna sem culpa.",
+    "image": "No meio da terra há água: a imagem do Exército. Assim, o homem superior aumenta suas massas, reunindo o povo.",
+    "lines": {
+        "1": "Um exército deve partir em boa ordem. Se a ordem não for boa, o infortúnio ameaça.",
+        "2": "No meio do exército. Boa fortuna. Nenhuma culpa. O rei concede uma tripla condecoração.",
+        "3": "O exército talvez carregue cadáveres na carroça. Infortúnio.",
+        "4": "O exército recua. Nenhuma culpa.",
+        "5": "Há caça no campo. É favorável capturá-la. Sem culpa. Deixe o mais velho liderar o exército. O mais jovem carrega cadáveres; então a perseverança traz infortúnio.",
+        "6": "O grande príncipe emite comandos, funda estados, concede feudos às famílias. Homens inferiores não devem ser empregados."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 57,
+    "name_chinese": "巽",
+    "name_portuguese": "O Suave (O Penetrante, Vento)",
+    "symbol": "䷸",
+    "binary": "110110",
+    "lines": [1, 1, 0, 1, 1, 0],
+    "judgment": "O Suave. Sucesso através de pequenas coisas. É favorável ter um lugar para ir. É favorável ver o grande homem.",
+    "image": "Ventos que se seguem um ao outro: a imagem do Suave. Assim, o homem superior espalha seus comandos e executa seus empreendimentos.",
+    "lines": {
+        "1": "Ao avançar e recuar, a perseverança de um guerreiro favorece.",
+        "2": "Penetração sob a cama. Sacerdotes e mágicos são usados em grande número. Boa fortuna. Nenhuma culpa.",
+        "3": "Penetração repetida. Humilhação.",
+        "4": "O remorso desaparece. Três tipos de caça são capturados na caçada.",
+        "5": "A perseverança traz boa fortuna. O remorso desaparece. Nada que não favoreça. Nenhum começo, mas um fim. Antes da mudança, três dias; depois da mudança, três dias. Boa fortuna.",
+        "6": "Penetração sob a cama. Ele perde seus bens e seu machado. A perseverança traz infortúnio."
+    }
+}

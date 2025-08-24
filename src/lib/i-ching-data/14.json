@@ -1,0 +1,19 @@
+
+{
+    "number": 14,
+    "name_chinese": "大有",
+    "name_portuguese": "A Posse do Grande",
+    "symbol": "䷍",
+    "binary": "101111",
+    "lines": [1, 0, 1, 1, 1, 1],
+    "judgment": "A Posse do Grande. Sublime sucesso.",
+    "image": "Fogo no céu acima: a imagem da Posse do Grande. Assim, o homem superior reprime o mal e promove o bem, e assim obedece à vontade benevolente do céu.",
+    "lines": {
+        "1": "Nenhum relacionamento com o que é prejudicial. Nenhuma culpa nisso. Se permanecermos conscientes das dificuldades, permanecemos sem culpa.",
+        "2": "Uma grande carroça para carregar. Pode-se empreender algo. Nenhuma culpa.",
+        "3": "Um príncipe o oferece ao Filho do Céu. Um homem inferior não pode fazer isso.",
+        "4": "Ele faz uma distinção entre si mesmo e seu próximo. Nenhuma culpa.",
+        "5": "Aquele cuja verdade é acessível, mas digna, tem boa fortuna.",
+        "6": "Ele é abençoado pelo céu. Boa fortuna. Nada que não seja favorável."
+    }
+}

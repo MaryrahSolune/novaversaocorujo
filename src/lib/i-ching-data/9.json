@@ -1,0 +1,19 @@
+
+{
+    "number": 9,
+    "name_chinese": "小畜",
+    "name_portuguese": "O Poder de Domar do Pequeno",
+    "symbol": "䷈",
+    "binary": "111011",
+    "lines": [1, 1, 1, 0, 1, 1],
+    "judgment": "O Poder de Domar do Pequeno tem sucesso. Nuvens densas, sem chuva de nossa região oeste.",
+    "image": "O vento sopra sobre o céu: a imagem do Poder de Domar do Pequeno. Assim, o homem superior refina a forma exterior de sua natureza.",
+    "lines": {
+        "1": "Retorno ao caminho. Como poderia haver culpa nisso? Boa fortuna.",
+        "2": "Ele se deixa levar de volta. Boa fortuna.",
+        "3": "Os raios da roda da carroça se partem. Marido e mulher olham de soslaio.",
+        "4": "Se você é sincero, o sangue desaparece e o medo cede. Nenhuma culpa.",
+        "5": "Se você é sincero e leal, enriquece em seu próximo.",
+        "6": "A chuva cai, o descanso é alcançado. O caráter é estimado. A perseverança traz perigo para a mulher. A lua está quase cheia. Se o homem superior persevera, o infortúnio se aproxima."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 25,
+    "name_chinese": "無妄",
+    "name_portuguese": "A Inocência (O Inesperado)",
+    "symbol": "䷘",
+    "binary": "100111",
+    "lines": [1, 0, 0, 1, 1, 1],
+    "judgment": "Inocência. Sublime sucesso. A perseverança favorece. Se alguém não é o que deveria ser, tem infortúnio, e não é favorável empreender nada.",
+    "image": "Sob o céu, rola o trovão: todas as coisas recebem o estado natural da inocência. Assim, os reis antigos, ricos em virtude e em harmonia com o tempo, nutriam e sustentavam todos os seres.",
+    "lines": {
+        "1": "Comportamento inocente traz boa fortuna.",
+        "2": "Não calcule a colheita enquanto ara, nem o uso da terra que ainda está em pousio no terceiro ano. É favorável ter um lugar para ir.",
+        "3": "Infortúnio imerecido. O boi que estava amarrado é o ganho do viajante, a perda do aldeão.",
+        "4": "Aquele que pode ser perseverante permanecerá sem culpa.",
+        "5": "Use nenhum remédio para uma doença que não foi contraída por culpa própria. Ela passará por si mesma.",
+        "6": "Ação inocente traz infortúnio. Nada favorece."
+    }
+}

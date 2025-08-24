@@ -1,0 +1,19 @@
+
+{
+    "number": 39,
+    "name_chinese": "蹇",
+    "name_portuguese": "O Obstáculo",
+    "symbol": "䷦",
+    "binary": "001010",
+    "lines": [0, 0, 1, 0, 1, 0],
+    "judgment": "Obstáculo. O sudoeste favorece. O nordeste não favorece. É favorável ver o grande homem. A perseverança traz boa fortuna.",
+    "image": "Água na montanha: a imagem do Obstáculo. Assim, o homem superior se volta para si mesmo e cultiva sua virtude.",
+    "lines": {
+        "1": "Ir adiante leva a obstáculos; permanecer quieto leva ao louvor.",
+        "2": "O servo do rei encontra obstáculo sobre obstáculo, mas não é por sua própria culpa.",
+        "3": "Ir adiante leva a obstáculos; então ele volta.",
+        "4": "Ir adiante leva a obstáculos, voltar leva à união.",
+        "5": "No meio dos maiores obstáculos, amigos vêm.",
+        "6": "Ir adiante leva a obstáculos, voltar traz grandeza. Boa fortuna. É favorável ver o grande homem."
+    }
+}

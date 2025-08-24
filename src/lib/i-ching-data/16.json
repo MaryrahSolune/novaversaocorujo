@@ -1,0 +1,19 @@
+
+{
+    "number": 16,
+    "name_chinese": "豫",
+    "name_portuguese": "O Entusiasmo",
+    "symbol": "䷏",
+    "binary": "000100",
+    "lines": [0, 0, 0, 1, 0, 0],
+    "judgment": "Entusiasmo. É favorável nomear ajudantes e colocar exércitos em marcha.",
+    "image": "Trovão sai ressoando da terra: a imagem do Entusiasmo. Assim, os antigos reis faziam música para honrar o mérito e a ofereciam em grande estilo ao Deus Supremo, convidando seus ancestrais a estarem presentes.",
+    "lines": {
+        "1": "Entusiasmo que se manifesta traz infortúnio.",
+        "2": "Firme como uma rocha. Nem um dia inteiro. A perseverança traz boa fortuna.",
+        "3": "Entusiasmo que olha para cima cria remorso. A hesitação traz remorso.",
+        "4": "A fonte do entusiasmo. Ele alcança grandes coisas. Não duvide. Você reúne amigos ao seu redor como um grampo de cabelo segura o cabelo.",
+        "5": "Cronicamente doente, mas ainda assim não morre.",
+        "6": "Entusiasmo delirante. Mas se alguém muda após a conclusão, não há culpa."
+    }
+}

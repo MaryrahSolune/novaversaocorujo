@@ -1,0 +1,19 @@
+
+{
+    "number": 13,
+    "name_chinese": "同人",
+    "name_portuguese": "A Comunhão com os Homens",
+    "symbol": "䷌",
+    "binary": "111011",
+    "lines": [1, 1, 1, 0, 1, 1],
+    "judgment": "Comunhão com os homens em campo aberto: sucesso. É favorável atravessar a grande água. A perseverança do homem superior favorece.",
+    "image": "Céu junto com fogo: a imagem da Comunhão com os Homens. Assim, o homem superior organiza os clãs e distingue as coisas.",
+    "lines": {
+        "1": "Comunhão com os homens no portão. Nenhuma culpa.",
+        "2": "Comunhão com os homens dentro do clã. Humilhação.",
+        "3": "Ele esconde armas no matagal; ele sobe a colina alta. Por três anos ele não se ergue.",
+        "4": "Ele sobe em sua muralha, mas não pode atacar. Boa fortuna.",
+        "5": "Homens em comunhão primeiro choram e lamentam, mas depois riem. Após grandes lutas, eles conseguem se encontrar.",
+        "6": "Comunhão com os homens no prado. Nenhuma culpa."
+    }
+}

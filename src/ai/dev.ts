@@ -11,3 +11,4 @@ import '@/ai/flows/generate-audio-flow.ts';
 import '@/ai/flows/generate-tarot-interpretation.ts';
 import '@/ai/flows/generate-cigano-interpretation.ts';
 import '@/ai/flows/generate-mesareal-interpretation.ts';
+import '@/ai/flows/interpret-i-ching-reading.ts';

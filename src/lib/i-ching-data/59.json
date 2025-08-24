@@ -1,0 +1,19 @@
+
+{
+    "number": 59,
+    "name_chinese": "渙",
+    "name_portuguese": "A Dispersão (Dissolução)",
+    "symbol": "䷺",
+    "binary": "010110",
+    "lines": [0, 1, 0, 1, 1, 0],
+    "judgment": "Dispersão. Sucesso. O rei se aproxima de seu templo. É favorável atravessar a grande água. A perseverança favorece.",
+    "image": "O vento sopra sobre a água: a imagem da Dispersão. Assim, os reis antigos ofereciam sacrifícios a Deus e construíam templos.",
+    "lines": {
+        "1": "Ele traz ajuda com a força de um cavalo. Boa fortuna.",
+        "2": "Na dispersão, ele corre para seu suporte. O remorso desaparece.",
+        "3": "Ele se dispersa a si mesmo. Nenhum remorso.",
+        "4": "Ele se dispersa de seu grupo. Suprema boa fortuna. A dispersão, por sua vez, leva à acumulação. Isso é algo que as pessoas comuns não pensam.",
+        "5": "Seus gritos de chamado na dispersão. O rei permanece sem culpa.",
+        "6": "Ele se dispersa de seu sangue. Partir, manter-se à distância, sair, está sem culpa."
+    }
+}

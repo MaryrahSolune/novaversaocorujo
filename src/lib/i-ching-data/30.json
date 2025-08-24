@@ -1,0 +1,19 @@
+
+{
+    "number": 30,
+    "name_chinese": "離",
+    "name_portuguese": "O Aderir (Fogo)",
+    "symbol": "䷝",
+    "binary": "101101",
+    "lines": [1, 0, 1, 1, 0, 1],
+    "judgment": "O Aderir. A perseverança favorece. Traz sucesso. Cuidar da vaca traz boa fortuna.",
+    "image": "O brilho que se eleva duas vezes: a imagem do Fogo. Assim, o grande homem, perpetuando esse brilho, ilumina as quatro regiões do mundo.",
+    "lines": {
+        "1": "Os rastros estão confusos. É preciso ser sério. Então não haverá culpa.",
+        "2": "Luz amarela. Suprema boa fortuna.",
+        "3": "Na luz do sol poente, os homens batem em seus potes e cantam em vez de gemer como velhos. Infortúnio.",
+        "4": "Sua chegada é abrupta; ele inflama, morre, é jogado fora.",
+        "5": "Lágrimas em torrentes, lamentações e suspiros. Boa fortuna.",
+        "6": "O rei o usa para sair e punir. Então é melhor matar os líderes e capturar os seguidores. Nenhuma culpa."
+    }
+}

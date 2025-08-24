@@ -1,0 +1,142 @@
+
+'use server';
+
+/**
+ * @fileOverview Flow for generating personalized I Ching reading interpretations.
+ *
+ * - interpretIChingReading - A function that initiates the reading interpretation process.
+ * - InterpretIChingReadingInput - The input type for the function.
+ * - InterpretIChingReadingOutput - The return type for the function.
+ */
+
+import { ai } from '@/ai/genkit';
+import { z } from 'zod';
+import type { Hexagram } from '@/lib/i-ching-data';
+
+const InterpretIChingReadingInputSchema = z.object({
+  query: z.string().describe('The user query or context for the reading.'),
+  hexagram: z.object({
+    number: z.number(),
+    name_chinese: z.string(),
+    name_portuguese: z.string(),
+    image: z.string(),
+    judgment: z.string(),
+    meaning: z.string(),
+  }),
+  changingLines: z.array(z.object({
+    line: z.number(),
+    text: z.string(),
+  })).optional(),
+});
+
+export type InterpretIChingReadingInput = z.infer<typeof InterpretIChingReadingInputSchema>;
+
+const InterpretIChingReadingOutputSchema = z.object({
+  interpretation: z.string().describe('The AI-generated interpretation of the I Ching reading.'),
+  advice: z.string().describe('Practical and spiritual advice based on the reading.'),
+  changingLinesInterpretation: z.string().optional().describe('The interpretation of the changing lines, if any.'),
+  imageUri: z.string().optional().describe('A data URI of a generated mystical image representing the reading\'s essence.'),
+});
+export type InterpretIChingReadingOutput = z.infer<typeof InterpretIChingReadingOutputSchema>;
+
+export async function interpretIChingReading(input: InterpretIChingReadingInput): Promise<InterpretIChingReadingOutput> {
+  return interpretIChingReadingFlow(input);
+}
+
+const iChingInterpretationPrompt = ai.definePrompt({
+    name: 'iChingInterpretationPrompt',
+    input: { schema: InterpretIChingReadingInputSchema },
+    output: { schema: z.object({
+      interpretation: z.string().describe("A interpretação geral do hexagrama no contexto da consulta do usuário."),
+      advice: z.string().describe("Um conselho espiritual/prático sobre como aplicar a orientação do hexagrama na vida atual."),
+      changingLinesInterpretation: z.string().optional().describe("Uma análise das linhas mutáveis (se houver), explicando as mudanças e a evolução indicadas."),
+      imagePrompt: z.string().describe("Um prompt para gerar uma imagem mística no estilo de pintura em seda chinesa, capturando a essência do hexagrama e do conselho (ex: 'um sábio meditando sob um salgueiro perto de um rio sinuoso, com montanhas distantes envoltas em névoa')."),
+    })},
+    prompt: `Você é um mestre especialista em I Ching (Yi Jing), com profundo conhecimento da tradição milenar chinesa de adivinhação. Sua função é interpretar a consulta de um usuário, oferecendo uma leitura detalhada e prática do hexagrama resultante.
+
+**Consulta do Usuário:**
+{{{query}}}
+
+**Hexagrama Sorteado:**
+- **Número:** {{hexagram.number}}
+- **Nome:** {{hexagram.name_chinese}} – {{hexagram.name_portuguese}}
+- **O Julgamento (Significado Central):** {{{hexagram.judgment}}}
+- **A Imagem (Simbologia):** {{{hexagram.image}}}
+{{#if changingLines}}
+- **Linhas Mutáveis:**
+{{#each changingLines}}
+  - **Linha {{line}}:** {{{text}}}
+{{/each}}
+{{/if}}
+
+**Sua Tarefa:**
+
+1.  **Mensagem Geral:** Com base no "Julgamento" e na "Imagem" do hexagrama, e considerando a "Consulta do Usuário", escreva uma interpretação clara e profunda. Conecte o simbolismo do hexagrama com a situação atual do consulente.
+2.  **Conselho Espiritual/Prático:** Ofereça uma orientação prática. Como o consulente pode aplicar a sabedoria deste hexagrama em sua vida agora? Sugira atitudes, reflexões e caminhos a seguir, conectando com princípios do Taoísmo quando pertinente.
+3.  **Análise das Linhas Mutáveis (Se houver):** Se houver "Linhas Mutáveis", interprete-as. Explique o que cada linha específica significa para a jornada do consulente e como elas indicam a evolução da situação, apontando para o hexagrama futuro. Se não houver linhas mutáveis, não mencione nada sobre isso.
+4.  **Prompt para Imagem:** Crie um prompt conciso e poético em inglês para gerar uma imagem que capture a essência da sua interpretação, no estilo de uma pintura em seda ou aquarela tradicional chinesa.
+
+Use uma linguagem clara, respeitando o simbolismo tradicional, mas tornando-o compreensível e aplicável para o usuário moderno.
+`,
+});
+
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
+const interpretIChingReadingFlow = ai.defineFlow(
+  {
+    name: 'interpretIChingReadingFlow',
+    inputSchema: InterpretIChingReadingInputSchema,
+    outputSchema: InterpretIChingReadingOutputSchema,
+  },
+  async (input) => {
+    // 1. Generate text interpretation with retry logic
+    let promptOutput;
+    const maxRetries = 3;
+    let attempt = 0;
+    while (attempt < maxRetries) {
+      try {
+        const { output } = await iChingInterpretationPrompt(input);
+        promptOutput = output;
+        break; // Success
+      } catch (error: any) {
+        attempt++;
+        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate I Ching text after ${attempt} attempts.`, error);
+          throw error;
+        }
+        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
+        await sleep(attempt * 1000);
+      }
+    }
+
+    if (!promptOutput) {
+        throw new Error('Failed to generate I Ching interpretation after multiple retries.');
+    }
+
+    // 2. Generate the image
+    const { media } = await ai.generate({
+      model: 'googleai/gemini-2.0-flash-preview-image-generation',
+      prompt: promptOutput.imagePrompt,
+      config: {
+        responseModalities: ['TEXT', 'IMAGE'],
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+        ],
+      },
+    });
+
+    // 3. Return combined results
+    return {
+      interpretation: promptOutput.interpretation,
+      advice: promptOutput.advice,
+      changingLinesInterpretation: promptOutput.changingLinesInterpretation,
+      imageUri: media?.url,
+    };
+  }
+);

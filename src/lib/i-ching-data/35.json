@@ -1,0 +1,19 @@
+
+{
+    "number": 35,
+    "name_chinese": "晉",
+    "name_portuguese": "O Progresso",
+    "symbol": "䷢",
+    "binary": "000101",
+    "lines": [0, 0, 0, 1, 0, 1],
+    "judgment": "Progresso. O príncipe poderoso é honrado com cavalos em grande número. Em um único dia ele é recebido três vezes.",
+    "image": "O sol nasce sobre a terra: a imagem do Progresso. Assim, o homem superior por si mesmo ilumina sua virtude brilhante.",
+    "lines": {
+        "1": "Progredindo, mas sendo repelido. A perseverança traz boa fortuna. Se encontrar confiança, não se preocupe. Nenhum erro.",
+        "2": "Progredindo, mas em tristeza. A perseverança traz boa fortuna. Então se recebe esta grande felicidade de sua ancestral.",
+        "3": "Todos são confiantes. O remorso desaparece.",
+        "4": "Progredindo como um esquilo. A perseverança traz perigo.",
+        "5": "O remorso desaparece. Não leve ganhos e perdas a sério. Empreendimentos trazem boa fortuna. Tudo favorece.",
+        "6": "Progredir com os chifres. Usado apenas para punir a própria cidade. Estar consciente do perigo traz boa fortuna. Nenhuma culpa. A perseverança traz humilhação."
+    }
+}

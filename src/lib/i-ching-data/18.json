@@ -1,0 +1,19 @@
+
+{
+    "number": 18,
+    "name_chinese": "蠱",
+    "name_portuguese": "O Trabalho sobre o que se Estragou",
+    "symbol": "䷑",
+    "binary": "110001",
+    "lines": [1, 1, 0, 0, 0, 1],
+    "judgment": "Trabalho sobre o que se Estragou tem sublime sucesso. É favorável atravessar a grande água. Antes do ponto de partida, três dias. Depois do ponto de partida, três dias.",
+    "image": "Vento sopra ao pé da montanha: a imagem da Decadência. Assim, o homem superior desperta o povo e fortalece seu espírito.",
+    "lines": {
+        "1": "Consertando o que foi estragado pelo pai. Se houver um filho, nenhuma culpa recai sobre o pai falecido. Perigo. No final, boa fortuna.",
+        "2": "Consertando o que foi estragado pela mãe. Não se deve ser muito perseverante.",
+        "3": "Consertando o que foi estragado pelo pai. Haverá um pouco de remorso. Nenhuma grande culpa.",
+        "4": "Tolerar o que foi estragado pelo pai. Ao continuar, vê-se humilhação.",
+        "5": "Consertando o que foi estragado pelo pai. Encontra-se louvor.",
+        "6": "Ele não serve a reis nem a príncipes, estabelece para si metas mais elevadas."
+    }
+}

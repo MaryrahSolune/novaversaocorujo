@@ -1,0 +1,19 @@
+
+{
+    "number": 46,
+    "name_chinese": "升",
+    "name_portuguese": "A Ascensão",
+    "symbol": "䷭",
+    "binary": "011000",
+    "lines": [0, 1, 1, 0, 0, 0],
+    "judgment": "Ascensão tem sublime sucesso. Deve-se ver o grande homem. Não tema. Partir para o sul traz boa fortuna.",
+    "image": "Dentro da terra, a madeira cresce: a imagem da Ascensão. Assim, o homem superior, com devoção, acumula pequenas coisas para atingir o alto e o grande.",
+    "lines": {
+        "1": "Ascensão que encontra confiança traz grande boa fortuna.",
+        "2": "Se alguém é sincero, é favorável fazer até mesmo uma pequena oferenda. Nenhuma culpa.",
+        "3": "Sobe-se a uma cidade vazia.",
+        "4": "O rei o apresenta à Montanha Ch'i. Boa fortuna. Nenhuma culpa.",
+        "5": "Perseverança traz boa fortuna. Sobe-se os degraus.",
+        "6": "Subindo na escuridão. É favorável ser incansavelmente perseverante."
+    }
+}

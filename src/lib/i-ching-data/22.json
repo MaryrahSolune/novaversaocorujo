@@ -1,0 +1,19 @@
+
+{
+    "number": 22,
+    "name_chinese": "賁",
+    "name_portuguese": "A Graça",
+    "symbol": "䷕",
+    "binary": "101001",
+    "lines": [1, 0, 1, 0, 0, 1],
+    "judgment": "Graça tem sucesso. Em pequenas coisas é favorável empreender algo.",
+    "image": "Fogo ao pé da montanha: a imagem da Graça. Assim, o homem superior esclarece os assuntos correntes, mas não ousa decidir assim as controvérsias.",
+    "lines": {
+        "1": "Ele agracia seus dedos do pé, deixa a carruagem e anda.",
+        "2": "Ele agracia sua barba.",
+        "3": "Agraciado e úmido. Perseverança eterna traz boa fortuna.",
+        "4": "Graça em branco puro. Um cavalo branco com asas vem. Ele não é um ladrão, ele cortejará no devido tempo.",
+        "5": "Graça nos jardins da colina. O rolo de seda é pequeno e mesquinho. Humilhação, mas no final boa fortuna.",
+        "6": "Graça simples. Nenhuma culpa."
+    }
+}

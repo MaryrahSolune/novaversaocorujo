@@ -1,0 +1,19 @@
+
+{
+    "number": 1,
+    "name_chinese": "乾",
+    "name_portuguese": "O Criativo",
+    "symbol": "䷀",
+    "binary": "111111",
+    "lines": [1, 1, 1, 1, 1, 1],
+    "judgment": "O Criativo opera sublime sucesso, favorecendo através da perseverança.",
+    "image": "O movimento do céu é pleno de poder. Assim, o homem superior se torna forte e incansável.",
+    "lines": {
+        "1": "Dragão oculto. Não aja.",
+        "2": "Dragão aparece no campo. É favorável ver o grande homem.",
+        "3": "O homem superior é criativamente ativo o dia todo. À noite, sua mente ainda está ocupada com planos. Perigo. Nenhuma culpa.",
+        "4": "Voo hesitante sobre as profundezas. Nenhuma culpa.",
+        "5": "Dragão voando nos céus. É favorável ver o grande homem.",
+        "6": "Dragão arrogante terá motivo para se arrepender."
+    }
+}

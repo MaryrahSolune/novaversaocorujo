@@ -1,0 +1,19 @@
+
+{
+    "number": 29,
+    "name_chinese": "坎",
+    "name_portuguese": "O Abismal (Água)",
+    "symbol": "䷜",
+    "binary": "010010",
+    "lines": [0, 1, 0, 0, 1, 0],
+    "judgment": "O Abismal repetido. Se você for sincero, terá sucesso em seu coração, e o que você fizer terá sucesso.",
+    "image": "A água flui ininterruptamente: a imagem do Abismal repetido. Assim, o homem superior caminha na virtude duradoura e pratica o ofício do ensino.",
+    "lines": {
+        "1": "Repetição do abismal. No abismo, entra-se em uma caverna. Infortúnio.",
+        "2": "O abismo é perigoso. Deve-se lutar apenas por pequenas coisas.",
+        "3": "Para frente e para trás, abismo sobre abismo. Em tal perigo, pare por um tempo, caso contrário, você cairá em um poço no abismo. Não aja assim.",
+        "4": "Um cântaro de vinho, uma tigela de arroz junto com ele; vasos de barro, simplesmente passados pela janela. Certamente não há culpa nisso.",
+        "5": "O abismo não é preenchido até a borda, ele é preenchido apenas até a beirada. Nenhuma culpa.",
+        "6": "Amarrado com cordas e cabos, encerrado entre paredes de prisão espinhosas. Por três anos não se encontra o caminho. Infortúnio."
+    }
+}

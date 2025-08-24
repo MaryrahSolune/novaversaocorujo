@@ -1,0 +1,19 @@
+
+{
+    "number": 23,
+    "name_chinese": "剝",
+    "name_portuguese": "A Desintegração",
+    "symbol": "䷖",
+    "binary": "000001",
+    "lines": [0, 0, 0, 0, 0, 1],
+    "judgment": "Desintegração. Não é favorável ir a lugar algum.",
+    "image": "A montanha repousa sobre a terra: a imagem da Desintegração. Assim, os de cima podem assegurar sua posição apenas dando generosamente aos de baixo.",
+    "lines": {
+        "1": "A perna da cama se desintegra. Aqueles que perseveram são destruídos. Infortúnio.",
+        "2": "A borda da cama se desintegra. Aqueles que perseveram são destruídos. Infortúnio.",
+        "3": "Ele se desintegra junto com eles. Nenhuma culpa.",
+        "4": "A cama se desintegra até a pele. Infortúnio.",
+        "5": "Um cardume de peixes. Favor através das damas do palácio. Tudo favorece.",
+        "6": "O grande fruto não é comido. O homem superior recebe uma carruagem. A casa do homem inferior se desintegra."
+    }
+}

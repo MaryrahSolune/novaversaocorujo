@@ -1,0 +1,19 @@
+
+{
+    "number": 15,
+    "name_chinese": "謙",
+    "name_portuguese": "A Modéstia",
+    "symbol": "䷎",
+    "binary": "000100",
+    "lines": [0, 0, 0, 1, 0, 0],
+    "judgment": "Modéstia cria sucesso. O homem superior leva as coisas a uma conclusão.",
+    "image": "Dentro da terra, uma montanha: a imagem da Modéstia. Assim, o homem superior reduz o que é demais e aumenta o que é de menos. Ele pesa as coisas e as torna iguais.",
+    "lines": {
+        "1": "Um homem superior que é modesto em sua modéstia pode atravessar a grande água. Boa fortuna.",
+        "2": "Modéstia que se manifesta. A perseverança traz boa fortuna.",
+        "3": "Um homem superior de mérito e modesto leva as coisas a uma conclusão. Boa fortuna.",
+        "4": "Nada que não seja favorável para a modéstia em movimento.",
+        "5": "Não se gabar de sua riqueza perante seu vizinho. É favorável atacar com força. Nada que não seja favorável.",
+        "6": "Modéstia que se manifesta. É favorável colocar exércitos em marcha para punir a própria cidade e país."
+    }
+}

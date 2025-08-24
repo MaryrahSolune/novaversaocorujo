@@ -1,0 +1,19 @@
+
+{
+    "number": 60,
+    "name_chinese": "節",
+    "name_portuguese": "A Limitação",
+    "symbol": "䷻",
+    "binary": "011010",
+    "lines": [0, 1, 1, 0, 1, 0],
+    "judgment": "Limitação. Sucesso. Limitação amarga não deve ser perseverada.",
+    "image": "Água sobre o lago: a imagem da Limitação. Assim, o homem superior cria número e medida e examina a natureza da virtude e da conduta correta.",
+    "lines": {
+        "1": "Não sair do portão e do pátio não é um erro.",
+        "2": "Não sair do portão e do pátio traz infortúnio.",
+        "3": "Aquele que não conhece a limitação terá motivo para lamentar. Nenhuma culpa.",
+        "4": "Limitação contente. Sucesso.",
+        "5": "Limitação doce traz boa fortuna. Ir em frente traz estima.",
+        "6": "Limitação amarga. A perseverança traz infortúnio. O remorso desaparece."
+    }
+}

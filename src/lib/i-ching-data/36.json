@@ -1,0 +1,19 @@
+
+{
+    "number": 36,
+    "name_chinese": "明夷",
+    "name_portuguese": "O Obscurecimento da Luz",
+    "symbol": "䷣",
+    "binary": "101000",
+    "lines": [1, 0, 1, 0, 0, 0],
+    "judgment": "O Obscurecimento da Luz. É favorável ser perseverante na adversidade.",
+    "image": "A luz mergulhou na terra: a imagem do Obscurecimento da Luz. Assim, o homem superior vive com a grande multidão: ele vela sua luz, mas ainda brilha.",
+    "lines": {
+        "1": "Obscurecimento da luz durante o voo. Ele baixa suas asas. O homem superior está em movimento; por três dias ele não come. Ele tem um lugar para ir. O anfitrião tem algo a dizer sobre ele.",
+        "2": "Obscurecimento da luz, ferido na coxa esquerda. Ele ajuda com a força de um cavalo. Boa fortuna.",
+        "3": "Obscurecimento da luz durante a caçada no sul. Seu grande líder é capturado. Não se deve esperar perseverança muito apressadamente.",
+        "4": "Ele penetra no lado esquerdo do abdômen. Obtém-se o coração do obscurecimento da luz e se deixa o portão e o pátio.",
+        "5": "Obscurecimento da luz como o do Príncipe Chi. A perseverança favorece.",
+        "6": "Nenhuma luz, mas escuridão. Primeiro ele subiu ao céu, depois mergulhou nas profundezas da terra."
+    }
+}

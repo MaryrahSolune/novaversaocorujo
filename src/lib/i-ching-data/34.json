@@ -1,0 +1,19 @@
+
+{
+    "number": 34,
+    "name_chinese": "大壯",
+    "name_portuguese": "O Poder do Grande",
+    "symbol": "䷡",
+    "binary": "111100",
+    "lines": [1, 1, 1, 1, 0, 0],
+    "judgment": "O Poder do Grande. A perseverança favorece.",
+    "image": "Trovão no céu acima: a imagem do Poder do Grande. Assim, o homem superior não pisa em caminhos que não estejam de acordo com a ordem estabelecida.",
+    "lines": {
+        "1": "Poder nos dedos do pé. Continuar traz infortúnio. Isso é certamente verdade.",
+        "2": "A perseverança traz boa fortuna.",
+        "3": "O homem inferior usa o poder. O homem superior não o usa. Perseverar é perigoso. Um carneiro bate os chifres em uma cerca e os emaranha.",
+        "4": "A perseverança traz boa fortuna. O remorso desaparece. A cerca é rompida e não há emaranhamento. O poder depende do eixo de uma grande carroça.",
+        "5": "Perde o carneiro com facilidade. Nenhum remorso.",
+        "6": "O carneiro bate os chifres em uma cerca. Não pode recuar, não pode avançar. Nada favorece. Se alguém perceber a dificuldade, isso trará boa fortuna."
+    }
+}

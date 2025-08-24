@@ -1,0 +1,19 @@
+
+{
+    "number": 61,
+    "name_chinese": "中孚",
+    "name_portuguese": "A Verdade Interior",
+    "symbol": "䷼",
+    "binary": "110011",
+    "lines": [1, 1, 0, 0, 1, 1],
+    "judgment": "Verdade Interior. Porcos e peixes. Boa fortuna. É favorável atravessar a grande água. A perseverança favorece.",
+    "image": "Vento sobre o lago: a imagem da Verdade Interior. Assim, o homem superior discute casos criminais para adiar as execuções.",
+    "lines": {
+        "1": "Estar preparado traz boa fortuna. Se houver desígnios secretos, isso causa inquietação.",
+        "2": "Um grou chama na sombra. Seu filhote responde. Eu tenho um bom cálice. Eu o compartilharei com você.",
+        "3": "Ele encontra um camarada. Ora ele toca tambor, ora para. Ora ele chora, ora canta.",
+        "4": "A lua está quase cheia. O cavalo do time se perde. Nenhuma culpa.",
+        "5": "Ele possui a verdade, que liga e une. Nenhuma culpa.",
+        "6": "O canto do galo penetra no céu. A perseverança traz infortúnio."
+    }
+}

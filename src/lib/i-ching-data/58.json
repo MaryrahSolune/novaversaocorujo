@@ -1,0 +1,19 @@
+
+{
+    "number": 58,
+    "name_chinese": "兌",
+    "name_portuguese": "O Alegre (Lago)",
+    "symbol": "䷹",
+    "binary": "011011",
+    "lines": [0, 1, 1, 0, 1, 1],
+    "judgment": "O Alegre. Sucesso. A perseverança favorece.",
+    "image": "Lagos que repousam um sobre o outro: a imagem do Alegre. Assim, o homem superior se une a seus amigos para discussão e prática.",
+    "lines": {
+        "1": "Alegria contente. Boa fortuna.",
+        "2": "Alegria sincera. Boa fortuna. O remorso desaparece.",
+        "3": "Alegria que vem. Infortúnio.",
+        "4": "Alegria que é ponderada não está em paz. Depois de se livrar de seus erros, tem-se alegria.",
+        "5": "Sinceridade para com o que é desintegrador é perigoso.",
+        "6": "Alegria sedutora."
+    }
+}

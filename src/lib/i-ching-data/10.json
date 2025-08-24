@@ -1,0 +1,19 @@
+
+{
+    "number": 10,
+    "name_chinese": "履",
+    "name_portuguese": "O Pisar (Conduta)",
+    "symbol": "䷉",
+    "binary": "110111",
+    "lines": [1, 1, 0, 1, 1, 1],
+    "judgment": "Pisar na cauda do tigre. Ele não morde o homem. Sucesso.",
+    "image": "O céu acima, o lago abaixo: a imagem de Pisar. Assim, o homem superior discrimina entre o alto e o baixo e, assim, consolida os corações do povo.",
+    "lines": {
+        "1": "Conduta simples. Progresso sem culpa.",
+        "2": "Pisar num caminho plano e fácil. A perseverança de um homem sombrio traz boa fortuna.",
+        "3": "Um homem caolho pode ver; um coxo pode pisar. Ele pisa na cauda do tigre. O tigre o morde. Infortúnio. Assim, um guerreiro age em nome de seu grande príncipe.",
+        "4": "Ele pisa na cauda do tigre. Cautela e circunspecção levam à boa fortuna no final.",
+        "5": "Conduta resoluta. Perseverança com consciência do perigo.",
+        "6": "Olhe para a sua conduta e examine os presságios favoráveis. Se tudo estiver completo, suprema boa fortuna."
+    }
+}

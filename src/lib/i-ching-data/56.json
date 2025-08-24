@@ -1,0 +1,19 @@
+
+{
+    "number": 56,
+    "name_chinese": "旅",
+    "name_portuguese": "O Viajante",
+    "symbol": "䷷",
+    "binary": "101001",
+    "lines": [1, 0, 1, 0, 0, 1],
+    "judgment": "O Viajante. Sucesso através de pequenas coisas. A perseverança traz boa fortuna para o viajante.",
+    "image": "Fogo na montanha: a imagem do Viajante. Assim, o homem superior é claro e cauteloso ao aplicar punições e não protela os processos.",
+    "lines": {
+        "1": "Se um viajante se ocupa de coisas triviais, atrai infortúnio.",
+        "2": "O viajante chega a uma pousada. Ele tem seus bens consigo. Ele ganha a lealdade de um jovem servo.",
+        "3": "A pousada do viajante queima. Ele perde a lealdade de seu jovem servo. Perigo.",
+        "4": "O viajante descansa em um abrigo. Ele ganha seus bens e um machado. Meu coração não está contente.",
+        "5": "Ele atira em um faisão. Ele o perde com uma flecha. No final, isso lhe traz louvor e um cargo.",
+        "6": "O pássaro queima seu ninho. O viajante primeiro ri, depois deve lamentar e chorar. Ele perde sua vaca com facilidade. Infortúnio."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 38,
+    "name_chinese": "睽",
+    "name_portuguese": "A Oposição",
+    "symbol": "䷥",
+    "binary": "011101",
+    "lines": [0, 1, 1, 1, 0, 1],
+    "judgment": "Oposição. Em pequenas coisas, boa fortuna.",
+    "image": "Acima, fogo; abaixo, o lago: a imagem da Oposição. Assim, o homem superior, em comunhão com os outros, retém sua individualidade.",
+    "lines": {
+        "1": "O remorso desaparece. Se você perder seu cavalo, não corra atrás dele; ele voltará por si mesmo. Veja pessoas más. Nenhuma culpa.",
+        "2": "Encontra-se o senhor em uma passagem estreita. Nenhuma culpa.",
+        "3": "Vê-se a carroça sendo arrastada para trás, os bois parados, o cabelo e o nariz de um homem cortados. Não há um bom começo, mas há um bom fim.",
+        "4": "Isolado pela oposição, encontra-se um homem de mesma opinião com quem se pode associar com confiança. Apesar do perigo, nenhuma culpa.",
+        "5": "O remorso desaparece. O companheiro morde através do véu. Ir adiante, como poderia ser um erro?",
+        "6": "Isolado pela oposição, vê-se o companheiro como um porco coberto de sujeira, como uma carroça cheia de demônios. Primeiro se puxa o arco, depois o se depõe. Ele não é um ladrão, ele cortejará no devido tempo. Ao ir, encontra-se a chuva; então vem a boa fortuna."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 40,
+    "name_chinese": "解",
+    "name_portuguese": "A Liberação",
+    "symbol": "䷧",
+    "binary": "010100",
+    "lines": [0, 1, 0, 1, 0, 0],
+    "judgment": "Liberação. O sudoeste favorece. Se não há mais para onde ir, o retorno traz boa fortuna. Se ainda há algo a ser feito, a pressa traz boa fortuna.",
+    "image": "Trovão e chuva se manifestam: a imagem da Liberação. Assim, o homem superior perdoa os erros e absolve a culpa.",
+    "lines": {
+        "1": "Sem culpa.",
+        "2": "Mata-se três raposas no campo e se recebe uma seta amarela. A perseverança traz boa fortuna.",
+        "3": "Se um homem carrega um fardo em uma carruagem e ainda assim anda a pé, atrai ladrões. A perseverança leva à humilhação.",
+        "4": "Liberte-se do seu dedão do pé. Então o companheiro virá, e você poderá confiar nele.",
+        "5": "Se apenas o homem superior puder se libertar, haverá boa fortuna. Isso prova sua sinceridade para com os homens inferiores.",
+        "6": "O príncipe atira em um falcão em uma muralha alta. Ele o mata. Tudo favorece."
+    }
+}

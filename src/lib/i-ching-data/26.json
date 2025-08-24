@@ -1,0 +1,19 @@
+
+{
+    "number": 26,
+    "name_chinese": "大畜",
+    "name_portuguese": "O Poder de Domar do Grande",
+    "symbol": "䷙",
+    "binary": "111001",
+    "lines": [1, 1, 1, 0, 0, 1],
+    "judgment": "O Poder de Domar do Grande. A perseverança favorece. Não comer em casa traz boa fortuna. É favorável atravessar a grande água.",
+    "image": "Céu dentro da montanha: a imagem do Poder de Domar do Grande. Assim, o homem superior se familiariza com muitas palavras do passado e feitos do passado, a fim de fortalecer seu caráter.",
+    "lines": {
+        "1": "Perigo ameaça. É favorável desistir.",
+        "2": "O eixo da carroça é removido.",
+        "3": "Um bom cavalo que segue os outros. A consciência do perigo, com perseverança, favorece. Pratique a condução de bigas e a guarda armada todos os dias. É favorável ter um lugar para ir.",
+        "4": "A prancha de proteção de um jovem touro. Grande boa fortuna.",
+        "5": "As presas de um javali castrado. Boa fortuna.",
+        "6": "Alcança-se o caminho do céu. Sucesso."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 44,
+    "name_chinese": "姤",
+    "name_portuguese": "O Encontro",
+    "symbol": "䷫",
+    "binary": "111110",
+    "lines": [1, 1, 1, 1, 1, 0],
+    "judgment": "O Encontro. A donzela é poderosa. Não se deve casar com tal donzela.",
+    "image": "Sob o céu, o vento: a imagem do Encontro. Assim, o príncipe emite seus comandos e os proclama aos quatro cantos do céu.",
+    "lines": {
+        "1": "Deve ser freado com um freio de metal. A perseverança traz boa fortuna. Se alguém o deixa ir, encontra infortúnio. Até uma porca magra certamente se enfurecerá.",
+        "2": "Há peixe no tanque. Nenhuma culpa. Não favorece os convidados.",
+        "3": "Não há pele em suas coxas, e ele anda com dificuldade. Perigoso. Nenhuma grande culpa.",
+        "4": "Não há peixe no tanque. Isso leva ao infortúnio.",
+        "5": "Um melão coberto com folhas de salgueiro. Linhas ocultas. Então cai para ele do céu.",
+        "6": "Ele vem ao encontro com seus chifres. Humilhação. Nenhuma culpa."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 24,
+    "name_chinese": "復",
+    "name_portuguese": "O Retorno (O Ponto de Virada)",
+    "symbol": "䷗",
+    "binary": "100000",
+    "lines": [1, 0, 0, 0, 0, 0],
+    "judgment": "Retorno. Sucesso. Sair e entrar sem erro. Amigos vêm sem culpa. O caminho se vira. No sétimo dia vem o retorno. É favorável ter um lugar para ir.",
+    "image": "Trovão dentro da terra: a imagem do Ponto de Virada. Assim, os reis antigos fechavam as passagens no solstício, os mercadores e estrangeiros não viajavam, e o governante não visitava as regiões.",
+    "lines": {
+        "1": "Retorno de uma curta distância. Não há necessidade de remorso. Grande boa fortuna.",
+        "2": "Retorno tranquilo. Boa fortuna.",
+        "3": "Retorno repetido. Perigo. Nenhuma culpa.",
+        "4": "Caminhando no meio dos outros, retorna-se sozinho.",
+        "5": "Retorno nobre. Nenhum remorso.",
+        "6": "Retorno perdido. Infortúnio. Infortúnio interior e exterior. Se exércitos forem postos em marcha assim, sofrerão uma grande derrota, desastrosa para o governante do país. Por dez anos, não será possível atacar novamente."
+    }
+}

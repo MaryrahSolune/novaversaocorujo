@@ -1,0 +1,19 @@
+
+{
+    "number": 64,
+    "name_chinese": "未濟",
+    "name_portuguese": "Antes da Conclusão",
+    "symbol": "䷿",
+    "binary": "101010",
+    "lines": [1, 0, 1, 0, 1, 0],
+    "judgment": "Antes da Conclusão. Sucesso. Mas se a pequena raposa, quase no final da travessia, molhar sua cauda, nada favorecerá.",
+    "image": "Fogo sobre a água: a imagem do estado Antes da Conclusão. Assim, o homem superior é cuidadoso na distinção das coisas, para que cada uma encontre seu devido lugar.",
+    "lines": {
+        "1": "Ele molha sua cauda. Humilhante.",
+        "2": "Ele freia suas rodas. A perseverança traz boa fortuna.",
+        "3": "Antes da conclusão, o ataque traz infortúnio. É favorável atravessar a grande água.",
+        "4": "A perseverança traz boa fortuna. O remorso desaparece. Choque, para punir a Terra do Diabo. Por três anos, grandes reinos são concedidos como recompensa.",
+        "5": "A perseverança traz boa fortuna. Nenhum remorso. A luz do homem superior é verdadeira. Boa fortuna.",
+        "6": "Bebe-se vinho em verdadeira confiança. Nenhuma culpa. Mas se alguém molhar a cabeça, perde-a, em verdade."
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "number": 8,
+    "name_chinese": "比",
+    "name_portuguese": "A União",
+    "symbol": "䷇",
+    "binary": "010000",
+    "lines": [0, 1, 0, 0, 0, 0],
+    "judgment": "União traz boa fortuna. Investigue o oráculo mais uma vez para ver se você possui sublimidade, constância e perseverança; então não haverá culpa. Os inseguros se aproximam gradualmente. Quem chega tarde demais tem infortúnio.",
+    "image": "Sobre a terra há água: a imagem da União. Assim, os reis da antiguidade estabeleciam os vários estados e mantinham relações amistosas com os príncipes feudais.",
+    "lines": {
+        "1": "Mantenha a união com ele sinceramente. Nenhuma culpa. Mantenha a união com ele, encha o jarro. No final, outra boa fortuna virá inesperadamente.",
+        "2": "Mantenha a união com ele interiormente. A perseverança traz boa fortuna.",
+        "3": "Você se mantém unido a pessoas erradas.",
+        "4": "Mantenha a união com ele exteriormente. A perseverança traz boa fortuna.",
+        "5": "Manifestação da união. Na caça, o rei usa batedores em três lados e deixa escapar a caça que passa à sua frente. Os cidadãos não precisam de aviso. Boa fortuna.",
+        "6": "Ele não encontra uma cabeça para a união. Infortúnio."
+    }
+}

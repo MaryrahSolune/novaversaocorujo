@@ -1,0 +1,19 @@
+
+{
+    "number": 31,
+    "name_chinese": "咸",
+    "name_portuguese": "A Influência (Cortejar)",
+    "symbol": "䷞",
+    "binary": "001110",
+    "lines": [0, 0, 1, 1, 1, 0],
+    "judgment": "Influência. Sucesso. A perseverança favorece. Tomar uma donzela como esposa traz boa fortuna.",
+    "image": "Um lago na montanha: a imagem da Influência. Assim, o homem superior incentiva as pessoas a se aproximarem dele por sua receptividade.",
+    "lines": {
+        "1": "A influência se mostra nos dedos do pé.",
+        "2": "A influência se mostra nas panturrilhas. Infortúnio. Ficar parado traz boa fortuna.",
+        "3": "A influência se mostra nas coxas. Apega-se ao que se segue. Continuar é humilhante.",
+        "4": "A perseverança traz boa fortuna. O remorso desaparece. Se um homem está inquieto em seus pensamentos, apenas aqueles amigos a quem ele dirige seus pensamentos o seguirão.",
+        "5": "A influência se mostra na nuca. Nenhum remorso.",
+        "6": "A influência se mostra nas mandíbulas, bochechas e língua."
+    }
+}

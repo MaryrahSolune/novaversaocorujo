@@ -1,0 +1,19 @@
+
+{
+    "number": 21,
+    "name_chinese": "噬嗑",
+    "name_portuguese": "O Morder",
+    "symbol": "䷔",
+    "binary": "100101",
+    "lines": [1, 0, 0, 1, 0, 1],
+    "judgment": "Morder tem sucesso. É favorável utilizar a lei.",
+    "image": "Trovão e relâmpago: a imagem de Morder. Assim, os reis da antiguidade firmavam as leis por meio de penalidades claramente definidas.",
+    "lines": {
+        "1": "Pés presos no cepo, para que seus dedos desapareçam. Nenhuma culpa.",
+        "2": "Morde a carne macia, de modo que seu nariz desaparece. Nenhuma culpa.",
+        "3": "Morde a carne seca e encontra algo venenoso. Pequena humilhação. Nenhuma culpa.",
+        "4": "Morde a carne seca com osso. Recebe setas de metal. Favorece estar consciente das dificuldades e ser perseverante. Boa fortuna.",
+        "5": "Morde a carne seca. Recebe ouro amarelo. Perseverantemente consciente do perigo. Nenhuma culpa.",
+        "6": "Seu pescoço está preso na canga de madeira, de modo que suas orelhas desaparecem. Infortúnio."
+    }
+}

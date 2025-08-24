@@ -1,0 +1,19 @@
+
+{
+    "number": 5,
+    "name_chinese": "需",
+    "name_portuguese": "A Espera (Alimento)",
+    "symbol": "䷄",
+    "binary": "010111",
+    "lines": [0, 1, 0, 1, 1, 1],
+    "judgment": "A Espera. Se você for sincero, terá luz e sucesso. A perseverança traz boa fortuna. É favorável atravessar a grande água.",
+    "image": "Nuvens sobem no céu: a imagem da Espera. Assim, o homem superior come e bebe, é alegre e de bom humor.",
+    "lines": {
+        "1": "Esperar no prado. Favorece permanecer no que perdura. Nenhuma culpa.",
+        "2": "Esperar na areia. Há uma pequena conversa. O fim traz boa fortuna.",
+        "3": "Esperar na lama causa a chegada do inimigo.",
+        "4": "Esperar no sangue. Saia do buraco.",
+        "5": "Esperar na comida e na bebida. A perseverança traz boa fortuna.",
+        "6": "Cai-se no buraco. Chegam três convidados não convidados. Honre-os, e no final haverá boa fortuna."
+    }
+}

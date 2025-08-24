@@ -1,0 +1,19 @@
+
+{
+    "number": 27,
+    "name_chinese": "頤",
+    "name_portuguese": "Os Cantos da Boca (Provisão)",
+    "symbol": "䷚",
+    "binary": "100001",
+    "lines": [1, 0, 0, 0, 0, 1],
+    "judgment": "Os Cantos da Boca. A perseverança traz boa fortuna. Observe a provisão de alimento e o que um homem busca para encher sua própria boca.",
+    "image": "Ao pé da montanha, o trovão: a imagem da Provisão. Assim, o homem superior é cuidadoso com suas palavras e moderado na comida e na bebida.",
+    "lines": {
+        "1": "Você deixa sua tartaruga mágica ir embora e olha para mim com a boca aberta. Infortúnio.",
+        "2": "Virar-se para o cume em busca de alimento, desviar-se do caminho para buscar alimento na colina. Continuar assim traz infortúnio.",
+        "3": "Desviar-se da provisão. A perseverança traz infortúnio. Não aja assim por dez anos. Nada favorece.",
+        "4": "Virar-se para o cume em busca de alimento traz boa fortuna. Espiando ao redor como um tigre com um desejo insaciável. Nenhuma culpa.",
+        "5": "Desviar-se do caminho. Permanecer perseverante traz boa fortuna. Não se deve atravessar a grande água.",
+        "6": "A fonte da provisão. Consciência do perigo traz boa fortuna. É favorável atravessar a grande água."
+    }
+}
