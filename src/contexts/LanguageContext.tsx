@@ -802,7 +802,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     claimingButton: 'Resgatando...',
     claimNowButton: 'Resgatar Agora',
     dailyGiftSuccessToastTitle: 'Presente Resgatado!',
-    dailyGiftSuccessToastDescription: 'Você recebeu {count} créditos grátis!',
+    dailyGiftSuccessToastDescription: 'Você recebeu {reward}!',
     dailyGiftErrorToastTitle: 'Erro no Presente',
     dailyGiftCooldownError: 'Você poderá resgatar seu próximo presente em {time}.',
     dailyGiftGenericError: 'Não foi possível resgatar o presente diário. Tente novamente.',
@@ -962,7 +962,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     ourOraclesTitle: "Nossos Oráculos",
     ourOraclesSubtitle: "Explore a sabedoria das Cartas, Sonhos, Ogham e Yidams.",
     missionIntuitionTitle: 'Seu Tarôt',
-    missionIntuitionDescription: 'Carregue sua tiragem de tarô para obter a interpretação mística.',
+    missionIntuitionDescription: 'Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô Gratuitamente com a Mestra Coruja.',
     missionPrecisionTitle: 'Interpretação de Sonhos',
     missionPrecisionDescription: 'descreva seu sonho detalhado para obter interpretação profética',
     missionConnectionTitle: 'Conexão da Alma', // Corrigido
