@@ -1,4 +1,3 @@
-
 // Este arquivo serve como um oráculo central, agregando dados de todos os
 // tomos de dicionário locais (A-Z) para uso no frontend.
 
@@ -70,6 +69,7 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
 
 /**
  * Searches the local dictionary for entries related to keywords in the user's dream description.
+ * This version is more robust and checks each word against the dictionary.
  * @param dreamDescription The full text of the user's dream.
  * @returns A formatted string with the found dictionary entries, or a message if none were found.
  */
@@ -78,32 +78,38 @@ export async function getDictionaryEntriesForKeywords(dreamDescription: string):
         return "Nenhum símbolo principal identificado para consulta no dicionário.";
     }
 
-    // Normalize and extract potential keywords from the dream description.
-    const words = dreamDescription
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .match(/\b[a-z-]+\b/g) || [];
+    // Normalize and extract unique words from the dream description.
+    const uniqueWords = new Set(
+        dreamDescription
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "") // Remove accents
+            .replace(/[.,!?;:()]/g, '') // Remove basic punctuation
+            .split(/\s+/) // Split by whitespace
+            .filter(word => word.length > 2) // Consider words with more than 2 letters
+    );
     
-    // Convert to a Set to get unique words.
-    const uniqueWords = new Set(words);
     const foundEntries = new Set<string>();
 
     for (const word of uniqueWords) {
-        // Attempt to find the singular form of the word to improve matching (e.g., "cachorros" -> "cachorro")
-        const singularWord = word.endsWith('s') ? word.slice(0, -1) : word;
-        
-        const firstLetter = singularWord.charAt(0).toUpperCase();
-        const letterContent = allDictionaryData[firstLetter]?.[firstLetter];
-
-        if (letterContent) {
-            // This regex finds the keyword at the beginning of a line (case-insensitive) followed by '—'
-            // and captures the entire definition until a blank line or the next definition.
-            const regex = new RegExp(`^${singularWord}\\s*—.*?(?=\\n\\n|$)`, "gmi");
-            const matches = letterContent.match(regex);
-        
+        const firstLetter = word.charAt(0).toUpperCase();
+        if (allDictionaryData[firstLetter]) {
+            const dictionaryForLetter = allDictionaryData[firstLetter][firstLetter];
+            
+            // This regex finds the word at the beginning of a line, case-insensitively, followed by '—'
+            // and captures the entire definition until the next definition (which typically starts with a capital letter and '—') or end of text.
+            const regex = new RegExp(`^${word}\\s*—.*?(?=\\n[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ])`, "gim");
+            const matches = dictionaryForLetter.match(regex);
+            
             if (matches) {
                 matches.forEach(match => foundEntries.add(match.trim()));
+            } else {
+                 // Fallback for the last entry in a file which might not be followed by another definition
+                 const lastEntryRegex = new RegExp(`^${word}\\s*—.*$`, "gim");
+                 const lastMatch = dictionaryForLetter.match(lastEntryRegex);
+                 if (lastMatch) {
+                    lastMatch.forEach(match => foundEntries.add(match.trim()));
+                 }
             }
         }
     }
@@ -114,5 +120,3 @@ export async function getDictionaryEntriesForKeywords(dreamDescription: string):
 
     return `Nenhum dos símbolos principais ('${Array.from(uniqueWords).join("', '")}') foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
 }
-
-    
