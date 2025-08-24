@@ -83,6 +83,14 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
     }
 }
 
+const normalizeText = (text: string) => {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+};
+
+
 /**
  * Searches the dictionary for entries related to keywords in the user's dream description.
  * This version is more robust and checks each word against the dictionary.
@@ -108,14 +116,24 @@ export async function getDictionaryEntriesForKeywords(dreamDescription: string):
 
     for (const word of uniqueWords) {
         const firstLetter = word.charAt(0).toUpperCase();
+        if (firstLetter < 'A' || firstLetter > 'Z') continue;
+
         const dictionaryForLetter = await getDictionaryLetterData(firstLetter);
         
-        // This regex finds the word at the beginning of a line, case-insensitively, followed by '—'
-        const regex = new RegExp(`^${word}\\s*—.*`, "gim");
-        const matches = dictionaryForLetter.match(regex);
-        
-        if (matches) {
-            matches.forEach(match => foundEntries.add(match.trim()));
+        // Split the entire dictionary text into individual definitions.
+        // It assumes a definition starts with a capital letter, followed by " — ".
+        const definitions = dictionaryForLetter.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*—)/);
+
+        for (const definition of definitions) {
+            // Extract the term from the definition (the part before the "—").
+            const match = definition.trim().match(/^([a-zA-Záéíóúàâêôãõç\s-]+?)—/);
+            if (match) {
+                const term = normalizeText(match[1].trim());
+                 // Check if the user's word matches the dictionary term (or its plural form)
+                 if (term === word || `${term}s` === word || term === `${word}s`) {
+                     foundEntries.add(definition.trim());
+                 }
+            }
         }
     }
 
