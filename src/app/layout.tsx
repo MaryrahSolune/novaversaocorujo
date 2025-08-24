@@ -1,6 +1,6 @@
 
 import type { Metadata } from 'next';
-import { Inter as FontSans, Uncial_Antiqua as FontCeltic } from 'next/font/google'; // Using Inter as a clean sans-serif
+import { Inter as FontSans, Uncial_Antiqua as FontCeltic, Dancing_Script as FontSignature } from 'next/font/google'; // Using Inter as a clean sans-serif
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -16,6 +16,11 @@ const fontCeltic = FontCeltic({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-celtic',
+});
+
+const fontSignature = FontSignature({
+  subsets: ['latin'],
+  variable: '--font-signature',
 });
 
 
@@ -57,7 +62,8 @@ export default function RootLayout({
         className={cn(
           'min-h-screen bg-background font-sans antialiased',
           fontSans.variable,
-          fontCeltic.variable
+          fontCeltic.variable,
+          fontSignature.variable
         )}
       >
         <AuthProvider>

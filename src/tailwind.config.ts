@@ -15,6 +15,7 @@ export default {
         sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
         serif: ['Georgia', 'Times New Roman', 'serif'], // Explicit system serifs
         celtic: ['var(--font-celtic)', ...defaultTheme.fontFamily.serif],
+        signature: ['var(--font-signature)', ...defaultTheme.fontFamily.serif],
       },
   		backgroundImage: {
         'shiva-hero-bg': "url('/img/shiva.jpg')",

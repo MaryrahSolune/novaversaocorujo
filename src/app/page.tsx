@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -77,7 +78,8 @@ export default function HomePage() {
     {
       icon: <Wand2 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
-      descriptionKey: "missionIntuitionDescription"
+      descriptionPart1: "Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô Gratuitamente com a ",
+      signature: "Mestra Coruja."
     },
     {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
@@ -203,7 +205,14 @@ export default function HomePage() {
                   <Card className="bg-card/80 p-6 h-full flex flex-col items-center text-center backdrop-blur-sm transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-accent/20">
                     {oracle.icon}
                     <h3 className="text-xl font-bold mb-3">{t(oracle.titleKey as any)}</h3>
-                    <p className="text-lg font-semibold text-foreground/80">{t(oracle.descriptionKey as any)}</p>
+                    <p className="text-lg font-semibold text-foreground/80">
+                      {oracle.descriptionKey ? t(oracle.descriptionKey as any) : (
+                        <>
+                          {oracle.descriptionPart1}
+                          <span className="font-signature text-2xl text-accent">{oracle.signature}</span>
+                        </>
+                      )}
+                    </p>
                   </Card>
                 </div>
               ))}
