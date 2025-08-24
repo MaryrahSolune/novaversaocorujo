@@ -12,7 +12,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { getDictionaryEntriesForKeywords } from '@/services/dreamDictionaryService';
+import { searchDreamDictionary } from '@/services/dictionaryService';
 
 const InterpretDreamInputSchema = z.object({
   dreamDescription: z
@@ -105,7 +105,7 @@ const interpretDreamFlow = ai.defineFlow(
   },
   async (input) => {
     // 1. Find dictionary definitions based on the entire dream description
-    const specificSymbolMeanings = await getDictionaryEntriesForKeywords(input.dreamDescription);
+    const specificSymbolMeanings = await searchDreamDictionary(input.dreamDescription);
     
     // 2. Generate the textual interpretation with image placeholders, with retry logic.
     let mainOutput;

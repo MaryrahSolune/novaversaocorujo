@@ -14,7 +14,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type DreamInterpretationData } from '@/services/readingService';
-import { getDictionaryLetterData } from '@/services/dreamDictionaryService';
+import { getDictionaryLetterContent } from '@/services/dictionaryService';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -55,7 +55,7 @@ export default function DreamInterpretationPage() {
     setIsLoadingDictionary(true);
     setSearchQuery(''); // Reset search on letter change
     try {
-        const content = await getDictionaryLetterData(letter);
+        const content = await getDictionaryLetterContent(letter);
         setDictionaryContent(content);
         setFilteredContent(content);
     } catch (error) {
@@ -81,7 +81,6 @@ export default function DreamInterpretationPage() {
     const normalizedQuery = normalizeText(searchQuery);
     // This regex splits the text into definitions. It looks for a pattern that is likely to be a new term:
     // A word starting with a capital letter (including accented ones), followed by a dash.
-    // The (?=...) is a positive lookahead, which splits the string without consuming the delimiter, keeping the term in the result.
     const definitions = dictionaryContent.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*—)/);
     
     const foundDefinitions = definitions.filter(def => {
