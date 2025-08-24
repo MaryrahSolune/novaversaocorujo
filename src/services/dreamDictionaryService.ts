@@ -1,3 +1,4 @@
+
 // Este arquivo serve como um oráculo central, agregando dados de todos os
 // tomos de dicionário locais (A-Z) para uso no frontend.
 
@@ -89,27 +90,21 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
         
         if (checkedLetters.has(firstLetter)) continue;
         
-        // Usa os dados locais agregados
         const letterContent = allDictionaryData[firstLetter]?.[firstLetter] || '';
         checkedLetters.add(firstLetter);
         
         if (letterContent) {
-            // Encontra todas as palavras-chave que começam com esta letra
             const keywordsForThisLetter = keywords.filter(k => normalizeText(k).charAt(0).toUpperCase() === firstLetter);
             
             for (const specificKeyword of keywordsForThisLetter) {
-                 // Regex para encontrar linhas que começam com a palavra-chave (case-insensitive)
-                 // e capturar a definição completa até o próximo termo ou fim do texto.
-                 const regex = new RegExp(`(^|\\r?\\n)(${specificKeyword}[^\\r\\n]*)`, "i");
-                 const matches = letterContent.match(regex);
+                 const regex = new RegExp(`(^|\\r?\\n)(${specificKeyword}\\b[^\\r\\n]*)`, "i");
+                 const match = letterContent.match(regex);
             
-                if (matches) {
-                    matches.forEach(match => {
-                        const entry = match.trim();
-                        if (entry && !foundEntries.includes(entry) && normalizeText(entry).startsWith(normalizeText(specificKeyword))) {
-                            foundEntries.push(entry);
-                        }
-                    });
+                if (match && match[2]) {
+                    const entry = match[2].trim();
+                    if (entry && !foundEntries.includes(entry)) {
+                        foundEntries.push(entry);
+                    }
                 }
             }
         }
