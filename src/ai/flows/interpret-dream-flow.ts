@@ -22,11 +22,6 @@ const InterpretDreamInputSchema = z.object({
 });
 export type InterpretDreamInput = z.infer<typeof InterpretDreamInputSchema>;
 
-// Schema for the keyword extraction step
-const KeywordExtractionSchema = z.object({
-  keywords: z.array(z.string()).describe('A list of 1 to 5 main symbols (nouns, objects, animals, actions) from the dream.'),
-});
-
 // Internal schema that includes the dictionary content for the main prompt
 const InternalPromptInputSchema = InterpretDreamInputSchema.extend({
     specificSymbolMeanings: z.string().describe("Specific meanings for symbols found in the user's dream, extracted from our private Dream Book. This provides a primary source of truth for the interpretation. If no symbols were found, this will contain a message indicating that."),
@@ -60,33 +55,6 @@ export async function interpretDream(input: InterpretDreamInput): Promise<Interp
   return interpretDreamFlow(input);
 }
 
-// Prompt to extract keywords from the dream description
-const extractKeywordsPrompt = ai.definePrompt({
-  name: 'extractDreamKeywordsPrompt',
-  input: { schema: z.object({ dreamDescription: z.string() }) },
-  output: { schema: KeywordExtractionSchema },
-  prompt: `Analise a seguinte descrição de sonho e extraia de 1 a 5 substantivos ou símbolos principais. Para símbolos compostos (ex: estrela-do-mar), retorne o símbolo completo. Para palavras no plural (ex: gatos), retorne o singular (gato). Se a frase for "Sonhei com cachorro", a palavra-chave é "cachorro". Retorne apenas a lista de palavras-chave.
-  
-  Exemplo 1:
-  Sonho: "Eu estava em uma casa antiga e uma cobra grande apareceu, mas eu não tive medo."
-  Resultado: ["casa", "cobra"]
-  
-  Exemplo 2:
-  Sonho: "Vi uma estrela-do-mar na praia e depois comi pão de ló. Também vi uma lebre correndo."
-  Resultado: ["estrela-do-mar", "pão de ló", "praia", "lebre"]
-
-  Exemplo 3:
-  Sonho: "Muitos ratos saiam de um buraco. Eu sentia medo."
-  Resultado: ["rato", "buraco", "medo"]
-  
-  Exemplo 4:
-  Sonho: "SONHEI COM CACHORRO"
-  Resultado: ["cachorro"]
-
-  Sonho:
-  {{{dreamDescription}}}
-  `,
-});
 
 // Main prompt to interpret the dream, now using specific symbol meanings
 const interpretDreamPrompt = ai.definePrompt({
@@ -136,14 +104,10 @@ const interpretDreamFlow = ai.defineFlow(
     outputSchema: InterpretDreamOutputSchema,
   },
   async (input) => {
-    // 1. Extract keywords from the dream description
-    const { output: keywordOutput } = await extractKeywordsPrompt(input);
-    const keywords = keywordOutput?.keywords || [];
-
-    // 2. Find their definitions in the database
-    const specificSymbolMeanings = await getDictionaryEntriesForKeywords(keywords);
+    // 1. Find dictionary definitions based on the entire dream description
+    const specificSymbolMeanings = await getDictionaryEntriesForKeywords(input.dreamDescription);
     
-    // 3. Generate the textual interpretation with image placeholders, with retry logic.
+    // 2. Generate the textual interpretation with image placeholders, with retry logic.
     let mainOutput;
     const maxRetries = 3;
     let attempt = 0;
@@ -259,3 +223,5 @@ const interpretDreamFlow = ai.defineFlow(
     };
   }
 );
+
+    

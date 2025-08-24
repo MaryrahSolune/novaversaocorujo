@@ -69,56 +69,50 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
 }
 
 /**
- * Searches the local dictionary for entries related to a list of keywords.
- * @param keywords An array of keywords extracted from the dream.
- * @returns A formatted string with the found dictionary entries.
+ * Searches the local dictionary for entries related to keywords in the user's dream description.
+ * @param dreamDescription The full text of the user's dream.
+ * @returns A formatted string with the found dictionary entries, or a message if none were found.
  */
-export async function getDictionaryEntriesForKeywords(keywords: string[]): Promise<string> {
-    if (!keywords || keywords.length === 0) {
+export async function getDictionaryEntriesForKeywords(dreamDescription: string): Promise<string> {
+    if (!dreamDescription) {
         return "Nenhum símbolo principal identificado para consulta no dicionário.";
     }
-  
-    const foundEntries: string[] = [];
-    const checkedLetters = new Set<string>();
 
-    for (const keyword of keywords) {
-        const normalizedKeyword = keyword.trim().toLowerCase();
-        if (!normalizedKeyword) continue;
+    // Normalize and extract potential keywords from the dream description.
+    const words = dreamDescription
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .match(/\b[a-z-]+\b/g) || [];
     
-        const firstLetter = normalizedKeyword.charAt(0).toUpperCase();
-        
-        // Only process the content for a given letter once to avoid redundant work
-        if (!checkedLetters.has(firstLetter)) {
-            const letterContent = allDictionaryData[firstLetter]?.[firstLetter] || '';
-            checkedLetters.add(firstLetter);
+    // Convert to a Set to get unique words.
+    const uniqueWords = new Set(words);
+    const foundEntries = new Set<string>();
 
-            if (letterContent) {
-                // Find all keywords that start with this letter to process them together
-                const keywordsForThisLetter = keywords.map(k => k.trim().toLowerCase()).filter(k => k.charAt(0).toUpperCase() === firstLetter);
-                
-                for (const specificKeyword of keywordsForThisLetter) {
-                    // This regex looks for the keyword at the beginning of a line, followed by '—' or ':',
-                    // and captures the entire line/paragraph until the next entry or end of string.
-                    // 's' flag allows '.' to match newlines. 'i' flag for case-insensitivity.
-                     const regex = new RegExp(`^${specificKeyword}\\s*—.*?(?=\\n[A-ZÀ-ÖØ-öø-ÿ]|$|\\n\\n)`, "gmi");
-                     const matches = letterContent.match(regex);
-                
-                    if (matches) {
-                        for (const match of matches) {
-                            const entry = match.trim();
-                            if (entry && !foundEntries.includes(entry)) {
-                                foundEntries.push(entry);
-                            }
-                        }
-                    }
-                }
+    for (const word of uniqueWords) {
+        // Attempt to find the singular form of the word to improve matching (e.g., "cachorros" -> "cachorro")
+        const singularWord = word.endsWith('s') ? word.slice(0, -1) : word;
+        
+        const firstLetter = singularWord.charAt(0).toUpperCase();
+        const letterContent = allDictionaryData[firstLetter]?.[firstLetter];
+
+        if (letterContent) {
+            // This regex finds the keyword at the beginning of a line (case-insensitive) followed by '—'
+            // and captures the entire definition until a blank line or the next definition.
+            const regex = new RegExp(`^${singularWord}\\s*—.*?(?=\\n\\n|$)`, "gmi");
+            const matches = letterContent.match(regex);
+        
+            if (matches) {
+                matches.forEach(match => foundEntries.add(match.trim()));
             }
         }
     }
 
-    if (foundEntries.length > 0) {
-        return foundEntries.join('\n\n');
+    if (foundEntries.size > 0) {
+        return Array.from(foundEntries).join('\n\n');
     }
 
-    return `Nenhum dos símbolos principais ('${keywords.join("', '")}') foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
+    return `Nenhum dos símbolos principais ('${Array.from(uniqueWords).join("', '")}') foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
 }
+
+    
