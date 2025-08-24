@@ -65,7 +65,7 @@ const extractKeywordsPrompt = ai.definePrompt({
   name: 'extractDreamKeywordsPrompt',
   input: { schema: z.object({ dreamDescription: z.string() }) },
   output: { schema: KeywordExtractionSchema },
-  prompt: `Analise a seguinte descrição de sonho e extraia de 1 a 5 substantivos ou símbolos principais. Para símbolos compostos (ex: estrela-do-mar), retorne o símbolo completo. Para palavras no plural (ex: gatos), retorne o singular (gato). Retorne apenas a lista de palavras-chave.
+  prompt: `Analise a seguinte descrição de sonho e extraia de 1 a 5 substantivos ou símbolos principais. Para símbolos compostos (ex: estrela-do-mar), retorne o símbolo completo. Para palavras no plural (ex: gatos), retorne o singular (gato). Se a frase for "Sonhei com cachorro", a palavra-chave é "cachorro". Retorne apenas a lista de palavras-chave.
   
   Exemplo 1:
   Sonho: "Eu estava em uma casa antiga e uma cobra grande apareceu, mas eu não tive medo."
@@ -78,6 +78,10 @@ const extractKeywordsPrompt = ai.definePrompt({
   Exemplo 3:
   Sonho: "Muitos ratos saiam de um buraco. Eu sentia medo."
   Resultado: ["rato", "buraco", "medo"]
+  
+  Exemplo 4:
+  Sonho: "SONHEI COM CACHORRO"
+  Resultado: ["cachorro"]
 
   Sonho:
   {{{dreamDescription}}}

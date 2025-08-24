@@ -80,30 +80,36 @@ export async function getDictionaryEntriesForKeywords(keywords: string[]): Promi
   
     const foundEntries: string[] = [];
     const checkedLetters = new Set<string>();
-    const normalizeText = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
     for (const keyword of keywords) {
-        const normalizedKeyword = normalizeText(keyword);
+        const normalizedKeyword = keyword.trim().toLowerCase();
         if (!normalizedKeyword) continue;
     
         const firstLetter = normalizedKeyword.charAt(0).toUpperCase();
         
-        if (checkedLetters.has(firstLetter)) continue;
-        
-        const letterContent = allDictionaryData[firstLetter]?.[firstLetter] || '';
-        checkedLetters.add(firstLetter);
-        
-        if (letterContent) {
-            const keywordsForThisLetter = keywords.filter(k => normalizeText(k).charAt(0).toUpperCase() === firstLetter);
-            
-            for (const specificKeyword of keywordsForThisLetter) {
-                 const regex = new RegExp(`(^|\\r?\\n)(${specificKeyword}\\b[^\\r\\n]*)`, "i");
-                 const match = letterContent.match(regex);
-            
-                if (match && match[2]) {
-                    const entry = match[2].trim();
-                    if (entry && !foundEntries.includes(entry)) {
-                        foundEntries.push(entry);
+        // Only process the content for a given letter once to avoid redundant work
+        if (!checkedLetters.has(firstLetter)) {
+            const letterContent = allDictionaryData[firstLetter]?.[firstLetter] || '';
+            checkedLetters.add(firstLetter);
+
+            if (letterContent) {
+                // Find all keywords that start with this letter to process them together
+                const keywordsForThisLetter = keywords.map(k => k.trim().toLowerCase()).filter(k => k.charAt(0).toUpperCase() === firstLetter);
+                
+                for (const specificKeyword of keywordsForThisLetter) {
+                    // This regex looks for the keyword at the beginning of a line, followed by '—' or ':',
+                    // and captures the entire line/paragraph until the next entry or end of string.
+                    // 's' flag allows '.' to match newlines. 'i' flag for case-insensitivity.
+                     const regex = new RegExp(`^${specificKeyword}\\s*—.*?(?=\\n[A-ZÀ-ÖØ-öø-ÿ]|$|\\n\\n)`, "gmi");
+                     const matches = letterContent.match(regex);
+                
+                    if (matches) {
+                        for (const match of matches) {
+                            const entry = match.trim();
+                            if (entry && !foundEntries.includes(entry)) {
+                                foundEntries.push(entry);
+                            }
+                        }
                     }
                 }
             }
