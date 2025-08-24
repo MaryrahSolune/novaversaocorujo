@@ -34,8 +34,8 @@ import { dictionaryData as dataZ } from './dreamDictionaryServiceZ';
 
 // Unifica todos os dados importados em um único objeto para consulta.
 // Este será usado como um fallback caso o banco de dados não esteja disponível.
-export const allDictionaryData: Record<string, Record<string, string>> = {
-    A: dataA, B: dataB, C: dataC, D: dataD, E: dataE, F: dataF, G: dataG, H: dataH, I: dataI, J: dataJ, K: dataK, L: dataL, M: dataM, N: dataN, O: dataO, P: dataP, Q: dataQ, R: dataR, S: dataS, T: dataT, U: dataU, V: dataV, W: dataW, X: dataX, Y: dataY, Z: dataZ
+export const allDictionaryData: Record<string, string> = {
+    ...dataA, ...dataB, ...dataC, ...dataD, ...dataE, ...dataF, ...dataG, ...dataH, ...dataI, ...dataJ, ...dataK, ...dataL, ...dataM, ...dataN, ...dataO, ...dataP, ...dataQ, ...dataR, ...dataS, ...dataT, ...dataU, ...dataV, ...dataW, ...dataX, ...dataY, ...dataZ
 };
 
 /**
@@ -52,16 +52,16 @@ export async function getDictionaryLetterData(letter: string): Promise<string> {
             return snapshot.val();
         }
         // Fallback to local data if nothing is in the database for that letter
-        const letterData = allDictionaryData[upperCaseLetter];
-        if (letterData && letterData[upperCaseLetter]) {
-          return letterData[upperCaseLetter];
+        const localData = allDictionaryData[upperCaseLetter];
+        if (localData) {
+          return localData;
         }
     } catch (error) {
         console.error("Error fetching from RTDB, falling back to local. Error:", error);
          // Fallback to local data on error
-        const letterData = allDictionaryData[upperCaseLetter];
-        if (letterData && letterData[upperCaseLetter]) {
-          return letterData[upperCaseLetter];
+        const localData = allDictionaryData[upperCaseLetter];
+        if (localData) {
+          return localData;
         }
     }
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
