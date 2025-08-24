@@ -55,7 +55,6 @@ export default function DreamInterpretationPage() {
     setIsLoadingDictionary(true);
     setSearchQuery(''); // Reset search on letter change
     try {
-        // Call the server action to fetch the dictionary content
         const content = await getDictionaryLetterData(letter);
         setDictionaryContent(content);
         setFilteredContent(content);

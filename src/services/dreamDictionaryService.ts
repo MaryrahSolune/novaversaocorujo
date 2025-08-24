@@ -49,16 +49,6 @@ export async function getDictionaryLetterData(letter: string): Promise<string> {
     if (content) {
         return content;
     }
-    // Fallback to RTDB if needed, though local files are the primary source now.
-    const entryRef = ref(rtdb, `dreamDictionary/${upperCaseLetter}`);
-    try {
-        const snapshot = await get(entryRef);
-        if (snapshot.exists()) {
-            return snapshot.val();
-        }
-    } catch (error) {
-        console.error("Error fetching from RTDB, relying on local data. Error:", error);
-    }
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
 }
 
@@ -101,24 +91,21 @@ export async function getDictionaryEntriesForKeywords(dreamDescription: string):
         return "Nenhum símbolo principal identificado para consulta no dicionário.";
     }
 
-    const uniqueWords = new Set(normalizeText(dreamDescription).split(/\s+/).filter(word => word.length > 2));
+    const uniqueWords = new Set(normalizeText(dreamDescription).replace(/[.,;!?]/g, '').split(/\s+/).filter(word => word.length > 2));
     const foundEntries = new Set<string>();
 
-    const allEntries = Object.values(allDictionaryData).join('\n');
-    
-    // Split the entire dictionary text into individual definitions.
-    // This regex looks for a term starting with a capital letter followed by '—'.
-    const definitions = allEntries.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]+—)/);
+    // Create a combined string of all dictionary entries
+    const allEntriesText = Object.values(allDictionaryData).join('\n');
+    const definitions = allEntriesText.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*—)/);
 
     for (const word of uniqueWords) {
         // Find definitions where the term (the part before '—') matches the word from the dream.
-        const normalizedWord = normalizeText(word);
         for (const definition of definitions) {
             const match = definition.trim().match(/^([a-zA-Záéíóúàâêôãõç\s-]+?)—/);
             if (match) {
                 const term = normalizeText(match[1].trim());
-                 // Check for exact match or simple plural 's'. A more robust pluralization library could be used here if needed.
-                if (term === normalizedWord || `${term}s` === normalizedWord || term === `${normalizedWord}s`) {
+                // Exact match or simple plural 's' or 'es'
+                 if (term === word || `${term}s` === word || term === `${word}s` || `${term}es` === word || term === `${word}es` ) {
                     foundEntries.add(definition.trim());
                 }
             }
