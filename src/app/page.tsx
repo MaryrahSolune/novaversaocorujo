@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -13,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { OghamIcon } from '@/components/MysticIcons';
+import { AdSlot } from '@/components/AdSlot';
 
 // Custom Separator Component
 const CustomSeparator = () => (
@@ -287,14 +287,19 @@ export default function HomePage() {
           </div>
         </section>
 
-
-      {/* Added the Woman Smoke GIF at the end */}
-      <section className="py-16 text-center">
-        <img
-          src="/img/shiva copy.gif"
-          alt="Mystic Smoke Woman GIF"
-          className="mx-auto mt-8"
-        />
+        {/* Ad Section around GIF */}
+        <section className="py-16 text-center">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto space-y-8">
+              <AdSlot id="ad-homepage-top" />
+              <img
+                src="/img/shiva copy.gif"
+                alt="Mystic Smoke Woman GIF"
+                className="mx-auto"
+              />
+              <AdSlot id="ad-homepage-bottom" />
+            </div>
+          </div>
         </section>
 
         {/* Moved CustomSeparator below the GIF section */}
