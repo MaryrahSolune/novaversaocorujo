@@ -84,18 +84,19 @@ export async function getRewardCycle(): Promise<DailyReward[]> {
  */
 export async function getRewardForDay(day: number): Promise<DailyReward> {
   if (day < 1 || day > REWARD_CYCLE_LENGTH) {
-    throw new Error(`Day ${day} is outside the valid reward cycle range (1-30).`);
+    console.error(`Attempted to fetch reward for invalid day: ${day}. Defaulting to day 1.`);
+    day = 1; // Fallback to day 1 to prevent crashes
   }
   const dayRef = ref(rtdb, `dailyRewards/cycle/${day}`);
   try {
     const snapshot = await get(dayRef);
-    if (snapshot.exists()) {
+    if (snapshot.exists() && snapshot.val()) { // Added null check for val()
       const reward = snapshot.val();
       return {
         day,
-        title: reward.title,
-        type: reward.type,
-        value: Number(reward.value) || 0,
+        title: reward.title || `Recompensa do Dia ${day}`,
+        type: reward.type || 'credits',
+        value: Number(reward.value) || 1,
         iconName: reward.iconName || mysticalIconNames[day - 1] || 'Gift',
       };
     }
