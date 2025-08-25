@@ -92,22 +92,26 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       const lastClaim = currentProfile.lastClaimTimestamp || 0;
 
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+        // Abort transaction, but don't throw error
         return;
       }
 
       let currentStreak = currentProfile.dailyRewardStreak || 0;
       
+      // If the time since last claim is more than 48 hours, reset streak
       if (lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
         currentStreak = 0; 
       }
 
       currentProfile.dailyRewardStreak = currentStreak + 1;
+      // Temporarily set client time, will be replaced by server timestamp
       currentProfile.lastClaimTimestamp = now;
 
       return currentProfile;
     });
 
     if (!result.committed) {
+       // This block runs if the transaction was aborted (e.g., cooldown)
        const finalProfileSnapshot = await get(profileRef);
        if (finalProfileSnapshot.exists()) {
            const finalProfile = finalProfileSnapshot.val() as UserProfileData;
@@ -117,11 +121,14 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
        return { success: false, message: "User profile not found." };
     }
     
+    // After a successful transaction, update with the accurate server timestamp
     await update(profileRef, { lastClaimTimestamp: serverTimestamp() });
 
+    // Continue with reward logic
     const newProfile = result.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak || 1;
-    const claimedDay = (newStreak - 1) % 30 + 1;
+    // Ensure streak loops back to 1 after day 30
+    const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     const reward = await getRewardForDay(claimedDay);
     
     if (reward.type === 'credits') {
