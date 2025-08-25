@@ -10,7 +10,7 @@
         "createdAt": { ".sv": "timestamp" },
         "role": "user",
         "dailyRewardStreak": 5,
-        "lastClaimTimestamp": 1672531200000,
+        "lastClaimTimestamp": 1721865600000,
         "avatar": {
           "iconName": "Star",
           "gradient": "sunset"
@@ -30,7 +30,7 @@
         "createdAt": { ".sv": "timestamp" },
         "role": "user",
         "dailyRewardStreak": 12,
-        "lastClaimTimestamp": 1672617600000,
+        "lastClaimTimestamp": 1721779200000,
         "avatar": {
           "iconName": "BrainCircuit",
           "gradient": "ocean"
