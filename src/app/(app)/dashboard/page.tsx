@@ -48,7 +48,6 @@ export default function DashboardPage() {
   }>({ claimable: false, timeRemaining: null });
   const [isClaimingReward, setIsClaimingReward] = useState(false);
   
-  // Usar useRef para o intervalo para evitar recriações desnecessárias
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const displayName = userProfile?.displayName || userProfile?.email?.split('@')[0] || t('defaultSeekerName');
@@ -73,31 +72,26 @@ export default function DashboardPage() {
             setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
         }
     } else {
-        // Se nunca resgatou, está sempre disponível para resgate
         setDailyRewardStatus({ claimable: true, timeRemaining: null });
         if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     }
-  }, [userProfile, dateFnsLocale]);
+  }, [userProfile?.lastClaimTimestamp, dateFnsLocale]);
 
   useEffect(() => {
-    // Limpa o intervalo anterior se existir
     if (timerIntervalRef.current) {
         clearInterval(timerIntervalRef.current);
     }
     
-    // Executa uma vez imediatamente
     updateDailyRewardStatus();
     
-    // Configura um novo intervalo que chama a função a cada segundo
     timerIntervalRef.current = setInterval(updateDailyRewardStatus, 1000);
 
-    // Função de limpeza para quando o componente for desmontado
     return () => {
         if (timerIntervalRef.current) {
             clearInterval(timerIntervalRef.current);
         }
     };
-  }, [updateDailyRewardStatus]); // A dependência garante que a lógica é reavaliada se o perfil do usuário mudar
+  }, [updateDailyRewardStatus]);
 
   useEffect(() => {
     setLoadingRewards(true);
@@ -113,9 +107,7 @@ export default function DashboardPage() {
     try {
       const result = await claimDailyReward(currentUser.uid);
       if (result.success && result.reward) {
-        const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
-        toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
-        // Os refreshes agora atualizam o estado local no AuthContext, que por sua vez aciona a atualização da UI aqui
+        toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: `${result.reward.value} ${t(result.reward.type as TranslationKey)}` }) });
         await refreshUserProfile(); 
         await refreshCredits(); 
       } else {
@@ -137,6 +129,7 @@ export default function DashboardPage() {
           variant: 'destructive' 
         });
         
+        // Refresh the profile to get the latest lastClaimTimestamp
         await refreshUserProfile();
       }
     } catch (error) {
