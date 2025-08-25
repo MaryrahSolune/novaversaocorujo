@@ -19,9 +19,17 @@ const InterpretIChingReadingInputSchema = z.object({
     number: z.number(),
     name_chinese: z.string(),
     name_portuguese: z.string(),
+    symbol: z.string(),
     image: z.string(),
     judgment: z.string(),
-    meaning: z.string(),
+    meaning: z.object({
+      "1": z.string(),
+      "2": z.string(),
+      "3": z.string(),
+      "4": z.string(),
+      "5": z.string(),
+      "6": z.string(),
+    }),
   }),
   changingLines: z.array(z.object({
     line: z.number(),
