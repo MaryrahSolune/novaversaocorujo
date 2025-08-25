@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useState, useCallback, type ComponentType } from 'react';
+import { useEffect, useState, useCallback, type ComponentType, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
@@ -47,44 +47,57 @@ export default function DashboardPage() {
     timeRemaining: string | null;
   }>({ claimable: false, timeRemaining: null });
   const [isClaimingReward, setIsClaimingReward] = useState(false);
+  
+  // Usar useRef para o intervalo para evitar recriações desnecessárias
+  const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const displayName = userProfile?.displayName || userProfile?.email?.split('@')[0] || t('defaultSeekerName');
   const dateFnsLocale = locale === 'pt-BR' ? ptBR : enUS;
 
   const updateDailyRewardStatus = useCallback(() => {
-    if (userProfile) {
-      const lastClaimTimestamp = userProfile.lastClaimTimestamp || 0;
-      const now = Date.now();
-      const timeSinceLastClaim = now - lastClaimTimestamp;
+    if (userProfile?.lastClaimTimestamp) {
+        const lastClaimTimestamp = userProfile.lastClaimTimestamp;
+        const now = Date.now();
+        const timeSinceLastClaim = now - lastClaimTimestamp;
 
-      if (timeSinceLastClaim >= GIFT_COOLDOWN_MILLISECONDS) {
-        setDailyRewardStatus({ claimable: true, timeRemaining: null });
-      } else {
-        const timeRemaining = GIFT_COOLDOWN_MILLISECONDS - timeSinceLastClaim;
-        if (timeRemaining > 0) {
-            const duration = intervalToDuration({ start: 0, end: timeRemaining });
+        if (timeSinceLastClaim >= GIFT_COOLDOWN_MILLISECONDS) {
+            setDailyRewardStatus({ claimable: true, timeRemaining: null });
+            if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+        } else {
+            const timeRemaining = GIFT_COOLDOWN_MILLISECONDS - timeSinceLastClaim;
+            const duration = intervalToDuration({ start: 0, end: timeRemaining > 0 ? timeRemaining : 0 });
             const formattedTime = formatDuration(duration, {
                 locale: dateFnsLocale,
                 format: ['hours', 'minutes', 'seconds'],
             });
             setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
-        } else {
-            setDailyRewardStatus({ claimable: true, timeRemaining: null });
         }
-      }
+    } else {
+        // Se nunca resgatou, está sempre disponível para resgate
+        setDailyRewardStatus({ claimable: true, timeRemaining: null });
+        if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     }
   }, [userProfile, dateFnsLocale]);
-  
+
   useEffect(() => {
+    // Limpa o intervalo anterior se existir
+    if (timerIntervalRef.current) {
+        clearInterval(timerIntervalRef.current);
+    }
+    
+    // Executa uma vez imediatamente
     updateDailyRewardStatus();
-    const interval = setInterval(updateDailyRewardStatus, 1000);
-    return () => clearInterval(interval);
-  }, [updateDailyRewardStatus]);
-  
-  // This effect ensures the timer state is re-evaluated whenever the userProfile from the context changes.
-  useEffect(() => {
-    updateDailyRewardStatus();
-  }, [userProfile, updateDailyRewardStatus]);
+    
+    // Configura um novo intervalo que chama a função a cada segundo
+    timerIntervalRef.current = setInterval(updateDailyRewardStatus, 1000);
+
+    // Função de limpeza para quando o componente for desmontado
+    return () => {
+        if (timerIntervalRef.current) {
+            clearInterval(timerIntervalRef.current);
+        }
+    };
+  }, [updateDailyRewardStatus]); // A dependência garante que a lógica é reavaliada se o perfil do usuário mudar
 
   useEffect(() => {
     setLoadingRewards(true);
@@ -102,6 +115,7 @@ export default function DashboardPage() {
       if (result.success && result.reward) {
         const rewardText = `${result.reward.value} ${t(result.reward.type as TranslationKey)}`;
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: rewardText }) });
+        // Os refreshes agora atualizam o estado local no AuthContext, que por sua vez aciona a atualização da UI aqui
         await refreshUserProfile(); 
         await refreshCredits(); 
       } else {
@@ -167,7 +181,6 @@ export default function DashboardPage() {
                 </CardContent>
                 <CardFooter>
                   <Button asChild className="w-full">
-                    {/* The link wrapper makes this button redundant, but keeping for visual style */}
                     <span className="cursor-pointer">{t('startNewReadingButton')}</span>
                   </Button>
                 </CardFooter>
