@@ -15,6 +15,8 @@ export interface UserCreditsData {
 const FREE_CREDITS_ON_CLAIM = 1;
 const INITIAL_CREDITS = 3;
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000; // 24 hours
+const REWARD_CYCLE_LENGTH = 30;
+
 
 export async function initializeUserCredits(uid: string): Promise<void> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
@@ -85,33 +87,34 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   try {
     const result = await runTransaction(profileRef, (currentProfile: UserProfileData | null) => {
       if (!currentProfile) {
-        return; 
+        return; // Abort if profile doesn't exist
       }
 
       const now = Date.now();
       const lastClaim = currentProfile.lastClaimTimestamp || 0;
-
-      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        // Abort transaction, but don't throw error
-        return;
-      }
-
       let currentStreak = currentProfile.dailyRewardStreak || 0;
-      
+
       // If the time since last claim is more than 48 hours, reset streak
       if (lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
-        currentStreak = 0; 
+        currentProfile.dailyRewardStreak = 0;
+        // Don't claim a reward on the reset click, just update the streak.
+        // The user will click again to claim Day 1.
+        return currentProfile;
+      }
+      
+      // If still on cooldown, abort.
+      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+        return; 
       }
 
       currentProfile.dailyRewardStreak = currentStreak + 1;
-      // Temporarily set client time, will be replaced by server timestamp
-      currentProfile.lastClaimTimestamp = now;
+      currentProfile.lastClaimTimestamp = now; // Temporary client time
 
       return currentProfile;
     });
 
     if (!result.committed) {
-       // This block runs if the transaction was aborted (e.g., cooldown)
+       // This block runs if the transaction was aborted (e.g., cooldown or reset)
        const finalProfileSnapshot = await get(profileRef);
        if (finalProfileSnapshot.exists()) {
            const finalProfile = finalProfileSnapshot.val() as UserProfileData;
@@ -124,10 +127,14 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     // After a successful transaction, update with the accurate server timestamp
     await update(profileRef, { lastClaimTimestamp: serverTimestamp() });
 
-    // Continue with reward logic
     const newProfile = result.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak || 1;
-    // Ensure streak loops back to 1 after day 30
+    // If the streak was just reset, it will be 1 now. A click was "wasted" to reset.
+    // If the streak was reset in the transaction, it won't reach here. This logic is safe.
+    if(newStreak === 0) { // This case shouldn't happen with the new logic, but as a safeguard.
+        return { success: false, message: "Streak was reset. Please claim your day 1 reward." };
+    }
+    
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     const reward = await getRewardForDay(claimedDay);
     
@@ -148,6 +155,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     return { success: false, message: error.message || "An error occurred while claiming the reward." };
   }
 }
+
 
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
