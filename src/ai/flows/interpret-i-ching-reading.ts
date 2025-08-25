@@ -58,7 +58,7 @@ const iChingInterpretationPrompt = ai.definePrompt({
       interpretation: z.string().describe("A interpretação geral do hexagrama no contexto da consulta do usuário."),
       advice: z.string().describe("Um conselho espiritual/prático sobre como aplicar a orientação do hexagrama na vida atual."),
       changingLinesInterpretation: z.string().optional().describe("Uma análise das linhas mutáveis (se houver), explicando as mudanças e a evolução indicadas."),
-      imagePrompt: z.string().describe("Um prompt para gerar uma imagem mística no estilo de pintura em seda chinesa, capturando a essência do hexagrama e do conselho (ex: 'um sábio meditando sob um salgueiro perto de um rio sinuoso, com montanhas distantes envoltas em névoa')."),
+      imagePrompt: z.string().describe("Um prompt para gerar uma imagem fotorrealista e cinematográfica no estilo de uma pintura em seda chinesa, capturando a essência do hexagrama e do conselho (ex: 'um sábio meditando sob um salgueiro perto de um rio sinuoso, com montanhas distantes envoltas em névoa, iluminação dramática do amanhecer')."),
     })},
     prompt: `Você é um mestre especialista em I Ching (Yi Jing), com profundo conhecimento da tradição milenar chinesa de adivinhação. Sua função é interpretar a consulta de um usuário, oferecendo uma leitura detalhada e prática do hexagrama resultante.
 

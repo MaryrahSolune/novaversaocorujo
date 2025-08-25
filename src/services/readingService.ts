@@ -5,7 +5,6 @@ import { rtdb } from '@/lib/firebase';
 import { ref, push, set, get, serverTimestamp, query, orderByChild, limitToLast } from 'firebase/database';
 import type { ProcessedStorySegment } from '@/ai/flows/interpret-dream-flow';
 import type { MesaRealInterpretation } from '@/app/(app)/mesa-real/page';
-import type { CiganoCard } from '@/lib/cigano-constants';
 import type { Hexagram, ChangingLine } from './iChingService';
 
 export interface TarotReadingData {
