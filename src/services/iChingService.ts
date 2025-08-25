@@ -1,5 +1,4 @@
 
-'use server';
 
 import { I_CHING_HEXAGRAMS, type Hexagram } from '@/lib/i-ching-data';
 
@@ -11,22 +10,23 @@ export interface ChangingLine {
 }
 
 // Function to simulate casting three coins six times
-function castCoins(): { value: number; isChanging: boolean }[] {
-  const lines: { value: number; isChanging: boolean }[] = [];
-  for (let i = 0; i < 6; i++) {
-    let heads = 0;
-    // Toss 3 coins
-    for (let j = 0; j < 3; j++) {
-      if (Math.random() < 0.5) { // 0 for tails, 1 for heads
-        heads++;
-      }
+export function castCoins(): (6 | 7 | 8 | 9)[] {
+    const lines: (6 | 7 | 8 | 9)[] = [];
+    for (let i = 0; i < 6; i++) {
+        let heads = 0;
+        // Toss 3 coins
+        for (let j = 0; j < 3; j++) {
+            if (Math.random() < 0.5) { // Heads
+                heads++;
+            }
+        }
+        const tails = 3 - heads;
+        const value = (heads * 2) + (tails * 3) as (6 | 7 | 8 | 9);
+        lines.push(value);
     }
-    const tails = 3 - heads;
-    const value = (heads * 2) + (tails * 3);
-    lines.push({ value, isChanging: value === 6 || value === 9 });
-  }
-  return lines;
+    return lines;
 }
+
 
 // Function to convert line values to binary (7,9 -> 1 for Yang; 6,8 -> 0 for Yin)
 function getBinaryFromLineValue(value: number): number {
@@ -47,27 +47,23 @@ export async function getHexagramByNumber(number: number): Promise<Hexagram | nu
     return hexagram || null;
 }
 
-export async function getRandomHexagramWithChangingLines(): Promise<{ hexagram: Hexagram, futureHexagram: Hexagram | null, changingLines: ChangingLine[] }> {
-    const coinTosses = castCoins();
-    
-    // Determine the primary hexagram
-    const primaryBinary = coinTosses.map(toss => getBinaryFromLineValue(toss.value)).reverse(); // Reverse to read from bottom up
+export function getHexagramByLines(lines: (6 | 7 | 8 | 9)[]): { hexagram: Hexagram, futureHexagram: Hexagram | null, changingLines: ChangingLine[] } {
+    const primaryBinary = lines.map(getBinaryFromLineValue);
     const primaryHexagram = findHexagramByBinary(primaryBinary);
 
     if (!primaryHexagram) {
-        throw new Error("Could not determine primary hexagram. This should not happen.");
+        throw new Error("Could not determine primary hexagram from lines.");
     }
     
-    // Determine changing lines and the future hexagram
     let futureHexagram: Hexagram | null = null;
     const changingLinesData: ChangingLine[] = [];
-    const futureBinary = [...primaryBinary].reverse(); // Create a copy and reverse it back for indexing
+    const futureBinary = [...primaryBinary];
     let hasChangingLines = false;
 
-    coinTosses.forEach((toss, index) => {
-        if (toss.isChanging) {
+    lines.forEach((value, index) => {
+        if (value === 6 || value === 9) {
             hasChangingLines = true;
-            const lineNumber = 6 - index; // Lines are numbered 1-6 from bottom to top
+            const lineNumber = index + 1;
             const lineText = primaryHexagram.meaning[lineNumber as keyof typeof primaryHexagram.meaning];
             changingLinesData.push({ line: lineNumber, text: lineText });
 
@@ -77,7 +73,7 @@ export async function getRandomHexagramWithChangingLines(): Promise<{ hexagram: 
     });
 
     if (hasChangingLines) {
-        futureHexagram = findHexagramByBinary(futureBinary.reverse()) || null; // Reverse back for search
+        futureHexagram = findHexagramByBinary(futureBinary) || null;
     }
 
     return {
