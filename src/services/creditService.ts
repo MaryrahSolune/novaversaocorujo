@@ -95,27 +95,19 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       let currentStreak = currentProfile.dailyRewardStreak || 0;
 
       // If the time since last claim is more than 48 hours, reset streak.
-      // Do not claim, just reset. The user will click again.
       if (lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
-        currentProfile.dailyRewardStreak = 0;
-        // Don't update lastClaimTimestamp here. Let the next valid claim do it.
-        return currentProfile;
+        currentProfile.dailyRewardStreak = 0; // Reset streak
+        currentStreak = 0; // Update local variable for current transaction
+        // Do not update lastClaimTimestamp here. Let the next valid claim do it.
       }
       
-      // If still on cooldown, abort.
+      // If still on cooldown from the last claim, abort.
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
         return; 
       }
 
-      // If the streak was just reset (is 0), and they click again, they claim day 1.
-      if (currentStreak === 0 && lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
-          // This case is handled by the above reset. Let's adjust logic slightly for clarity.
-          // The logic is: if streak is 0, they are claiming day 1.
-          currentProfile.dailyRewardStreak = 1;
-      } else {
-          currentProfile.dailyRewardStreak = currentStreak + 1;
-      }
-
+      // If we are here, it's a valid claim. Increment streak and set timestamp.
+      currentProfile.dailyRewardStreak = currentStreak + 1;
       currentProfile.lastClaimTimestamp = now; // Temporary client time, will be replaced by server time
 
       return currentProfile;
@@ -126,14 +118,6 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
        const finalProfileSnapshot = await get(profileRef);
        if (finalProfileSnapshot.exists()) {
            const finalProfile = finalProfileSnapshot.val() as UserProfileData;
-           // If the streak was reset, the message should be different.
-           const now = Date.now();
-           if (finalProfile.lastClaimTimestamp && (now - finalProfile.lastClaimTimestamp > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
-             // We need to run the reset logic again here because the transaction was aborted before it could be saved.
-             await update(profileRef, { dailyRewardStreak: 0 });
-             return { success: false, message: "Streak was reset due to inactivity. Please click again to claim your Day 1 reward." };
-           }
-
            const cooldownEndTime = (finalProfile.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS;
            return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
        }
