@@ -26,6 +26,7 @@ import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000;
+const STREAK_RESET_MILLISECONDS = 48 * 60 * 60 * 1000;
 
 const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
   Gem, Sparkles, Moon, Sun, Star, Crown, Feather, Key, Scroll, Eye, 
@@ -54,44 +55,49 @@ export default function DashboardPage() {
   const dateFnsLocale = locale === 'pt-BR' ? ptBR : enUS;
 
   const updateDailyRewardStatus = useCallback(() => {
-    if (userProfile?.lastClaimTimestamp) {
-        const lastClaimTimestamp = userProfile.lastClaimTimestamp;
-        const now = Date.now();
-        const timeSinceLastClaim = now - lastClaimTimestamp;
+    if (!userProfile) return;
 
-        if (timeSinceLastClaim >= GIFT_COOLDOWN_MILLISECONDS) {
-            setDailyRewardStatus({ claimable: true, timeRemaining: null });
-            if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
-        } else {
-            const timeRemaining = GIFT_COOLDOWN_MILLISECONDS - timeSinceLastClaim;
-            const duration = intervalToDuration({ start: 0, end: timeRemaining > 0 ? timeRemaining : 0 });
-            const formattedTime = formatDuration(duration, {
-                locale: dateFnsLocale,
-                format: ['hours', 'minutes', 'seconds'],
-            });
-            setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
-        }
-    } else {
+    const now = Date.now();
+    const lastClaim = userProfile.lastClaimTimestamp || 0;
+    const timeSinceLastClaim = now - lastClaim;
+    let currentStreak = userProfile.dailyRewardStreak || 0;
+
+    // Check if streak should be reset
+    if (lastClaim !== 0 && timeSinceLastClaim > STREAK_RESET_MILLISECONDS) {
+        // This is a visual reset hint, the actual reset happens on claim attempt
+        currentStreak = 0; 
+    }
+    
+    if (timeSinceLastClaim >= GIFT_COOLDOWN_MILLISECONDS) {
         setDailyRewardStatus({ claimable: true, timeRemaining: null });
         if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+    } else {
+        const timeRemaining = GIFT_COOLDOWN_MILLISECONDS - timeSinceLastClaim;
+        const duration = intervalToDuration({ start: 0, end: timeRemaining > 0 ? timeRemaining : 0 });
+        const formattedTime = formatDuration(duration, {
+            locale: dateFnsLocale,
+            format: ['hours', 'minutes', 'seconds'],
+        });
+        setDailyRewardStatus({ claimable: false, timeRemaining: formattedTime });
     }
-  }, [userProfile?.lastClaimTimestamp, dateFnsLocale]);
-
+  }, [userProfile, dateFnsLocale]);
+  
   useEffect(() => {
     if (timerIntervalRef.current) {
         clearInterval(timerIntervalRef.current);
     }
     
-    updateDailyRewardStatus();
-    
-    timerIntervalRef.current = setInterval(updateDailyRewardStatus, 1000);
+    if (userProfile) {
+        updateDailyRewardStatus();
+        timerIntervalRef.current = setInterval(updateDailyRewardStatus, 1000);
+    }
 
     return () => {
         if (timerIntervalRef.current) {
             clearInterval(timerIntervalRef.current);
         }
     };
-  }, [updateDailyRewardStatus]);
+  }, [userProfile, updateDailyRewardStatus]);
 
   useEffect(() => {
     setLoadingRewards(true);
@@ -108,29 +114,16 @@ export default function DashboardPage() {
       const result = await claimDailyReward(currentUser.uid);
       if (result.success && result.reward) {
         toast({ title: t('rewardClaimedSuccessTitle'), description: t('rewardClaimedSuccessDescription', { reward: `${result.reward.value} ${t(result.reward.type as TranslationKey)}` }) });
-        await refreshUserProfile(); 
-        await refreshCredits(); 
+        await refreshUserProfile();
+        await refreshCredits();
       } else {
-        let timeString = '...';
-        if (result.cooldownEndTime) {
-            const timeRemaining = result.cooldownEndTime - Date.now();
-            if (timeRemaining > 0) {
-                 const duration = intervalToDuration({ start: 0, end: timeRemaining });
-                 timeString = formatDuration(duration, {
-                    locale: dateFnsLocale,
-                    format: ['hours', 'minutes', 'seconds'],
-                });
-            }
-        }
-        
+        // If the claim failed (e.g., cooldown), refresh profile to get the latest server state
+        await refreshUserProfile(); 
         toast({ 
           title: t('rewardClaimErrorTitle'), 
-          description: t('rewardClaimErrorCooldown', { time: timeString }), 
+          description: result.message || t('rewardClaimErrorGeneric'), 
           variant: 'destructive' 
         });
-        
-        // Refresh the profile to get the latest lastClaimTimestamp
-        await refreshUserProfile();
       }
     } catch (error) {
       toast({ title: t('rewardClaimErrorTitle'), description: t('rewardClaimErrorGeneric'), variant: 'destructive' });

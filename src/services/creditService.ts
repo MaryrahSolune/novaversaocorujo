@@ -15,6 +15,7 @@ export interface UserCreditsData {
 const FREE_CREDITS_ON_CLAIM = 1;
 const INITIAL_CREDITS = 3;
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000; // 24 hours
+const STREAK_RESET_MILLISECONDS = 48 * 60 * 60 * 1000; // 48 hours
 const REWARD_CYCLE_LENGTH = 30;
 
 
@@ -81,7 +82,7 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
     }
 }
 
-export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number; }> {
+export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; }> {
   const profileRef = ref(rtdb, `users/${uid}/profile`);
   
   try {
@@ -92,18 +93,16 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
       const now = Date.now();
       const lastClaim = currentProfile.lastClaimTimestamp || 0;
-      let currentStreak = currentProfile.dailyRewardStreak || 0;
 
-      // If the time since last claim is more than 48 hours, reset streak.
-      if (lastClaim !== 0 && (now - lastClaim > 2 * GIFT_COOLDOWN_MILLISECONDS)) {
-        currentProfile.dailyRewardStreak = 0; // Reset streak
-        currentStreak = 0; // Update local variable for current transaction
-        // Do not update lastClaimTimestamp here. Let the next valid claim do it.
-      }
-      
       // If still on cooldown from the last claim, abort.
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
         return; 
+      }
+      
+      let currentStreak = currentProfile.dailyRewardStreak || 0;
+      // If the time since last claim is more than 48 hours, reset streak.
+      if (lastClaim !== 0 && (now - lastClaim > STREAK_RESET_MILLISECONDS)) {
+        currentStreak = 0; // Reset streak
       }
 
       // If we are here, it's a valid claim. Increment streak and set timestamp.
@@ -114,14 +113,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     });
 
     if (!result.committed) {
-       // This block runs if the transaction was aborted (e.g., cooldown)
-       const finalProfileSnapshot = await get(profileRef);
-       if (finalProfileSnapshot.exists()) {
-           const finalProfile = finalProfileSnapshot.val() as UserProfileData;
-           const cooldownEndTime = (finalProfile.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS;
-           return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime };
-       }
-       return { success: false, message: "User profile not found." };
+       return { success: false, message: "Daily reward is still on cooldown." };
     }
     
     // After a successful transaction, update with the accurate server timestamp
