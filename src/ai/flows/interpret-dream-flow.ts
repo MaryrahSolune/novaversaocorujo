@@ -66,9 +66,9 @@ const keywordExtractionPrompt = ai.definePrompt({
     name: 'extractKeywordsFromDream',
     input: { schema: InterpretDreamInputSchema },
     output: { schema: KeywordExtractionSchema },
-    prompt: `Analyze the following dream description and extract the 1-3 most important symbols or nouns.
+    prompt: `Analise a seguinte descrição de sonho e extraia de 1 a 3 dos substantivos ou símbolos mais importantes e centrais. Por exemplo, para 'Sonhei com um cachorro preto correndo atrás de um gato branco', as palavras-chave seriam ['cachorro', 'gato'].
 
-Dream: {{{dreamDescription}}}`,
+Sonho: {{{dreamDescription}}}`,
 });
 
 // Main prompt to interpret the dream, now using specific symbol meanings
