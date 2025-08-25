@@ -61,14 +61,14 @@ export async function getRandomHexagramWithChangingLines(): Promise<{ hexagram: 
     // Determine changing lines and the future hexagram
     let futureHexagram: Hexagram | null = null;
     const changingLinesData: ChangingLine[] = [];
-    const futureBinary = [...primaryBinary]; // Create a copy
+    const futureBinary = [...primaryBinary].reverse(); // Create a copy and reverse it back for indexing
     let hasChangingLines = false;
 
     coinTosses.forEach((toss, index) => {
         if (toss.isChanging) {
             hasChangingLines = true;
             const lineNumber = 6 - index; // Lines are numbered 1-6 from bottom to top
-            const lineText = primaryHexagram.lines[lineNumber];
+            const lineText = primaryHexagram.meaning[lineNumber as keyof typeof primaryHexagram.meaning];
             changingLinesData.push({ line: lineNumber, text: lineText });
 
             // Flip the line for the future hexagram (1 becomes 0, 0 becomes 1)
@@ -77,7 +77,7 @@ export async function getRandomHexagramWithChangingLines(): Promise<{ hexagram: 
     });
 
     if (hasChangingLines) {
-        futureHexagram = findHexagramByBinary(futureBinary) || null;
+        futureHexagram = findHexagramByBinary(futureBinary.reverse()) || null; // Reverse back for search
     }
 
     return {
