@@ -32,6 +32,13 @@ export const FULL_DREAM_DICTIONARY: Record<string, string> = {
     ...dataA, ...dataB, ...dataC, ...dataD, ...dataE, ...dataF, ...dataG, ...dataH, ...dataI, ...dataJ, ...dataK, ...dataL, ...dataM, ...dataN, ...dataO, ...dataP, ...dataQ, ...dataR, ...dataS, ...dataT, ...dataU, ...dataV, ...dataW, ...dataX, ...dataY, ...dataZ
 };
 
-// Gera um texto único com todas as definições, separado por novas linhas.
-// Isso é útil para buscas que precisam varrer todo o conteúdo.
-export const ALL_DEFINITIONS_TEXT = Object.values(FULL_DREAM_DICTIONARY).join('\n');
+/**
+* Gera um texto único com todas as definições, onde cada verbete é separado por `|||`.
+* Isso é útil para buscas que precisam varrer todo o conteúdo, identificando verbetes individuais.
+* O formato é "VERBETE — Definição.|||OUTRO VERBETE — Definição."
+*/
+export const ALL_DEFINITIONS_TEXT = Object.entries(FULL_DREAM_DICTIONARY)
+    .map(([letter, content]) => content)
+    .join('\n') // Junta o conteúdo de todas as letras
+    .replace(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ])/g, '|||') // Substitui a quebra de linha antes de um verbete por um separador
+    .replace(/\s+/g, ' '); // Compacta espaços em branco

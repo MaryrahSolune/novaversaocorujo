@@ -22,6 +22,11 @@ const InterpretDreamInputSchema = z.object({
 });
 export type InterpretDreamInput = z.infer<typeof InterpretDreamInputSchema>;
 
+// Internal schema to extract keywords first
+const KeywordExtractionSchema = z.object({
+    keywords: z.array(z.string()).describe("A list of 1 to 3 of the most important and central nouns or symbols from the dream description. For example, for 'I dreamed of a black dog chasing a white cat', the keywords would be ['dog', 'cat']."),
+});
+
 // Internal schema that includes the dictionary content for the main prompt
 const InternalPromptInputSchema = InterpretDreamInputSchema.extend({
     specificSymbolMeanings: z.string().describe("Specific meanings for symbols found in the user's dream, extracted from our private Dream Book. This provides a primary source of truth for the interpretation. If no symbols were found, this will contain a message indicating that."),
@@ -55,6 +60,16 @@ export async function interpretDream(input: InterpretDreamInput): Promise<Interp
   return interpretDreamFlow(input);
 }
 
+
+// Prompt to extract keywords from the dream
+const keywordExtractionPrompt = ai.definePrompt({
+    name: 'extractKeywordsFromDream',
+    input: { schema: InterpretDreamInputSchema },
+    output: { schema: KeywordExtractionSchema },
+    prompt: `Analyze the following dream description and extract the 1-3 most important symbols or nouns.
+
+Dream: {{{dreamDescription}}}`,
+});
 
 // Main prompt to interpret the dream, now using specific symbol meanings
 const interpretDreamPrompt = ai.definePrompt({
@@ -104,10 +119,14 @@ const interpretDreamFlow = ai.defineFlow(
     outputSchema: InterpretDreamOutputSchema,
   },
   async (input) => {
-    // 1. Find dictionary definitions based on the entire dream description
-    const specificSymbolMeanings = await searchDreamDictionary(input.dreamDescription);
+    // Step 1: Use AI to extract keywords
+    const { output: keywordOutput } = await keywordExtractionPrompt(input);
+    const keywords = keywordOutput?.keywords || [];
     
-    // 2. Generate the textual interpretation with image placeholders, with retry logic.
+    // Step 2: Search the dictionary with the extracted keywords
+    const specificSymbolMeanings = await searchDreamDictionary(keywords);
+    
+    // Step 3: Generate the textual interpretation with image placeholders, using the dictionary findings
     let mainOutput;
     const maxRetries = 3;
     let attempt = 0;
@@ -135,7 +154,7 @@ const interpretDreamFlow = ai.defineFlow(
     }
     const interpretationWithPlaceholders = mainOutput.interpretationWithPlaceholders;
 
-    // The rest of the logic for image generation remains the same
+    // Step 4: Process the text to generate images
     const processedSegments: ProcessedStorySegment[] = [];
     const placeholderRegex = /\[GENERATE_IMAGE_HERE: \"(.*?)\"\]/g;
     
