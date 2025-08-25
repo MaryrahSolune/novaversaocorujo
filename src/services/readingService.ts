@@ -6,6 +6,7 @@ import { ref, push, set, get, serverTimestamp, query, orderByChild, limitToLast 
 import type { ProcessedStorySegment } from '@/ai/flows/interpret-dream-flow';
 import type { MesaRealInterpretation } from '@/app/(app)/mesa-real/page';
 import type { CiganoCard } from '@/lib/cigano-constants';
+import type { Hexagram, ChangingLine } from './iChingService';
 
 export interface TarotReadingData {
   type: 'tarot';
@@ -69,8 +70,21 @@ export interface MesaRealReadingData {
     interpretationTimestamp: number | object;
 }
 
+export interface IChingReadingData {
+    type: 'i-ching';
+    query: string;
+    hexagram: Hexagram;
+    futureHexagram: Hexagram | null;
+    changingLines: ChangingLine[];
+    interpretation: string;
+    advice: string;
+    changingLinesInterpretation?: string;
+    imageUri?: string;
+    interpretationTimestamp: number | object;
+}
 
-export type ReadingData = TarotReadingData | CiganoReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData;
+
+export type ReadingData = TarotReadingData | CiganoReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData | IChingReadingData;
 
 export async function saveReading(uid: string, readingData: Omit<ReadingData, 'interpretationTimestamp'>): Promise<string | null> {
   // Retorna nulo para evitar salvar no banco de dados e reduzir custos.

@@ -10,13 +10,14 @@ import { getReadingById, type ReadingData } from '@/services/readingService';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3 } from 'lucide-react';
+import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { format } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
 import { AdSlot } from '@/components/AdSlot';
 import { OghamIcon } from '@/components/MysticIcons';
 import { generateAudio, type GenerateAudioInput } from '@/ai/flows/generate-audio-flow';
+import type { Hexagram } from '@/services/iChingService';
 
 type ReadingWithId = ReadingData & { id: string };
 
@@ -70,6 +71,7 @@ export default function ViewReadingPage() {
 
     switch (reading.type) {
         case 'tarot':
+        case 'cigano':
             textToNarrate = reading.interpretationText;
             break;
         case 'dream':
@@ -88,6 +90,13 @@ export default function ViewReadingPage() {
             break;
         case 'mesa_real':
             textToNarrate = reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
+            break;
+        case 'i-ching':
+            textToNarrate = [
+                reading.interpretation,
+                reading.advice,
+                reading.changingLinesInterpretation || ''
+            ].join('\n\n');
             break;
     }
     
@@ -167,7 +176,7 @@ export default function ViewReadingPage() {
   let pageTitle = '';
   let PageIcon = BookOpenText;
 
-  if (reading.type === 'tarot') {
+  if (reading.type === 'tarot' || reading.type === 'cigano') {
     pageTitle = t('tarotReadingDetailsTitle');
     PageIcon = VenetianMask;
   } else if (reading.type === 'dream') {
@@ -182,7 +191,11 @@ export default function ViewReadingPage() {
   } else if (reading.type === 'mesa_real') {
     pageTitle = t('mesaRealTitle');
     PageIcon = Grid3x3;
+  } else if (reading.type === 'i-ching') {
+    pageTitle = t('iChingOracle');
+    PageIcon = BookCopy;
   }
+
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-3xl">
@@ -223,7 +236,7 @@ export default function ViewReadingPage() {
             </div>
 
 
-            {reading.type === 'tarot' && (
+            {(reading.type === 'tarot' || reading.type === 'cigano') && (
               <>
                 <div>
                   <h3 className="text-xl font-bold font-serif mb-2 text-accent">{t('yourQuestionLabel')}</h3>
@@ -487,6 +500,62 @@ export default function ViewReadingPage() {
                 </div>
               </div>
             )}
+
+            {reading.type === 'i-ching' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-xl font-bold font-serif mb-2 text-accent">{t('yourQuestionLabel')}</h3>
+                  <blockquote className="mt-2 border-l-4 border-accent pl-4 italic text-foreground/80 whitespace-pre-wrap">
+                    {reading.query}
+                  </blockquote>
+                </div>
+
+                 <div className="text-center">
+                    <h2 className="text-2xl font-bold font-serif">{reading.hexagram.number}. {reading.hexagram.name_portuguese} {reading.hexagram.symbol}</h2>
+                    {reading.futureHexagram && (
+                        <p className="text-muted-foreground font-semibold">Muda para: {reading.futureHexagram.number}. {reading.futureHexagram.name_portuguese} {reading.futureHexagram.symbol}</p>
+                    )}
+                </div>
+
+                <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
+                  <h3 className="text-xl font-bold font-serif text-accent flex items-center">
+                      <BookOpenText className="mr-2 h-5 w-5"/> Mensagem Geral
+                  </h3>
+                  <p>{reading.interpretation}</p>
+                  <h3 className="text-xl font-bold font-serif text-accent flex items-center">
+                      <ImageIcon className="mr-2 h-5 w-5"/> Conselho Espiritual/Prático
+                  </h3>
+                  <p>{reading.advice}</p>
+
+                  {reading.changingLinesInterpretation && (
+                      <>
+                          <h3 className="text-xl font-bold font-serif text-accent flex items-center">
+                              <Sparkles className="mr-2 h-5 w-5"/> Linhas Mutáveis
+                          </h3>
+                          <p>{reading.changingLinesInterpretation}</p>
+                      </>
+                  )}
+                </div>
+
+                {reading.imageUri && (
+                    <div className="my-6">
+                        <h3 className="text-xl font-bold font-serif mb-3 text-accent flex items-center">
+                            <Sparkles className="mr-2 h-5 w-5"/> Visão do Oráculo
+                        </h3>
+                        <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
+                            <Image
+                                src={reading.imageUri}
+                                alt="Imagem mística representando a leitura do I Ching"
+                                data-ai-hint="chinese silk painting landscape wisdom"
+                                width={512}
+                                height={512}
+                                className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            />
+                        </div>
+                    </div>
+                )}
+              </div>
+            )}
             
              <div className="pt-8">
                 <AdSlot id="ad-reading-bottom" />
@@ -498,5 +567,3 @@ export default function ViewReadingPage() {
     </div>
   );
 }
-
-    
