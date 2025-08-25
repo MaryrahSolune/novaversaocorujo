@@ -28,31 +28,32 @@ export function castCoins(): (6 | 7 | 8 | 9)[] {
 }
 
 
-// Function to convert line values to binary (7,9 -> 1 for Yang; 6,8 -> 0 for Yin)
-function getBinaryFromLineValue(value: number): number {
-  if (value === 7 || value === 9) return 1; // Yang
-  if (value === 6 || value === 8) return 0; // Yin
-  throw new Error('Invalid line value');
-}
-
-// Function to find a hexagram by its binary representation
-function findHexagramByBinary(binary: number[]): Hexagram | undefined {
-  const binaryString = binary.join('');
-  return I_CHING_HEXAGRAMS.find(h => h.binary === binaryString);
-}
-
-
 export async function getHexagramByNumber(number: number): Promise<Hexagram | null> {
     const hexagram = I_CHING_HEXAGRAMS.find(h => h.number === number);
     return hexagram || null;
 }
 
-export function getHexagramByLines(lines: (6 | 7 | 8 | 9)[]): { hexagram: Hexagram, futureHexagram: Hexagram | null, changingLines: ChangingLine[] } {
+export function getHexagramByLines(lines: (6 | 7 | 8 | 9)[]): { hexagram: Hexagram | null, futureHexagram: Hexagram | null, changingLines: ChangingLine[] } {
+    
+    // Function to convert line values to binary (7,9 -> 1 for Yang; 6,8 -> 0 for Yin)
+    function getBinaryFromLineValue(value: number): number {
+        if (value === 7 || value === 9) return 1; // Yang
+        if (value === 6 || value === 8) return 0; // Yin
+        throw new Error('Invalid line value');
+    }
+
+    // Function to find a hexagram by its binary representation
+    function findHexagramByBinary(binary: number[]): Hexagram | undefined {
+        const binaryString = binary.join('');
+        return I_CHING_HEXAGRAMS.find(h => h.binary === binaryString);
+    }
+
     const primaryBinary = lines.map(getBinaryFromLineValue);
     const primaryHexagram = findHexagramByBinary(primaryBinary);
 
     if (!primaryHexagram) {
-        throw new Error("Could not determine primary hexagram from lines.");
+        console.error("Could not find primary hexagram for binary:", primaryBinary.join(''));
+        return { hexagram: null, futureHexagram: null, changingLines: [] };
     }
     
     let futureHexagram: Hexagram | null = null;

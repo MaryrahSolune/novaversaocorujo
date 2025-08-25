@@ -1,3 +1,4 @@
+
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -8,12 +9,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretIChingReading, type InterpretIChingReadingOutput } from '@/ai/flows/interpret-i-ching-reading';
-import { getHexagramByLines, type Hexagram, type ChangingLine } from '@/services/iChingService';
+import { I_CHING_HEXAGRAMS, getHexagramByLines, type Hexagram, type ChangingLine } from '@/services/iChingService';
 import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading } from '@/services/readingService';
+import { saveReading, type IChingReadingData } from '@/services/readingService';
 import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -92,10 +93,16 @@ export default function IChingPage() {
   // Efeito para disparar a interpretação quando as 6 linhas são lançadas
   useEffect(() => {
     const interpret = async () => {
-      if (lines.length === 6 && !isLoading) {
+      if (lines.length === 6 && !isLoading && !result) {
         setIsLoading(true);
         setError(null);
-        setResult(null);
+        
+        const hexagramData = getHexagramByLines([...lines].reverse());
+        if (!hexagramData.hexagram) {
+            setError(t('errorGeneratingInterpretationDescription'));
+            setIsLoading(false);
+            return;
+        }
 
         try {
           if (!currentUser) throw new Error(t('mustBeLoggedInToRead'));
@@ -106,21 +113,19 @@ export default function IChingPage() {
           }
           await refreshCredits();
 
-          const { hexagram, futureHexagram, changingLines } = getHexagramByLines([...lines].reverse());
-          
-          if (!hexagram) {
-              throw new Error("Could not determine primary hexagram from lines.");
-          }
-
-          const iChingResult = await interpretIChingReading({ query, hexagram, changingLines });
+          const iChingResult = await interpretIChingReading({ query, hexagram: hexagramData.hexagram, changingLines: hexagramData.changingLines });
           setResult(iChingResult);
           
-          const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
-            type: 'i-ching' as const, // Tipo literal
+          const readingToSave: Omit<IChingReadingData, 'interpretationTimestamp'> = {
+            type: 'i-ching',
             query,
-            hexagram: hexagram,
-            futureHexagram: futureHexagram,
-            changingLines: changingLines
+            hexagram: hexagramData.hexagram,
+            futureHexagram: hexagramData.futureHexagram,
+            changingLines: hexagramData.changingLines,
+            interpretation: iChingResult.interpretation,
+            advice: iChingResult.advice,
+            changingLinesInterpretation: iChingResult.changingLinesInterpretation,
+            imageUri: iChingResult.imageUri,
           };
           await saveReading(currentUser.uid, readingToSave);
           toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
@@ -137,14 +142,14 @@ export default function IChingPage() {
     };
     interpret();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lines]);
+  }, [lines, isLoading, result]);
 
   const handleCastCoin = () => {
     if (lines.length >= 6 || isSpinning || isLoading) return;
 
     setIsSpinning(true);
-    let heads = 0;
     // Simula 3 moedas
+    let heads = 0;
     for (let i = 0; i < 3; i++) {
         if (Math.random() < 0.5) heads++;
     }
