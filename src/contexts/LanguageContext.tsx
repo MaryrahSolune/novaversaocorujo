@@ -366,6 +366,7 @@ export type TranslationKey =
   | 'whatsappCreditUsageDescription'
   | 'whatsappSettingsSavedTitle'
   | 'whatsappSettingsSavedDescription'
+  | 'iChingOracle'
   ;
 
 interface LanguageContextType {
@@ -730,7 +731,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     whatsappCreditUsageTitle: "Uso de Créditos",
     whatsappCreditUsageDescription: "Cada mensagem proativa da Coruja Mística consumirá 1 crédito do seu saldo.",
     whatsappSettingsSavedTitle: "Configurações Salvas",
-    whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas."
+    whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
+    iChingOracle: "I Ching"
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -802,8 +804,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     claimingButton: 'Resgatando...',
     claimNowButton: 'Resgatar Agora',
     dailyGiftSuccessToastTitle: 'Presente Resgatado!',
-    dailyGiftSuccessToastDescription: 'Você recebeu {reward}!',
-    dailyGiftErrorToastTitle: 'Erro no Presente',
+    dailyGiftSuccessToastDescription: 'Você recebeu: {reward}!',
+    dailyGiftErrorToastTitle: 'Erro ao Resgatar',
     dailyGiftCooldownError: 'Você poderá resgatar seu próximo presente em {time}.',
     dailyGiftGenericError: 'Não foi possível resgatar o presente diário. Tente novamente.',
     recentReadingsTitle: 'Leituras Recentes',
@@ -1087,7 +1089,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     whatsappCreditUsageTitle: "Uso de Créditos",
     whatsappCreditUsageDescription: "Cada mensagem proativa da Coruja Mística consumirá 1 crédito do seu saldo.",
     whatsappSettingsSavedTitle: "Configurações Salvas",
-    whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas."
+    whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
+    iChingOracle: "I Ching"
   }
 };
 
