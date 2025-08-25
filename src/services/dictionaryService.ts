@@ -1,4 +1,4 @@
-// src/services/dictionaryService.ts
+
 'use server';
 
 // Importa os dados de forma dinâmica para que o sistema possa escolher qual carregar.
@@ -55,33 +55,32 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
     }
 
     const foundEntries = new Set<string>();
-
-    for (const keyword of keywords) {
+    
+    // Create a list of promises for all dictionary lookups
+    const searchPromises = keywords.map(async (keyword) => {
         const normalizedKeyword = normalizeText(keyword).trim();
-        if (!normalizedKeyword) continue;
+        if (!normalizedKeyword) return;
 
         const firstLetter = normalizedKeyword.charAt(0).toUpperCase();
         const loader = dictionaryLoaders[firstLetter];
 
         if (loader) {
             try {
-                // Carrega apenas o arquivo do dicionário necessário
                 const { dictionaryData } = await loader();
                 const content = dictionaryData[firstLetter];
                 
                 if (content) {
-                    // Regex para encontrar o termo exato no início de uma linha, seguido por '—'
-                    // Isso evita encontrar a palavra-chave no meio de outra definição.
-                    // Ex: new RegExp('(^|\\n)Cachorro —', 'i')
-                    const termRegex = new RegExp(`(^|\\n)(${keyword}) —`, 'i');
-                    const match = content.match(termRegex);
-                    
-                    if (match) {
-                        // Encontra a definição completa do verbete
-                        const definitionRegex = new RegExp(`(${keyword} — [^\\n]*)`, 'i');
-                        const fullEntryMatch = content.match(definitionRegex);
-                        if (fullEntryMatch) {
-                           foundEntries.add(fullEntryMatch[0].trim());
+                    // Regex to find the term at the beginning of a line, case-insensitive.
+                    // It looks for the keyword, followed by '—' or ':', and captures the rest of the line.
+                    const entryRegex = new RegExp(`^(${keyword})[\\s—:]+(.*)$`, 'im');
+                    const entries = content.split('\n');
+
+                    for (const entry of entries) {
+                        const match = entry.trim().match(entryRegex);
+                        if (match) {
+                            foundEntries.add(entry.trim());
+                            // Stop after finding the first match for this keyword to avoid ambiguity
+                            return; 
                         }
                     }
                 }
@@ -89,7 +88,10 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
                 console.error(`Error loading dictionary for letter ${firstLetter}:`, e);
             }
         }
-    }
+    });
+
+    // Wait for all searches to complete
+    await Promise.all(searchPromises);
     
     if (foundEntries.size > 0) {
         return Array.from(foundEntries).join('\n\n');
@@ -97,6 +99,7 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
 
     return `Nenhum dos símbolos principais do seu sonho (${keywords.join(', ')}) foi encontrado em nosso Livro dos Sonhos. A interpretação a seguir será baseada no conhecimento geral do Profeta.`;
 }
+
 
 /**
  * Retrieves the dream dictionary content for a specific letter from the local static data.
