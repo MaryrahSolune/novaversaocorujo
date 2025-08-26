@@ -17,7 +17,7 @@ import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
 import { claimDailyReward } from '@/services/creditService';
 import { getRewardCycle, type DailyReward } from '@/services/rewardService';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatDuration, intervalToDuration, isPast } from 'date-fns';
+import { formatDuration, intervalToDuration } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -59,6 +59,7 @@ export default function DashboardPage() {
       if (remaining <= 0) {
         setTimeRemaining('');
         if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+        setCooldownEndTime(null); // Reset cooldown
         return;
       }
 
@@ -77,7 +78,7 @@ export default function DashboardPage() {
     }
   }, [cooldownEndTime]);
 
-  // Effect to set the initial cooldown time and start timer
+  // Effect to set the initial cooldown time
   useEffect(() => {
     if (userProfile?.lastClaimTimestamp) {
       const endTime = userProfile.lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS;
@@ -115,7 +116,7 @@ export default function DashboardPage() {
   }, []);
 
   const handleClaimDailyReward = async () => {
-    if (!currentUser?.uid) return;
+    if (!currentUser?.uid || isClaimingReward || cooldownEndTime) return;
 
     setIsClaimingReward(true);
     try {
@@ -126,29 +127,17 @@ export default function DashboardPage() {
           title: t('rewardClaimedSuccessTitle'), 
           description: t('rewardClaimedSuccessDescription', { reward: `${result.reward.value} ${t(result.reward.type as TranslationKey)}` }) 
         });
-        await refreshUserProfile();
+        await refreshUserProfile(); // Isso vai atualizar o lastClaimTimestamp e acionar os useEffects
         await refreshCredits();
-        if(result.cooldownEndTime) {
-          setCooldownEndTime(result.cooldownEndTime);
-        }
       } else {
-        await refreshUserProfile(); 
-        if(result.cooldownEndTime) {
-          setCooldownEndTime(result.cooldownEndTime);
-          const remaining = result.cooldownEndTime - Date.now();
-          const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
-          const formattedTime = formatDuration(duration, { locale: dateFnsLocale, format: ['hours', 'minutes', 'seconds'] });
-          toast({
-            title: t('rewardClaimErrorTitle'),
-            description: t('rewardClaimErrorCooldown', { time: formattedTime }),
-            variant: 'destructive',
-          });
-        } else {
-           toast({
-            title: t('rewardClaimErrorTitle'),
-            description: result.message || t('rewardClaimErrorGeneric'),
-            variant: 'destructive',
-          });
+        toast({
+          title: t('rewardClaimErrorTitle'),
+          description: result.message || t('rewardClaimErrorGeneric'),
+          variant: 'destructive',
+        });
+        // If the claim failed because of cooldown, refresh the profile to get the correct timestamp
+        if(result.message && result.message.includes('cooldown')) {
+             await refreshUserProfile();
         }
       }
     } catch (error) {
@@ -166,7 +155,7 @@ export default function DashboardPage() {
   };
   
   const currentStreak = userProfile?.dailyRewardStreak || 0;
-  const isClaimable = !timeRemaining && !isClaimingReward;
+  const isClaimable = !cooldownEndTime && !isClaimingReward;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -310,7 +299,7 @@ export default function DashboardPage() {
                                 {rewardCycle.map((reward, index) => {
                                     const dayIndex = index;
                                     const isClaimed = currentStreak > dayIndex;
-                                    const isClaimableToday = currentStreak === dayIndex;
+                                    const isToday = currentStreak === dayIndex;
                                     const isLocked = currentStreak < dayIndex;
                                     const IconComponent = iconMap[reward.iconName] || Gift;
                                     
@@ -321,26 +310,26 @@ export default function DashboardPage() {
                                           key={reward.day} 
                                           className={cn("relative p-2 border rounded-md flex flex-col items-center justify-center aspect-square transition-all",
                                             isClaimed && "bg-primary/20 border-primary/30",
-                                            isClaimableToday && isClaimable && "border-primary border-2 shadow-lg shadow-primary/50",
+                                            isToday && isClaimable && "border-primary border-2 shadow-lg shadow-primary/50",
                                             isLocked && "bg-muted/50 border-border/50 opacity-60",
-                                            isClaimableToday && isClaimable && "cursor-pointer hover:scale-105 hover:shadow-accent/50",
+                                            isToday && isClaimable && "cursor-pointer hover:scale-105 hover:shadow-accent/50",
                                             isClaimingReward && "cursor-wait"
                                           )}
-                                          onClick={isClaimableToday && isClaimable ? handleClaimDailyReward : undefined}
+                                          onClick={isToday && isClaimable ? handleClaimDailyReward : undefined}
                                         >
                                             {bonusCredits && !isClaimed && (
                                                 <div className="absolute -top-2.5 -right-2.5 bg-accent text-accent-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-lg z-10 transform rotate-12 animate-subtle-pulse">
                                                     {bonusCredits}
                                                 </div>
                                             )}
-                                            {isClaimingReward && isClaimableToday && (
+                                            {isClaimingReward && isToday && (
                                               <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm rounded-md z-20">
                                                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
                                               </div>
                                             )}
                                             <p className="text-xs font-bold text-center absolute top-1 right-1">{reward.day}</p>
                                             <div className="flex-grow flex items-center justify-center">
-                                                <IconComponent className={cn("h-8 w-8", isLocked ? "opacity-50" : "animate-icon-flow", isClaimableToday && isClaimable && "animate-subtle-pulse")} />
+                                                <IconComponent className={cn("h-8 w-8", isLocked ? "opacity-50" : "animate-icon-flow", isToday && isClaimable && "animate-subtle-pulse")} />
                                             </div>
                                             {isClaimed && <CheckCircle2 className="absolute bottom-1 right-1 h-4 w-4 text-green-500"/>}
                                             {isLocked && <Lock className="absolute bottom-1 right-1 h-3 w-3 text-muted-foreground"/>}

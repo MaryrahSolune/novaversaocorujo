@@ -82,62 +82,43 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
     }
 }
 
-export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number; }> {
-  const profileRef = ref(rtdb, `users/${uid}/profile`);
+export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; }> {
+  const userRef = ref(rtdb, `users/${uid}`);
   
   try {
-    const profileSnapshot = await get(profileRef);
-    if (!profileSnapshot.exists()) {
-      return { success: false, message: "User profile not found." };
-    }
-    
-    let profileData = profileSnapshot.val() as UserProfileData;
-    const now = Date.now();
-    const lastClaim = profileData.lastClaimTimestamp || 0;
-
-    if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-      return {
-        success: false,
-        message: "Daily reward is still on cooldown.",
-        cooldownEndTime: lastClaim + GIFT_COOLDOWN_MILLISECONDS
-      };
-    }
-
-    const transactionResult = await runTransaction(profileRef, (currentProfileData: UserProfileData | null) => {
-      if (!currentProfileData) {
-        return; // Abort
+    const transactionResult = await runTransaction(userRef, (currentUserData) => {
+      if (!currentUserData || !currentUserData.profile) {
+        return; // Abort if user or profile doesn't exist
       }
       
-      const internalNow = Date.now();
-      const internalLastClaim = currentProfileData.lastClaimTimestamp || 0;
+      const now = Date.now();
+      const lastClaim = currentUserData.profile.lastClaimTimestamp || 0;
 
-      // Double-check cooldown inside transaction
-      if (internalNow - internalLastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        return; // Abort
+      // Check for cooldown within the transaction for atomicity
+      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+        // To abort, we return the data unmodified. We can't pass a message out directly.
+        // The calling function will need to re-check the timestamp if the transaction is aborted.
+        return; 
       }
       
-      let streak = currentProfileData.dailyRewardStreak || 0;
-      if (internalNow - internalLastClaim > STREAK_RESET_MILLISECONDS) {
+      let streak = currentUserData.profile.dailyRewardStreak || 0;
+      // Reset streak if more than 48 hours have passed
+      if (now - lastClaim > STREAK_RESET_MILLISECONDS) {
         streak = 0;
       }
       
-      currentProfileData.dailyRewardStreak = streak + 1;
-      currentProfileData.lastClaimTimestamp = internalNow; // Use current server time
+      currentUserData.profile.dailyRewardStreak = streak + 1;
+      currentUserData.profile.lastClaimTimestamp = serverTimestamp(); // Use server-side timestamp
       
-      return currentProfileData;
+      return currentUserData;
     });
 
     if (!transactionResult.committed) {
-       const finalProfileSnapshot = await get(profileRef);
-       const finalProfile = finalProfileSnapshot.val();
-       return { 
-           success: false, 
-           message: "Daily reward is still on cooldown.",
-           cooldownEndTime: (finalProfile.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS
-       };
+       return { success: false, message: "Daily reward is still on cooldown." };
     }
     
-    const newProfile = transactionResult.snapshot.val() as UserProfileData;
+    // After a successful transaction, get the reward details and update credits
+    const newProfile = transactionResult.snapshot.val().profile as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak || 1;
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     const reward = await getRewardForDay(claimedDay);
@@ -147,15 +128,15 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       await runTransaction(creditsRef, (currentCredits) => {
           if (currentCredits) {
               currentCredits.balance = (currentCredits.balance || 0) + reward.value;
+          } else {
+            // Initialize if credits node doesn't exist
+            return { balance: reward.value, freeCreditClaimed: false };
           }
           return currentCredits;
       });
     }
     
-    // This is a more precise way to set the server timestamp if needed, but the transaction time is usually sufficient.
-    await set(ref(rtdb, `users/${uid}/profile/lastClaimTimestamp`), serverTimestamp());
-
-    return { success: true, message: "Reward claimed!", reward, cooldownEndTime: (newProfile.lastClaimTimestamp || Date.now()) + GIFT_COOLDOWN_MILLISECONDS };
+    return { success: true, message: "Reward claimed!", reward };
 
   } catch (error: any) {
     console.error("Error claiming daily reward:", error);
