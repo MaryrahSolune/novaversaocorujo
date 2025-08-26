@@ -184,6 +184,9 @@ export default function DreamInterpretationPage() {
             <CardDescription>
               {t('dreamInterpretationDescription')}
             </CardDescription>
+            <CardDescription className="pt-2 italic">
+              Pesquise a palavra no Dicionário dos Sonhos abaixo para uma interpretação ampla.
+            </CardDescription>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-6">
