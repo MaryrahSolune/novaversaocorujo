@@ -4,16 +4,16 @@
     "name_chinese": "益",
     "name_portuguese": "O Aumento",
     "symbol": "䷩",
-    "binary": "110100",
-    "lines": [1, 1, 0, 1, 0, 0],
+    "binary": "110010",
+    "lines": [1, 1, 0, 0, 1, 0],
     "judgment": "Aumento. É favorável empreender algo. É favorável atravessar a grande água.",
-    "image": "Vento e trovão: a imagem do Aumento. Assim, o homem superior: se vê o bem, o imita; se tem falhas, se livra delas.",
+    "image": "Vento e trovão: a imagem do Aumento. Assim, o homem nobre: se vê o bem, o imita; se tem falhas, se livra delas.",
     "meaning": {
-        "1": "É favorável realizar grandes feitos. Suprema boa fortuna. Nenhuma culpa.",
-        "2": "Alguém certamente o aumenta; dez pares de tartarugas não podem se opor a isso. A perseverança contínua traz boa fortuna. O rei o apresenta a Deus. Boa fortuna.",
-        "3": "É-se aumentado por meio de eventos infelizes. Nenhuma culpa se você for sincero, caminhar no meio e relatar ao príncipe com um selo.",
-        "4": "Se você caminha no meio e relata ao príncipe, ele o seguirá. É favorável ser usado na remoção da capital.",
-        "5": "Se você tiver um coração sincero e benevolente, não pergunte. Suprema boa fortuna. A benevolência será certamente reconhecida como sua virtude.",
-        "6": "Ele não traz aumento a ninguém. Alguém certamente o atinge. Ele não mantém seu coração constante. Infortúnio."
+        "1": "É favorável realizar grandes feitos, pois se está em uma posição de poder para ajudar os outros. Suprema boa fortuna. Nenhuma culpa.",
+        "2": "Alguém certamente o aumenta; dez pares de tartarugas não podem se opor a isso. A ajuda vem de fontes inesperadas e é irresistível. A perseverança contínua traz boa fortuna. O rei o apresenta a Deus.",
+        "3": "É-se aumentado por meio de eventos infelizes. A sinceridade em meio à adversidade é reconhecida e recompensada. Nenhuma culpa se você for sincero e caminhar no meio.",
+        "4": "Se você caminha no meio e relata ao príncipe, ele o seguirá. A posição de mediador sincero é favorável. É favorável ser usado na remoção da capital (um grande empreendimento).",
+        "5": "Se você tiver um coração sincero e benevolente, não precisa perguntar. Suprema boa fortuna. A benevolência será certamente reconhecida como sua virtude.",
+        "6": "Ele não traz aumento a ninguém. Alguém certamente o atinge. Aquele que busca apenas o próprio aumento, sem ajudar os outros, atrai infortúnio. Ele não mantém seu coração constante."
     }
 }

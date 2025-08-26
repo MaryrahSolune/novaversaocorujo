@@ -6,16 +6,14 @@
     "symbol": "䷂",
     "binary": "010001",
     "lines": [0, 1, 0, 0, 0, 1],
-    "judgment": "Dificuldade Inicial opera sublime sucesso, favorecendo através da perseverança. Nada deve ser empreendido. É favorável nomear ajudantes.",
-    "image": "Nuvens e trovão: a imagem da Dificuldade Inicial. Assim, o homem superior desembaraça a ordem do caos.",
+    "judgment": "Dificuldade Inicial. Sublime sucesso através da perseverança. Nada deve ser empreendido apressadamente. É favorável nomear ajudantes e estabelecer as fundações da ordem.",
+    "image": "Nuvens e trovão: a imagem da Dificuldade Inicial. Assim, o homem nobre, diante do caos, não se desespera, mas com cuidado e diligência, desembaraça os fios da desordem, como quem separa os fios de seda.",
     "meaning": {
-        "1": "Hesitação e obstrução. É favorável perseverar. É favorável nomear ajudantes.",
-        "2": "Dificuldades se acumulam. Cavalo e carroça se separam. Ele não é um ladrão; ele quer cortejar no devido tempo. A donzela é casta, ela não se entrega. Dez anos, então ela se entrega.",
-        "3": "Quem caça o cervo sem um guarda-florestal apenas se perde na floresta. O homem superior, prevendo o perigo, prefere desistir. Continuar leva à humilhação.",
-        "4": "Cavalo e carroça se separam. Busque a união. Ir em frente traz boa fortuna. Tudo funciona para o seu bem.",
-        "5": "Dificuldade em abençoar. Pequena perseverança traz boa fortuna. Grande perseverança traz infortúnio.",
-        "6": "Cavalo e carroça se separam. Lágrimas de sangue fluem."
+        "1": "Hesitação e obstrução. Um obstáculo se apresenta no início. Não se deve forçar a passagem, mas permanecer firme e buscar aliados. Consolidar a posição e nomear ajudantes é o caminho correto.",
+        "2": "As dificuldades se acumulam. O cavalo e a carroça se separam. Aquele que se aproxima não é um ladrão, mas um pretendente honesto que busca união. A donzela, fiel a seus princípios, não cede facilmente. Após um ciclo de dez anos, a união se concretiza.",
+        "3": "Aquele que caça o cervo sem um guia se perde na floresta. O homem nobre, percebendo a complexidade da situação, prefere recuar a agir cegamente. Avançar agora levaria à humilhação.",
+        "4": "O cavalo e a carroça se separam. É preciso buscar a união com o parceiro adequado. Ao deixar o orgulho de lado e procurar ajuda, o caminho se abre. Agir com humildade traz boa fortuna.",
+        "5": "Dificuldade em distribuir as bênçãos. O poder é limitado e não alcança a todos. Com perseverança em pequenas coisas e com justiça, alcança-se boa fortuna. Tentar grandes feitos agora levaria ao fracasso.",
+        "6": "O cavalo e a carroça se separam. A obstrução é total, e a ajuda não chega. O desespero leva a lágrimas de sangue. A situação é de extremo infortúnio e imobilidade."
     }
 }
-
-    

@@ -4,16 +4,16 @@
     "name_chinese": "明夷",
     "name_portuguese": "O Obscurecimento da Luz",
     "symbol": "䷣",
-    "binary": "101000",
-    "lines": [1, 0, 1, 0, 0, 0],
+    "binary": "000101",
+    "lines": [0, 0, 0, 1, 0, 1],
     "judgment": "O Obscurecimento da Luz. É favorável ser perseverante na adversidade.",
-    "image": "A luz mergulhou na terra: a imagem do Obscurecimento da Luz. Assim, o homem superior vive com a grande multidão: ele vela sua luz, mas ainda brilha.",
+    "image": "A luz mergulhou na terra: a imagem do Obscurecimento da Luz. Assim, o homem nobre vive com a grande multidão: ele vela sua luz, mas ainda brilha.",
     "meaning": {
-        "1": "Obscurecimento da luz durante o voo. Ele baixa suas asas. O homem superior está em movimento; por três dias ele não come. Ele tem um lugar para ir. O anfitrião tem algo a dizer sobre ele.",
-        "2": "Obscurecimento da luz, ferido na coxa esquerda. Ele ajuda com a força de um cavalo. Boa fortuna.",
-        "3": "Obscurecimento da luz durante a caçada no sul. Seu grande líder é capturado. Não se deve esperar perseverança muito apressadamente.",
-        "4": "Ele penetra no lado esquerdo do abdômen. Obtém-se o coração do obscurecimento da luz e se deixa o portão e o pátio.",
-        "5": "Obscurecimento da luz como o do Príncipe Chi. A perseverança favorece.",
-        "6": "Nenhuma luz, mas escuridão. Primeiro ele subiu ao céu, depois mergulhou nas profundezas da terra."
+        "1": "Obscurecimento da luz durante o voo. Ele baixa suas asas. Em tempos de desordem, o homem nobre se retira. Ele pode passar por privações (três dias sem comer), mas tem um propósito e um lugar para ir. O anfitrião (o poder vigente) terá algo a dizer sobre ele.",
+        "2": "Obscurecimento da luz, ferido na coxa esquerda. Ele ajuda com a força de um cavalo. Boa fortuna. Embora ferido, ele usa sua força para salvar os outros e a si mesmo.",
+        "3": "Obscurecimento da luz durante a caçada no sul. O grande líder do mal é capturado. Não se deve esperar perseverança muito apressadamente na remoção completa do mal.",
+        "4": "Ele penetra no lado esquerdo do abdômen. Obtém-se o coração do obscurecimento da luz. Ele descobre o segredo do mal e consegue escapar, deixando para trás o portão e o pátio.",
+        "5": "Obscurecimento da luz como o do Príncipe Chi. A perseverança favorece. Como o príncipe Chi, que fingiu loucura para sobreviver, é preciso esconder a própria luz para perseverar em tempos sombrios.",
+        "6": "Nenhuma luz, mas escuridão. Primeiro ele subiu ao céu, depois mergulhou nas profundezas da terra. O poder das trevas atinge seu auge e se destrói."
     }
 }

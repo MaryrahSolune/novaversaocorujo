@@ -4,16 +4,16 @@
     "name_chinese": "賁",
     "name_portuguese": "A Graça",
     "symbol": "䷕",
-    "binary": "101001",
-    "lines": [1, 0, 1, 0, 0, 1],
-    "judgment": "Graça tem sucesso. Em pequenas coisas é favorável empreender algo.",
-    "image": "Fogo ao pé da montanha: a imagem da Graça. Assim, o homem superior esclarece os assuntos correntes, mas não ousa decidir assim as controvérsias.",
+    "binary": "100101",
+    "lines": [1, 0, 0, 1, 0, 1],
+    "judgment": "A Graça tem sucesso. Em pequenas coisas, é favorável empreender algo.",
+    "image": "Fogo ao pé da montanha: a imagem da Graça. Assim, o homem nobre esclarece os assuntos correntes, mas não ousa decidir assim as controvérsias.",
     "meaning": {
-        "1": "Ele agracia seus dedos do pé, deixa a carruagem e anda.",
-        "2": "Ele agracia sua barba.",
-        "3": "Agraciado e úmido. Perseverança eterna traz boa fortuna.",
-        "4": "Graça em branco puro. Um cavalo branco com asas vem. Ele não é um ladrão, ele cortejará no devido tempo.",
-        "5": "Graça nos jardins da colina. O rolo de seda é pequeno e mesquinho. Humilhação, mas no final boa fortuna.",
-        "6": "Graça simples. Nenhuma culpa."
+        "1": "Ele agracia seus dedos do pé, deixa a carruagem e anda. Aquele que pode recusar uma vantagem injusta e seguir a pé com dignidade age corretamente.",
+        "2": "Ele agracia sua barba. A forma não deve ser um fim em si mesma, mas seguir a substância, como a barba segue o queixo.",
+        "3": "Agraciado e úmido. A graça da forma combinada com a profundidade do sentimento. Perseverança eterna traz boa fortuna.",
+        "4": "Graça em branco puro. Um cavalo branco com asas vem. A dúvida surge entre a beleza simples e o esplendor. Ele não é um ladrão; ele cortejará no devido tempo, quando a dúvida for superada pela confiança.",
+        "5": "Graça nos jardins da colina. Ele se associa com um homem superior, mas o presente que oferece (um rolo de seda) é pequeno. Humilhação inicial, mas boa fortuna no final, pois a conexão é sincera.",
+        "6": "Graça simples. A forma foi superada e apenas a substância permanece. A perfeição está na simplicidade. Nenhuma culpa."
     }
 }

@@ -4,16 +4,16 @@
     "name_chinese": "解",
     "name_portuguese": "A Liberação",
     "symbol": "䷧",
-    "binary": "010100",
-    "lines": [0, 1, 0, 1, 0, 0],
-    "judgment": "Liberação. O sudoeste favorece. Se não há mais para onde ir, o retorno traz boa fortuna. Se ainda há algo a ser feito, a pressa traz boa fortuna.",
-    "image": "Trovão e chuva se manifestam: a imagem da Liberação. Assim, o homem superior perdoa os erros e absolve a culpa.",
+    "binary": "100010",
+    "lines": [1, 0, 0, 0, 1, 0],
+    "judgment": "Liberação. O sudoeste favorece. Se não há mais para onde ir, o retorno à normalidade traz boa fortuna. Se ainda há algo a ser feito, a pressa traz boa fortuna.",
+    "image": "Trovão e chuva se manifestam: a imagem da Liberação. Assim, o homem nobre perdoa os erros e absolve a culpa.",
     "meaning": {
-        "1": "Sem culpa.",
-        "2": "Mata-se três raposas no campo e se recebe uma seta amarela. A perseverança traz boa fortuna.",
-        "3": "Se um homem carrega um fardo em uma carruagem e ainda assim anda a pé, atrai ladrões. A perseverança leva à humilhação.",
-        "4": "Liberte-se do seu dedão do pé. Então o companheiro virá, e você poderá confiar nele.",
-        "5": "Se apenas o homem superior puder se libertar, haverá boa fortuna. Isso prova sua sinceridade para com os homens inferiores.",
-        "6": "O príncipe atira em um falcão em uma muralha alta. Ele o mata. Tudo favorece."
+        "1": "A situação é de liberação, mas sem excessos. A simplicidade e a discrição no início são o caminho correto. Nenhuma culpa.",
+        "2": "Mata-se três raposas no campo e se recebe uma seta amarela. Astúcia e falsidade (raposas) são eliminadas. A retidão e a correção (seta amarela) prevalecem. A perseverança traz boa fortuna.",
+        "3": "Se um homem carrega um fardo (símbolos de riqueza) em uma carruagem e ainda assim anda a pé (ostentando), atrai ladrões. A ostentação em tempos de liberação é inadequada e leva à humilhação.",
+        "4": "Liberte-se do seu dedão do pé. Abandone as companhias inferiores e inadequadas. Então o companheiro correto virá, e você poderá confiar nele.",
+        "5": "Se apenas o homem nobre puder se libertar, haverá boa fortuna. Ele se liberta de suas próprias falhas, e isso prova sua sinceridade e inspira os homens inferiores a fazerem o mesmo.",
+        "6": "O príncipe atira em um falcão em uma muralha alta. Ele o mata. A ação é decisiva para remover um obstáculo final à liberação total. Tudo favorece."
     }
 }

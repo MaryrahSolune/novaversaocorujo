@@ -7,13 +7,13 @@
     "binary": "001111",
     "lines": [0, 0, 1, 1, 1, 1],
     "judgment": "Retirada. Sucesso. Em pequenas coisas, a perseverança favorece.",
-    "image": "Montanha sob o céu: a imagem da Retirada. Assim, o homem superior mantém os homens inferiores à distância, não com raiva, mas com reserva.",
+    "image": "Montanha sob o céu: a imagem da Retirada. Assim, o homem nobre mantém os homens inferiores à distância, não com raiva, mas com reserva digna.",
     "meaning": {
-        "1": "Na cauda da retirada. Isso é perigoso. Não se deve tentar empreender nada.",
-        "2": "Ele o segura com couro de boi amarelo. Ninguém pode arrancá-lo.",
-        "3": "Uma retirada hesitante é aflitiva e perigosa. Reter pessoas como servos e concubinas traz boa fortuna.",
-        "4": "Retirada voluntária traz boa fortuna para o homem superior e desintegração para o homem inferior.",
-        "5": "Retirada amigável. A perseverança traz boa fortuna.",
-        "6": "Retirada alegre. Tudo favorece."
+        "1": "Na cauda da retirada. A retirada está apenas começando e o perigo está próximo. Não se deve tentar empreender nada. A imobilidade é a segurança.",
+        "2": "Ele o segura com couro de boi amarelo. A vontade de se retirar é firme e inabalável. Ninguém pode forçá-lo a ficar.",
+        "3": "Uma retirada hesitante é aflitiva e perigosa. A indecisão entre ir e ficar cria um vínculo com o que deveria ser deixado para trás. Reter pessoas como servos traz boa fortuna, pois a responsabilidade o prende.",
+        "4": "Retirada voluntária traz boa fortuna para o homem nobre e desintegração para o homem inferior. O nobre se retira por princípio; o inferior, por não conseguir mais se apegar.",
+        "5": "Retirada amigável. A retirada é feita de forma ordenada e correta, sem ressentimento. A perseverança nesta atitude traz boa fortuna.",
+        "6": "Retirada alegre. O caminho está completamente livre. A retirada é feita sem dúvida ou apego. Tudo favorece."
     }
 }

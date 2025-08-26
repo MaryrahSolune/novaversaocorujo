@@ -7,15 +7,13 @@
     "binary": "010000",
     "lines": [0, 1, 0, 0, 0, 0],
     "judgment": "Ascensão tem sublime sucesso. Deve-se ver o grande homem. Não tema. Partir para o sul traz boa fortuna.",
-    "image": "Dentro da terra, a madeira cresce: a imagem da Ascensão. Assim, o homem superior, com devoção, acumula pequenas coisas para atingir o alto e o grande.",
+    "image": "Dentro da terra, a madeira cresce: a imagem da Ascensão. Assim, o homem nobre, com devoção, acumula pequenas coisas para atingir o alto e o grande.",
     "meaning": {
-        "1": "Ascensão que encontra confiança traz grande boa fortuna.",
-        "2": "Se alguém é sincero, é favorável fazer até mesmo uma pequena oferenda. Nenhuma culpa.",
-        "3": "Sobe-se a uma cidade vazia.",
-        "4": "O rei o apresenta à Montanha Ch'i. Boa fortuna. Nenhuma culpa.",
-        "5": "Perseverança traz boa fortuna. Sobe-se os degraus.",
-        "6": "Subindo na escuridão. É favorável ser incansavelmente perseverante."
+        "1": "Ascensão que encontra confiança. A ascensão é bem-vinda e apoiada pelos outros. Grande boa fortuna.",
+        "2": "Se alguém é sincero, é favorável fazer até mesmo uma pequena oferenda. A força interior, mesmo que a forma seja modesta, é o que importa. Nenhuma culpa.",
+        "3": "Sobe-se a uma cidade vazia. O avanço ocorre sem obstáculos, como se estivesse subindo para uma cidade abandonada.",
+        "4": "O rei o apresenta à Montanha Ch'i. Boa fortuna. Nenhuma culpa. A devoção e o serviço são reconhecidos e recompensados.",
+        "5": "Perseverança traz boa fortuna. Sobe-se os degraus. O progresso é gradual e constante, não apressado. Isso leva ao sucesso.",
+        "6": "Subindo na escuridão. A ascensão cega, sem um objetivo claro, continua mesmo quando deveria parar. É favorável ser incansavelmente perseverante na busca da virtude, não na ascensão pelo poder."
     }
 }
-
-    

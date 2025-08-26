@@ -4,16 +4,16 @@
     "name_chinese": "節",
     "name_portuguese": "A Limitação",
     "symbol": "䷻",
-    "binary": "011010",
-    "lines": [0, 1, 1, 0, 1, 0],
+    "binary": "010011",
+    "lines": [0, 1, 0, 0, 1, 1],
     "judgment": "Limitação. Sucesso. Limitação amarga não deve ser perseverada.",
-    "image": "Água sobre o lago: a imagem da Limitação. Assim, o homem superior cria número e medida e examina a natureza da virtude e da conduta correta.",
+    "image": "Água sobre o lago: a imagem da Limitação. Assim, o homem nobre cria número e medida e examina a natureza da virtude e da conduta correta.",
     "meaning": {
-        "1": "Não sair do portão e do pátio não é um erro.",
-        "2": "Não sair do portão e do pátio traz infortúnio.",
-        "3": "Aquele que não conhece a limitação terá motivo para lamentar. Nenhuma culpa.",
-        "4": "Limitação contente. Sucesso.",
-        "5": "Limitação doce traz boa fortuna. Ir em frente traz estima.",
-        "6": "Limitação amarga. A perseverança traz infortúnio. O remorso desaparece."
+        "1": "Não sair do portão e do pátio não é um erro. Em tempos que exigem cautela, a contenção é a atitude correta.",
+        "2": "Não sair do portão e do pátio traz infortúnio. O momento da ação chegou, e a hesitação leva à perda da oportunidade.",
+        "3": "Aquele que não conhece a limitação terá motivo para lamentar. A falta de moderação e autocontrole leva à desgraça. Nenhuma culpa se a causa do lamento for externa.",
+        "4": "Limitação contente. Sucesso. Aquele que aceita as limitações e vive em paz com elas encontra o sucesso.",
+        "5": "Limitação doce traz boa fortuna. Ir em frente traz estima. A limitação autoimposta, baseada na virtude, é bela e atrai sucesso.",
+        "6": "Limitação amarga. A perseverança traz infortúnio. O remorso desaparece. A severidade excessiva para com os outros é errada. No entanto, a consciência do erro pode dissipar o remorso."
     }
 }

@@ -4,16 +4,16 @@
     "name_chinese": "同人",
     "name_portuguese": "A Comunhão com os Homens",
     "symbol": "䷌",
-    "binary": "111011",
-    "lines": [1, 1, 1, 0, 1, 1],
-    "judgment": "Comunhão com os homens em campo aberto: sucesso. É favorável atravessar a grande água. A perseverança do homem superior favorece.",
-    "image": "Céu junto com fogo: a imagem da Comunhão com os Homens. Assim, o homem superior organiza os clãs e distingue as coisas.",
+    "binary": "101111",
+    "lines": [1, 0, 1, 1, 1, 1],
+    "judgment": "Comunhão com os homens em campo aberto. Sucesso. É favorável atravessar a grande água. A perseverança do homem nobre favorece.",
+    "image": "Céu junto com fogo: a imagem da Comunhão com os Homens. Assim, o homem nobre organiza os clãs e distingue as coisas para promover a harmonia.",
     "meaning": {
-        "1": "Comunhão com os homens no portão. Nenhuma culpa.",
-        "2": "Comunhão com os homens dentro do clã. Humilhação.",
-        "3": "Ele esconde armas no matagal; ele sobe a colina alta. Por três anos ele não se ergue.",
-        "4": "Ele sobe em sua muralha, mas não pode atacar. Boa fortuna.",
-        "5": "Homens em comunhão primeiro choram e lamentam, mas depois riem. Após grandes lutas, eles conseguem se encontrar.",
-        "6": "Comunhão com os homens no prado. Nenhuma culpa."
+        "1": "Comunhão com os homens no portão. A união é aberta e sem segredos. Nenhuma culpa.",
+        "2": "Comunhão com os homens apenas dentro do clã. A união é restrita e baseada em interesses egoístas. Isso leva à humilhação.",
+        "3": "Ele esconde armas no matagal; ele sobe a colina alta. A desconfiança impede a comunhão. Por três anos ele não se ergue, pois o isolamento o paralisa.",
+        "4": "Ele sobe em sua muralha, mas não pode atacar. A posição é de defesa e impasse. Ele reconhece a força do outro e a impossibilidade do conflito. Boa fortuna, pois a sabedoria evita a luta.",
+        "5": "Homens em comunhão primeiro choram e lamentam, mas depois riem. Após grandes lutas e mal-entendidos, eles superam as barreiras e conseguem se encontrar.",
+        "6": "Comunhão com os homens no prado. A união não está completa, pois falta um propósito maior. Não há um centro que os una. Nenhuma culpa, mas também nenhuma grande realização."
     }
 }

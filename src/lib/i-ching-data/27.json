@@ -7,15 +7,13 @@
     "binary": "100001",
     "lines": [1, 0, 0, 0, 0, 1],
     "judgment": "Os Cantos da Boca. A perseverança traz boa fortuna. Observe a provisão de alimento e o que um homem busca para encher sua própria boca.",
-    "image": "Ao pé da montanha, o trovão: a imagem da Provisão. Assim, o homem superior é cuidadoso com suas palavras e moderado na comida e na bebida.",
+    "image": "Ao pé da montanha, o trovão: a imagem da Provisão. Assim, o homem nobre é cuidadoso com suas palavras e moderado na comida e na bebida.",
     "meaning": {
-        "1": "Você deixa sua tartaruga mágica ir embora e olha para mim com a boca aberta. Infortúnio.",
-        "2": "Virar-se para o cume em busca de alimento, desviar-se do caminho para buscar alimento na colina. Continuar assim traz infortúnio.",
-        "3": "Desviar-se da provisão. A perseverança traz infortúnio. Não aja assim por dez anos. Nada favorece.",
-        "4": "Virar-se para o cume em busca de alimento traz boa fortuna. Espiando ao redor como um tigre com um desejo insaciável. Nenhuma culpa.",
-        "5": "Desviar-se do caminho. Permanecer perseverante traz boa fortuna. Não se deve atravessar a grande água.",
-        "6": "A fonte da provisão. Consciência do perigo traz boa fortuna. É favorável atravessar a grande água."
+        "1": "Você deixa sua tartaruga mágica ir embora e olha para mim com a boca aberta. Você abandona a sabedoria interior para invejar os bens materiais dos outros. Infortúnio.",
+        "2": "Virar-se para o cume em busca de alimento, desviando-se do caminho correto. Buscar sustento de forma inadequada ou dependente. Continuar assim traz infortúnio.",
+        "3": "Desviar-se da provisão. A busca por prazeres fáceis leva à perda da autossuficiência. A perseverança nisso traz infortúnio. Não aja assim por dez anos. Nada favorece.",
+        "4": "Virar-se para o cume em busca de alimento traz boa fortuna. Ele busca sustento de uma posição superior e age como um líder. Espiando ao redor como um tigre, ele está pronto para agir. Nenhuma culpa.",
+        "5": "Desviar-se do caminho. Ele permanece quieto, pois não tem a força para prover a todos. Permanecer perseverante na consciência de sua limitação traz boa fortuna. Não se deve atravessar a grande água.",
+        "6": "A fonte da provisão. Ele está em uma posição elevada e é responsável por nutrir os outros. A consciência do perigo e da responsabilidade traz boa fortuna. É favorável atravessar a grande água."
     }
 }
-
-    

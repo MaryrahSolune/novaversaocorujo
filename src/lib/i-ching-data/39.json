@@ -4,16 +4,16 @@
     "name_chinese": "蹇",
     "name_portuguese": "O Obstáculo",
     "symbol": "䷦",
-    "binary": "001010",
-    "lines": [0, 0, 1, 0, 1, 0],
+    "binary": "010001",
+    "lines": [0, 1, 0, 0, 0, 1],
     "judgment": "Obstáculo. O sudoeste favorece. O nordeste não favorece. É favorável ver o grande homem. A perseverança traz boa fortuna.",
-    "image": "Água na montanha: a imagem do Obstáculo. Assim, o homem superior se volta para si mesmo e cultiva sua virtude.",
+    "image": "Água na montanha: a imagem do Obstáculo. Assim, o homem nobre se volta para si mesmo e cultiva sua virtude.",
     "meaning": {
-        "1": "Ir adiante leva a obstáculos; permanecer quieto leva ao louvor.",
-        "2": "O servo do rei encontra obstáculo sobre obstáculo, mas não é por sua própria culpa.",
-        "3": "Ir adiante leva a obstáculos; então ele volta.",
-        "4": "Ir adiante leva a obstáculos, voltar leva à união.",
-        "5": "No meio dos maiores obstáculos, amigos vêm.",
-        "6": "Ir adiante leva a obstáculos, voltar traz grandeza. Boa fortuna. É favorável ver o grande homem."
+        "1": "Ir adiante leva a obstáculos; permanecer quieto leva ao louvor. Diante de um obstáculo, a melhor ação é esperar e se preparar.",
+        "2": "O servo do rei encontra obstáculo sobre obstáculo, mas não é por sua própria culpa. Ele serve a um propósito maior e enfrenta os perigos por dever, não por ambição.",
+        "3": "Ir adiante leva a obstáculos; então ele volta. Ele se reúne à sua família (ou ao seu círculo íntimo), que se alegra. A retirada para um ambiente seguro é a atitude correta.",
+        "4": "Ir adiante leva a obstáculos, voltar leva à união. Aquele que está isolado precisa buscar ajuda e se unir a outros para superar a dificuldade.",
+        "5": "No meio dos maiores obstáculos, amigos vêm. Em tempos de grande dificuldade, a ajuda surge para aquele que persevera no caminho certo.",
+        "6": "Ir adiante leva a obstáculos, voltar traz grandeza. É favorável ver o grande homem. O obstáculo foi superado, e o retorno à normalidade traz mérito e sucesso."
     }
 }

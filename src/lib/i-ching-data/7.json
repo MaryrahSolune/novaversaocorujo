@@ -7,13 +7,13 @@
     "binary": "000010",
     "lines": [0, 0, 0, 0, 1, 0],
     "judgment": "O Exército. O exército precisa de perseverança e de um homem forte. Boa fortuna sem culpa.",
-    "image": "No meio da terra há água: a imagem do Exército. Assim, o homem superior aumenta suas massas, reunindo o povo.",
+    "image": "No meio da terra há água: a imagem do Exército. Assim, o homem nobre aumenta suas massas sendo generoso e tolerante com o povo.",
     "meaning": {
-        "1": "Um exército deve partir em boa ordem. Se a ordem não for boa, o infortúnio ameaça.",
-        "2": "No meio do exército. Boa fortuna. Nenhuma culpa. O rei concede uma tripla condecoração.",
-        "3": "O exército talvez carregue cadáveres na carroça. Infortúnio.",
-        "4": "O exército recua. Nenhuma culpa.",
-        "5": "Há caça no campo. É favorável capturá-la. Sem culpa. Deixe o mais velho liderar o exército. O mais jovem carrega cadáveres; então a perseverança traz infortúnio.",
-        "6": "O grande príncipe emite comandos, funda estados, concede feudos às famílias. Homens inferiores não devem ser empregados."
+        "1": "Um exército deve partir em boa ordem. Se a disciplina falha no início, o infortúnio é certo. A organização é a chave para o sucesso.",
+        "2": "No meio do exército. O general está em seu lugar correto, em harmonia com as tropas e o soberano. Boa fortuna sem culpa. O rei concede uma tripla honraria.",
+        "3": "O exército talvez carregue cadáveres na carroça. Sinal de infortúnio. A liderança é fraca, ou muitos reivindicam o comando, levando à derrota.",
+        "4": "O exército recua. Isso não é um sinal de fraqueza, mas de sabedoria. Retirar-se de uma posição insustentável não é um erro.",
+        "5": "Há caça no campo. É favorável capturá-la. Deixe o mais velho e experiente liderar o exército. Se os mais jovens e inexperientes tomarem a frente, a perseverança trará infortúnio.",
+        "6": "O grande príncipe emite comandos, funda estados e concede feudos às famílias. Após a vitória, a justiça deve prevalecer. Homens inferiores não devem ser colocados em posições de poder, pois isso levaria à desordem."
     }
 }

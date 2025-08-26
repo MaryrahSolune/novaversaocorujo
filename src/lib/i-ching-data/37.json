@@ -4,18 +4,16 @@
     "name_chinese": "家人",
     "name_portuguese": "A Família (O Clã)",
     "symbol": "䷤",
-    "binary": "101011",
-    "lines": [1, 0, 1, 0, 1, 1],
+    "binary": "110101",
+    "lines": [1, 1, 0, 1, 0, 1],
     "judgment": "A Família. A perseverança da mulher favorece.",
-    "image": "O vento sopra do fogo: a imagem da Família. Assim, as palavras do homem superior têm substância, e sua vida tem uma ordem duradoura.",
+    "image": "O vento sopra do fogo: a imagem da Família. Assim, as palavras do homem nobre têm substância, e sua vida tem uma ordem duradoura.",
     "meaning": {
-        "1": "Reclusão firme dentro da família. O remorso desaparece.",
-        "2": "Ela não deve seguir seus caprichos. Deve cuidar da comida. A perseverança traz boa fortuna.",
-        "3": "Quando há severidade excessiva na família, o remorso surge. Perigo, mas boa fortuna. Quando mulheres e crianças riem e brincam, isso leva à humilhação no final.",
-        "4": "Ela enriquece a família. Grande boa fortuna.",
-        "5": "Como um rei, ele se aproxima de sua família. Não tema. Boa fortuna.",
-        "6": "Seu trabalho inspira respeito. No final, boa fortuna."
+        "1": "Reclusão firme dentro da família. Estabelecer regras claras desde o início previne o arrependimento posterior.",
+        "2": "Ela não deve seguir seus caprichos. Deve cuidar da comida. A mulher (ou quem ocupa a posição central e receptiva) deve se concentrar em seus deveres internos. A perseverança traz boa fortuna.",
+        "3": "Quando há severidade excessiva na família, o remorso surge. Perigo, mas boa fortuna. No entanto, se a disciplina for relaxada e apenas risos e brincadeiras prevalecerem, isso levará à humilhação no final.",
+        "4": "Ela enriquece a família. Grande boa fortuna. A mulher que administra bem o lar é a fonte da prosperidade da família.",
+        "5": "Como um rei, ele se aproxima de sua família. Não tema. Boa fortuna. O líder da família governa com amor e inspira confiança, não medo.",
+        "6": "Seu trabalho inspira respeito. A sinceridade e a seriedade do líder da família servem de exemplo e trazem boa fortuna no final."
     }
 }
-
-    

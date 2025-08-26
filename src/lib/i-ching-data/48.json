@@ -4,18 +4,16 @@
     "name_chinese": "井",
     "name_portuguese": "O Poço",
     "symbol": "䷯",
-    "binary": "010110",
-    "lines": [0, 1, 0, 1, 1, 0],
+    "binary": "010011",
+    "lines": [0, 1, 0, 0, 1, 1],
     "judgment": "O Poço. A cidade pode ser mudada, mas o poço não pode ser mudado. Ele não diminui nem aumenta. Eles vêm e vão e usam o poço. Se alguém chega quase à água e a corda não alcança, ou se o cântaro quebra, isso traz infortúnio.",
-    "image": "Água sobre madeira: a imagem do Poço. Assim, o homem superior incentiva o povo no trabalho e os exorta a se ajudarem mutuamente.",
+    "image": "Água sobre madeira: a imagem do Poço. Assim, o homem nobre incentiva o povo no trabalho e os exorta a se ajudarem mutuamente.",
     "meaning": {
-        "1": "Não se bebe a lama do poço. Nenhum animal vem a um poço antigo.",
-        "2": "Atira-se em enguias no poço. O cântaro está quebrado e vaza.",
-        "3": "O poço é limpo, mas ninguém bebe dele. Este é o pesar do meu coração, pois se poderia tirar água dele. Se o rei fosse inteligente, ambos poderiam ter boa fortuna.",
-        "4": "O poço é revestido. Nenhuma culpa.",
-        "5": "No poço há uma nascente límpida e fresca da qual se pode beber.",
-        "6": "Tira-se água do poço sem impedimento. É confiável. Suprema boa fortuna."
+        "1": "Não se bebe a lama do poço. Ninguém usa um poço abandonado e sujo. Aquele cujo caráter se deteriorou não terá influência.",
+        "2": "Atira-se em enguias no poço. O cântaro está quebrado e vaza. O poço é útil, mas o meio de extrair sua água está defeituoso. A habilidade existe, mas falta a ferramenta correta.",
+        "3": "O poço é limpo, mas ninguém bebe dele. Este é o pesar do meu coração. O talento existe, mas não é reconhecido nem utilizado. Se o rei fosse inteligente, todos se beneficiariam.",
+        "4": "O poço é revestido. Nenhuma culpa. O trabalho de auto-aperfeiçoamento está em andamento. Ainda não está pronto para ser usado, mas está sendo preparado.",
+        "5": "No poço há uma nascente límpida e fresca da qual se pode beber. A virtude é pura e beneficia a todos. A fonte de sabedoria é acessível.",
+        "6": "Tira-se água do poço sem impedimento. É confiável. Suprema boa fortuna. O poço está aberto e serve a todos. A sabedoria flui livremente."
     }
 }
-
-    

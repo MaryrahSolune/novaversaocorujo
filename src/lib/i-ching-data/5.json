@@ -6,14 +6,14 @@
     "symbol": "䷄",
     "binary": "010111",
     "lines": [0, 1, 0, 1, 1, 1],
-    "judgment": "A Espera. Se você for sincero, terá luz e sucesso. A perseverança traz boa fortuna. É favorável atravessar a grande água.",
-    "image": "Nuvens sobem no céu: a imagem da Espera. Assim, o homem superior come e bebe, é alegre e de bom humor.",
+    "judgment": "A Espera. Se você é sincero, terá luz e sucesso. A perseverança traz boa fortuna. É favorável atravessar a grande água.",
+    "image": "Nuvens sobem no céu: a imagem da Espera. Assim, o homem nobre come e bebe, sendo alegre e de bom humor, pois sabe que o tempo da ação chegará.",
     "meaning": {
-        "1": "Esperar no prado. Favorece permanecer no que perdura. Nenhuma culpa.",
-        "2": "Esperar na areia. Há uma pequena conversa. O fim traz boa fortuna.",
-        "3": "Esperar na lama causa a chegada do inimigo.",
-        "4": "Esperar no sangue. Saia do buraco.",
-        "5": "Esperar na comida e na bebida. A perseverança traz boa fortuna.",
-        "6": "Cai-se no buraco. Chegam três convidados não convidados. Honre-os, e no final haverá boa fortuna."
+        "1": "Esperando na campina. A distância do perigo permite a calma. É favorável permanecer no que é duradouro e constante. Agir sem um plano claro não traria culpa, mas a paciência é mais sábia.",
+        "2": "Esperando na areia. O perigo se aproxima lentamente. Surge uma pequena conversa ou conflito, mas o resultado final será a boa fortuna.",
+        "3": "Esperando na lama. O perigo está iminente. A proximidade do conflito atrai o inimigo. Cautela e atenção são necessárias para não ser surpreendido.",
+        "4": "Esperando no sangue. A situação é extremamente perigosa; o dano já ocorreu. É preciso sair do buraco e se adaptar, aceitando o inevitável para sobreviver.",
+        "5": "Esperando em meio à comida e à bebida. O perigo passou. É um momento de tranquilidade e restauração. A perseverança nesta calma e firmeza traz boa fortuna.",
+        "6": "Cai-se no buraco. O tempo da espera acabou, e a inação levou ao desastre. Três convidados inesperados chegam. Se forem honrados e recebidos, a situação pode ser revertida, trazendo boa fortuna no final."
     }
 }

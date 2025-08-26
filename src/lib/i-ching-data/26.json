@@ -4,16 +4,16 @@
     "name_chinese": "大畜",
     "name_portuguese": "O Poder de Domar do Grande",
     "symbol": "䷙",
-    "binary": "111001",
-    "lines": [1, 1, 1, 0, 0, 1],
+    "binary": "100111",
+    "lines": [1, 0, 0, 1, 1, 1],
     "judgment": "O Poder de Domar do Grande. A perseverança favorece. Não comer em casa traz boa fortuna. É favorável atravessar a grande água.",
-    "image": "Céu dentro da montanha: a imagem do Poder de Domar do Grande. Assim, o homem superior se familiariza com muitas palavras do passado e feitos do passado, a fim de fortalecer seu caráter.",
+    "image": "Céu dentro da montanha: a imagem do Poder de Domar do Grande. Assim, o homem nobre se familiariza com muitas palavras e feitos do passado, a fim de fortalecer seu caráter com esse conhecimento.",
     "meaning": {
-        "1": "Perigo ameaça. É favorável desistir.",
-        "2": "O eixo da carroça é removido.",
-        "3": "Um bom cavalo que segue os outros. A consciência do perigo, com perseverança, favorece. Pratique a condução de bigas e a guarda armada todos os dias. É favorável ter um lugar para ir.",
-        "4": "A prancha de proteção de um jovem touro. Grande boa fortuna.",
-        "5": "As presas de um javali castrado. Boa fortuna.",
-        "6": "Alcança-se o caminho do céu. Sucesso."
+        "1": "Perigo ameaça. Uma força poderosa quer avançar, mas é contida. É favorável desistir e não forçar a passagem.",
+        "2": "O eixo da carroça é removido. A força que impelia para frente é detida por uma força superior. O conflito é evitado.",
+        "3": "Um bom cavalo que segue os outros. O perigo passou e o caminho está livre. A consciência do perigo, com perseverança, favorece. Pratique a defesa e o avanço. É favorável ter um lugar para ir.",
+        "4": "A prancha de proteção de um jovem touro. Grande boa fortuna. A força selvagem é contida antes que se torne perigosa, como se colocasse uma prancha na testa de um touro para impedi-lo de dar chifradas.",
+        "5": "As presas de um javali castrado. Boa fortuna. A força selvagem foi domada em sua raiz, tornando-a inofensiva.",
+        "6": "Alcança-se o caminho do céu. O poder de domar atingiu seu auge. O caminho está livre e o sucesso é alcançado."
     }
 }

@@ -7,15 +7,13 @@
     "binary": "011101",
     "lines": [0, 1, 1, 1, 0, 1],
     "judgment": "Revolução. No seu próprio dia você é acreditado. Sublime sucesso, favorecendo através da perseverança. O remorso desaparece.",
-    "image": "Fogo no lago: a imagem da Revolução. Assim, o homem superior organiza o calendário e torna as estações claras.",
+    "image": "Fogo no lago: a imagem da Revolução. Assim, o homem nobre organiza o calendário e torna as estações claras.",
     "meaning": {
-        "1": "Envolto em couro de boi amarelo.",
-        "2": "Quando o dia chegar, pode-se empreender a revolução. Partir traz boa fortuna. Nenhuma culpa.",
-        "3": "Partir traz infortúnio. A perseverança traz perigo. Quando a conversa sobre revolução tiver percorrido três rodadas, pode-se acreditar nela.",
-        "4": "O remorso desaparece. A confiança é conquistada. Mudar a forma de governo traz boa fortuna.",
-        "5": "O grande homem se transforma como um tigre. Mesmo antes de consultar o oráculo, ele encontra crença.",
-        "6": "O homem superior muda como uma pantera. O homem inferior muda de rosto. Partir traz infortúnio. Permanecer perseverante traz boa fortuna."
+        "1": "Envolto em couro de boi amarelo. É preciso conter-se e não agir prematuramente. O amarelo é a cor do meio, e o couro de boi é forte. A contenção é a atitude correta.",
+        "2": "Quando o dia chegar, pode-se empreender a revolução. O momento é propício. Partir traz boa fortuna. Nenhuma culpa.",
+        "3": "Partir traz infortúnio. A perseverança traz perigo. A ação é precipitada. Quando a conversa sobre revolução tiver percorrido três rodadas (quando for amplamente apoiada), pode-se acreditar nela.",
+        "4": "O remorso desaparece. A confiança é conquistada. Mudar a forma de governo traz boa fortuna. A revolução é bem-sucedida e justificada.",
+        "5": "O grande homem se transforma como um tigre. Sua mudança é clara e visível para todos. Mesmo antes de consultar o oráculo, ele encontra crença.",
+        "6": "O homem nobre muda como uma pantera. Sua mudança é sutil na forma, mas clara no padrão. O homem inferior muda de rosto (apenas superficialmente). Partir (continuar a revolução) traz infortúnio. Permanecer perseverante na nova ordem traz boa fortuna."
     }
 }
-
-    

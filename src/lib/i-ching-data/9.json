@@ -7,15 +7,13 @@
     "binary": "110110",
     "lines": [1, 1, 0, 1, 1, 0],
     "judgment": "O Poder de Domar do Pequeno tem sucesso. Nuvens densas, sem chuva de nossa região oeste.",
-    "image": "O vento sopra sobre o céu: a imagem do Poder de Domar do Pequeno. Assim, o homem superior refina a forma exterior de sua natureza.",
+    "image": "O vento sopra sobre o céu: a imagem do Poder de Domar do Pequeno. Assim, o homem nobre refina a forma exterior de sua natureza.",
     "meaning": {
-        "1": "Retorno ao caminho. Como poderia haver culpa nisso? Boa fortuna.",
-        "2": "Ele se deixa levar de volta. Boa fortuna.",
-        "3": "Os raios da roda da carroça se partem. Marido e mulher olham de soslaio.",
-        "4": "Se você é sincero, o sangue desaparece e o medo cede. Nenhuma culpa.",
-        "5": "Se você é sincero e leal, enriquece em seu próximo.",
-        "6": "A chuva cai, o descanso é alcançado. O caráter é estimado. A perseverança traz perigo para a mulher. A lua está quase cheia. Se o homem superior persevera, o infortúnio se aproxima."
+        "1": "Retorno ao caminho. A posição é modesta, mas a ação está em harmonia com o dever. Como poderia haver culpa? Boa fortuna.",
+        "2": "Ele se deixa ser atraído de volta ao seu caminho. A influência de outros o ajuda a retornar à conduta correta. Boa fortuna.",
+        "3": "Os raios da roda da carroça se partem. Marido e mulher olham de soslaio. A tentativa de forçar o avanço leva à desunião e ao fracasso.",
+        "4": "Se você é sincero, a desconfiança desaparece e o medo cede. A lealdade e a verdade superam as dificuldades. Nenhuma culpa.",
+        "5": "Se você é sincero e leal, enriquece em seu próximo. A confiança mútua cria prosperidade para todos. A união de forças leva ao sucesso.",
+        "6": "A chuva cai, o descanso é alcançado. A acumulação de pequenas virtudes atinge seu ápice. No entanto, a perseverança neste estado é perigosa. A lua está quase cheia. Se o homem nobre continua a avançar, o infortúnio se aproxima."
     }
 }
-
-    

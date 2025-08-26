@@ -4,16 +4,16 @@
     "name_chinese": "觀",
     "name_portuguese": "A Contemplação (Visão)",
     "symbol": "䷓",
-    "binary": "001100",
-    "lines": [0, 0, 1, 1, 0, 0],
+    "binary": "001101",
+    "lines": [0, 0, 1, 1, 0, 1],
     "judgment": "Contemplação. A ablução foi feita, mas ainda não a oferenda. Cheios de confiança, eles olham para ele.",
     "image": "O vento sopra sobre a terra: a imagem da Contemplação. Assim, os reis antigos visitavam as regiões do mundo, contemplavam o povo e davam instrução.",
     "meaning": {
-        "1": "Contemplação juvenil. Para um homem inferior, nenhuma culpa. Para um homem superior, humilhação.",
-        "2": "Contemplação através da fresta da porta. Favorece a perseverança de uma mulher.",
-        "3": "Contemplação de minha própria vida decide o avanço ou o recuo.",
-        "4": "Contemplação da luz do reino. É favorável ser empregado como hóspede de um rei.",
-        "5": "Contemplação de minha própria vida. O homem superior está sem culpa.",
-        "6": "Contemplação de seu caráter. O homem superior está sem culpa."
+        "1": "Contemplação juvenil. Uma visão limitada e superficial. Para um homem inferior, isso não é um erro. Para um homem nobre, é uma humilhação.",
+        "2": "Contemplação através da fresta da porta. Uma visão limitada, como a de uma mulher que só vê o mundo de dentro de casa. Favorece a perseverança de quem tem uma perspectiva restrita, mas honesta.",
+        "3": "Contemplação de minha própria vida decide o avanço ou o recuo. A autoavaliação sincera é o que determina o curso da ação.",
+        "4": "Contemplação da luz do reino. É favorável ser empregado como hóspede de um rei. Aquele que compreende as leis e a cultura de um reino pode servir como um conselheiro valioso.",
+        "5": "Contemplação de minha própria vida. O homem nobre está sem culpa. Ele não se preocupa com a opinião alheia, mas com a correção de sua própria conduta e o efeito de sua influência.",
+        "6": "Contemplação de seu caráter. Ele está além da luta do mundo. Aquele que contempla os resultados de suas ações, em vez de sua própria vida, alcança uma compreensão superior e permanece sem culpa."
     }
 }

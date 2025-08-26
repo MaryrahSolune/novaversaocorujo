@@ -4,18 +4,16 @@
     "name_chinese": "恆",
     "name_portuguese": "A Duração",
     "symbol": "䷟",
-    "binary": "100111",
-    "lines": [1, 0, 0, 1, 1, 1],
+    "binary": "100011",
+    "lines": [1, 0, 0, 0, 1, 1],
     "judgment": "Duração. Sucesso. Nenhuma culpa. A perseverança favorece. É favorável ter um lugar para ir.",
-    "image": "Trovão e vento: a imagem da Duração. Assim, o homem superior se mantém firme e não muda de direção.",
+    "image": "Trovão e vento: a imagem da Duração. Assim, o homem nobre se mantém firme e não muda de direção, sendo constante em sua virtude.",
     "meaning": {
-        "1": "Buscar a duração muito apressadamente traz infortúnio persistente. Nada que favoreça.",
-        "2": "O remorso desaparece.",
-        "3": "Aquele que não dá duração ao seu caráter encontra desgraça. Perseverança persistente traz humilhação.",
-        "4": "Nenhuma caça no campo.",
-        "5": "Dar duração ao seu caráter através da perseverança. Isso é boa fortuna para uma mulher, infortúnio para um homem.",
-        "6": "Duração inquieta como o estado de topo traz infortúnio."
+        "1": "Buscar a duração muito apressadamente no início traz infortúnio persistente. A constância deve ser construída gradualmente.",
+        "2": "O remorso desaparece. Aquele que reconhece sua força e não ultrapassa seus limites encontra o equilíbrio e a duração.",
+        "3": "Aquele que não dá duração ao seu caráter encontra desgraça. A inconstância emocional e a falta de princípios levam à humilhação.",
+        "4": "Nenhuma caça no campo. Procurar algo no lugar errado e no momento errado. A persistência em um caminho equivocado é inútil.",
+        "5": "Dar duração ao seu caráter através da perseverança. Para uma mulher, seguir é uma boa fortuna. Para um homem, ser dependente e seguir os outros traz infortúnio.",
+        "6": "Duração inquieta como o estado de topo traz infortúnio. A busca constante por movimento, sem um período de descanso e consolidação, leva ao esgotamento."
     }
 }
-
-    

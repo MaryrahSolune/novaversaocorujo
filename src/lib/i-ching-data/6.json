@@ -6,16 +6,14 @@
     "symbol": "䷅",
     "binary": "111010",
     "lines": [1, 1, 1, 0, 1, 0],
-    "judgment": "Conflito. Você é sincero e encontra obstrução. Parar no meio do caminho traz boa fortuna. Ir até o fim traz infortúnio. É favorável ver o grande homem. Não é favorável atravessar a grande água.",
-    "image": "Céu e água se movem em direções opostas: a imagem do Conflito. Assim, o homem superior, em todos os seus negócios, considera o começo.",
+    "judgment": "Conflito. Mesmo sendo sincero, você encontra oposição. Parar no meio do caminho traz boa fortuna. Ir até o fim traz infortúnio. É favorável ver o grande homem. Não é favorável atravessar a grande água.",
+    "image": "Céu e água se movem em direções opostas: a imagem do Conflito. Assim, o homem nobre, em todos os seus empreendimentos, planeja cuidadosamente o início.",
     "meaning": {
-        "1": "Se a questão não for perpetuada, haverá uma pequena conversa. No final, boa fortuna.",
-        "2": "Não se pode lutar; vá para casa e se esconda. O povo de sua cidade, trezentas famílias, permanece livre de culpa.",
-        "3": "Alimentar-se da virtude antiga leva à perseverança. Perigo. No final, boa fortuna. Se você estiver a serviço de um rei, não busque obras.",
-        "4": "Não se pode lutar. Volte e se submeta ao destino, mude sua atitude, encontre paz na perseverança. Boa fortuna.",
-        "5": "Lutar perante ele. Suprema boa fortuna.",
-        "6": "Mesmo que alguém lhe dê um cinto de couro, ao final da manhã ele será arrebatado três vezes."
+        "1": "Se o conflito não for perpetuado, haverá pequenas conversas e críticas, mas no final, a boa fortuna prevalecerá. Não prolongue a disputa.",
+        "2": "Incapaz de lutar, recue. Volte para casa e se esconda. O povo de sua cidade, trezentas famílias, permanece livre de problemas. Evitar o conflito com um adversário mais forte é a atitude sábia.",
+        "3": "Alimentar-se da virtude antiga, vivendo do que já foi conquistado, leva à perseverança. Há perigo, mas no final, boa fortuna. Se serve a um rei, não busque glória pessoal, apenas complete seu dever.",
+        "4": "Não se pode lutar. Retorne e aceite o destino. Mude sua atitude e encontre paz na perseverança. Isso traz boa fortuna.",
+        "5": "Lutar perante um árbitro justo. Se a causa é justa, o conflito trará suprema boa fortuna.",
+        "6": "Mesmo que alguém receba um cinto de couro como prêmio pela vitória, ele será arrancado três vezes antes do fim da manhã. A vitória obtida pela força bruta não é duradoura e leva ao infortúnio."
     }
 }
-
-    

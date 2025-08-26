@@ -4,16 +4,16 @@
     "name_chinese": "臨",
     "name_portuguese": "A Aproximação",
     "symbol": "䷒",
-    "binary": "110000",
-    "lines": [1, 1, 0, 0, 0, 0],
-    "judgment": "Aproximação tem sublime sucesso. A perseverança favorece. Quando o oitavo mês chega, há infortúnio.",
-    "image": "A terra acima, o lago: a imagem da Aproximação. Assim, o homem superior ensina e pensa no povo de forma inesgotável, e o tolera e protege sem limites.",
+    "binary": "001100",
+    "lines": [0, 0, 1, 1, 0, 0],
+    "judgment": "A Aproximação tem sublime sucesso. A perseverança favorece. Quando o oitavo mês chegar, haverá infortúnio.",
+    "image": "A terra acima, o lago: a imagem da Aproximação. Assim, o homem nobre ensina e pensa no povo de forma inesgotável, e o tolera e protege sem limites.",
     "meaning": {
-        "1": "Aproximação conjunta. A perseverança traz boa fortuna.",
-        "2": "Aproximação conjunta. Boa fortuna. Tudo favorece.",
-        "3": "Aproximação confortável. Nada que favoreça. Se alguém se conscientiza de seu erro, nenhuma culpa.",
-        "4": "Aproximação completa. Nenhuma culpa.",
-        "5": "Aproximação sábia. Esta é a maneira de um grande príncipe. Boa fortuna.",
-        "6": "Aproximação magnânima. Boa fortuna. Nenhuma culpa."
+        "1": "Aproximação conjunta. A influência do bem se espalha. A perseverança em se associar com pessoas corretas traz boa fortuna.",
+        "2": "Aproximação conjunta. Boa fortuna. Tudo favorece. A união com o parceiro correto, baseado na força interior, traz sucesso em tudo.",
+        "3": "Aproximação confortável. A leveza e a falta de seriedade levam a uma situação onde nada é favorável. Se alguém se conscientiza de seu erro, a culpa é evitada.",
+        "4": "Aproximação completa. Aquele que está em uma posição elevada se aproxima dos inferiores com sinceridade e sem arrogância. Nenhuma culpa.",
+        "5": "Aproximação sábia. Esta é a maneira de um grande príncipe. Ele delega responsabilidades a pessoas competentes e confia nelas. Boa fortuna.",
+        "6": "Aproximação magnânima. A aproximação vem de um lugar de sabedoria e desapego, de um mestre que retorna para ensinar. Boa fortuna. Nenhuma culpa."
     }
 }

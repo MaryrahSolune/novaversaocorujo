@@ -7,13 +7,13 @@
     "binary": "011011",
     "lines": [0, 1, 1, 0, 1, 1],
     "judgment": "O Alegre. Sucesso. A perseverança favorece.",
-    "image": "Lagos que repousam um sobre o outro: a imagem do Alegre. Assim, o homem superior se une a seus amigos para discussão e prática.",
+    "image": "Lagos que repousam um sobre o outro: a imagem do Alegre. Assim, o homem nobre se une a seus amigos para discussão e prática.",
     "meaning": {
-        "1": "Alegria contente. Boa fortuna.",
-        "2": "Alegria sincera. Boa fortuna. O remorso desaparece.",
-        "3": "Alegria que vem. Infortúnio.",
-        "4": "Alegria que é ponderada não está em paz. Depois de se livrar de seus erros, tem-se alegria.",
-        "5": "Sinceridade para com o que é desintegrador é perigoso.",
-        "6": "Alegria sedutora."
+        "1": "Alegria contente. Boa fortuna. A alegria que vem de dentro, sem buscar estímulos externos, é a mais pura.",
+        "2": "Alegria sincera. Boa fortuna. O remorso desaparece. A confiança e a sinceridade são a base da verdadeira alegria.",
+        "3": "Alegria que vem. Infortúnio. A alegria que é buscada do exterior, através de prazeres vazios, leva à desgraça.",
+        "4": "Alegria que é ponderada não está em paz. Depois de se livrar de seus erros, tem-se alegria. A luta contra as próprias falhas leva à verdadeira paz interior.",
+        "5": "Sinceridade para com o que é desintegrador é perigoso. Confiar em elementos perigosos, mesmo com boas intenções, leva ao perigo.",
+        "6": "Alegria sedutora. Aquele que se deixa levar pela sedução superficial se perde. Ele não tem mais controle sobre si mesmo."
     }
 }

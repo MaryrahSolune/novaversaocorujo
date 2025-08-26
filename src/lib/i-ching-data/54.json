@@ -4,18 +4,16 @@
     "name_chinese": "歸妹",
     "name_portuguese": "A Jovem que se Casa",
     "symbol": "䷵",
-    "binary": "100011",
-    "lines": [1, 0, 0, 0, 1, 1],
+    "binary": "100110",
+    "lines": [1, 0, 0, 1, 1, 0],
     "judgment": "A Jovem que se Casa. Empreendimentos trazem infortúnio. Nada que favoreça.",
-    "image": "Trovão sobre o lago: a imagem da Jovem que se Casa. Assim, o homem superior, compreendendo o transitório à luz da eternidade do fim, reconhece o erro.",
+    "image": "Trovão sobre o lago: a imagem da Jovem que se Casa. Assim, o homem nobre, compreendendo o transitório à luz da eternidade do fim, reconhece o erro.",
     "meaning": {
-        "1": "A jovem que se casa como concubina. Um coxo que pode pisar. Empreendimentos trazem boa fortuna.",
-        "2": "Um caolho que pode ver. A perseverança de um homem solitário favorece.",
-        "3": "A jovem que se casa como escrava. Ela se casa como concubina.",
-        "4": "A jovem que se casa protela. Um casamento tardio vem no devido tempo.",
-        "5": "O soberano I dá sua filha em casamento. As vestes bordadas da princesa não eram tão esplêndidas quanto as da serva. A lua está quase cheia. Boa fortuna.",
-        "6": "A mulher segura a cesta, mas não há frutas nela. O homem esfaqueia a ovelha, mas não há sangue. Nada que favoreça."
+        "1": "A jovem que se casa como concubina. Um coxo que pode pisar. Uma posição subordinada, mas que permite a ação. Empreendimentos trazem boa fortuna.",
+        "2": "Um caolho que pode ver. A perseverança de um homem solitário favorece. Ele mantém sua lealdade mesmo quando a união não é perfeita.",
+        "3": "A jovem que se casa como escrava. Ela aceita uma posição inferior para se unir. Isso mostra uma falha de caráter.",
+        "4": "A jovem que se casa protela. Um casamento tardio vem no devido tempo. Ela espera pela oportunidade certa em vez de se apressar.",
+        "5": "O soberano I dá sua filha em casamento. As vestes bordadas da princesa não eram tão esplêndidas quanto as da serva. A virtude interior é mais importante que a aparência exterior. A lua está quase cheia. Boa fortuna.",
+        "6": "A mulher segura a cesta, mas não há frutas nela. O homem esfaqueia a ovelha, mas não há sangue. A união é apenas formal, sem substância nem sentimento. Nada favorece."
     }
 }
-
-    
