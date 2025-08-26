@@ -449,12 +449,6 @@ export default function OghamPage() {
             </Accordion>
         </div>
 
-
-        {(isLoading || interpretationResult) && (
-          <div className="max-w-2xl mx-auto mt-8">
-              <AdSlot id="ad-ogham-bottom" />
-          </div>
-        )}
         <div className="relative mt-8 flex justify-center">
           <div className="relative z-10 p-2 group w-full max-w-4xl h-auto">
             <img src="/img/arvore.gif" alt={t('oghamMysticalTreeAlt')} className="rounded-lg w-full h-auto" />
@@ -465,8 +459,11 @@ export default function OghamPage() {
           </div>
         </div>
 
+        {(isLoading || interpretationResult) && (
+          <div className="max-w-2xl mx-auto mt-8">
+              <AdSlot id="ad-ogham-bottom" />
+          </div>
+        )}
       </div>
   );
 }
-
-    
