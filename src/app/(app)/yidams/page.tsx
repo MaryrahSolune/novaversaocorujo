@@ -20,7 +20,7 @@ import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const READING_COST = 1;
+const READING_COST = 3;
 
 export default function YidamsPage() {
   const [query, setQuery] = useState('');
