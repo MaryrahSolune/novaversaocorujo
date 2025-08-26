@@ -78,7 +78,7 @@ export default function HomePage() {
     {
       icon: <Wand2 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
-      descriptionPart1: "Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô Gratuitamente com a ",
+      descriptionPart1: "Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô com a ",
       signature: "Mestra Coruja."
     },
     {
