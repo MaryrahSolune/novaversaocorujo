@@ -123,6 +123,7 @@ export default function DashboardPage() {
       } else {
         await refreshUserProfile(); // Refresh profile to get latest server state
         if(result.cooldownEndTime) {
+          setCooldownEndTime(result.cooldownEndTime); // Set the correct cooldown end time from the server
           const remaining = result.cooldownEndTime - Date.now();
           const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
           const formattedTime = formatDuration(duration, { locale: dateFnsLocale, format: ['hours', 'minutes', 'seconds'] });

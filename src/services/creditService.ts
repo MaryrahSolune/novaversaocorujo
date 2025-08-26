@@ -85,39 +85,21 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number; }> {
   const profileRef = ref(rtdb, `users/${uid}/profile`);
   
-  // This initial check is optimistic and provides a quick failure for the UI.
-  // The truly atomic check happens inside the transaction.
-  const now = Date.now();
-  const profileSnapshot = await get(profileRef);
-  
-  if (!profileSnapshot.exists()) {
-    return { success: false, message: "User profile not found." };
-  }
-  
-  const currentProfile: UserProfileData = profileSnapshot.val();
-  const lastClaim = currentProfile.lastClaimTimestamp || 0;
-
-  if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-    return { 
-      success: false, 
-      message: "Daily reward is still on cooldown.",
-      cooldownEndTime: lastClaim + GIFT_COOLDOWN_MILLISECONDS
-    };
-  }
-
-  // Transaction for atomic update
   try {
     const result = await runTransaction(profileRef, (profileData: UserProfileData | null) => {
       if (!profileData) return; // Should not happen as we checked above, but for safety.
 
+      const now = Date.now();
+      const lastClaim = profileData.lastClaimTimestamp || 0;
+
       // Re-check cooldown inside transaction for atomicity
-      if (Date.now() - (profileData.lastClaimTimestamp || 0) < GIFT_COOLDOWN_MILLISECONDS) {
+      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
           return; // Abort transaction if another process claimed it just now
       }
       
       let streak = profileData.dailyRewardStreak || 0;
       // Reset streak if more than 48 hours have passed
-       if ((profileData.lastClaimTimestamp || 0) !== 0 && (Date.now() - (profileData.lastClaimTimestamp || 0) > STREAK_RESET_MILLISECONDS)) {
+       if ((profileData.lastClaimTimestamp || 0) !== 0 && (now - lastClaim > STREAK_RESET_MILLISECONDS)) {
         streak = 0;
       }
       
@@ -129,7 +111,11 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
     if (!result.committed) {
         // If the transaction was aborted, it means the cooldown is still active.
-        const finalProfile = (await get(profileRef)).val();
+        const finalProfileSnapshot = await get(profileRef);
+        if (!finalProfileSnapshot.exists()) {
+           return { success: false, message: "User profile not found after transaction." };
+        }
+        const finalProfile = finalProfileSnapshot.val();
         return { 
             success: false, 
             message: "Daily reward is still on cooldown.",
