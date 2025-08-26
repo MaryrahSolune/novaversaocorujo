@@ -4,8 +4,8 @@
     "name_chinese": "謙",
     "name_portuguese": "A Modéstia",
     "symbol": "䷎",
-    "binary": "000100",
-    "lines": [0, 0, 0, 1, 0, 0],
+    "binary": "001000",
+    "lines": [0, 0, 1, 0, 0, 0],
     "judgment": "Modéstia cria sucesso. O homem superior leva as coisas a uma conclusão.",
     "image": "Dentro da terra, uma montanha: a imagem da Modéstia. Assim, o homem superior reduz o que é demais e aumenta o que é de menos. Ele pesa as coisas e as torna iguais.",
     "meaning": {
