@@ -157,10 +157,11 @@ export default function IChingPage() {
     if (lines.length >= 6 || isSpinning || isLoading) return;
 
     setIsSpinning(true);
-    // Simula 3 moedas
+    // Simula 3 moedas, usando o tempo para aumentar a aleatoriedade
     let heads = 0;
     for (let i = 0; i < 3; i++) {
-        if (Math.random() < 0.5) heads++;
+        // Combina Math.random com o timestamp para uma semente mais única
+        if ((Math.random() * Date.now()) % 2 < 1) heads++;
     }
     const tails = 3 - heads;
     const value = (heads * 2) + (tails * 3) as (6 | 7 | 8 | 9);
@@ -402,3 +403,4 @@ export default function IChingPage() {
     </div>
   );
 }
+
