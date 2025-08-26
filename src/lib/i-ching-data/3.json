@@ -4,8 +4,8 @@
     "name_chinese": "屯",
     "name_portuguese": "A Dificuldade Inicial",
     "symbol": "䷂",
-    "binary": "010001",
-    "lines": [0, 1, 0, 0, 0, 1],
+    "binary": "010011",
+    "lines": [0, 1, 0, 0, 1, 1],
     "judgment": "Dificuldade Inicial opera sublime sucesso, favorecendo através da perseverança. Nada deve ser empreendido. É favorável nomear ajudantes.",
     "image": "Nuvens e trovão: a imagem da Dificuldade Inicial. Assim, o homem superior desembaraça a ordem do caos.",
     "meaning": {
