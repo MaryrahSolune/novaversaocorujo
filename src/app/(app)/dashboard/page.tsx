@@ -57,23 +57,27 @@ export default function DashboardPage() {
       const now = Date.now();
       const remaining = cooldownEndTime - now;
       const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
-      const formattedTime = formatDuration(duration, {
-        locale: dateFnsLocale,
-        format: ['hours', 'minutes', 'seconds'],
-      });
+      
+      const formattedTime = [
+        String(duration.hours || 0).padStart(2, '0'),
+        String(duration.minutes || 0).padStart(2, '0'),
+        String(duration.seconds || 0).padStart(2, '0'),
+      ].join(':');
+
       setTimeRemaining(formattedTime);
     } else {
       setTimeRemaining(null);
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     }
-  }, [cooldownEndTime, dateFnsLocale]);
+  }, [cooldownEndTime]);
+
 
   // Effect to initialize and manage the countdown timer
   useEffect(() => {
     if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     
     if (cooldownEndTime) {
-      updateCountdown();
+      updateCountdown(); // Run once immediately
       timerIntervalRef.current = setInterval(updateCountdown, 1000);
     }
 
@@ -120,6 +124,8 @@ export default function DashboardPage() {
         });
         await refreshUserProfile();
         await refreshCredits();
+        // Set cooldown immediately upon successful claim
+        setCooldownEndTime(Date.now() + GIFT_COOLDOWN_MILLISECONDS);
       } else {
         await refreshUserProfile(); // Refresh profile to get latest server state
         if(result.cooldownEndTime) {
@@ -148,13 +154,14 @@ export default function DashboardPage() {
     }
   };
 
+
   const handleLogout = async () => {
     await logout();
     router.push('/login');
   };
   
   const currentStreak = userProfile?.dailyRewardStreak || 0;
-  const isClaimable = !timeRemaining;
+  const isClaimable = !timeRemaining && !isClaimingReward;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -311,10 +318,10 @@ export default function DashboardPage() {
                                             isClaimed && "bg-primary/20 border-primary/30",
                                             isClaimableToday && isClaimable && "border-primary border-2 shadow-lg shadow-primary/50",
                                             isLocked && "bg-muted/50 border-border/50 opacity-60",
-                                            isClaimableToday && isClaimable && !isClaimingReward && "cursor-pointer hover:scale-105 hover:shadow-accent/50",
+                                            isClaimableToday && isClaimable && "cursor-pointer hover:scale-105 hover:shadow-accent/50",
                                             isClaimingReward && "cursor-wait"
                                           )}
-                                          onClick={isClaimableToday && isClaimable && !isClaimingReward ? handleClaimDailyReward : undefined}
+                                          onClick={isClaimableToday && isClaimable ? handleClaimDailyReward : undefined}
                                         >
                                             {bonusCredits && !isClaimed && (
                                                 <div className="absolute -top-2.5 -right-2.5 bg-accent text-accent-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-lg z-10 transform rotate-12 animate-subtle-pulse">
@@ -344,7 +351,7 @@ export default function DashboardPage() {
                                               {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
                                           </Button>
                                       ) : (
-                                          <span className="text-muted-foreground animate-fade-in">{t('comeBackIn', {time: timeRemaining || '...' })}</span>
+                                          <span className="text-muted-foreground animate-fade-in font-mono tracking-wider">{timeRemaining ? timeRemaining : t('comeBackIn', {time: '...' })}</span>
                                       )
                                   }
                                 </div>

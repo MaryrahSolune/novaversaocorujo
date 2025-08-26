@@ -104,7 +104,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       }
       
       profileData.dailyRewardStreak = streak + 1;
-      profileData.lastClaimTimestamp = serverTimestamp();
+      profileData.lastClaimTimestamp = now; // Use current client time for immediate consistency
       
       return profileData;
     });
@@ -143,6 +143,11 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
     // Handle other reward types like 'ebook' or 'tarot_reading' here in the future
     // e.g., by adding an entry to a user's inventory list in the database.
+    
+    // Force set the server timestamp after the fact for highest accuracy,
+    // though the client time is used for immediate feedback.
+    await set(ref(rtdb, `users/${uid}/profile/lastClaimTimestamp`), serverTimestamp());
+
 
     return { success: true, message: "Reward claimed!", reward };
 
