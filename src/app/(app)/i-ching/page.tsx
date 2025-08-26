@@ -49,20 +49,26 @@ const HexagramLine = ({ isYang, isChanging }: { isYang: boolean; isChanging: boo
 // Componente para a moeda que gira
 const Coin = ({ side, isSpinning }: { side: 'YIN' | 'YANG' | null, isSpinning: boolean }) => (
     <div className="w-32 h-32" style={{ perspective: '1000px' }}>
-        <motion.div
+         <motion.div
             className="relative w-full h-full"
             style={{ transformStyle: 'preserve-3d' }}
             animate={{ rotateY: isSpinning ? 1800 : (side === 'YANG' ? 0 : 180) }}
             transition={{ duration: isSpinning ? 2 : 0.8, ease: 'easeInOut' }}
         >
             {/* Face YANG (Amarela/Vermelha) */}
-            <div className="absolute w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-yellow-500 to-red-600 shadow-lg border-2 border-yellow-300" style={{ backfaceVisibility: 'hidden' }}>
+            <div className={cn("absolute w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-yellow-500 to-red-600 shadow-lg border-2 border-yellow-300", side === null && "opacity-0")} style={{ backfaceVisibility: 'hidden' }}>
                 <span className="font-celtic text-3xl font-bold text-white tracking-wider">YANG</span>
             </div>
             {/* Face YIN (Azul) */}
-            <div className="absolute w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-blue-700 to-indigo-900 shadow-lg border-2 border-blue-400" style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}>
+            <div className={cn("absolute w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-blue-700 to-indigo-900 shadow-lg border-2 border-blue-400", side === null && "opacity-0")} style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}>
                 <span className="font-celtic text-3xl font-bold text-white tracking-wider">YIN</span>
             </div>
+             {/* Face Neutra (Inicial) */}
+             {side === null && !isSpinning && (
+                <div className="absolute w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-primary/20 via-primary/10 to-primary/20 shadow-lg border-2 border-primary/30">
+                     <Dices className="h-16 w-16 text-primary/50" />
+                </div>
+            )}
         </motion.div>
     </div>
 );
@@ -73,6 +79,7 @@ export default function IChingPage() {
   const [lines, setLines] = useState<(7 | 8 | 6 | 9)[]>([]); // 7,9=Yang; 6,8=Yin. 6,9=Changing
   const [lastCoinValue, setLastCoinValue] = useState<'YIN' | 'YANG' | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
+  const [readingStarted, setReadingStarted] = useState(false);
   
   const [result, setResult] = useState<InterpretIChingReadingOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -140,9 +147,11 @@ export default function IChingPage() {
         }
       }
     };
-    interpret();
+    if (readingStarted) {
+      interpret();
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lines, isLoading, result]);
+  }, [lines, isLoading, result, readingStarted]);
 
   const handleCastCoin = () => {
     if (lines.length >= 6 || isSpinning || isLoading) return;
@@ -163,6 +172,29 @@ export default function IChingPage() {
     }, 2000); // Duração da animação
   };
 
+  const handleStartReading = () => {
+    if (!currentUser) {
+        toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
+        return;
+    }
+     if (!query.trim()) {
+      toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
+      return;
+    }
+     if (creditsLoading) return;
+    if (!hasSufficientCredits) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
+    setReadingStarted(true);
+    handleCastCoin();
+  };
+
   const handleReset = () => {
     setQuery('');
     setLines([]);
@@ -171,9 +203,8 @@ export default function IChingPage() {
     setError(null);
     setIsLoading(false);
     setIsSpinning(false);
+    setReadingStarted(false);
   };
-  
-  const readingStarted = lines.length > 0;
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -197,7 +228,7 @@ export default function IChingPage() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                         >
-                            <form onSubmit={(e) => { e.preventDefault(); handleCastCoin(); }}>
+                            <form onSubmit={(e) => { e.preventDefault(); handleStartReading(); }}>
                                 <CardContent className="space-y-6">
                                     <div className="space-y-2">
                                         <Label htmlFor="query" className="text-lg">Sua Consulta</Label>
