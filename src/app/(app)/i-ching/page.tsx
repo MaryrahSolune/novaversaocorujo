@@ -1,4 +1,3 @@
-
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -383,24 +382,22 @@ export default function IChingPage() {
             </Card>
         </div>
         
-        {readingStarted && (
-            <div className="max-w-2xl mx-auto mt-8">
+        {(readingStarted || result || error) && (
+            <div className="mt-12 flex flex-col items-center justify-center text-center space-y-8">
+              <Image
+                  src="/img/maos coraçao.gif"
+                  alt="Animação de mãos formando um coração"
+                  data-ai-hint="hands forming heart animation"
+                  width={500}
+                  height={500}
+                  unoptimized
+                  className="rounded-lg"
+              />
+              <div className="w-full max-w-2xl">
                 <AdSlot id="ad-iching-bottom" />
+              </div>
             </div>
         )}
-
-        <div className="mt-12 flex justify-center">
-            <Image
-                src="/img/dragao.gif"
-                alt="Animação de um dragão chinês"
-                data-ai-hint="chinese dragon animation"
-                width={500}
-                height={500}
-                unoptimized
-                className="rounded-lg"
-            />
-        </div>
     </div>
   );
 }
-
