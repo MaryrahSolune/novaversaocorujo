@@ -83,3 +83,5 @@ export function getHexagramByLines(lines: (6 | 7 | 8 | 9)[]): { hexagram: Hexagr
         changingLines: changingLinesData
     };
 }
+
+    

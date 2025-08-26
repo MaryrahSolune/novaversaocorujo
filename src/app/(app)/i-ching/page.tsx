@@ -279,31 +279,37 @@ export default function IChingPage() {
                                       </Button>
                                   </div>
                                   
-                                  {/* Hexagrama */}
-                                  <div className="md:col-span-2 flex justify-center items-center">
-                                    <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
-                                      {Array.from({ length: 6 }).map((_, index) => (
-                                          <AnimatePresence key={index}>
-                                              {index < lines.length && (
-                                                  <motion.div
-                                                      initial={{ opacity: 0, y: -20 }}
-                                                      animate={{ opacity: 1, y: 0 }}
-                                                      exit={{ opacity: 0 }}
-                                                  >
-                                                      <HexagramLine 
-                                                          isYang={lines[index] === 7 || lines[index] === 9}
-                                                          isChanging={lines[index] === 6 || lines[index] === 9}
-                                                      />
-                                                  </motion.div>
-                                              )}
-                                          </AnimatePresence>
-                                      ))}
+                                  {/* Hexagramas */}
+                                  <div className="md:col-span-2 flex justify-center items-center gap-8">
+                                    <div className='flex flex-col items-center'>
+                                      <h3 className="font-semibold text-muted-foreground mb-2">Presente</h3>
+                                      <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
+                                        {Array.from({ length: 6 }).map((_, index) => (
+                                            <AnimatePresence key={index}>
+                                                {index < lines.length && (
+                                                    <motion.div
+                                                        initial={{ opacity: 0, y: -20 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        exit={{ opacity: 0 }}
+                                                    >
+                                                        <HexagramLine 
+                                                            isYang={lines[index] === 7 || lines[index] === 9}
+                                                            isChanging={lines[index] === 6 || lines[index] === 9}
+                                                        />
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
+                                        ))}
+                                      </div>
                                     </div>
                                     {hexagramInfo?.futureHexagram && (
-                                       <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10 ml-8">
-                                          {hexagramInfo.futureHexagram.lines.map((line, index) => (
-                                              <HexagramLine key={`future-${index}`} isYang={line === 1} isChanging={false} />
-                                          ))}
+                                       <div className='flex flex-col items-center'>
+                                          <h3 className="font-semibold text-muted-foreground mb-2">Futuro</h3>
+                                          <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10">
+                                            {hexagramInfo.futureHexagram.lines.map((line, index) => (
+                                                <HexagramLine key={`future-${index}`} isYang={line === 1} isChanging={false} />
+                                            ))}
+                                          </div>
                                       </div>
                                     )}
                                   </div>
@@ -415,3 +421,5 @@ export default function IChingPage() {
     </div>
   );
 }
+
+    

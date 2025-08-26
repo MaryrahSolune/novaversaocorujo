@@ -5,7 +5,7 @@
     "name_portuguese": "O Seguir",
     "symbol": "䷐",
     "binary": "011100",
-    "lines": [1, 0, 0, 0, 1, 1],
+    "lines": [0, 1, 1, 1, 0, 0],
     "judgment": "O Seguir tem sublime sucesso. A perseverança favorece. Nenhuma culpa.",
     "image": "Trovão no meio do lago: a imagem de Seguir. Assim, o homem superior ao anoitecer vai para dentro para descansar e se refazer.",
     "meaning": {
@@ -17,3 +17,5 @@
         "6": "Ele encontra adesão firme e, além disso, está amarrado. O rei o apresenta à Montanha Ocidental."
     }
 }
+
+    

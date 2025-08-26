@@ -4,8 +4,8 @@
     "name_chinese": "恆",
     "name_portuguese": "A Duração",
     "symbol": "䷟",
-    "binary": "111000",
-    "lines": [1, 1, 1, 0, 0, 0],
+    "binary": "100111",
+    "lines": [1, 0, 0, 1, 1, 1],
     "judgment": "Duração. Sucesso. Nenhuma culpa. A perseverança favorece. É favorável ter um lugar para ir.",
     "image": "Trovão e vento: a imagem da Duração. Assim, o homem superior se mantém firme e não muda de direção.",
     "meaning": {
@@ -17,3 +17,5 @@
         "6": "Duração inquieta como o estado de topo traz infortúnio."
     }
 }
+
+    

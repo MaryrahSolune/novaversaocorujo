@@ -4,8 +4,8 @@
     "name_chinese": "小畜",
     "name_portuguese": "O Poder de Domar do Pequeno",
     "symbol": "䷈",
-    "binary": "111011",
-    "lines": [1, 1, 1, 0, 1, 1],
+    "binary": "110110",
+    "lines": [1, 1, 0, 1, 1, 0],
     "judgment": "O Poder de Domar do Pequeno tem sucesso. Nuvens densas, sem chuva de nossa região oeste.",
     "image": "O vento sopra sobre o céu: a imagem do Poder de Domar do Pequeno. Assim, o homem superior refina a forma exterior de sua natureza.",
     "meaning": {
@@ -17,3 +17,5 @@
         "6": "A chuva cai, o descanso é alcançado. O caráter é estimado. A perseverança traz perigo para a mulher. A lua está quase cheia. Se o homem superior persevera, o infortúnio se aproxima."
     }
 }
+
+    

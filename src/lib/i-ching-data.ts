@@ -94,3 +94,5 @@ export const I_CHING_HEXAGRAMS: Hexagram[] = [
     hexagram49, hexagram50, hexagram51, hexagram52, hexagram53, hexagram54, hexagram55, hexagram56,
     hexagram57, hexagram58, hexagram59, hexagram60, hexagram61, hexagram62, hexagram63, hexagram64
 ].map(h => ({ ...h, lines: h.binary.split('').map(Number) }));
+
+    

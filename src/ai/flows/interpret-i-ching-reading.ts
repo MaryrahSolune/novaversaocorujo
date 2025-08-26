@@ -58,7 +58,7 @@ const iChingInterpretationPrompt = ai.definePrompt({
       interpretation: z.string().describe("A interpretação geral do hexagrama no contexto da consulta do usuário."),
       advice: z.string().describe("Um conselho espiritual/prático sobre como aplicar a orientação do hexagrama na vida atual."),
       changingLinesInterpretation: z.string().optional().describe("Uma análise das linhas mutáveis (se houver), explicando as mudanças e a evolução indicadas."),
-      imagePrompt: z.string().describe("Um prompt para gerar uma imagem fotorrealista e cinematográfica no estilo de uma pintura em seda chinesa, capturando a essência do hexagrama e do conselho (ex: 'um sábio meditando sob um salgueiro perto de um rio sinuoso, com montanhas distantes envoltas em névoa, iluminação dramática do amanhecer')."),
+      imagePrompt: z.string().describe("Um prompt para gerar uma imagem fotorrealista e cinematográfica, capturando a essência do hexagrama e do conselho (ex: 'um sábio meditando sob um salgueiro perto de um rio sinuoso, com montanhas distantes envoltas em névoa, iluminação dramática do amanhecer')."),
     })},
     prompt: `Você é um sábio mestre do I Ching, cuja profundidade de conhecimento se assemelha à de Confúcio. Sua sabedoria não vem apenas dos textos antigos, mas de uma profunda observação da natureza humana, da ética e da ordem social. Sua função é interpretar a consulta de um usuário, oferecendo não apenas uma previsão, mas um conselho prático e virtuoso sobre como agir em harmonia com o Tao e com a sociedade, buscando o equilíbrio e a retidão.
 
@@ -148,3 +148,5 @@ const interpretIChingReadingFlow = ai.defineFlow(
     };
   }
 );
+
+    

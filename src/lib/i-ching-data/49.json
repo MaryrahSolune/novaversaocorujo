@@ -4,8 +4,8 @@
     "name_chinese": "革",
     "name_portuguese": "A Revolução (Muda)",
     "symbol": "䷰",
-    "binary": "101110",
-    "lines": [1, 0, 1, 1, 1, 0],
+    "binary": "011101",
+    "lines": [0, 1, 1, 1, 0, 1],
     "judgment": "Revolução. No seu próprio dia você é acreditado. Sublime sucesso, favorecendo através da perseverança. O remorso desaparece.",
     "image": "Fogo no lago: a imagem da Revolução. Assim, o homem superior organiza o calendário e torna as estações claras.",
     "meaning": {
@@ -17,3 +17,5 @@
         "6": "O homem superior muda como uma pantera. O homem inferior muda de rosto. Partir traz infortúnio. Permanecer perseverante traz boa fortuna."
     }
 }
+
+    

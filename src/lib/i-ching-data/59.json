@@ -4,8 +4,8 @@
     "name_chinese": "渙",
     "name_portuguese": "A Dispersão (Dissolução)",
     "symbol": "䷺",
-    "binary": "010110",
-    "lines": [0, 1, 0, 1, 1, 0],
+    "binary": "110010",
+    "lines": [1, 1, 0, 0, 1, 0],
     "judgment": "Dispersão. Sucesso. O rei se aproxima de seu templo. É favorável atravessar a grande água. A perseverança favorece.",
     "image": "O vento sopra sobre a água: a imagem da Dispersão. Assim, os reis antigos ofereciam sacrifícios a Deus e construíam templos.",
     "meaning": {
@@ -17,3 +17,5 @@
         "6": "Ele se dispersa de seu sangue. Partir, manter-se à distância, sair, está sem culpa."
     }
 }
+
+    

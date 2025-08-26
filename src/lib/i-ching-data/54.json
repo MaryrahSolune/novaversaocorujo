@@ -4,8 +4,8 @@
     "name_chinese": "歸妹",
     "name_portuguese": "A Jovem que se Casa",
     "symbol": "䷵",
-    "binary": "011100",
-    "lines": [0, 1, 1, 1, 0, 0],
+    "binary": "100011",
+    "lines": [1, 0, 0, 0, 1, 1],
     "judgment": "A Jovem que se Casa. Empreendimentos trazem infortúnio. Nada que favoreça.",
     "image": "Trovão sobre o lago: a imagem da Jovem que se Casa. Assim, o homem superior, compreendendo o transitório à luz da eternidade do fim, reconhece o erro.",
     "meaning": {
@@ -17,3 +17,5 @@
         "6": "A mulher segura a cesta, mas não há frutas nela. O homem esfaqueia a ovelha, mas não há sangue. Nada que favoreça."
     }
 }
+
+    

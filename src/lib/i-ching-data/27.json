@@ -4,7 +4,7 @@
     "name_chinese": "頤",
     "name_portuguese": "Os Cantos da Boca (Provisão)",
     "symbol": "䷚",
-    "binary": "001001",
+    "binary": "100001",
     "lines": [1, 0, 0, 0, 0, 1],
     "judgment": "Os Cantos da Boca. A perseverança traz boa fortuna. Observe a provisão de alimento e o que um homem busca para encher sua própria boca.",
     "image": "Ao pé da montanha, o trovão: a imagem da Provisão. Assim, o homem superior é cuidadoso com suas palavras e moderado na comida e na bebida.",
@@ -17,3 +17,5 @@
         "6": "A fonte da provisão. Consciência do perigo traz boa fortuna. É favorável atravessar a grande água."
     }
 }
+
+    
