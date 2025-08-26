@@ -82,7 +82,7 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
     }
 }
 
-export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; }> {
+export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number }> {
   const userRef = ref(rtdb, `users/${uid}`);
   
   try {
@@ -96,8 +96,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
       // Check for cooldown within the transaction for atomicity
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        // To abort, we return the data unmodified. We can't pass a message out directly.
-        // The calling function will need to re-check the timestamp if the transaction is aborted.
+        // Abort the transaction by returning undefined
         return; 
       }
       
@@ -114,7 +113,10 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     });
 
     if (!transactionResult.committed) {
-       return { success: false, message: "Daily reward is still on cooldown." };
+       // Cooldown is active. Fetch the last claim time to return to the user.
+       const userSnapshot = await get(userRef);
+       const lastClaimTimestamp = userSnapshot.val()?.profile?.lastClaimTimestamp || 0;
+       return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime: lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS };
     }
     
     // After a successful transaction, get the reward details and update credits

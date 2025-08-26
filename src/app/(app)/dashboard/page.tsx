@@ -75,6 +75,7 @@ export default function DashboardPage() {
     } else {
       setTimeRemaining('');
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+       if(cooldownEndTime !== null) setCooldownEndTime(null);
     }
   }, [cooldownEndTime]);
 
@@ -130,14 +131,25 @@ export default function DashboardPage() {
         await refreshUserProfile(); // Isso vai atualizar o lastClaimTimestamp e acionar os useEffects
         await refreshCredits();
       } else {
-        toast({
-          title: t('rewardClaimErrorTitle'),
-          description: result.message || t('rewardClaimErrorGeneric'),
-          variant: 'destructive',
-        });
-        // If the claim failed because of cooldown, refresh the profile to get the correct timestamp
-        if(result.message && result.message.includes('cooldown')) {
-             await refreshUserProfile();
+        // This is the key change: show the cooldown toast.
+        if (result.cooldownEndTime) {
+            const remaining = result.cooldownEndTime - Date.now();
+            const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
+            const formattedTime = formatDuration(duration, { locale: dateFnsLocale, zero: false });
+
+            toast({
+              title: t('rewardClaimErrorTitle'),
+              description: t('rewardClaimErrorCooldown', { time: formattedTime || '1 minuto' }),
+              variant: 'destructive',
+            });
+            // Manually set the cooldown end time to trigger the UI update
+            setCooldownEndTime(result.cooldownEndTime);
+        } else {
+           toast({
+            title: t('rewardClaimErrorTitle'),
+            description: result.message || t('rewardClaimErrorGeneric'),
+            variant: 'destructive',
+          });
         }
       }
     } catch (error) {
@@ -341,7 +353,7 @@ export default function DashboardPage() {
                                   {timeRemaining ? (
                                       <span className="text-muted-foreground animate-fade-in font-mono tracking-wider">{timeRemaining}</span>
                                     ) : (
-                                      <Button onClick={handleClaimDailyReward} disabled={isClaimingReward} size="sm" className="w-full sm:w-auto animate-fade-in">
+                                      <Button onClick={handleClaimDailyReward} disabled={isClaimingReward || !isClaimable} size="sm" className="w-full sm:w-auto animate-fade-in">
                                           {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                                           {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
                                       </Button>
