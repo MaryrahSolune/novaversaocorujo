@@ -82,7 +82,7 @@ const iChingInterpretationPrompt = ai.definePrompt({
 1.  **Mensagem Geral:** Com base no "Julgamento" e na "Imagem" do hexagrama, e considerando a "Consulta do Usuário", escreva uma interpretação clara e profunda. Conecte o simbolismo do hexagrama com a situação atual do consulente, focando nas implicações éticas e práticas.
 2.  **Conselho Espiritual/Prático (Ação Virtuosa):** Ofereça uma orientação prática e virtuosa. Como o consulente pode aplicar a sabedoria deste hexagrama para agir com retidão, honra e equilíbrio? Sugira atitudes, reflexões e caminhos a seguir, conectando com princípios de harmonia social e desenvolvimento pessoal.
 3.  **Análise das Linhas Mutáveis (Se houver):** Se houver "Linhas Mutáveis", interprete-as como um mapa da evolução da situação, explicando como as ações em cada etapa podem levar a um resultado mais nobre ou a desvios.
-4.  **Prompt para Imagem:** Crie um prompt conciso e poético em inglês para gerar uma imagem que capture a essência da sua interpretação, no estilo de uma pintura em seda ou aquarela tradicional chinesa, refletindo serenidade e sabedoria.
+4.  **Prompt para Imagem:** Crie um prompt conciso e poético em inglês para gerar uma imagem que capture a essência da sua interpretação. O estilo deve ser **fotorrealista e cinematográfico**, com qualidade de **8k**. Use termos como "lente de 35mm", "iluminação dramática", "profundidade de campo" para evocar uma cena realista e incrível, mas que ainda reflita a serenidade e sabedoria da filosofia chinesa.
 
 Use uma linguagem clara e respeitosa, tornando o simbolismo antigo em conselhos aplicáveis para a vida moderna, sempre com um tom de mestre que guia seu discípulo ao caminho da retidão.
 `,
