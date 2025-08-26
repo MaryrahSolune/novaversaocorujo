@@ -382,6 +382,20 @@ export default function IChingPage() {
             </Card>
         </div>
         
+        {!readingStarted && (
+            <div className="mt-12 flex justify-center">
+                <Image 
+                    src="/img/yag.gif" 
+                    alt="Yin Yang GIF" 
+                    width={500} 
+                    height={500} 
+                    unoptimized 
+                    className="rounded-lg"
+                    data-ai-hint="yin yang animation"
+                />
+            </div>
+        )}
+
         {(readingStarted || result || error) && (
             <div className="mt-12 flex flex-col items-center justify-center text-center space-y-8">
               <Image
