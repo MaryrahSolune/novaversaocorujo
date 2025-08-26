@@ -85,6 +85,8 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number; }> {
   const profileRef = ref(rtdb, `users/${uid}/profile`);
   
+  // This initial check is optimistic and provides a quick failure for the UI.
+  // The truly atomic check happens inside the transaction.
   const now = Date.now();
   const profileSnapshot = await get(profileRef);
   
@@ -103,21 +105,18 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     };
   }
 
-  let currentStreak = currentProfile.dailyRewardStreak || 0;
-  if (lastClaim !== 0 && (now - lastClaim > STREAK_RESET_MILLISECONDS)) {
-      currentStreak = 0;
-  }
-  
+  // Transaction for atomic update
   try {
     const result = await runTransaction(profileRef, (profileData: UserProfileData | null) => {
       if (!profileData) return; // Should not happen as we checked above, but for safety.
 
       // Re-check cooldown inside transaction for atomicity
       if (Date.now() - (profileData.lastClaimTimestamp || 0) < GIFT_COOLDOWN_MILLISECONDS) {
-          return; // Abort
+          return; // Abort transaction if another process claimed it just now
       }
       
       let streak = profileData.dailyRewardStreak || 0;
+      // Reset streak if more than 48 hours have passed
        if ((profileData.lastClaimTimestamp || 0) !== 0 && (Date.now() - (profileData.lastClaimTimestamp || 0) > STREAK_RESET_MILLISECONDS)) {
         streak = 0;
       }
@@ -129,6 +128,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     });
 
     if (!result.committed) {
+        // If the transaction was aborted, it means the cooldown is still active.
         const finalProfile = (await get(profileRef)).val();
         return { 
             success: false, 
@@ -137,9 +137,11 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
         };
     }
     
+    // If committed, fetch the reward and update credits
     const newProfile = result.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak || 1;
     
+    // Cycle through the 30 days
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     const reward = await getRewardForDay(claimedDay);
     
@@ -152,6 +154,9 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
           return currentCredits;
       });
     }
+
+    // Handle other reward types like 'ebook' or 'tarot_reading' here in the future
+    // e.g., by adding an entry to a user's inventory list in the database.
 
     return { success: true, message: "Reward claimed!", reward };
 
