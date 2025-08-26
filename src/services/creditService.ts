@@ -86,48 +86,59 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   const profileRef = ref(rtdb, `users/${uid}/profile`);
   
   try {
-    const result = await runTransaction(profileRef, (profileData: UserProfileData | null) => {
-      if (!profileData) return; // Should not happen as we checked above, but for safety.
+    const profileSnapshot = await get(profileRef);
+    if (!profileSnapshot.exists()) {
+      return { success: false, message: "User profile not found." };
+    }
+    
+    let profileData = profileSnapshot.val() as UserProfileData;
+    const now = Date.now();
+    const lastClaim = profileData.lastClaimTimestamp || 0;
 
-      const now = Date.now();
-      const lastClaim = profileData.lastClaimTimestamp || 0;
+    if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+      return {
+        success: false,
+        message: "Daily reward is still on cooldown.",
+        cooldownEndTime: lastClaim + GIFT_COOLDOWN_MILLISECONDS
+      };
+    }
 
-      // Re-check cooldown inside transaction for atomicity
-      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-          return; // Abort transaction if another process claimed it just now
+    const transactionResult = await runTransaction(profileRef, (currentProfileData: UserProfileData | null) => {
+      if (!currentProfileData) {
+        return; // Abort
       }
       
-      let streak = profileData.dailyRewardStreak || 0;
-      // Reset streak if more than 48 hours have passed
-       if ((profileData.lastClaimTimestamp || 0) !== 0 && (now - lastClaim > STREAK_RESET_MILLISECONDS)) {
+      const internalNow = Date.now();
+      const internalLastClaim = currentProfileData.lastClaimTimestamp || 0;
+
+      // Double-check cooldown inside transaction
+      if (internalNow - internalLastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+        return; // Abort
+      }
+      
+      let streak = currentProfileData.dailyRewardStreak || 0;
+      if (internalNow - internalLastClaim > STREAK_RESET_MILLISECONDS) {
         streak = 0;
       }
       
-      profileData.dailyRewardStreak = streak + 1;
-      profileData.lastClaimTimestamp = now; // Use current client time for immediate consistency
+      currentProfileData.dailyRewardStreak = streak + 1;
+      currentProfileData.lastClaimTimestamp = internalNow; // Use current server time
       
-      return profileData;
+      return currentProfileData;
     });
 
-    if (!result.committed) {
-        // If the transaction was aborted, it means the cooldown is still active.
-        const finalProfileSnapshot = await get(profileRef);
-        if (!finalProfileSnapshot.exists()) {
-           return { success: false, message: "User profile not found after transaction." };
-        }
-        const finalProfile = finalProfileSnapshot.val();
-        return { 
-            success: false, 
-            message: "Daily reward is still on cooldown.",
-            cooldownEndTime: (finalProfile.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS
-        };
+    if (!transactionResult.committed) {
+       const finalProfileSnapshot = await get(profileRef);
+       const finalProfile = finalProfileSnapshot.val();
+       return { 
+           success: false, 
+           message: "Daily reward is still on cooldown.",
+           cooldownEndTime: (finalProfile.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS
+       };
     }
     
-    // If committed, fetch the reward and update credits
-    const newProfile = result.snapshot.val() as UserProfileData;
+    const newProfile = transactionResult.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak || 1;
-    
-    // Cycle through the 30 days
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     const reward = await getRewardForDay(claimedDay);
     
@@ -140,16 +151,11 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
           return currentCredits;
       });
     }
-
-    // Handle other reward types like 'ebook' or 'tarot_reading' here in the future
-    // e.g., by adding an entry to a user's inventory list in the database.
     
-    // Force set the server timestamp after the fact for highest accuracy,
-    // though the client time is used for immediate feedback.
+    // This is a more precise way to set the server timestamp if needed, but the transaction time is usually sufficient.
     await set(ref(rtdb, `users/${uid}/profile/lastClaimTimestamp`), serverTimestamp());
 
-
-    return { success: true, message: "Reward claimed!", reward };
+    return { success: true, message: "Reward claimed!", reward, cooldownEndTime: (newProfile.lastClaimTimestamp || Date.now()) + GIFT_COOLDOWN_MILLISECONDS };
 
   } catch (error: any) {
     console.error("Error claiming daily reward:", error);

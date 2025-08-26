@@ -26,7 +26,6 @@ import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000;
-const STREAK_RESET_MILLISECONDS = 48 * 60 * 60 * 1000;
 
 const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
   Gem, Sparkles, Moon, Sun, Star, Crown, Feather, Key, Scroll, Eye, 
@@ -44,7 +43,7 @@ export default function DashboardPage() {
   const [loadingRewards, setLoadingRewards] = useState(true);
   
   const [cooldownEndTime, setCooldownEndTime] = useState<number | null>(null);
-  const [timeRemaining, setTimeRemaining] = useState<string | null>(null);
+  const [timeRemaining, setTimeRemaining] = useState<string>('');
   const [isClaimingReward, setIsClaimingReward] = useState(false);
   
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -53,10 +52,17 @@ export default function DashboardPage() {
   const displayName = userProfile?.displayName || userProfile?.email?.split('@')[0] || t('defaultSeekerName');
   
   const updateCountdown = useCallback(() => {
-    if (cooldownEndTime && !isPast(cooldownEndTime)) {
+    if (cooldownEndTime && cooldownEndTime > Date.now()) {
       const now = Date.now();
       const remaining = cooldownEndTime - now;
-      const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
+      
+      if (remaining <= 0) {
+        setTimeRemaining('');
+        if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+        return;
+      }
+
+      const duration = intervalToDuration({ start: 0, end: remaining });
       
       const formattedTime = [
         String(duration.hours || 0).padStart(2, '0'),
@@ -66,17 +72,30 @@ export default function DashboardPage() {
 
       setTimeRemaining(formattedTime);
     } else {
-      setTimeRemaining(null);
+      setTimeRemaining('');
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     }
   }, [cooldownEndTime]);
 
+  // Effect to set the initial cooldown time and start timer
+  useEffect(() => {
+    if (userProfile?.lastClaimTimestamp) {
+      const endTime = userProfile.lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS;
+      if (endTime > Date.now()) {
+        setCooldownEndTime(endTime);
+      } else {
+        setCooldownEndTime(null);
+      }
+    } else {
+      setCooldownEndTime(null);
+    }
+  }, [userProfile]);
 
-  // Effect to initialize and manage the countdown timer
+  // Effect to manage the countdown timer interval
   useEffect(() => {
     if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     
-    if (cooldownEndTime) {
+    if (cooldownEndTime && cooldownEndTime > Date.now()) {
       updateCountdown(); // Run once immediately
       timerIntervalRef.current = setInterval(updateCountdown, 1000);
     }
@@ -85,21 +104,6 @@ export default function DashboardPage() {
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
     };
   }, [cooldownEndTime, updateCountdown]);
-
-  // Effect to set the initial cooldown time from the user profile
-  useEffect(() => {
-    if (userProfile) {
-      const { lastClaimTimestamp } = userProfile;
-      if (lastClaimTimestamp) {
-        const endTime = lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS;
-        if (!isPast(endTime)) {
-          setCooldownEndTime(endTime);
-        } else {
-          setCooldownEndTime(null);
-        }
-      }
-    }
-  }, [userProfile]);
 
 
   useEffect(() => {
@@ -124,12 +128,13 @@ export default function DashboardPage() {
         });
         await refreshUserProfile();
         await refreshCredits();
-        // Set cooldown immediately upon successful claim
-        setCooldownEndTime(Date.now() + GIFT_COOLDOWN_MILLISECONDS);
-      } else {
-        await refreshUserProfile(); // Refresh profile to get latest server state
         if(result.cooldownEndTime) {
-          setCooldownEndTime(result.cooldownEndTime); // Set the correct cooldown end time from the server
+          setCooldownEndTime(result.cooldownEndTime);
+        }
+      } else {
+        await refreshUserProfile(); 
+        if(result.cooldownEndTime) {
+          setCooldownEndTime(result.cooldownEndTime);
           const remaining = result.cooldownEndTime - Date.now();
           const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
           const formattedTime = formatDuration(duration, { locale: dateFnsLocale, format: ['hours', 'minutes', 'seconds'] });
@@ -344,16 +349,14 @@ export default function DashboardPage() {
                                 })}
                                 </div>
                                 <div className='text-center text-sm font-semibold h-9 flex items-center justify-center'>
-                                  {
-                                      isClaimable ? (
-                                          <Button onClick={handleClaimDailyReward} disabled={isClaimingReward} size="sm" className="w-full sm:w-auto animate-fade-in">
-                                              {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                                              {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
-                                          </Button>
-                                      ) : (
-                                          <span className="text-muted-foreground animate-fade-in font-mono tracking-wider">{timeRemaining ? timeRemaining : t('comeBackIn', {time: '...' })}</span>
-                                      )
-                                  }
+                                  {timeRemaining ? (
+                                      <span className="text-muted-foreground animate-fade-in font-mono tracking-wider">{timeRemaining}</span>
+                                    ) : (
+                                      <Button onClick={handleClaimDailyReward} disabled={isClaimingReward} size="sm" className="w-full sm:w-auto animate-fade-in">
+                                          {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                                          {t('claimRewardButton')} - {t('dayLabel', {day: (currentStreak % 30) + 1})}
+                                      </Button>
+                                  )}
                                 </div>
                             </div>
                         )}
