@@ -9,8 +9,8 @@
         "password_DO_NOT_USE": "123456",
         "createdAt": { ".sv": "timestamp" },
         "role": "user",
-        "dailyRewardStreak": 5,
-        "lastClaimTimestamp": 1721865600000,
+        "dailyRewardStreak": 0,
+        "lastClaimTimestamp": null,
         "avatar": {
           "iconName": "Star",
           "gradient": "sunset"
@@ -29,8 +29,8 @@
         "password_DO_NOT_USE": "123456",
         "createdAt": { ".sv": "timestamp" },
         "role": "user",
-        "dailyRewardStreak": 12,
-        "lastClaimTimestamp": 1721779200000,
+        "dailyRewardStreak": 0,
+        "lastClaimTimestamp": null,
         "avatar": {
           "iconName": "BrainCircuit",
           "gradient": "ocean"
