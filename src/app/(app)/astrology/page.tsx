@@ -285,7 +285,9 @@ export default function AstrologyPage() {
                             <CardTitle className="text-xl font-bold flex items-center">
                                 <Sun className="mr-2 h-5 w-5 text-accent"/> Trânsitos de Hoje
                             </CardTitle>
-                            <CardDescription>As posições planetárias atuais.</CardDescription>
+                            <CardDescription>
+                                As posições planetárias atuais. Cada signo possui 30 graus, e a posição de um planeta indica o quão avançado ele está em sua jornada por aquele signo.
+                            </CardDescription>
                         </CardHeader>
                         <CardContent>
                             {isLoadingTransits ? (
