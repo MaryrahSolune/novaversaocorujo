@@ -23,7 +23,7 @@ import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const READING_COST = 4;
+const READING_COST = 3;
 
 // New component for dynamic leaf animation
 const FallingLeaves = ({ count = 20 }) => {
