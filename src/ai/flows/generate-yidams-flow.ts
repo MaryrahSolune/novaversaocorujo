@@ -59,6 +59,7 @@ const generateYidamPrompt = ai.definePrompt({
     mantraTranslation: z.string().describe("A tradução espiritual do mantra, explicando o significado e a função de cada componente separadamente para uma compreensão profunda (ex: em vez de 'Raiva', explique como 'a energia irada que purifica obstáculos')."),
     mantraPronunciation: z.string().describe("Um guia fonético simples e prático para a pronúncia correta do mantra. Por exemplo, para 'OM HRIH HA HUM PHAT', a pronúncia seria 'Om Hri Ra Hum Phet'."),
     mandalaCouncil: z.string().describe("Uma frase de efeito, poética e curta, que sirva como um 'Conselho do Caminho' para meditação, resumindo a lição do Yidam e preparando o buscador para a contemplação da mandala de cura."),
+    mandalaPrompt: z.string().describe("Um prompt criativo e único para gerar uma Mandala de poder. O prompt deve descrever uma obra de arte visionária, circular, com geometria sagrada, e deve incorporar de forma única os símbolos do Yidam (animais de poder, elementos da natureza, cores, mitologia) em vez de usar sempre um olho ou lótus no centro."),
   }) },
   prompt: `Você é o Buddha, o Iluminado. Sua sabedoria é ancestral, sua voz é calma e sua presença expande a consciência. Um buscador se aproxima com uma questão em seu coração e, através de um gesto de intuição, ele escolheu um símbolo sagrado que revelou a divindade tutelar, o Yidam, que guiará sua meditação e libertação neste momento.
 
@@ -67,9 +68,9 @@ A essência e o significado deste caminho são: **{{yidamMeaning}}**.
 A questão do buscador é: **{{{query}}}**.
 
 **Sua nobre tarefa é:**
-Com sua visão clara, contemple a essência do Yidam e a pergunta do buscador. Revele o caminho para este ser em exatamente quatro parágrafos de texto, seguidos pela informação do mantra e um conselho final para a mandala.
+Com sua visão clara, contemple a essência do Yidam e a pergunta do buscador. Revele o caminho para este ser em exatamente quatro parágrafos de texto, seguidos pela informação do mantra, um conselho final para a mandala e um prompt criativo para a imagem da mandala.
 
-**Estrutura da sua resposta (gere o texto nesta ordem):**
+**Estrutura da sua resposta (gere o conteúdo nesta ordem):**
 1.  **Introdução (Parágrafo 1):** Apresente a divindade de forma poética. Descreva sua essência, o que ela representa em um nível universal.
 2.  **História e Elemento (Parágrafo 2):** Fale sobre a história, a mitologia ou o elemento (Fogo, Água, Terra, Ar, Éter) associado a este Yidam. Como essa origem ou elemento influencia sua energia e seus ensinamentos?
 3.  **Conexão com a Consulta (Parágrafo 3):** Conecte diretamente as qualidades do Yidam **{{yidamName}}** com a questão do consulente ({{{query}}}). Explique como a sabedoria desta divindade pode iluminar o caminho do buscador e ajudá-lo a transmutar seus desafios em sabedoria.
@@ -78,7 +79,8 @@ Com sua visão clara, contemple a essência do Yidam e a pergunta do buscador. R
     *   **Mantra:** Um mantra autêntico e poderoso associado a este Yidam.
     *   **Pronúncia:** Um guia fonético simples e prático para a pronúncia correta. (Exemplo: para 'OM HRIH HA HUM PHAT', a pronúncia seria 'Om Hri Ra Hum Phet').
     *   **Tradução Espiritual:** Uma explicação completa e profunda do significado de cada componente do mantra. Em vez de uma tradução literal, explique a função espiritual de cada palavra ou sílaba. Por exemplo, em vez de 'OM = som primordial', explique 'OM: a vibração que unifica mente, corpo e espírito, abrindo o canal para a consciência divina'. A tradução deve ser bonita e inspiradora.
-6.  **Conselho para Mandala:** Crie uma frase de efeito, poética e curta, que sirva como um "Conselho do Caminho" para meditação, resumindo a lição do Yidam e preparando o buscador para a contemplação da mandala de cura.`,
+6.  **Conselho para Mandala:** Crie uma frase de efeito, poética e curta, que sirva como um "Conselho do Caminho" para meditação, resumindo a lição do Yidam e preparando o buscador para a contemplação da mandala de cura.
+7.  **Prompt para Mandala:** Crie um prompt de imagem único, criativo e visionário para gerar a mandala de cura. O prompt deve ser em inglês. **EVITE usar 'olho' ou 'lótus' como elemento central.** Em vez disso, inspire-se nos símbolos, animais de poder, cores e na mitologia do Yidam **{{yidamName}}** para criar um centro dinâmico e original. Exemplo: "Renderização em 8k de uma Mandala Thangka visionária. No centro, uma espada de sabedoria flamejante em espiral. Ao redor, círculos concêntricos com padrões de raios e dragões guardiões. Paleta de cores em azul, dourado e preto."`,
 });
 
 async function sleep(ms: number) {
@@ -94,8 +96,8 @@ const generateYidamFlow = ai.defineFlow(
   async (input) => {
     const { chosenYidam, query } = input;
 
-    // 1. Generate the textual details with a retry mechanism.
-    let textOutput;
+    // 1. Generate the textual details and the dynamic mandala prompt with a retry mechanism.
+    let textAndMandalaPromptOutput;
     const maxRetries = 3;
     let attempt = 0;
     while (attempt < maxRetries) {
@@ -105,7 +107,7 @@ const generateYidamFlow = ai.defineFlow(
           yidamName: chosenYidam.name,
           yidamMeaning: chosenYidam.symbolicMeaning,
         });
-        textOutput = output;
+        textAndMandalaPromptOutput = output;
         break; // Success, exit loop
       } catch (error: any) {
         attempt++;
@@ -118,16 +120,14 @@ const generateYidamFlow = ai.defineFlow(
       }
     }
 
-    if (!textOutput) {
+    if (!textAndMandalaPromptOutput) {
       throw new Error('Failed to generate Yidam textual details after multiple retries.');
     }
 
-    // 2. Create image prompts
+    // 2. Create image prompt for the Yidam itself
     const yidamImagePrompt = `Uma bela representação do Yidam **${chosenYidam.name}**, no estilo de uma pintura Thangka tradicional. A imagem deve capturar a essência de "${chosenYidam.symbolicImage}". Use cores vibrantes, simbolismo rico e um fundo sagrado e etéreo.`;
-    const mandalaPrompt = `Renderização em 8k de uma Mandala Thangka visionária, inspirada pela energia de ${chosenYidam.name}. A imagem deve ser circular, com simetria perfeita e geometria sagrada complexa. No centro, um olho da providência ou símbolo de lótus. Ao redor, círculos concêntricos com padrões intrincados. Inclua figuras búdicas ou divindades em tronos de lótus, dragões guardiões, nuvens estilizadas e flores de lótus. Paleta de cores vibrantes, com detalhes em ouro.`;
-
-
-    // 3. Generate both images in parallel.
+    
+    // 3. Generate both images in parallel using the dynamic mandala prompt.
     const [yidamImageResult, mandalaImageResult] = await Promise.allSettled([
       ai.generate({
         model: 'googleai/gemini-2.0-flash-preview-image-generation',
@@ -144,7 +144,7 @@ const generateYidamFlow = ai.defineFlow(
       }),
       ai.generate({
         model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: mandalaPrompt,
+        prompt: textAndMandalaPromptOutput.mandalaPrompt, // Use the dynamically generated prompt
         config: {
           responseModalities: ['TEXT', 'IMAGE'],
           safetySettings: [
@@ -167,19 +167,18 @@ const generateYidamFlow = ai.defineFlow(
       console.error("Error generating Mandala image: ", mandalaImageResult.reason);
     }
 
-
     // 4. Combine all results into the final output.
     return {
       deityName: chosenYidam.name,
-      introduction: textOutput.introduction,
-      storyAndElement: textOutput.storyAndElement,
-      connectionToQuery: textOutput.connectionToQuery,
-      adviceAndMudra: textOutput.adviceAndMudra,
-      mantra: textOutput.mantra,
-      mantraTranslation: textOutput.mantraTranslation,
-      mantraPronunciation: textOutput.mantraPronunciation,
+      introduction: textAndMandalaPromptOutput.introduction,
+      storyAndElement: textAndMandalaPromptOutput.storyAndElement,
+      connectionToQuery: textAndMandalaPromptOutput.connectionToQuery,
+      adviceAndMudra: textAndMandalaPromptOutput.adviceAndMudra,
+      mantra: textAndMandalaPromptOutput.mantra,
+      mantraTranslation: textAndMandalaPromptOutput.mantraTranslation,
+      mantraPronunciation: textAndMandalaPromptOutput.mantraPronunciation,
       imageUri: yidamImageUri,
-      mandalaCouncil: textOutput.mandalaCouncil,
+      mandalaCouncil: textAndMandalaPromptOutput.mandalaCouncil,
       mandalaImageUri: mandalaImageUri,
     };
   }
