@@ -367,6 +367,7 @@ export type TranslationKey =
   | 'whatsappSettingsSavedTitle'
   | 'whatsappSettingsSavedDescription'
   | 'iChingOracle'
+  | 'astrology'
   ;
 
 interface LanguageContextType {
@@ -732,7 +733,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     whatsappCreditUsageDescription: "Cada mensagem proativa da Coruja Mística consumirá 1 crédito do seu saldo.",
     whatsappSettingsSavedTitle: "Configurações Salvas",
     whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
-    iChingOracle: "I Ching"
+    iChingOracle: "I Ching",
+    astrology: "Astrology",
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -804,9 +806,9 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     claimingButton: 'Resgatando...',
     claimNowButton: 'Resgatar Agora',
     dailyGiftSuccessToastTitle: 'Presente Resgatado!',
-    dailyGiftSuccessToastDescription: "Você recebeu {reward}!",
+    dailyGiftSuccessToastDescription: "Você recebeu: {reward}!",
     dailyGiftErrorToastTitle: 'Erro ao Resgatar',
-    dailyGiftCooldownError: 'A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.',
+    dailyGiftCooldownError: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
     dailyGiftGenericError: 'Não foi possível resgatar o presente diário. Tente novamente.',
     recentReadingsTitle: 'Leituras Recentes',
     noRecentReadings: 'Nenhuma leitura recente encontrada.',
@@ -1090,7 +1092,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     whatsappCreditUsageDescription: "Cada mensagem proativa da Coruja Mística consumirá 1 crédito do seu saldo.",
     whatsappSettingsSavedTitle: "Configurações Salvas",
     whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
-    iChingOracle: "I Ching"
+    iChingOracle: "I Ching",
+    astrology: "Astrologia",
   }
 };
 
