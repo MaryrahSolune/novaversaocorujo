@@ -6,15 +6,11 @@
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         "profile": {
-           // This validation ensures the basic structure of a user profile.
-           // It's more flexible than hasChildren, allowing for optional fields like 'avatar' or 'birthChart'.
-          ".validate": "newData.hasChild('uid') && newData.child('uid').val() === $uid && newData.hasChild('email') && newData.child('email').isString() && newData.child('createdAt') && newData.hasChild('role') && newData.child('role').isString()",
+          ".validate": "newData.hasChild('uid') && newData.child('uid').val() === $uid && newData.hasChild('email') && newData.child('email').isString() && newData.hasChild('createdAt') && newData.hasChild('role') && newData.child('role').isString()",
           "role": {
-             // Protects the 'role' field from being changed by non-admins.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           },
           "birthChart": {
-            // Allows a user to write to their own birthChart.
             ".write": "auth != null && auth.uid == $uid",
             ".validate": "newData.hasChildren(['name', 'birthDate', 'birthTime', 'birthLocation'])"
           }
