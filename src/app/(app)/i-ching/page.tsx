@@ -21,7 +21,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-const READING_COST = 2;
+const READING_COST = 3;
 
 // --- Sub-componentes para a Interface ---
 
