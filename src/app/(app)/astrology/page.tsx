@@ -1,7 +1,7 @@
 // src/app/(app)/astrology/page.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -22,17 +22,71 @@ interface BirthChartData {
   birthLocation: string;
 }
 
-// Placeholder data for planets in signs. In a real app, this would be calculated.
-const planetData = [
-    { planet: "Sol", sign: "Áries", description: "Energia vital, identidade", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-    { planet: "Lua", sign: "Leão", description: "Emoções intensas, expressivas", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-    { planet: "Ascendente", sign: "Câncer", description: "Sensibilidade, acolhimento, forte intuição", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
-    { planet: "Mercúrio", sign: "Touro", description: "Comunicação prática, consistente", icon: <BrainCircuit className="h-5 w-5 text-cyan-400" /> },
-    { planet: "Vênus", sign: "Gêmeos", description: "Amor pela troca intelectual", icon: <Heart className="h-5 w-5 text-pink-400" /> },
-    { planet: "Marte", sign: "Câncer", description: "Ação protetora, movida pelas emoções", icon: <Bot className="h-5 w-5 text-red-500" /> },
-    { planet: "Júpiter", sign: "Escorpião", description: "Expansão através de transformações", icon: <Atom className="h-5 w-5 text-purple-400" /> },
-    { planet: "Saturno", sign: "Libra", description: "Disciplina em relacionamentos", icon: <Shield className="h-5 w-5 text-amber-600" /> },
+// --- Dados de Mapa Natal Personalizados ---
+// 10 conjuntos de dados diferentes para simular personalização
+const personalizedPlanetDataSets = [
+    // Conjunto 0 (Ano terminado em 0)
+    [
+        { planet: "Sol", sign: "Capricórnio", description: "Energia estruturada, ambição", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Touro", description: "Emoções estáveis, busca por segurança", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Virgem", description: "Analítico, perfeccionista, reservado", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 1 (Ano terminado em 1)
+    [
+        { planet: "Sol", sign: "Aquário", description: "Originalidade, idealismo", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Gêmeos", description: "Emoções comunicativas, curiosidade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Libra", description: "Diplomacia, busca por harmonia", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 2 (Ano terminado em 2)
+     [
+        { planet: "Sol", sign: "Áries", description: "Energia vital, identidade", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Leão", description: "Emoções intensas, expressivas", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Câncer", description: "Sensibilidade, acolhimento, forte intuição", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 3 (Ano terminado em 3)
+    [
+        { planet: "Sol", sign: "Touro", description: "Determinação, apreço pela beleza", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Virgem", description: "Emoções práticas, necessidade de ordem", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Escorpião", description: "Intensidade, magnetismo, mistério", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 4 (Ano terminado em 4)
+    [
+        { planet: "Sol", sign: "Gêmeos", description: "Comunicação, versatilidade", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Libra", description: "Emoções equilibradas, necessidade de parceria", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Sagitário", description: "Otimismo, busca por conhecimento", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 5 (Ano terminado em 5)
+    [
+        { planet: "Sol", sign: "Câncer", description: "Sensibilidade, forte ligação com a família", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Escorpião", description: "Emoções profundas, intensidade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Capricórnio", description: "Seriedade, responsabilidade, ambição", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 6 (Ano terminado em 6)
+    [
+        { planet: "Sol", sign: "Leão", description: "Criatividade, nobreza, liderança", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Sagitário", description: "Emoções otimistas, necessidade de liberdade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Aquário", description: "Independência, originalidade", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 7 (Ano terminado em 7)
+    [
+        { planet: "Sol", sign: "Virgem", description: "Organização, atenção aos detalhes", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Capricórnio", description: "Emoções controladas, praticidade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Peixes", description: "Sensibilidade, compaixão, intuição artística", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 8 (Ano terminado em 8)
+    [
+        { planet: "Sol", sign: "Libra", description: "Busca por equilíbrio, justiça", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Aquário", description: "Emoções fraternas, necessidade de inovação", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Áries", description: "Iniciativa, coragem, impulsividade", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
+    // Conjunto 9 (Ano terminado em 9)
+    [
+        { planet: "Sol", sign: "Escorpião", description: "Intensidade, poder de transformação", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+        { planet: "Lua", sign: "Peixes", description: "Emoções sonhadoras, empatia profunda", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+        { planet: "Ascendente", sign: "Touro", description: "Estabilidade, sensualidade, persistência", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    ],
 ];
+
 
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading } = useAuth();
@@ -57,7 +111,7 @@ export default function AstrologyPage() {
         setBirthChart(userProfile.birthChart);
         setIsEditing(false);
       } else {
-        setIsEditing(true); // Se não houver dados, começa no modo de edição
+        setIsEditing(true); 
       }
       if (userProfile.displayName && !userProfile.birthChart?.name) {
         setBirthChart(prev => ({ ...prev, name: userProfile.displayName! }));
@@ -80,6 +134,15 @@ export default function AstrologyPage() {
     }
     fetchTransits();
   }, [toast]);
+
+  const personalizedPlanetData = useMemo(() => {
+    if (!birthChart.birthDate) {
+      return personalizedPlanetDataSets[0]; // Retorna um padrão se não houver data
+    }
+    const year = new Date(birthChart.birthDate).getFullYear();
+    const lastDigit = year % 10;
+    return personalizedPlanetDataSets[lastDigit];
+  }, [birthChart.birthDate]);
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -204,7 +267,7 @@ export default function AstrologyPage() {
                         </CardHeader>
                         <CardContent>
                             <ul className="space-y-3">
-                                {planetData.map(planet => (
+                                {personalizedPlanetData.map(planet => (
                                     <li key={planet.planet} className="text-sm font-medium">
                                         <div className="flex justify-between items-center">
                                             <span className="text-muted-foreground flex items-center gap-2">{planet.icon}{planet.planet}</span>
