@@ -143,15 +143,16 @@ export default function DashboardPage() {
       } else {
         if (result.cooldownEndTime) {
             const remaining = result.cooldownEndTime - Date.now();
-            const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
-            const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
-
-            toast({
-              title: t('rewardClaimErrorTitle'),
-              description: t('rewardClaimErrorCooldown', { time: formattedTime || '1 minuto' }),
-              variant: 'destructive',
-            });
-            setCooldownEndTime(result.cooldownEndTime);
+            if (remaining > 0) {
+              const duration = intervalToDuration({ start: 0, end: remaining });
+              const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
+              toast({
+                title: t('rewardClaimErrorTitle'),
+                description: t('rewardClaimErrorCooldown', { time: formattedTime }),
+                variant: 'destructive',
+              });
+              setCooldownEndTime(result.cooldownEndTime); // Sincroniza o frontend com o tempo do backend
+            }
         } else {
            toast({
             title: t('rewardClaimErrorTitle'),

@@ -95,7 +95,8 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       const lastClaim = currentUserData.profile.lastClaimTimestamp || 0;
 
       // Check for cooldown within the transaction for atomicity
-      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+      // Allow a small grace period (e.g., 1 second) to account for client-server time differences
+      if (now - lastClaim < (GIFT_COOLDOWN_MILLISECONDS - 1000) ) {
         // Abort the transaction by returning undefined
         return; 
       }
