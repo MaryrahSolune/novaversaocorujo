@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sun, Moon, Sparkles, Save, Edit } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import Image from 'next/image';
+import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from 'recharts';
 
 interface BirthChartData {
   name: string;
@@ -19,6 +20,23 @@ interface BirthChartData {
   birthTime: string;
   birthLocation: string;
 }
+
+const zodiacSigns = [
+  { sign: 'Áries', angle: 30 }, { sign: 'Touro', angle: 60 }, { sign: 'Gêmeos', angle: 90 },
+  { sign: 'Câncer', angle: 120 }, { sign: 'Leão', angle: 150 }, { sign: 'Virgem', angle: 180 },
+  { sign: 'Libra', angle: 210 }, { sign: 'Escorpião', angle: 240 }, { sign: 'Sagitário', angle: 270 },
+  { sign: 'Capricórnio', angle: 300 }, { sign: 'Aquário', angle: 330 }, { sign: 'Peixes', angle: 360 }
+];
+
+// Placeholder data - in a real scenario, this would be calculated
+const planetData = [
+  { planet: 'Sol', position: 45, sign: 'Touro' },
+  { planet: 'Lua', position: 125, sign: 'Câncer' },
+  { planet: 'Mercúrio', position: 25, sign: 'Áries' },
+  { planet: 'Vênus', position: 70, sign: 'Gêmeos' },
+  { planet: 'Marte', position: 280, sign: 'Sagitário' },
+];
+
 
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading } = useAuth();
@@ -154,13 +172,26 @@ export default function AstrologyPage() {
                     <CardDescription>Olá, {birthChart.name}! Aqui estão seus insights para hoje.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {/* Placeholder for real-time chart */}
-                  <div className="w-full aspect-square bg-black/20 rounded-full mx-auto max-w-sm flex items-center justify-center relative shadow-inner">
-                     <Image src="/img/zodiaco.gif" layout="fill" alt="Roda do Zodíaco" className="rounded-full opacity-70" unoptimized/>
-                     <div className="relative text-center z-10 p-4 bg-background/50 rounded-lg backdrop-blur-sm">
-                        <h4 className="font-bold text-lg text-primary">Mapa em Processamento</h4>
-                        <p className="text-sm text-muted-foreground">Em breve, a posição dos seus planetas aqui.</p>
-                     </div>
+                  {/* Real-time chart using Recharts */}
+                  <div className="w-full aspect-square bg-black/20 rounded-full mx-auto max-w-sm flex items-center justify-center relative shadow-inner p-4">
+                     <ResponsiveContainer width="100%" height="100%">
+                      <RadarChart cx="50%" cy="50%" outerRadius="80%" data={planetData}>
+                        <defs>
+                          <radialGradient id="zodiacGradient">
+                            <stop offset="5%" stopColor="hsl(var(--primary) / 0.1)" />
+                            <stop offset="95%" stopColor="hsl(var(--accent) / 0.2)" />
+                          </radialGradient>
+                        </defs>
+                        <PolarGrid stroke="hsl(var(--border) / 0.5)" />
+                        <PolarAngleAxis dataKey="sign" tick={{ fill: 'hsl(var(--foreground) / 0.8)', fontSize: 10 }} />
+                        <PolarRadiusAxis angle={90} domain={[0, 360]} tick={false} axisLine={false} />
+                        <Radar name="Planetas" dataKey="position" stroke="hsl(var(--primary))" fill="url(#zodiacGradient)" fillOpacity={0.6} />
+                        <Tooltip contentStyle={{
+                            backgroundColor: 'hsl(var(--card))',
+                            borderColor: 'hsl(var(--border))'
+                        }}/>
+                      </RadarChart>
+                    </ResponsiveContainer>
                   </div>
 
                   {/* Placeholder for daily prediction */}
