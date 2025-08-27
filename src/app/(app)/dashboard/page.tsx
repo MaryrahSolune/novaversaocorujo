@@ -65,10 +65,9 @@ export default function DashboardPage() {
   
   const updateCountdown = useCallback(() => {
     if (cooldownEndTime && cooldownEndTime > Date.now()) {
-      const now = Date.now();
-      const remaining = cooldownEndTime - now;
+      const remaining = cooldownEndTime - Date.now();
       
-      if (remaining <= 0) {
+      if (remaining <= 1000) { // Check if less than a second remains
         setTimeRemaining(null);
         if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
         setCooldownEndTime(null); // Reset cooldown
@@ -358,11 +357,11 @@ export default function DashboardPage() {
                                     )
                                 })}
                                 </div>
-                                <div className='text-center h-12 flex items-center justify-center'>
+                                <div className='text-center h-20 flex items-center justify-center'>
                                   {timeRemaining ? (
                                       <div className='flex flex-col items-center gap-1 animate-fade-in'>
                                         <DigitalTimer time={timeRemaining} />
-                                        <p className="text-xs text-muted-foreground font-semibold">{t('comeBackIn', { time: '' })}</p>
+                                        <p className="text-xs text-muted-foreground font-semibold mt-1">{t('comeBackIn', { time: '' })}</p>
                                       </div>
                                     ) : (
                                       <Button onClick={handleClaimDailyReward} disabled={isClaimingReward || !isClaimable} size="sm" className="w-full sm:w-auto animate-fade-in">
