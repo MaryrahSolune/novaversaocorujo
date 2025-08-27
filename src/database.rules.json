@@ -9,25 +9,13 @@
         "profile": {
           "role": {
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
+          },
+          "birthChart": {
+            ".write": "auth != null && auth.uid == $uid"
           }
-        },
-        "credits": {
-            ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-            ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-            "balance": {
-              ".validate": "newData.isNumber()"
-            },
-            "freeCreditClaimed": {
-              ".validate": "newData.isBoolean()"
-            },
-            "lastFreeCreditClaimTimestamp": {
-              ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
-            }
         },
         "readings": {
           ".indexOn": "interpretationTimestamp",
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid",
           "$readingId": {
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
