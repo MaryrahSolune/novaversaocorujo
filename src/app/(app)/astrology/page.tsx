@@ -329,9 +329,9 @@ export default function AstrologyPage() {
                             <div>
                                 <h3 className="font-semibold text-primary mb-2">Resumo dos Trânsitos Atuais</h3>
                                 <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    <li>Sol em Virgem na Casa 7 natal</li>
-                                    <li>Lua em quadratura com Vênus natal</li>
-                                    <li>Marte conjunto a Mercúrio natal</li>
+                                    <li>O Sol em Virgem está passando pela sua Casa 7 (relacionamentos).</li>
+                                    <li>A Lua em Sagitário forma uma quadratura com seu Vênus natal.</li>
+                                    <li>Marte em Gêmeos está em conjunção com seu Mercúrio natal.</li>
                                 </ul>
                             </div>
                             <Separator/>
