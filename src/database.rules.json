@@ -1,4 +1,3 @@
-
 {
   "rules": {
     "users": {
@@ -8,6 +7,7 @@
         ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         "profile": {
           "role": {
+            // Only admin can change roles, or user can set their own role to 'user' on creation.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           }
         },
