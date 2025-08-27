@@ -1,5 +1,4 @@
-
-
+// src/contexts/LanguageContext.tsx
 'use client';
 
 import type { ReactNode } from 'react';
@@ -809,7 +808,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyGiftSuccessToastDescription: "Você recebeu: {reward}!",
     dailyGiftErrorToastTitle: 'Erro ao Resgatar',
     dailyGiftCooldownError: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
-    dailyGiftGenericError: 'Não foi possível resgatar o presente diário. Tente novamente.',
+    dailyGiftGenericError: "Não foi possível resgatar a recompensa. Tente novamente.",
     recentReadingsTitle: 'Leituras Recentes',
     noRecentReadings: 'Nenhuma leitura recente encontrada.',
     noRecentReadingsPrompt_start: 'Inicie uma',

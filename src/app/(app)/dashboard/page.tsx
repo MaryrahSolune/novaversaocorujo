@@ -1,13 +1,13 @@
-
+// src/app/(app)/dashboard/page.tsx
 'use client';
 
 import { useEffect, useState, useCallback, type ComponentType, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { CreditCard, BookOpen, Lightbulb, PlusCircle, BookMarked, Gift, Loader2, Eye, BrainCircuit, LogOut, CheckCircle2, Lock, TreeDeciduous, VenetianMask, Flower, Grid3x3, BookCopy } from 'lucide-react';
+import { CreditCard, BookOpen, Lightbulb, PlusCircle, BookMarked, Gift, Loader2, Eye, BrainCircuit, LogOut, CheckCircle2, Lock, TreeDeciduous, VenetianMask, Flower, Grid3x3, BookCopy, Sparkles } from 'lucide-react';
 import { 
-  Gem, Sparkles, Moon, Sun, Star, Crown, Feather, Key, Scroll, 
+  Gem, Sparkles as SparklesIcon, Moon, Sun, Star, Crown, Feather, Key, Scroll, 
   BrainCircuit as BrainIcon, Shield, Pyramid, Infinity as InfinityIcon, Hexagon, Flame, Leaf, 
   Cat, Bird, Bot, Cloud, Dna, Fish, Ghost, Grape, Zap, Pentagon, Rainbow, Heart 
 } from 'lucide-react';
@@ -28,7 +28,7 @@ import { AdSlot } from '@/components/AdSlot';
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000;
 
 const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
-  Gem, Sparkles, Moon, Sun, Star, Crown, Feather, Key, Scroll, Eye, 
+  Gem, Sparkles: SparklesIcon, Moon, Sun, Star, Crown, Feather, Key, Scroll, Eye, 
   BrainCircuit: BrainIcon, Shield, Pyramid, Infinity: InfinityIcon, Hexagon, Flower, Flame, Leaf, 
   Cat, Bird, Bot, Cloud, Dna, Fish, Ghost, Grape, Zap, Pentagon, Rainbow, Heart, Gift
 };
@@ -246,7 +246,7 @@ export default function DashboardPage() {
              <div className="rounded-lg animated-aurora-background">
               <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">I Ching</CardTitle>
+                  <CardTitle className="text-xl font-serif">{t('iChingOracle')}</CardTitle>
                   <BookCopy className="h-6 w-6 text-primary" />
                 </CardHeader>
                 <CardContent className="flex-grow">
@@ -289,6 +289,23 @@ export default function DashboardPage() {
                 <CardFooter>
                   <Button asChild className="w-full">
                     <Link href="/yidams"><span>{t('discoverYourYidamButton')}</span></Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </div>
+
+             <div className="rounded-lg animated-aurora-background">
+              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-xl font-serif">{t('astrology')}</CardTitle>
+                  <Sparkles className="h-6 w-6 text-primary" />
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-muted-foreground mb-4 font-medium">Cadastre seu mapa astral e receba previsões diárias.</p>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild className="w-full">
+                    <Link href="/astrology"><span>{t('astrology')}</span></Link>
                   </Button>
                 </CardFooter>
               </Card>

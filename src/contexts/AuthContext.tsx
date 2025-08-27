@@ -1,4 +1,4 @@
-
+// src/contexts/AuthContext.tsx
 'use client';
 
 import type { User } from 'firebase/auth'; // Mantido para tipagem, mas não para funcionalidade

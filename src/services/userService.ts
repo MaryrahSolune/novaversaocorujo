@@ -1,8 +1,15 @@
-
+// src/services/userService.ts
 'use server';
 
 import { rtdb } from '@/lib/firebase';
 import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, orderByChild, equalTo, push } from 'firebase/database';
+
+export interface BirthChartData {
+  name: string;
+  birthDate: string;
+  birthTime: string;
+  birthLocation: string;
+}
 
 // A senha não deve ser armazenada aqui na vida real.
 // Isto é apenas para seguir a instrução explícita do usuário.
@@ -20,7 +27,8 @@ export interface UserProfileData {
   role: 'user' | 'admin';
   dailyRewardStreak: number;
   lastClaimTimestamp: number | null;
-  whatsapp?: UserWhatsappPreferences; // Adicionado
+  whatsapp?: UserWhatsappPreferences;
+  birthChart?: BirthChartData;
 }
 
 export interface UserWhatsappPreferences {
