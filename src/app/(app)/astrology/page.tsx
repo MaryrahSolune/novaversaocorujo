@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -10,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -195,7 +194,29 @@ export default function AstrologyPage() {
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                 <div className="lg:col-span-1">
+                 <div className="lg:col-span-1 space-y-8">
+                     <Card className="shadow-lg">
+                        <CardHeader>
+                            <CardTitle className="text-xl font-bold flex items-center">
+                                <User className="mr-2 h-5 w-5 text-accent"/> Mapa Astral Natal
+                            </CardTitle>
+                            <CardDescription>Sua configuração planetária de nascimento.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-3">
+                                {planetData.map(planet => (
+                                    <li key={planet.planet} className="text-sm font-medium">
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-muted-foreground">{planet.planet}</span>
+                                            <span className="text-primary font-semibold">{planet.sign}</span>
+                                        </div>
+                                        <p className="text-xs text-muted-foreground/80">{planet.description}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </CardContent>
+                    </Card>
+
                      <Card className="shadow-lg">
                         <CardHeader>
                             <CardTitle className="text-xl font-bold flex items-center">
