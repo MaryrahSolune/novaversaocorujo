@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import Image from 'next/image';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from 'recharts';
@@ -20,13 +20,6 @@ interface BirthChartData {
   birthTime: string;
   birthLocation: string;
 }
-
-const zodiacSigns = [
-  { sign: 'Áries', angle: 30 }, { sign: 'Touro', angle: 60 }, { sign: 'Gêmeos', angle: 90 },
-  { sign: 'Câncer', angle: 120 }, { sign: 'Leão', angle: 150 }, { sign: 'Virgem', angle: 180 },
-  { sign: 'Libra', angle: 210 }, { sign: 'Escorpião', angle: 240 }, { sign: 'Sagitário', angle: 270 },
-  { sign: 'Capricórnio', angle: 300 }, { sign: 'Aquário', angle: 330 }, { sign: 'Peixes', angle: 360 }
-];
 
 // Placeholder data - in a real scenario, this would be calculated
 const planetData = [
@@ -164,12 +157,12 @@ export default function AstrologyPage() {
              <div>
                 <CardHeader>
                     <div className="flex justify-between items-center">
-                        <CardTitle className="text-2xl font-bold">Seu Dashboard Astral</CardTitle>
+                        <CardTitle className="text-2xl font-bold">Seu Mapa Astral</CardTitle>
                         <Button variant="outline" size="icon" onClick={() => setIsEditing(true)}>
                             <Edit className="h-4 w-4" />
                         </Button>
                     </div>
-                    <CardDescription>Olá, {birthChart.name}! Aqui estão seus insights para hoje.</CardDescription>
+                    <CardDescription>Olá, {birthChart.name}! Este é o seu universo pessoal.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {/* Real-time chart using Recharts */}
@@ -194,21 +187,27 @@ export default function AstrologyPage() {
                     </ResponsiveContainer>
                   </div>
 
-                  {/* Placeholder for daily prediction */}
+                  {/* Display user's birth chart data */}
                   <Card className="bg-primary/10 border-primary/20">
-                    <CardHeader className="flex flex-row items-center gap-4">
-                      <Sun className="h-8 w-8 text-yellow-400" />
-                      <div>
-                        <CardTitle className="text-primary">Sua Mensagem do Dia</CardTitle>
-                        <CardDescription className="font-semibold">24 de Julho de 2024</CardDescription>
-                      </div>
+                    <CardHeader>
+                      <CardTitle className="text-primary">Seus Dados Natais</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-foreground/90">
-                        Hoje, com a Lua em Gêmeos e Marte em Peixes, sua energia estará mais comunicativa e sensível. É um ótimo dia para expressar suas ideias com gentileza e empatia. Evite tomar decisões impulsivas baseadas em emoções passageiras.
-                        <br/><br/>
-                        <strong>✨ Dica do dia:</strong> respire fundo antes de falar algo importante. Sua intuição está afiada, confie nela.
-                      </p>
+                    <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                        <div className="flex flex-col items-center">
+                            <Calendar className="h-6 w-6 mb-2 text-primary/80"/>
+                            <Label className="text-sm text-muted-foreground">Data</Label>
+                            <p className="font-semibold">{birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</p>
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <Clock className="h-6 w-6 mb-2 text-primary/80"/>
+                            <Label className="text-sm text-muted-foreground">Hora</Label>
+                            <p className="font-semibold">{birthChart.birthTime || 'N/A'}</p>
+                        </div>
+                        <div className="flex flex-col items-center">
+                             <MapPin className="h-6 w-6 mb-2 text-primary/80"/>
+                            <Label className="text-sm text-muted-foreground">Local</Label>
+                            <p className="font-semibold">{birthChart.birthLocation || 'N/A'}</p>
+                        </div>
                     </CardContent>
                   </Card>
                 </CardContent>
