@@ -132,6 +132,7 @@ export default function IChingPage() {
             advice: iChingResult.advice,
             changingLinesInterpretation: iChingResult.changingLinesInterpretation,
             imageUri: iChingResult.imageUri,
+            meditationVerse: iChingResult.meditationVerse,
           };
           await saveReading(currentUser.uid, readingToSave);
           toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
@@ -371,6 +372,11 @@ export default function IChingPage() {
                                                       className="w-full h-auto object-contain relative z-10 bg-black/10"
                                                   />
                                               </div>
+                                              {result.meditationVerse && (
+                                                <blockquote className="mt-4 text-center italic text-lg text-foreground/90 border-l-4 border-accent bg-muted/20 p-4 rounded-r-lg">
+                                                  {result.meditationVerse}
+                                                </blockquote>
+                                              )}
                                           </div>
                                       )}
                                   </div>
@@ -421,5 +427,3 @@ export default function IChingPage() {
     </div>
   );
 }
-
-    

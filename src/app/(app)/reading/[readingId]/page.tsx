@@ -95,7 +95,8 @@ export default function ViewReadingPage() {
             textToNarrate = [
                 reading.interpretation,
                 reading.advice,
-                reading.changingLinesInterpretation || ''
+                reading.changingLinesInterpretation || '',
+                reading.meditationVerse || ''
             ].join('\n\n');
             break;
     }
@@ -552,6 +553,11 @@ export default function ViewReadingPage() {
                                 className="w-full h-auto object-contain relative z-10 bg-black/10"
                             />
                         </div>
+                        {reading.meditationVerse && (
+                          <blockquote className="mt-4 text-center italic text-lg text-foreground/90 border-l-4 border-accent bg-muted/20 p-4 rounded-r-lg">
+                            {reading.meditationVerse}
+                          </blockquote>
+                        )}
                     </div>
                 )}
               </div>

@@ -79,6 +79,7 @@ export interface IChingReadingData {
     advice: string;
     changingLinesInterpretation?: string;
     imageUri?: string;
+    meditationVerse?: string;
     interpretationTimestamp: number | object;
 }
 

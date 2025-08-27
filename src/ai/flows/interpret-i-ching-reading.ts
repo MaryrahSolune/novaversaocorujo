@@ -44,6 +44,7 @@ const InterpretIChingReadingOutputSchema = z.object({
   advice: z.string().describe('Practical and spiritual advice based on the reading.'),
   changingLinesInterpretation: z.string().optional().describe('The interpretation of the changing lines, if any.'),
   imageUri: z.string().optional().describe('A data URI of a generated mystical image representing the reading\'s essence.'),
+  meditationVerse: z.string().optional().describe('A short, poetic verse for meditation on the generated image.'),
 });
 export type InterpretIChingReadingOutput = z.infer<typeof InterpretIChingReadingOutputSchema>;
 
@@ -59,6 +60,7 @@ const iChingInterpretationPrompt = ai.definePrompt({
       advice: z.string().describe("Um conselho espiritual/prático sobre como aplicar a sabedoria do hexagrama na vida, focado em atitudes e virtudes."),
       changingLinesInterpretation: z.string().optional().describe("Uma análise das linhas mutáveis (se houver), explicando as mudanças e a evolução indicadas."),
       imagePrompt: z.string().describe("Um prompt para gerar uma imagem que evoque a força primordial e a beleza selvagem da 'Imagem' do hexagrama."),
+      meditationVerse: z.string().describe("Um verso curto e poético para meditação, inspirado na imagem gerada, e uma bênção final para o consulente."),
     })},
     prompt: `Você é um sábio mestre do I Ching, cuja profundidade de conhecimento se assemelha à de Confúcio. Sua sabedoria não vem apenas dos textos antigos, mas de uma profunda observação da natureza humana, da ética e da ordem social. Sua função é interpretar a consulta de um usuário, oferecendo não apenas uma previsão, mas um conselho prático e virtuoso sobre como agir em harmonia com o Tao e com a sociedade, buscando o equilíbrio e a retidão.
 
@@ -83,6 +85,7 @@ const iChingInterpretationPrompt = ai.definePrompt({
 2.  **Conselho Espiritual/Prático (Ação Virtuosa):** Ofereça uma orientação prática e virtuosa. Como o consulente pode aplicar a sabedoria deste hexagrama para agir com retidão, honra e equilíbrio? Sugira atitudes, reflexões e caminhos a seguir, conectando com princípios de harmonia social e desenvolvimento pessoal.
 3.  **Análise das Linhas Mutáveis (Se houver):** Se houver "Linhas Mutáveis", interprete-as como um mapa da evolução da situação, explicando como as ações em cada etapa podem levar a um resultado mais nobre ou a desvios.
 4.  **Prompt para Imagem:** Crie um prompt conciso e poético em inglês para gerar uma **bênção visual**. A imagem deve capturar a **força primordial e a beleza selvagem** da "Imagem" simbólica do hexagrama. O estilo deve ser uma **cena da natureza de tirar o fôlego, com um toque de fantasia épica e realismo cinematográfico (8k)**. Foque na interação dramática dos elementos (ex: um vulcão explodindo sob um céu estrelado para 'Fogo na Montanha', um rio poderoso correndo por um cânion profundo para 'Água na Montanha'). Use termos que evoquem poder e admiração. **NÃO inclua figuras humanas.** O foco é puramente na natureza em sua forma mais exuberante e incrível.
+5.  **Verso de Meditação e Bênção Final:** Crie um verso poético, curto e profundo, para o consulente meditar enquanto contempla a imagem gerada. Ao final, adicione uma bênção curta e poderosa. Exemplo: "Onde o céu encontra a montanha, o silêncio ensina o caminho. Que sua jornada seja firme e seu coração, sereno."
 
 Use uma linguagem clara e respeitosa, tornando o simbolismo antigo em conselhos aplicáveis para a vida moderna, sempre com um tom de mestre que guia seu discípulo ao caminho da retidão.
 `,
@@ -145,8 +148,7 @@ const interpretIChingReadingFlow = ai.defineFlow(
       advice: promptOutput.advice,
       changingLinesInterpretation: promptOutput.changingLinesInterpretation,
       imageUri: media?.url,
+      meditationVerse: promptOutput.meditationVerse,
     };
   }
 );
-
-    
