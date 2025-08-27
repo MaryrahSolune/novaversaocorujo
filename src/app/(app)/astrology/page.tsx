@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -301,12 +301,14 @@ export default function AstrologyPage() {
                                             <span className="text-muted-foreground flex items-center">
                                                 {transit.planet === 'Sol' && <Sun className="mr-2 h-4 w-4 text-yellow-500"/>}
                                                 {transit.planet === 'Lua' && <Moon className="mr-2 h-4 w-4 text-slate-400"/>}
-                                                 {transit.planet === 'Mercúrio' && <BrainCircuit className="mr-2 h-4 w-4 text-cyan-400" />}
+                                                {transit.planet === 'Mercúrio' && <BrainCircuit className="mr-2 h-4 w-4 text-cyan-400" />}
                                                 {transit.planet === 'Vênus' && <Heart className="mr-2 h-4 w-4 text-pink-400" />}
                                                 {transit.planet === 'Marte' && <Bot className="mr-2 h-4 w-4 text-red-500" />}
                                                 {transit.planet === 'Júpiter' && <Atom className="mr-2 h-4 w-4 text-purple-400" />}
                                                 {transit.planet === 'Saturno' && <Shield className="mr-2 h-4 w-4 text-amber-600" />}
-                                                {transit.planet !== 'Sol' && transit.planet !== 'Lua' && transit.planet !== 'Mercúrio' && transit.planet !== 'Vênus' && transit.planet !== 'Marte' && transit.planet !== 'Júpiter' && transit.planet !== 'Saturno' && <div className="w-4 h-4 mr-2" />}
+                                                {transit.planet === 'Urano' && <Wind className="mr-2 h-4 w-4 text-sky-400" />}
+                                                {transit.planet === 'Netuno' && <Waves className="mr-2 h-4 w-4 text-blue-400" />}
+                                                {transit.planet === 'Plutão' && <Mountain className="mr-2 h-4 w-4 text-gray-500" />}
                                                 {transit.planet}
                                             </span>
                                             <span className="text-primary font-semibold">{transit.position}</span>
