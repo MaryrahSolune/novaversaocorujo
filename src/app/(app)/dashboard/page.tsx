@@ -1,3 +1,4 @@
+
 // src/app/(app)/dashboard/page.tsx
 'use client';
 
@@ -99,7 +100,7 @@ export default function DashboardPage() {
     } else {
       setCooldownEndTime(null);
     }
-  }, [userProfile]);
+  }, [userProfile, userProfile?.lastClaimTimestamp]);
 
   // Effect to manage the countdown timer interval
   useEffect(() => {
@@ -145,8 +146,7 @@ export default function DashboardPage() {
       } else {
         // Even on failure, refresh to sync state, especially for cooldown errors
         await refreshUserProfile(); 
-        const lastClaimTimestamp = (await getRewardForDay(1)).day > 0 ? (userProfile?.lastClaimTimestamp || 0) : 0; // Re-fetch might be needed
-        const effectiveCooldownEnd = result.cooldownEndTime || (lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS);
+        const effectiveCooldownEnd = result.cooldownEndTime || ((userProfile?.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS);
 
         const remaining = effectiveCooldownEnd - Date.now();
         if (remaining > 0) {
@@ -434,4 +434,5 @@ export default function DashboardPage() {
       </div>
     </div>
   );
-}
+
+    
