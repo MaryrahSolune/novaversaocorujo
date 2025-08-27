@@ -9,11 +9,12 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2 } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Separator } from '@/components/ui/separator';
 
 interface BirthChartData {
   name: string;
@@ -22,22 +23,23 @@ interface BirthChartData {
   birthLocation: string;
 }
 
-// Placeholder data - in a real scenario, this would be calculated
+// Placeholder data for planets in signs. In a real app, this would be calculated.
 const planetData = [
-  { planet: 'Sol', position: 45, sign: 'Touro' },
-  { planet: 'Lua', position: 125, sign: 'Câncer' },
-  { planet: 'Mercúrio', position: 25, sign: 'Áries' },
-  { planet: 'Vênus', position: 70, sign: 'Gêmeos' },
-  { planet: 'Marte', position: 280, sign: 'Sagitário' },
-  { planet: 'Júpiter', position: 150, sign: 'Leão' },
-  { planet: 'Saturno', position: 210, sign: 'Libra' },
+    { planet: "Sol", sign: "Áries", description: "Energia vital, identidade" },
+    { planet: "Lua", sign: "Leão", description: "Emoções intensas, expressivas" },
+    { planet: "Ascendente", sign: "Câncer", description: "Sensibilidade, acolhimento, forte intuição" },
+    { planet: "Mercúrio", sign: "Touro", description: "Comunicação prática, consistente" },
+    { planet: "Vênus", sign: "Gêmeos", description: "Amor pela troca intelectual" },
+    { planet: "Marte", sign: "Câncer", description: "Ação protetora, movida pelas emoções" },
+    { planet: "Júpiter", sign: "Escorpião", description: "Expansão através de transformações" },
+    { planet: "Saturno", sign: "Libra", description: "Disciplina em relacionamentos" },
 ];
 
 const zodiacSigns = [
-  { sign: 'Áries', angle: 0 }, { sign: 'Touro', angle: 30 }, { sign: 'Gêmeos', angle: 60 },
-  { sign: 'Câncer', angle: 90 }, { sign: 'Leão', angle: 120 }, { sign: 'Virgem', angle: 150 },
-  { sign: 'Libra', angle: 180 }, { sign: 'Escorpião', angle: 210 }, { sign: 'Sagitário', angle: 240 },
-  { sign: 'Capricórnio', angle: 270 }, { sign: 'Aquário', angle: 300 }, { sign: 'Peixes', angle: 330 },
+  { sign: 'Áries' }, { sign: 'Touro' }, { sign: 'Gêmeos' },
+  { sign: 'Câncer' }, { sign: 'Leão' }, { sign: 'Virgem' },
+  { sign: 'Libra' }, { sign: 'Escorpião' }, { sign: 'Sagitário' },
+  { sign: 'Capricórnio' }, { sign: 'Aquário' }, { sign: 'Peixes' },
 ];
 
 export default function AstrologyPage() {
@@ -136,7 +138,7 @@ export default function AstrologyPage() {
   }
 
   return (
-    <div className="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8 space-y-8">
+    <div className="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary flex items-center justify-center gap-3">
           <Sparkles className="h-10 w-10" />
@@ -147,124 +149,137 @@ export default function AstrologyPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <div className="animated-aurora-background rounded-xl">
-              <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl p-6 md:p-8">
-                {isEditing ? (
-                  <form onSubmit={handleSubmit}>
-                    <CardHeader>
-                      <CardTitle className="text-2xl font-bold">Cadastre seus Dados</CardTitle>
-                      <CardDescription>Insira suas informações de nascimento para gerar seu mapa.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Nome Completo</Label>
-                        <Input id="name" name="name" value={birthChart.name} onChange={handleInputChange} placeholder="Ex: Maria da Silva" disabled={isSaving} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="birthDate">Data de Nascimento</Label>
-                        <Input id="birthDate" name="birthDate" type="date" value={birthChart.birthDate} onChange={handleInputChange} disabled={isSaving} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="birthTime">Hora de Nascimento</Label>
-                        <Input id="birthTime" name="birthTime" type="time" value={birthChart.birthTime} onChange={handleInputChange} disabled={isSaving} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="birthLocation">Cidade e Estado de Nascimento</Label>
-                        <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: São Paulo, SP" disabled={isSaving} />
-                      </div>
-                    </CardContent>
-                    <CardFooter className="flex justify-end gap-2">
-                      {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
-                      <Button type="submit" disabled={isSaving}>
-                          {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                          Salvar Mapa Astral
-                      </Button>
-                    </CardFooter>
-                  </form>
-                ) : (
-                  <div>
-                      <CardHeader>
-                          <div className="flex justify-between items-center">
-                              <CardTitle className="text-2xl font-bold">Seu Mapa Astral</CardTitle>
-                              <Button variant="outline" size="icon" onClick={() => setIsEditing(true)}>
-                                  <Edit className="h-4 w-4" />
-                              </Button>
-                          </div>
-                          <CardDescription>Olá, {birthChart.name}! Este é o seu universo pessoal.</CardDescription>
-                      </CardHeader>
-                      <CardContent className="space-y-6">
-                        <div className="w-full aspect-square bg-black/20 rounded-full mx-auto max-w-sm flex items-center justify-center relative shadow-inner p-4">
-                           <ResponsiveContainer width="100%" height="100%">
-                            <RadarChart cx="50%" cy="50%" outerRadius="80%" data={zodiacSigns}>
-                              <PolarGrid stroke="hsl(var(--border) / 0.5)" />
-                              <PolarAngleAxis dataKey="sign" tick={{ fill: 'hsl(var(--foreground) / 0.8)', fontSize: 10 }} />
-                              <Radar name="Planetas" dataKey="angle" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.2)" fillOpacity={0.6} data={planetData} />
-                                <Tooltip contentStyle={{
-                                  backgroundColor: 'hsl(var(--card))',
-                                  borderColor: 'hsl(var(--border))'
-                                }}/>
-                            </RadarChart>
-                          </ResponsiveContainer>
-                        </div>
-                        <Card className="bg-primary/10 border-primary/20">
-                          <CardHeader>
-                            <CardTitle className="text-primary">Seus Dados Natais</CardTitle>
-                          </CardHeader>
-                          <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                              <div className="flex flex-col items-center">
-                                  <Calendar className="h-6 w-6 mb-2 text-primary/80"/>
-                                  <Label className="text-sm text-muted-foreground">Data</Label>
-                                  <p className="font-semibold">{birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</p>
-                              </div>
-                              <div className="flex flex-col items-center">
-                                  <Clock className="h-6 w-6 mb-2 text-primary/80"/>
-                                  <Label className="text-sm text-muted-foreground">Hora</Label>
-                                  <p className="font-semibold">{birthChart.birthTime || 'N/A'}</p>
-                              </div>
-                              <div className="flex flex-col items-center">
-                                  <MapPin className="h-6 w-6 mb-2 text-primary/80"/>
-                                  <Label className="text-sm text-muted-foreground">Local</Label>
-                                  <p className="font-semibold">{birthChart.birthLocation || 'N/A'}</p>
-                              </div>
-                          </CardContent>
-                        </Card>
-                      </CardContent>
-                  </div>
-                )}
-              </Card>
+      {isEditing ? (
+         <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl">
+            <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl p-6 md:p-8">
+                <form onSubmit={handleSubmit}>
+                <CardHeader>
+                    <CardTitle className="text-2xl font-bold">Cadastre seus Dados</CardTitle>
+                    <CardDescription>Insira suas informações de nascimento para gerar seu mapa.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                    <Label htmlFor="name">Nome Completo</Label>
+                    <Input id="name" name="name" value={birthChart.name} onChange={handleInputChange} placeholder="Ex: Maria da Silva" disabled={isSaving} />
+                    </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="birthDate">Data de Nascimento</Label>
+                    <Input id="birthDate" name="birthDate" type="date" value={birthChart.birthDate} onChange={handleInputChange} disabled={isSaving} />
+                    </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="birthTime">Hora de Nascimento</Label>
+                    <Input id="birthTime" name="birthTime" type="time" value={birthChart.birthTime} onChange={handleInputChange} disabled={isSaving} />
+                    </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="birthLocation">Cidade e Estado de Nascimento</Label>
+                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: São Paulo, SP" disabled={isSaving} />
+                    </div>
+                </CardContent>
+                <CardFooter className="flex justify-end gap-2">
+                    {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
+                    <Button type="submit" disabled={isSaving}>
+                        {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                        Salvar Mapa Astral
+                    </Button>
+                </CardFooter>
+                </form>
+            </Card>
+        </div>
+      ) : (
+        <div className="space-y-8">
+            <div className="text-center">
+                <div className="flex justify-center items-center gap-4">
+                    <h2 className="text-3xl font-serif text-foreground">Mapa Astral de {birthChart.name}</h2>
+                    <Button variant="outline" size="icon" onClick={() => setIsEditing(true)}>
+                        <Edit className="h-4 w-4" />
+                    </Button>
+                </div>
+                <div className="flex justify-center items-center gap-4 mt-2 text-muted-foreground font-semibold">
+                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
+                    <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> {birthChart.birthTime || 'N/A'}</div>
+                    <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
+                </div>
             </div>
-          </div>
-           <div className="lg:col-span-1">
-             <div className="animated-aurora-background rounded-xl">
-                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                    <CardHeader>
-                        <CardTitle className="text-xl font-bold flex items-center">
-                            <Sun className="mr-2 h-5 w-5 text-accent"/> Trânsitos de Hoje
-                        </CardTitle>
-                        <CardDescription>As posições planetárias atuais que influenciam seu dia.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        {isLoadingTransits ? (
-                            <div className="space-y-4">
-                                {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                 <div className="lg:col-span-1">
+                     <Card className="shadow-lg">
+                        <CardHeader>
+                            <CardTitle className="text-xl font-bold flex items-center">
+                                <Sun className="mr-2 h-5 w-5 text-accent"/> Trânsitos de Hoje
+                            </CardTitle>
+                            <CardDescription>As posições planetárias atuais.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            {isLoadingTransits ? (
+                                <div className="space-y-4">
+                                    {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}
+                                </div>
+                            ) : (
+                                <ul className="space-y-3">
+                                    {transits.map(transit => (
+                                        <li key={transit.planet} className="flex justify-between items-center text-sm font-medium">
+                                            <span className="text-muted-foreground">{transit.planet}</span>
+                                            <span className="text-primary font-semibold">{transit.position}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </CardContent>
+                    </Card>
+                 </div>
+                 <div className="lg:col-span-2">
+                    <Card className="shadow-lg">
+                        <CardHeader>
+                            <CardTitle className="text-xl font-bold flex items-center"><BookOpenText className="mr-2 h-5 w-5 text-accent"/>Interpretação do Mapa</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                             <div>
+                                <h3 className="font-semibold text-primary mb-2">Configuração Planetária</h3>
+                                <ul className="space-y-1 text-sm list-disc list-inside">
+                                    {planetData.map(p => (
+                                        <li key={p.planet}>
+                                            <span className="font-bold">{p.planet}:</span> {p.sign} <span className="text-muted-foreground">({p.description})</span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
-                        ) : (
-                            <ul className="space-y-3">
-                                {transits.map(transit => (
-                                    <li key={transit.planet} className="flex justify-between items-center text-sm font-medium">
-                                        <span className="text-muted-foreground">{transit.planet}</span>
-                                        <span className="text-primary font-semibold">{transit.position}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                    </CardContent>
-                </Card>
+                            <Separator/>
+                            <div>
+                                <h3 className="font-semibold text-primary mb-2">Mensagem Geral</h3>
+                                <p className="text-sm text-muted-foreground">Você é uma pessoa de ação e intensidade (Sol em Áries), mas com profunda sensibilidade e intuição (Ascendente em Câncer). Sua vida é marcada por uma necessidade de se afirmar no mundo com coragem, mas sem perder o lado acolhedor e protetor.</p>
+                            </div>
+                             <Separator/>
+                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 className="font-semibold text-primary mb-2 flex items-center"><Star className="mr-2 h-4 w-4"/>Talentos e Pontos Fortes</h3>
+                                    <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
+                                        <li>Capacidade de liderança</li>
+                                        <li>Sensibilidade e empatia</li>
+                                        <li>Facilidade em lidar com ideias</li>
+                                        <li>Grande poder de regeneração</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-primary mb-2 flex items-center"><Shield className="mr-2 h-4 w-4"/>Desafios e Lição de Vida</h3>
+                                    <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
+                                        <li>Evitar agir apenas pela emoção</li>
+                                        <li>Encontrar equilíbrio nos relacionamentos</li>
+                                        <li>Cultivar disciplina</li>
+                                    </ul>
+                                </div>
+                             </div>
+                              <Separator/>
+                            <div>
+                                <h3 className="font-semibold text-primary mb-2 flex items-center"><Wand2 className="mr-2 h-4 w-4"/>Conselho Espiritual</h3>
+                                <p className="text-sm text-muted-foreground">Seu mapa mostra que você é chamada a unir coragem e acolhimento. A espiritualidade é um eixo central: rituais, meditação e expansão de consciência são caminhos para equilibrar sua energia de liderança com sua alma compassiva.</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                 </div>
             </div>
-          </div>
-      </div>
+        </div>
+      )}
     </div>
   );
 }
