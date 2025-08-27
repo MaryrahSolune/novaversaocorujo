@@ -29,7 +29,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           alt="Coruja Mística Logo" 
           width={180} 
           height={180} 
-          className="mb-4" 
+          className="" 
           data-ai-hint="mystical owl logo"
         />
         <h1 className="text-4xl sm:text-5xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
@@ -46,4 +46,3 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     </div>
   );
 }
-

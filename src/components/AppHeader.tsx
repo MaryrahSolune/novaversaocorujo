@@ -1,3 +1,4 @@
+
 // src/components/AppHeader.tsx
 'use client';
 
@@ -111,7 +112,7 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-36 max-w-screen-2xl items-center">
-        <Link href={logoLink} className="mr-6 flex items-center space-x-4">
+        <Link href={logoLink} className="mr-6 flex items-center space-x-2">
           <Image src="/img/simples.png" alt="Coruja Mística Logo" width={130} height={130} />
           <span className="hidden sm:inline-block text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
             {t('mysticInsights')}
