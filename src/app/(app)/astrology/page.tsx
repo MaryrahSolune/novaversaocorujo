@@ -12,7 +12,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2 } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 
@@ -33,13 +32,6 @@ const planetData = [
     { planet: "Marte", sign: "Câncer", description: "Ação protetora, movida pelas emoções" },
     { planet: "Júpiter", sign: "Escorpião", description: "Expansão através de transformações" },
     { planet: "Saturno", sign: "Libra", description: "Disciplina em relacionamentos" },
-];
-
-const zodiacSigns = [
-  { sign: 'Áries' }, { sign: 'Touro' }, { sign: 'Gêmeos' },
-  { sign: 'Câncer' }, { sign: 'Leão' }, { sign: 'Virgem' },
-  { sign: 'Libra' }, { sign: 'Escorpião' }, { sign: 'Sagitário' },
-  { sign: 'Capricórnio' }, { sign: 'Aquário' }, { sign: 'Peixes' },
 ];
 
 export default function AstrologyPage() {
@@ -219,7 +211,12 @@ export default function AstrologyPage() {
                                 <ul className="space-y-3">
                                     {transits.map(transit => (
                                         <li key={transit.planet} className="flex justify-between items-center text-sm font-medium">
-                                            <span className="text-muted-foreground">{transit.planet}</span>
+                                            <span className="text-muted-foreground flex items-center">
+                                                {transit.planet === 'Sol' && <Sun className="mr-2 h-4 w-4 text-yellow-500"/>}
+                                                {transit.planet === 'Lua' && <Moon className="mr-2 h-4 w-4 text-slate-400"/>}
+                                                {transit.planet !== 'Sol' && transit.planet !== 'Lua' && <div className="w-4 h-4 mr-2" />}
+                                                {transit.planet}
+                                            </span>
                                             <span className="text-primary font-semibold">{transit.position}</span>
                                         </li>
                                     ))}

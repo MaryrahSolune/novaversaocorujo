@@ -18,6 +18,9 @@ const MOCK_TRANSITS: PlanetTransit[] = [
     { planet: "Marte", position: "08° Gêmeos" },
     { planet: "Júpiter", position: "15° Áries" },
     { planet: "Saturno", position: "21° Aquário" },
+    { planet: "Urano", position: "25° Touro" },
+    { planet: "Netuno", position: "29° Peixes" },
+    { planet: "Plutão", position: "01° Aquário" },
 ];
 
 /**
