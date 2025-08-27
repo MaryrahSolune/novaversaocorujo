@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2 } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -181,7 +182,7 @@ export default function AstrologyPage() {
         <div className="space-y-8">
             <div className="text-center">
                 <div className="flex justify-center items-center gap-4">
-                    <h2 className="text-3xl font-serif text-foreground">Mapa Astral de {birthChart.name}</h2>
+                    <h2 className="text-3xl font-serif text-foreground">Análise Astral para {birthChart.name}</h2>
                     <Button variant="outline" size="icon" onClick={() => setIsEditing(true)}>
                         <Edit className="h-4 w-4" />
                     </Button>
@@ -228,48 +229,31 @@ export default function AstrologyPage() {
                  <div className="lg:col-span-2">
                     <Card className="shadow-lg">
                         <CardHeader>
-                            <CardTitle className="text-xl font-bold flex items-center"><BookOpenText className="mr-2 h-5 w-5 text-accent"/>Interpretação do Mapa</CardTitle>
+                            <CardTitle className="text-xl font-bold flex items-center"><BookOpenText className="mr-2 h-5 w-5 text-accent"/>Análise Técnica</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-6">
-                             <div>
-                                <h3 className="font-semibold text-primary mb-2">Configuração Planetária</h3>
-                                <ul className="space-y-1 text-sm list-disc list-inside">
-                                    {planetData.map(p => (
-                                        <li key={p.planet}>
-                                            <span className="font-bold">{p.planet}:</span> {p.sign} <span className="text-muted-foreground">({p.description})</span>
-                                        </li>
-                                    ))}
+                            
+                            <div>
+                                <h3 className="font-semibold text-primary mb-2">Resumo dos Trânsitos Atuais</h3>
+                                <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
+                                    <li>Sol em Virgem na Casa 7 natal</li>
+                                    <li>Lua em quadratura com Vênus natal</li>
+                                    <li>Marte conjunto a Mercúrio natal</li>
                                 </ul>
                             </div>
                             <Separator/>
-                            <div>
-                                <h3 className="font-semibold text-primary mb-2">Mensagem Geral</h3>
-                                <p className="text-sm text-muted-foreground">Você é uma pessoa de ação e intensidade (Sol em Áries), mas com profunda sensibilidade e intuição (Ascendente em Câncer). Sua vida é marcada por uma necessidade de se afirmar no mundo com coragem, mas sem perder o lado acolhedor e protetor.</p>
+                             <div>
+                                <h3 className="font-semibold text-primary mb-2">Influências Gerais</h3>
+                                <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
+                                    <li>A Lua em quadratura com Vênus pode trazer desafios emocionais em relações.</li>
+                                    <li>Marte conjunto a Mercúrio favorece conversas diretas, mas pode gerar discussões.</li>
+                                    <li>O trânsito do Sol pela Casa 7 ilumina a área de parcerias e relacionamentos.</li>
+                                </ul>
                             </div>
                              <Separator/>
-                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <h3 className="font-semibold text-primary mb-2 flex items-center"><Star className="mr-2 h-4 w-4"/>Talentos e Pontos Fortes</h3>
-                                    <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                        <li>Capacidade de liderança</li>
-                                        <li>Sensibilidade e empatia</li>
-                                        <li>Facilidade em lidar com ideias</li>
-                                        <li>Grande poder de regeneração</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-primary mb-2 flex items-center"><Shield className="mr-2 h-4 w-4"/>Desafios e Lição de Vida</h3>
-                                    <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                        <li>Evitar agir apenas pela emoção</li>
-                                        <li>Encontrar equilíbrio nos relacionamentos</li>
-                                        <li>Cultivar disciplina</li>
-                                    </ul>
-                                </div>
-                             </div>
-                              <Separator/>
                             <div>
-                                <h3 className="font-semibold text-primary mb-2 flex items-center"><Wand2 className="mr-2 h-4 w-4"/>Conselho Espiritual</h3>
-                                <p className="text-sm text-muted-foreground">Seu mapa mostra que você é chamada a unir coragem e acolhimento. A espiritualidade é um eixo central: rituais, meditação e expansão de consciência são caminhos para equilibrar sua energia de liderança com sua alma compassiva.</p>
+                                <h3 className="font-semibold text-primary mb-2 flex items-center"><Info className="mr-2 h-4 w-4"/>Sugestão Prática</h3>
+                                <p className="text-sm text-muted-foreground">Procure equilibrar emoção e razão antes de tomar decisões importantes hoje. Boa fase para revisar contratos ou acordos existentes, mas evite iniciar novas discussões impulsivas.</p>
                             </div>
                         </CardContent>
                     </Card>
