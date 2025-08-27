@@ -26,6 +26,7 @@ import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000;
+const STREAK_RESET_MILLISECONDS = 48 * 60 * 60 * 1000;
 
 const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
   Gem, Sparkles: SparklesIcon, Moon, Sun, Star, Crown, Feather, Key, Scroll, Eye, 
@@ -64,32 +65,29 @@ export default function DashboardPage() {
   const displayName = userProfile?.displayName || userProfile?.email?.split('@')[0] || t('defaultSeekerName');
   
   const updateCountdown = useCallback(() => {
-    if (cooldownEndTime && cooldownEndTime > Date.now()) {
-      const remaining = cooldownEndTime - Date.now();
-      
-      if (remaining <= 1000) { // Check if less than a second remains
+    if (cooldownEndTime) {
+      const now = Date.now();
+      const remaining = cooldownEndTime - now;
+
+      if (remaining <= 0) {
         setTimeRemaining(null);
-        if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
-        setCooldownEndTime(null); // Reset cooldown
-        return;
+        setCooldownEndTime(null);
+        if (timerIntervalRef.current) {
+          clearInterval(timerIntervalRef.current);
+          timerIntervalRef.current = null;
+        }
+      } else {
+        const duration = intervalToDuration({ start: 0, end: remaining });
+        setTimeRemaining({
+          hours: String(duration.hours || 0).padStart(2, '0'),
+          minutes: String(duration.minutes || 0).padStart(2, '0'),
+          seconds: String(duration.seconds || 0).padStart(2, '0'),
+        });
       }
-
-      const duration = intervalToDuration({ start: 0, end: remaining });
-      
-      setTimeRemaining({
-        hours: String(duration.hours || 0).padStart(2, '0'),
-        minutes: String(duration.minutes || 0).padStart(2, '0'),
-        seconds: String(duration.seconds || 0).padStart(2, '0'),
-      });
-
-    } else {
-      setTimeRemaining(null);
-      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
-       if(cooldownEndTime !== null) setCooldownEndTime(null);
     }
   }, [cooldownEndTime]);
 
-  // Effect to set the initial cooldown time
+  // Effect to set the initial cooldown time based on userProfile
   useEffect(() => {
     if (userProfile?.lastClaimTimestamp) {
       const endTime = userProfile.lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS;
@@ -105,15 +103,19 @@ export default function DashboardPage() {
 
   // Effect to manage the countdown timer interval
   useEffect(() => {
-    if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+    if (timerIntervalRef.current) {
+      clearInterval(timerIntervalRef.current);
+    }
     
-    if (cooldownEndTime && cooldownEndTime > Date.now()) {
+    if (cooldownEndTime) {
       updateCountdown(); // Run once immediately
       timerIntervalRef.current = setInterval(updateCountdown, 1000);
     }
 
     return () => {
-      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      if (timerIntervalRef.current) {
+        clearInterval(timerIntervalRef.current);
+      }
     };
   }, [cooldownEndTime, updateCountdown]);
 
@@ -138,21 +140,23 @@ export default function DashboardPage() {
           title: t('rewardClaimedSuccessTitle'), 
           description: t('rewardClaimedSuccessDescription', { reward: `${result.reward.value} ${t(result.reward.type as TranslationKey)}` }) 
         });
-        await refreshUserProfile(); // Isso vai atualizar o lastClaimTimestamp e acionar os useEffects
+        await refreshUserProfile(); // This will update the lastClaimTimestamp and trigger the useEffects
         await refreshCredits();
       } else {
-        if (result.cooldownEndTime) {
-            const remaining = result.cooldownEndTime - Date.now();
-            if (remaining > 0) {
-              const duration = intervalToDuration({ start: 0, end: remaining });
-              const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
-              toast({
-                title: t('rewardClaimErrorTitle'),
-                description: t('rewardClaimErrorCooldown', { time: formattedTime }),
-                variant: 'destructive',
-              });
-              setCooldownEndTime(result.cooldownEndTime); // Sincroniza o frontend com o tempo do backend
-            }
+        // Even on failure, refresh to sync state, especially for cooldown errors
+        await refreshUserProfile(); 
+        const lastClaimTimestamp = (await getRewardForDay(1)).day > 0 ? (userProfile?.lastClaimTimestamp || 0) : 0; // Re-fetch might be needed
+        const effectiveCooldownEnd = result.cooldownEndTime || (lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS);
+
+        const remaining = effectiveCooldownEnd - Date.now();
+        if (remaining > 0) {
+          const duration = intervalToDuration({ start: 0, end: remaining });
+          const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
+          toast({
+            title: t('rewardClaimErrorTitle'),
+            description: t('rewardClaimErrorCooldown', { time: formattedTime }),
+            variant: 'destructive',
+          });
         } else {
            toast({
             title: t('rewardClaimErrorTitle'),
