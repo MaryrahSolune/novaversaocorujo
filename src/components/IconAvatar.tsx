@@ -36,9 +36,9 @@ export const IconAvatar = ({ iconName, gradientName, className, ...props }: Icon
   // A similar robust fallback for the gradient.
   const gradientClass = (gradientName && gradientMap[gradientName]) || gradientMap['aurora'];
 
+  // This is an absolute fallback in case the primary fallback fails,
+  // which should not happen. It prevents a crash.
   if (!LucideIcon) {
-    // This is an absolute fallback in case the primary fallback fails,
-    // which should not happen. It prevents a crash.
     const FallbackIcon = icons['UserCircle2'];
     return (
        <div
