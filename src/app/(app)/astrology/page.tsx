@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -24,14 +24,14 @@ interface BirthChartData {
 
 // Placeholder data for planets in signs. In a real app, this would be calculated.
 const planetData = [
-    { planet: "Sol", sign: "Áries", description: "Energia vital, identidade" },
-    { planet: "Lua", sign: "Leão", description: "Emoções intensas, expressivas" },
-    { planet: "Ascendente", sign: "Câncer", description: "Sensibilidade, acolhimento, forte intuição" },
-    { planet: "Mercúrio", sign: "Touro", description: "Comunicação prática, consistente" },
-    { planet: "Vênus", sign: "Gêmeos", description: "Amor pela troca intelectual" },
-    { planet: "Marte", sign: "Câncer", description: "Ação protetora, movida pelas emoções" },
-    { planet: "Júpiter", sign: "Escorpião", description: "Expansão através de transformações" },
-    { planet: "Saturno", sign: "Libra", description: "Disciplina em relacionamentos" },
+    { planet: "Sol", sign: "Áries", description: "Energia vital, identidade", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
+    { planet: "Lua", sign: "Leão", description: "Emoções intensas, expressivas", icon: <Moon className="h-5 w-5 text-slate-400" /> },
+    { planet: "Ascendente", sign: "Câncer", description: "Sensibilidade, acolhimento, forte intuição", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+    { planet: "Mercúrio", sign: "Touro", description: "Comunicação prática, consistente", icon: <BrainCircuit className="h-5 w-5 text-cyan-400" /> },
+    { planet: "Vênus", sign: "Gêmeos", description: "Amor pela troca intelectual", icon: <Heart className="h-5 w-5 text-pink-400" /> },
+    { planet: "Marte", sign: "Câncer", description: "Ação protetora, movida pelas emoções", icon: <Bot className="h-5 w-5 text-red-500" /> },
+    { planet: "Júpiter", sign: "Escorpião", description: "Expansão através de transformações", icon: <Atom className="h-5 w-5 text-purple-400" /> },
+    { planet: "Saturno", sign: "Libra", description: "Disciplina em relacionamentos", icon: <Shield className="h-5 w-5 text-amber-600" /> },
 ];
 
 export default function AstrologyPage() {
@@ -164,7 +164,7 @@ export default function AstrologyPage() {
                     </div>
                     <div className="space-y-2">
                     <Label htmlFor="birthLocation">Cidade e Estado de Nascimento</Label>
-                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="São Paulo/SP" disabled={isSaving} />
+                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: São Paulo/SP" disabled={isSaving} />
                     </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
@@ -207,10 +207,10 @@ export default function AstrologyPage() {
                                 {planetData.map(planet => (
                                     <li key={planet.planet} className="text-sm font-medium">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-muted-foreground">{planet.planet}</span>
+                                            <span className="text-muted-foreground flex items-center gap-2">{planet.icon}{planet.planet}</span>
                                             <span className="text-primary font-semibold">{planet.sign}</span>
                                         </div>
-                                        <p className="text-xs text-muted-foreground/80">{planet.description}</p>
+                                        <p className="text-xs text-muted-foreground/80 pl-7">{planet.description}</p>
                                     </li>
                                 ))}
                             </ul>
@@ -236,7 +236,12 @@ export default function AstrologyPage() {
                                             <span className="text-muted-foreground flex items-center">
                                                 {transit.planet === 'Sol' && <Sun className="mr-2 h-4 w-4 text-yellow-500"/>}
                                                 {transit.planet === 'Lua' && <Moon className="mr-2 h-4 w-4 text-slate-400"/>}
-                                                {transit.planet !== 'Sol' && transit.planet !== 'Lua' && <div className="w-4 h-4 mr-2" />}
+                                                 {transit.planet === 'Mercúrio' && <BrainCircuit className="mr-2 h-4 w-4 text-cyan-400" />}
+                                                {transit.planet === 'Vênus' && <Heart className="mr-2 h-4 w-4 text-pink-400" />}
+                                                {transit.planet === 'Marte' && <Bot className="mr-2 h-4 w-4 text-red-500" />}
+                                                {transit.planet === 'Júpiter' && <Atom className="mr-2 h-4 w-4 text-purple-400" />}
+                                                {transit.planet === 'Saturno' && <Shield className="mr-2 h-4 w-4 text-amber-600" />}
+                                                {transit.planet !== 'Sol' && transit.planet !== 'Lua' && transit.planet !== 'Mercúrio' && transit.planet !== 'Vênus' && transit.planet !== 'Marte' && transit.planet !== 'Júpiter' && transit.planet !== 'Saturno' && <div className="w-4 h-4 mr-2" />}
                                                 {transit.planet}
                                             </span>
                                             <span className="text-primary font-semibold">{transit.position}</span>
