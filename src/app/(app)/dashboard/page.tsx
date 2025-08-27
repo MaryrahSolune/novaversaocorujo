@@ -17,7 +17,7 @@ import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
 import { claimDailyReward } from '@/services/creditService';
 import { getRewardCycle, type DailyReward } from '@/services/rewardService';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatDuration, intervalToDuration } from 'date-fns';
+import { intervalToDuration } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -33,6 +33,18 @@ const iconMap: { [key: string]: ComponentType<{ className?: string }> } = {
   Cat, Bird, Bot, Cloud, Dna, Fish, Ghost, Grape, Zap, Pentagon, Rainbow, Heart, Gift
 };
 
+// New component for the digital clock display
+const DigitalTimer = ({ time }: { time: { hours: string; minutes: string; seconds: string } }) => (
+  <div className="flex items-center justify-center gap-2 p-2 bg-black/80 rounded-lg font-mono text-3xl sm:text-4xl text-green-400 font-bold tracking-widest shadow-inner shadow-black/50">
+    <span>{time.hours}</span>
+    <span className="animate-subtle-pulse">:</span>
+    <span>{time.minutes}</span>
+    <span className="animate-subtle-pulse">:</span>
+    <span>{time.seconds}</span>
+  </div>
+);
+
+
 export default function DashboardPage() {
   const { currentUser, refreshCredits, logout, userProfile, refreshUserProfile } = useAuth();
   const { t, locale } = useLanguage();
@@ -43,7 +55,7 @@ export default function DashboardPage() {
   const [loadingRewards, setLoadingRewards] = useState(true);
   
   const [cooldownEndTime, setCooldownEndTime] = useState<number | null>(null);
-  const [timeRemaining, setTimeRemaining] = useState<string>('');
+  const [timeRemaining, setTimeRemaining] = useState<{ hours: string; minutes: string; seconds: string } | null>(null);
   const [isClaimingReward, setIsClaimingReward] = useState(false);
   
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -57,7 +69,7 @@ export default function DashboardPage() {
       const remaining = cooldownEndTime - now;
       
       if (remaining <= 0) {
-        setTimeRemaining('');
+        setTimeRemaining(null);
         if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
         setCooldownEndTime(null); // Reset cooldown
         return;
@@ -65,15 +77,14 @@ export default function DashboardPage() {
 
       const duration = intervalToDuration({ start: 0, end: remaining });
       
-      const formattedTime = [
-        String(duration.hours || 0).padStart(2, '0'),
-        String(duration.minutes || 0).padStart(2, '0'),
-        String(duration.seconds || 0).padStart(2, '0'),
-      ].join(':');
+      setTimeRemaining({
+        hours: String(duration.hours || 0).padStart(2, '0'),
+        minutes: String(duration.minutes || 0).padStart(2, '0'),
+        seconds: String(duration.seconds || 0).padStart(2, '0'),
+      });
 
-      setTimeRemaining(formattedTime);
     } else {
-      setTimeRemaining('');
+      setTimeRemaining(null);
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
        if(cooldownEndTime !== null) setCooldownEndTime(null);
     }
@@ -131,18 +142,16 @@ export default function DashboardPage() {
         await refreshUserProfile(); // Isso vai atualizar o lastClaimTimestamp e acionar os useEffects
         await refreshCredits();
       } else {
-        // This is the key change: show the cooldown toast.
         if (result.cooldownEndTime) {
             const remaining = result.cooldownEndTime - Date.now();
             const duration = intervalToDuration({ start: 0, end: remaining > 0 ? remaining : 0 });
-            const formattedTime = formatDuration(duration, { locale: dateFnsLocale, zero: false });
+            const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
 
             toast({
               title: t('rewardClaimErrorTitle'),
               description: t('rewardClaimErrorCooldown', { time: formattedTime || '1 minuto' }),
               variant: 'destructive',
             });
-            // Manually set the cooldown end time to trigger the UI update
             setCooldownEndTime(result.cooldownEndTime);
         } else {
            toast({
@@ -349,9 +358,12 @@ export default function DashboardPage() {
                                     )
                                 })}
                                 </div>
-                                <div className='text-center text-sm font-semibold h-9 flex items-center justify-center'>
+                                <div className='text-center h-12 flex items-center justify-center'>
                                   {timeRemaining ? (
-                                      <span className="text-muted-foreground animate-fade-in font-mono tracking-wider">{timeRemaining}</span>
+                                      <div className='flex flex-col items-center gap-1 animate-fade-in'>
+                                        <DigitalTimer time={timeRemaining} />
+                                        <p className="text-xs text-muted-foreground font-semibold">{t('comeBackIn', { time: '' })}</p>
+                                      </div>
                                     ) : (
                                       <Button onClick={handleClaimDailyReward} disabled={isClaimingReward || !isClaimable} size="sm" className="w-full sm:w-auto animate-fade-in">
                                           {isClaimingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
