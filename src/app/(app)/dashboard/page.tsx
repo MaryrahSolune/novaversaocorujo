@@ -100,7 +100,8 @@ export default function DashboardPage() {
     } else {
       setCooldownEndTime(null);
     }
-  }, [userProfile, userProfile?.lastClaimTimestamp]);
+  }, [userProfile?.lastClaimTimestamp]);
+
 
   // Effect to manage the countdown timer interval
   useEffect(() => {
@@ -141,22 +142,22 @@ export default function DashboardPage() {
           title: t('rewardClaimedSuccessTitle'), 
           description: t('rewardClaimedSuccessDescription', { reward: `${result.reward.value} ${t(result.reward.type as TranslationKey)}` }) 
         });
-        await refreshUserProfile(); // This will update the lastClaimTimestamp and trigger the useEffects
+        await refreshUserProfile();
         await refreshCredits();
       } else {
-        // Even on failure, refresh to sync state, especially for cooldown errors
-        await refreshUserProfile(); 
-        const effectiveCooldownEnd = result.cooldownEndTime || ((userProfile?.lastClaimTimestamp || 0) + GIFT_COOLDOWN_MILLISECONDS);
-
-        const remaining = effectiveCooldownEnd - Date.now();
-        if (remaining > 0) {
-          const duration = intervalToDuration({ start: 0, end: remaining });
-          const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
-          toast({
-            title: t('rewardClaimErrorTitle'),
-            description: t('rewardClaimErrorCooldown', { time: formattedTime }),
-            variant: 'destructive',
-          });
+        await refreshUserProfile();
+        
+        if (result.cooldownEndTime) {
+            const remaining = result.cooldownEndTime - Date.now();
+            if (remaining > 0) {
+              const duration = intervalToDuration({ start: 0, end: remaining });
+              const formattedTime = `${String(duration.hours || 0).padStart(2, '0')}:${String(duration.minutes || 0).padStart(2, '0')}:${String(duration.seconds || 0).padStart(2, '0')}`;
+              toast({
+                title: t('rewardClaimErrorTitle'),
+                description: t('rewardClaimErrorCooldown', { time: formattedTime }),
+                variant: 'destructive',
+              });
+            }
         } else {
            toast({
             title: t('rewardClaimErrorTitle'),
@@ -434,5 +435,8 @@ export default function DashboardPage() {
       </div>
     </div>
   );
+
+    
+
 
     
