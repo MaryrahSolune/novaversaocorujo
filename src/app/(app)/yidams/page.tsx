@@ -25,7 +25,7 @@ const READING_COST = 3;
 export default function YidamsPage() {
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<InterpretYidamOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [readingStarted, setReadingStarted] = useState(false);
   const [selectedSymbol, setSelectedSymbol] = useState<YidamData | null>(null);
