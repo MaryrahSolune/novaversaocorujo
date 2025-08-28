@@ -32,16 +32,22 @@ const astralImagePrompt = ai.definePrompt({
     name: 'astralImagePrompt',
     input: { schema: GenerateAstralBlessingInputSchema },
     output: { schema: z.object({
-        imagePrompt: z.string().describe("Um prompt de imagem em inglês, conciso e poético, para gerar uma bênção visual que capture a essência da combinação Sol-Lua-Ascendente. O estilo deve ser uma pintura a óleo digital, mística e cinematográfica (8k), focada em símbolos e elementos da natureza, evitando figuras humanas. Ex: 'Cinematic 8k digital oil painting of a majestic lion with a fiery mane (Sun in Leo) swimming in a cosmic ocean of emotion (Moon in Cancer) under a crab-shaped constellation (Ascendant Cancer).'")
+        imagePrompt: z.string().describe("A poetic and concise image prompt in English to generate a visual blessing capturing the essence of the Sun-Moon-Ascendant combination. The style must be a mystical, cosmic, and cinematic (8k) digital oil painting, focusing on the sign's animal/symbol integrated into a celestial scene with cosmic elements. It MUST include representations of the sun, moon, and constellations. Example: 'Cinematic 8k digital oil painting of a majestic lion with a cosmic mane made of stars (Sun in Leo) roaring towards a luminous full moon in the background (Moon), under a glowing crab-shaped constellation in the cosmic sky (Ascendant Cancer).'")
     })},
-    prompt: `Você é um astrólogo-poeta. Sua tarefa é criar um prompt de imagem em inglês, conciso e poderoso, para gerar uma bênção visual mística. O prompt deve fundir os símbolos arquetípicos do Sol, da Lua e do Ascendente do consulente em uma única cena coesa, no estilo de uma pintura a óleo digital cinematográfica em 8k. Foque nos elementos da natureza, animais e símbolos associados aos signos, evitando figuras humanas.
+    prompt: `You are a poet-astrologer. Your task is to create a powerful and concise image prompt in English to generate a mystical visual blessing. The prompt must merge the archetypal symbols of the user's Sun, Moon, and Ascendant signs into a single, cohesive, cosmic scene. The style should be a cinematic 8k digital oil painting.
 
-**Dados do Consulente:**
-- **Sol (Essência):** {{sunSign}}
-- **Lua (Emoções):** {{moonSign}}
-- **Ascendente (Máscara/Caminho):** {{ascendantSign}}
+**Crucial Instructions:**
+- The scene MUST be cosmic and celestial.
+- It MUST incorporate visual representations of the Sun, the Moon, and a constellation.
+- Focus on the animal or core symbol of the Sun sign and integrate it into this celestial environment.
+- Avoid generic human figures. The focus is on cosmic and symbolic representation.
 
-Crie o prompt em inglês.
+**User's Data:**
+- **Sun (Essence/Symbol):** {{sunSign}}
+- **Moon (Emotions/Background Element):** {{moonSign}}
+- **Ascendant (Path/Constellation):** {{ascendantSign}}
+
+Create the image prompt in English, ensuring it follows all instructions to generate a truly astrological and cosmic image.
 `,
 });
 
