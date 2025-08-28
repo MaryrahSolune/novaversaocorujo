@@ -410,37 +410,7 @@ export default function AstrologyPage() {
                     </Card>
                  </div>
                  <div className="lg:col-span-2">
-                    <Card className="shadow-lg">
-                        <CardHeader>
-                            <CardTitle className="text-xl font-bold flex items-center"><BookOpenText className="mr-2 h-5 w-5 text-accent"/>Análise Técnica</CardTitle>
-                            <CardDescription>Esta é a interpretação de como os trânsitos atuais interagem com seu mapa natal. A combinação dessas energias molda as tendências do dia.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            
-                            <div>
-                                <h3 className="font-semibold text-primary mb-2">Resumo dos Trânsitos Atuais</h3>
-                                <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    <li>Sol em Virgem passando pela sua Casa 7 (relacionamentos).</li>
-                                    <li>Lua em Sagitário formando uma quadratura com seu Vênus natal.</li>
-                                    <li>Marte em Gêmeos está em conjunção com seu Mercúrio natal.</li>
-                                </ul>
-                            </div>
-                             <Separator/>
-                             <div>
-                                <h3 className="font-semibold text-primary mb-2">Influências Gerais</h3>
-                                <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    <li>A Lua em quadratura com Vênus pode trazer desafios emocionais em relações.</li>
-                                    <li>Marte conjunto a Mercúrio favorece conversas diretas, mas pode gerar discussões.</li>
-                                    <li>O trânsito do Sol pela Casa 7 ilumina a área de parcerias e relacionamentos.</li>
-                                </ul>
-                            </div>
-                             <Separator/>
-                            <div>
-                                <h3 className="font-semibold text-primary mb-2 flex items-center"><Info className="mr-2 h-4 w-4"/>Sugestão Prática</h3>
-                                <p className="text-sm text-muted-foreground">Procure equilibrar emoção e razão antes de tomar decisões importantes hoje. Boa fase para revisar contratos ou acordos existentes, mas evite iniciar novas discussões impulsivas.</p>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    {/* A Seção de Análise Técnica foi removida daqui */}
                  </div>
             </div>
 
