@@ -23,7 +23,6 @@ interface BirthChartData {
 }
 
 // --- Dados de Mapa Natal Personalizados ---
-// 10 conjuntos de dados diferentes para simular personalização
 const personalizedPlanetDataSets = [
     // Conjunto 0 (Ano terminado em 0)
     [
@@ -87,6 +86,71 @@ const personalizedPlanetDataSets = [
     ],
 ];
 
+// --- Dados de Análise Técnica Personalizados ---
+const personalizedAnalysisDataSets = [
+    // Conjunto 0 (Ano terminado em 0)
+    {
+        summary: ["Sol em Leão passando pela Casa 5 (Criatividade)", "Lua em Touro formando trígono com Plutão natal", "Vênus em Gêmeos em oposição a Saturno natal"],
+        influences: ["Momento de brilhar e expressar sua criatividade.", "Emoções intensas, mas com poder de transformação profunda.", "Relações podem passar por testes de realidade e responsabilidade."],
+        suggestion: "Use sua criatividade para resolver problemas. Abrace transformações emocionais e seja claro em seus compromissos."
+    },
+    // Conjunto 1 (Ano terminado em 1)
+    {
+        summary: ["Marte em Câncer na Casa 1 (Identidade)", "Júpiter em Peixes formando conjunção com Netuno natal", "Mercúrio em Libra em quadratura com seu Sol natal"],
+        influences: ["Energia para defender seu espaço pessoal, mas cuidado com a reatividade.", "Expansão da espiritualidade, sonhos e intuição.", "Dificuldades na comunicação podem surgir; revise acordos."],
+        suggestion: "Canalize sua energia para proteger seus projetos. Confie na sua intuição, mas tenha cuidado extra com a comunicação hoje."
+    },
+    // ... e assim por diante para os outros 8 conjuntos
+     // Conjunto 2 (Ano terminado em 2)
+    {
+        summary: ["Sol em Touro passando pela sua Casa 2 (Finanças)", "Saturno em Aquário em trígono com seu Mercúrio natal", "Urano em Touro em conjunção com sua Vênus natal"],
+        influences: ["Foco em segurança material e valores pessoais.", "Pensamento estruturado favorece planejamento de longo prazo.", "Mudanças súbitas e excitantes em relacionamentos ou gostos pessoais."],
+        suggestion: "Excelente dia para organizar suas finanças. Mudanças inesperadas no amor podem ser positivas se você se adaptar."
+    },
+    // Conjunto 3 (Ano terminado em 3)
+    {
+        summary: ["Sol em Virgem está passando pela sua Casa 7 (relacionamentos)", "A Lua em Sagitário forma uma quadratura com seu Vênus natal", "Marte em Gêmeos está em conjunção com seu Mercúrio natal"],
+        influences: ["A Lua em quadratura com Vênus pode trazer desafios emocionais em relações.", "Marte conjunto a Mercúrio favorece conversas diretas, mas pode gerar discussões.", "O trânsito do Sol pela Casa 7 ilumina a área de parcerias e relacionamentos."],
+        suggestion: "Procure equilibrar emoção e razão antes de tomar decisões importantes hoje. Boa fase para revisar contratos ou acordos existentes, mas evite iniciar novas discussões impulsivas."
+    },
+    // Conjunto 4 (Ano terminado em 4)
+    {
+        summary: ["Lua em Escorpião na Casa 4 (Lar e Família)", "Vênus em Câncer em oposição a Plutão natal", "Júpiter em Áries em trígono com seu Sol natal"],
+        influences: ["Emoções profundas relacionadas ao passado e à família.", "Relações de poder e intensidade nos relacionamentos.", "Confiança e otimismo em alta, favorecendo a autoexpressão."],
+        suggestion: "Permita-se sentir e processar emoções familiares. Evite lutas de poder no amor. Aproveite a autoconfiança para iniciar projetos."
+    },
+    // Conjunto 5 (Ano terminado em 5)
+    {
+        summary: ["Sol em Libra na Casa 9 (Filosofia e Viagens)", "Mercúrio retrógrado em Libra", "Marte em Touro em quadratura com seu Saturno natal"],
+        influences: ["Busca por equilíbrio e justiça em suas crenças.", "Revisão de comunicações e acordos passados.", "Ações podem encontrar resistência ou frustração. Paciência é necessária."],
+        suggestion: "É um bom momento para reavaliar suas metas de longo prazo. Evite assinar contratos importantes. Seja paciente com obstáculos."
+    },
+    // Conjunto 6 (Ano terminado em 6)
+    {
+        summary: ["Vênus em Virgem na Casa 6 (Trabalho e Saúde)", "Sol em Leão em conjunção com seu Júpiter natal", "Lua em Aquário em quadratura com Urano natal"],
+        influences: ["Desejo de harmonia e perfeição na rotina diária.", "Grande oportunidade de expansão e reconhecimento.", "Sentimentos de inquietação e desejo por liberdade emocional."],
+        suggestion: "Foque em organizar sua rotina de trabalho. Aproveite a maré de sorte para se destacar. Dê a si mesmo espaço para respirar."
+    },
+    // Conjunto 7 (Ano terminado em 7)
+    {
+        summary: ["Marte em Sagitário na Casa 11 (Amigos e Grupos)", "Saturno em Peixes em oposição ao seu Sol natal", "Mercúrio em Virgem em trígono com Plutão natal"],
+        influences: ["Energia para interagir com grupos e lutar por causas sociais.", "Teste de realidade e maturidade em sua identidade.", "Comunicação profunda e investigativa, poder de persuasão."],
+        suggestion: "Colabore com amigos em projetos. Encare responsabilidades com seriedade. Use sua comunicação para transformar situações."
+    },
+    // Conjunto 8 (Ano terminado em 8)
+    {
+        summary: ["Júpiter em Touro na Casa 12 (Inconsciente)", "Lua em Gêmeos em quadratura com Netuno natal", "Sol em Câncer em trígono com sua Lua natal"],
+        influences: ["Crescimento espiritual através da introspecção.", "Confusão entre lógica e intuição.", "Harmonia emocional e sensação de bem-estar interior."],
+        suggestion: "Meditação e práticas espirituais são favorecidas. Cuidado com mal-entendidos. Confie em seus sentimentos hoje."
+    },
+    // Conjunto 9 (Ano terminado em 9)
+    {
+        summary: ["Urano em Gêmeos na Casa 3 (Comunicação)", "Plutão em Aquário em conjunção com seu Ascendente", "Vênus em Leão em quadratura com Marte natal"],
+        influences: ["Ideias inovadoras e repentinas. Comunicação original.", "Profunda transformação pessoal e na forma como se apresenta ao mundo.", "Tensão entre o desejo de prazer e a ação, pode gerar conflitos."],
+        suggestion: "Anote suas ideias brilhantes. Esteja aberto a mudanças profundas em sua identidade. Evite reações impulsivas em relacionamentos."
+    }
+];
+
 
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading } = useAuth();
@@ -135,13 +199,19 @@ export default function AstrologyPage() {
     fetchTransits();
   }, [toast]);
 
-  const personalizedPlanetData = useMemo(() => {
+  const { personalizedPlanetData, personalizedAnalysisData } = useMemo(() => {
     if (!birthChart.birthDate) {
-      return personalizedPlanetDataSets[0]; // Retorna um padrão se não houver data
+      return { 
+        personalizedPlanetData: personalizedPlanetDataSets[0], 
+        personalizedAnalysisData: personalizedAnalysisDataSets[0] 
+      };
     }
     const year = new Date(birthChart.birthDate).getFullYear();
-    const lastDigit = year % 10;
-    return personalizedPlanetDataSets[lastDigit];
+    const lastDigit = isNaN(year) ? 0 : year % 10;
+    return { 
+        personalizedPlanetData: personalizedPlanetDataSets[lastDigit],
+        personalizedAnalysisData: personalizedAnalysisDataSets[lastDigit]
+    };
   }, [birthChart.birthDate]);
 
 
@@ -329,24 +399,20 @@ export default function AstrologyPage() {
                             <div>
                                 <h3 className="font-semibold text-primary mb-2">Resumo dos Trânsitos Atuais</h3>
                                 <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    <li>O Sol em Virgem está passando pela sua Casa 7 (relacionamentos).</li>
-                                    <li>A Lua em Sagitário forma uma quadratura com seu Vênus natal.</li>
-                                    <li>Marte em Gêmeos está em conjunção com seu Mercúrio natal.</li>
+                                    {personalizedAnalysisData.summary.map((item, index) => <li key={index}>{item}</li>)}
                                 </ul>
                             </div>
                             <Separator/>
                              <div>
                                 <h3 className="font-semibold text-primary mb-2">Influências Gerais</h3>
                                 <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    <li>A Lua em quadratura com Vênus pode trazer desafios emocionais em relações.</li>
-                                    <li>Marte conjunto a Mercúrio favorece conversas diretas, mas pode gerar discussões.</li>
-                                    <li>O trânsito do Sol pela Casa 7 ilumina a área de parcerias e relacionamentos.</li>
+                                    {personalizedAnalysisData.influences.map((item, index) => <li key={index}>{item}</li>)}
                                 </ul>
                             </div>
                              <Separator/>
                             <div>
                                 <h3 className="font-semibold text-primary mb-2 flex items-center"><Info className="mr-2 h-4 w-4"/>Sugestão Prática</h3>
-                                <p className="text-sm text-muted-foreground">Procure equilibrar emoção e razão antes de tomar decisões importantes hoje. Boa fase para revisar contratos ou acordos existentes, mas evite iniciar novas discussões impulsivas.</p>
+                                <p className="text-sm text-muted-foreground">{personalizedAnalysisData.suggestion}</p>
                             </div>
                         </CardContent>
                     </Card>
@@ -357,5 +423,3 @@ export default function AstrologyPage() {
     </div>
   );
 }
-
-    
