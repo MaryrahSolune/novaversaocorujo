@@ -17,6 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
 import Image from 'next/image';
+import { AdSlot } from '@/components/AdSlot';
 
 interface BirthChartData {
   name: string;
@@ -233,7 +234,7 @@ export default function AstrologyPage() {
     name: '',
     birthDate: '',
     birthTime: '',
-    birthLocation: '',
+    birthLocation: 'SÃO PAULO / SP',
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -257,32 +258,19 @@ export default function AstrologyPage() {
     }
   }, [userProfile]);
 
-  useEffect(() => {
-    async function fetchTransits() {
-      try {
-        setIsLoadingTransits(true);
-        const todayTransits = await getTodayTransits();
-        setTransits(todayTransits);
-      } catch (error) {
-        console.error("Failed to fetch transits:", error);
-        toast({ title: "Erro ao buscar trânsitos", description: "Não foi possível carregar os trânsitos planetários de hoje.", variant: "destructive" });
-      } finally {
-        setIsLoadingTransits(false);
-      }
-    }
-    fetchTransits();
-  }, [toast]);
-
   const { personalizedPlanetData, personalizedAnalysisData } = useMemo(() => {
     if (!birthChart.birthDate) {
-      const defaultIndex = new Date().getFullYear() % 10;
+      // Usa o dia atual como fallback se a data de nascimento não estiver definida
+      const today = new Date();
+      const fallbackIndex = today.getFullYear() % 10;
       return { 
-        personalizedPlanetData: personalizedPlanetDataSets[defaultIndex], 
-        personalizedAnalysisData: personalizedAnalysisDataSets[defaultIndex] 
+        personalizedPlanetData: personalizedPlanetDataSets[fallbackIndex], 
+        personalizedAnalysisData: personalizedAnalysisDataSets[fallbackIndex] 
       };
     }
     const year = new Date(birthChart.birthDate).getFullYear();
-    const dataIndex = isNaN(year) ? 0 : year % 10;
+    // Garante que o índice seja um número válido entre 0 e 9
+    const dataIndex = isNaN(year) ? (new Date().getFullYear() % 10) : (year % 10);
     
     return { 
         personalizedPlanetData: personalizedPlanetDataSets[dataIndex],
@@ -527,7 +515,7 @@ export default function AstrologyPage() {
                         </Card>
                     </div>
 
-                    <div className="mt-8">
+                    <div className="mt-8 space-y-4">
                          {isLoadingImage ? (
                             <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
                                 <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
@@ -550,6 +538,7 @@ export default function AstrologyPage() {
                                 <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
                             </div>
                         )}
+                        <AdSlot id="ad-astrology-bottom" />
                     </div>
                  </div>
             </div>
