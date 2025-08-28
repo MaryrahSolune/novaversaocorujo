@@ -73,76 +73,86 @@ export default function AstrologyPage() {
         '9': [{ planet: 'Sol', sign: 'Escorpião' }, { planet: 'Lua', sign: 'Peixes' }, { planet: 'Ascendente', sign: 'Touro' }],
     };
 
-    const personalizedAnalysisDataSets: Record<string, { summary: string; advice: string; loveAdvice: string; workAdvice: string; starsAdvice: string; }> = {
+    const personalizedAnalysisDataSets: Record<string, { summary: string; advice: string; loveAdvice: string; workAdvice: string; starsAdvice: string; spiritualAdvice: string; }> = {
       '0': {
         summary: "Você é a personificação da ambição disciplinada (Sol em Capricórnio) com uma alma que anseia por segurança tangível e prazeres sensoriais (Lua em Touro). Sua forma de interagir com o mundo é metódica e precisa (Ascendente em Virgem). Você constrói seus sonhos tijolo por tijolo, com uma paciência que poucos possuem.",
         advice: "Seu maior desafio é evitar a rigidez e o pessimismo, aprendendo a fluir com o inesperado. Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia.",
         loveAdvice: "Você busca um amor que seja um porto seguro. A lealdade (Touro) e a praticidade (Virgem) são inegociáveis. Mostre seu afeto através de atos de serviço, mas não se esqueça de verbalizar. Permita que a vulnerabilidade apareça; nem tudo precisa ser perfeito para ser real.",
         workAdvice: "Sua ética de trabalho é impecável. Você prospera em ambientes que valorizam a estrutura e recompensam o esforço a longo prazo. Posições de gestão, planejamento e finanças são naturais para você. Lembre-se de delegar e confiar nos outros; você não precisa fazer tudo sozinho.",
-        starsAdvice: "A Lua em Virgem hoje ativa seu lado mais crítico e detalhista. Previsão: Use essa energia para organizar suas finanças ou planejar os próximos passos de um projeto. Um detalhe que você notar hoje pode se provar crucial para o sucesso futuro. Evite a autocrítica excessiva."
+        starsAdvice: "A Lua em Virgem hoje ativa seu lado mais crítico e detalhista. Previsão: Use essa energia para organizar suas finanças ou planejar os próximos passos de um projeto. Um detalhe que você notar hoje pode se provar crucial para o sucesso futuro. Evite a autocrítica excessiva.",
+        spiritualAdvice: "Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia e conectar você com a paciência e a resiliência do seu núcleo astrológico."
       },
       '1': {
           summary: "Com o Sol em Aquário, sua essência é a de um visionário, sempre à frente do seu tempo. Sua Lua em Gêmeos lhe dá uma mente ágil e uma necessidade de comunicação, enquanto o Ascendente em Libra o torna um mediador charmoso e sociável. Você é a cola que une diferentes grupos de pessoas.",
           advice: "Sua missão é conectar pessoas e ideias, mas cuidado para não se perder na superficialidade. A meditação pode ajudar a acalmar sua mente geminiana. Encontre causas que ressoem com seu espírito humanitário aquariano para dar propósito à sua sociabilidade libriana.",
           loveAdvice: "Você precisa de um parceiro que estimule sua mente. Conversas inteligentes são o seu afrodisíaco. Seu charme libriano atrai muitos, mas sua necessidade de liberdade aquariana pode dificultar o compromisso. Busque alguém que seja seu melhor amigo e respeite seu espaço.",
           workAdvice: "Você brilha em carreiras que envolvem comunicação, tecnologia, causas sociais e networking. Sua capacidade de ver 'o todo' e de conectar pessoas o torna um excelente líder de equipe ou estrategista. A rotina pode ser sua maior inimiga; busque projetos dinâmicos.",
-          starsAdvice: "Mercúrio, seu regente lunar, faz um aspecto harmonioso com Júpiter. Previsão: Um dia excelente para negociações, apresentações ou para ter aquela conversa importante. Suas palavras terão peso e sua capacidade de persuasão estará em alta. Uma boa notícia pode chegar por e-mail ou mensagem."
+          starsAdvice: "Mercúrio, seu regente lunar, faz um aspecto harmonioso com Júpiter. Previsão: Um dia excelente para negociações, apresentações ou para ter aquela conversa importante. Suas palavras terão peso e sua capacidade de persuasão estará em alta. Uma boa notícia pode chegar por e-mail ou mensagem.",
+          spiritualAdvice: "Sua missão espiritual é ser a ponte entre o futuro e o presente. Conecte pessoas e ideias, mas cuidado para não se perder na superficialidade. A meditação pode ajudar a acalmar sua mente geminiana. Encontre causas que ressoem com seu espírito humanitário para dar propósito à sua sociabilidade."
       },
       '2': {
           summary: "Você é uma força da natureza. Sua essência é pura iniciativa e coragem (Sol em Áries), suas emoções são expansivas e dramáticas (Lua em Leão), e sua persona pública é protetora e sensível (Ascendente em Câncer). Você lidera com o coração e defende os seus com unhas e dentes.",
           advice: "Seu propósito é ser um 'líder-guardião', aquele que usa sua força para proteger e nutrir. A espiritualidade é seu porto seguro. Práticas que conectem você com o elemento água, como meditar perto de um rio ou do mar, podem acalmar seu fogo interior. Aprender a diferenciar proteção de controle é uma de suas grandes lições. Ao canalizar sua imensa energia criativa para projetos que beneficiem sua 'tribo' (família, amigos, comunidade), você encontrará sua maior realização.",
           loveAdvice: "Sua necessidade de atenção (Lua em Leão) e seu desejo por diálogo (Vênus em Gêmeos) pedem um parceiro que seja seu fã número um e seu melhor amigo. A sensibilidade do seu ascendente em Câncer precisa de segurança. Seja claro sobre suas necessidades emocionais. O amor florescerá quando seu parceiro admirar sua força (Áries) e acolher sua vulnerabilidade (Câncer).",
           workAdvice: "Use sua coragem ariana para iniciar projetos. Sua comunicação taurina lhe dá a persistência para levá-los até o fim. Posições de liderança são naturais para você. Apenas tome cuidado para não agir de forma protetora demais com sua equipe (Marte em Câncer), dando-lhes espaço para crescer.",
-          starsAdvice: "A Lua em Sagitário hoje faz um belo trígono com seu Sol em Áries e sua Lua em Leão, criando um dia de grande energia, otimismo e criatividade. É um dos melhores dias do mês para você. Previsão: Uma porta se abrirá no trabalho ou em um projeto pessoal. Sua confiança estará em alta e sua capacidade de liderança será notada. Avance sem medo."
+          starsAdvice: "A Lua em Sagitário hoje faz um belo trígono com seu Sol em Áries e sua Lua em Leão, criando um dia de grande energia, otimismo e criatividade. É um dos melhores dias do mês para você. Previsão: Uma porta se abrirá no trabalho ou em um projeto pessoal. Sua confiança estará em alta e sua capacidade de liderança será notada. Avance sem medo.",
+          spiritualAdvice: "Seu propósito é ser um 'líder-guardião', aquele que usa sua força para proteger e nutrir. A espiritualidade é seu porto seguro. Práticas que conectem você com o elemento água, como meditar perto de um rio ou do mar, podem acalmar seu fogo interior. Aprender a diferenciar proteção de controle é sua grande lição."
       },
       '3': {
           summary: "Sua essência é estável e sensual, com um profundo apreço pela beleza e segurança do mundo material (Sol em Touro). Suas emoções são regidas pela praticidade e uma necessidade de ordem (Lua em Virgem), o que faz de você alguém que demonstra afeto através de atos de serviço. Contudo, sua persona pública é magnética, intensa e misteriosa (Ascendente em Escorpião), escondendo uma profundidade que poucos conseguem acessar. Sua mente é ágil e versátil (Mercúrio em Gêmeos), e seu coração busca um amor protetor e familiar (Vênus em Câncer).",
           advice: "Seu caminho espiritual envolve aprender a confiar na intuição (Escorpião) e a se desapegar do controle excessivo (Touro/Virgem). Você tem um talento natural para transformar o caos em ordem. Práticas como a meditação ou o yoga podem ajudar a conectar sua mente prática com sua alma profunda. Não tema a intensidade; é nela que reside seu maior poder.",
           loveAdvice: "Você busca um amor que seja ao mesmo tempo um porto seguro (Touro) e uma conexão de alma profunda (Escorpião). Lealdade não é negociável. Você pode parecer reservado no início, mas sua intensidade e paixão são incomparáveis. Permita-se ser vulnerável com quem conquista sua confiança.",
           workAdvice: "Você é excelente em funções que exigem análise detalhada, estratégia e gestão de recursos. Finanças, pesquisa, e áreas de cura ou investigação são campos férteis. Sua capacidade de ver o que está oculto (Escorpião) e de construir com solidez (Touro) é sua maior vantagem competitiva.",
-          starsAdvice: "Hoje, o Sol em Touro forma uma oposição a Netuno. Previsão: Cuidado com enganos ou mal-entendidos, especialmente em questões financeiras ou de trabalho. Confie em fatos, não em promessas vagas. Um bom dia para atividades criativas, mas não para tomar decisões importantes baseadas apenas na intuição."
+          starsAdvice: "Hoje, o Sol em Touro forma uma oposição a Netuno. Previsão: Cuidado com enganos ou mal-entendidos, especialmente em questões financeiras ou de trabalho. Confie em fatos, não em promessas vagas. Um bom dia para atividades criativas, mas não para tomar decisões importantes baseadas apenas na intuição.",
+          spiritualAdvice: "Seu caminho espiritual envolve aprender a confiar na intuição (Escorpião) e a se desapegar do controle excessivo (Touro/Virgem). Você tem um talento natural para transformar o caos em ordem. Práticas como a meditação ou o yoga podem ajudar a conectar sua mente prática com sua alma profunda. Não tema a intensidade; é nela que reside seu maior poder."
       },
       '4': {
           summary: "Sua essência é curiosa, comunicativa e adaptável (Sol em Gêmeos). Suas emoções buscam harmonia e justiça (Lua em Libra), e sua persona pública é otimista e expansiva (Ascendente em Sagitário). Você é um eterno estudante e professor, alguém que anseia por liberdade e por compartilhar conhecimento. Sua mente é seu maior patrimônio.",
           advice: "Seu desafio é encontrar foco em meio a tantos interesses. A energia de Sagitário o impulsiona para grandes jornadas, mas a dualidade de Gêmeos pode dispersar sua energia. Defina metas claras. Práticas de 'mindfulness' podem ajudar a ancorar sua mente inquieta. Sua missão é traduzir grandes filosofias (Sagitário) em linguagem acessível (Gêmeos).",
           loveAdvice: "O diálogo é a base de seus relacionamentos. Você se apaixona por mentes brilhantes e espíritos livres. A parceria ideal é aquela que combina amizade, aventura e debates estimulantes. Cuidado para não racionalizar demais os sentimentos; permita que seu coração libriano guie algumas decisões.",
           workAdvice: "Carreiras em educação, comunicação, direito, turismo e marketing são perfeitas para você. Você precisa de um trabalho que ofereça variedade e a oportunidade de aprender constantemente. Ambientes muito rígidos ou repetitivos podem sufocar sua criatividade.",
-          starsAdvice: "Júpiter, seu regente de ascendente, está bem aspectado. Previsão: Um dia de sorte e expansão. Uma oportunidade de viagem, estudo ou um novo projeto pode surgir. Sua visão otimista contagiará os outros. Acredite na sua intuição e diga 'sim' para uma nova aventura."
+          starsAdvice: "Júpiter, seu regente de ascendente, está bem aspectado. Previsão: Um dia de sorte e expansão. Uma oportunidade de viagem, estudo ou um novo projeto pode surgir. Sua visão otimista contagiará os outros. Acredite na sua intuição e diga 'sim' para uma nova aventura.",
+          spiritualAdvice: "Sua missão é traduzir grandes filosofias (Sagitário) em linguagem acessível (Gêmeos). Seu desafio é encontrar foco em meio a tantos interesses. Práticas de 'mindfulness' podem ajudar a ancorar sua mente inquieta, permitindo que você compartilhe sua sabedoria sem se dispersar."
       },
       '5': {
           summary: "Protetor, sensível e emocionalmente profundo, você é a personificação do cuidador. Seu Sol em Câncer lhe dá uma forte conexão com a família e o lar, sua Lua em Escorpião intensifica suas emoções, dando-lhe uma intuição poderosa e uma natureza apaixonada, e seu Ascendente em Capricórnio o apresenta ao mundo com uma fachada séria e responsável.",
           advice: "Sob sua aparência reservada (Capricórnio) existe um oceano de emoções (Câncer/Escorpião). Seu caminho é aprender a expressar essa profundidade sem medo de ser vulnerável. A lealdade é seu valor mais sagrado. Você tem um dom natural para criar espaços seguros e nutritivos para os outros. Use essa habilidade para curar e transformar.",
           loveAdvice: "Você não busca um amor passageiro, mas uma conexão de alma. A segurança e a lealdade são fundamentais. Você é extremamente protetor e devotado, mas precisa ter cuidado com o ciúme e a possessividade (Escorpião). Um parceiro que entenda sua necessidade de segurança e não tema sua intensidade emocional será o ideal.",
           workAdvice: "Você se destaca em áreas que exigem responsabilidade e cuidado, como gestão, saúde, setor imobiliário e finanças. Sua intuição escorpiana lhe dá um talento para a investigação e para descobrir o que está oculto. Você constrói impérios para proteger quem ama.",
-          starsAdvice: "A Lua, seu regente solar, está em um aspecto tenso com Saturno. Previsão: Você pode se sentir mais sobrecarregado ou melancólico hoje. Responsabilidades familiares ou profissionais podem parecer mais pesadas. Seja gentil consigo mesmo. É um bom dia para introspecção, não para grandes decisões emocionais."
+          starsAdvice: "A Lua, seu regente solar, está em um aspecto tenso com Saturno. Previsão: Você pode se sentir mais sobrecarregado ou melancólico hoje. Responsabilidades familiares ou profissionais podem parecer mais pesadas. Seja gentil consigo mesmo. É um bom dia para introspecção, não para grandes decisões emocionais.",
+          spiritualAdvice: "Sob sua aparência reservada de Capricórnio, existe um oceano de emoções. Seu caminho é aprender a expressar essa profundidade sem medo de ser vulnerável. Você tem o dom natural de criar espaços seguros para os outros. Use essa habilidade para curar e transformar, tanto a si mesmo quanto o mundo ao seu redor."
       },
       '6': {
           summary: "Seu espírito é generoso, criativo e otimista. Com o Sol em Leão, você nasceu para brilhar. Sua Lua em Sagitário anseia por aventura, liberdade e conhecimento, e seu Ascendente em Aquário o torna um indivíduo único, humanitário e um pouco excêntrico. Você é o líder carismático que inspira o grupo a buscar um futuro melhor.",
           advice: "Sua jornada é sobre equilibrar seu desejo por reconhecimento pessoal (Leão) com seu anseio por contribuir com a comunidade (Aquário). Use seu palco para dar voz a causas importantes. Sua fé e otimismo (Sagitário) são contagiantes. Não tema ser diferente; sua originalidade é sua maior força.",
           loveAdvice: "Você precisa de um parceiro que admire seu brilho, mas que também lhe dê liberdade para explorar. Um relacionamento que pareça uma aventura constante é o ideal. A amizade é a base de seus melhores romances. Busque alguém que compartilhe de seus ideais e de sua visão de futuro.",
           workAdvice: "Carreiras nas artes, entretenimento, liderança, tecnologia e em causas humanitárias são perfeitas para você. Você precisa de um trabalho onde possa ser criativo e inovador. Sua capacidade de inspirar e motivar os outros o torna um líder natural.",
-          starsAdvice: "O Sol em Leão está em harmonia com Urano hoje. Previsão: Espere o inesperado! Uma oportunidade súbita ou uma ideia brilhante pode mudar o rumo do seu dia. Abrace a mudança e sua criatividade estará em alta. Excelente dia para brainstorming e para tentar algo novo."
+          starsAdvice: "O Sol em Leão está em harmonia com Urano hoje. Previsão: Espere o inesperado! Uma oportunidade súbita ou uma ideia brilhante pode mudar o rumo do seu dia. Abrace a mudança e sua criatividade estará em alta. Excelente dia para brainstorming e para tentar algo novo.",
+          spiritualAdvice: "Sua jornada é equilibrar seu desejo de reconhecimento pessoal (Leão) com seu anseio de contribuir com a comunidade (Aquário). Use seu palco para dar voz a causas importantes. Sua fé e otimismo (Sagitário) são contagiantes. Não tema ser diferente; sua originalidade é sua maior força."
       },
       '7': {
           summary: "Preciso, analítico e com um forte senso de dever (Sol em Virgem), você tem uma alma ambiciosa e resiliente (Lua em Capricórnio). No entanto, você se apresenta ao mundo com uma aura sonhadora, compassiva e artística (Ascendente em Peixes). Você é o curador que busca trazer ordem e cura ao caos do mundo, combinando pragmatismo com uma profunda empatia.",
           advice: "Seu desafio é integrar sua natureza prática com sua sensibilidade espiritual. Não deixe que o perfeccionismo de Virgem sufoque a intuição de Peixes. Meditação, arte e serviço voluntário são caminhos poderosos para você. Sua missão é encontrar a magia no mundano e a ordem no divino.",
           loveAdvice: "Você é um parceiro devotado e leal, que demonstra amor através de atos de serviço e cuidado prático. No entanto, você precisa de alguém que entenda e nutra sua alma sensível e sonhadora. Um relacionamento baseado em apoio mútuo, onde a praticidade e o sonho possam coexistir, é o seu ideal.",
           workAdvice: "Você é excelente em qualquer área que exija precisão, análise e um toque de compaixão. Saúde, pesquisa, finanças, e artes curativas são campos ideais. Sua capacidade de ver os detalhes (Virgem) e de construir estruturas duradouras (Capricórnio) o torna extremamente confiável.",
-          starsAdvice: "Hoje há uma conjunção entre a Lua e Plutão em Capricórnio. Previsão: Emoções intensas e transformadoras podem vir à tona. É um dia poderoso para eliminar velhos hábitos ou padrões. Um insight profundo sobre sua carreira ou suas ambições de longo prazo pode ocorrer. Abrace a transformação."
+          starsAdvice: "Hoje há uma conjunção entre a Lua e Plutão em Capricórnio. Previsão: Emoções intensas e transformadoras podem vir à tona. É um dia poderoso para eliminar velhos hábitos ou padrões. Um insight profundo sobre sua carreira ou suas ambições de longo prazo pode ocorrer. Abrace a transformação.",
+          spiritualAdvice: "Seu desafio é integrar sua natureza prática com sua sensibilidade espiritual. Não deixe o perfeccionismo virginiano sufocar a intuição pisciana. Meditação, arte e serviço voluntário são caminhos poderosos para você. Sua missão é encontrar a magia no mundano e a ordem no divino."
       },
       '8': {
           summary: "Você é o diplomata social com uma alma revolucionária. Seu Sol em Libra lhe dá um amor pela harmonia, beleza e justiça. Sua Lua em Aquário o torna um idealista que valoriza a amizade e a comunidade, e seu Ascendente em Áries o apresenta como alguém enérgico, direto e pioneiro. Você luta pela justiça social com charme e coragem.",
           advice: "Seu caminho é aprender a ser um guerreiro pela paz. Use sua energia de Áries não para criar conflito, mas para defender a harmonia de Libra. Sua mente inovadora (Aquário) pode encontrar soluções únicas para velhos problemas. Lidere com seu carisma, não apenas com sua força.",
           loveAdvice: "Você busca uma parceria que seja uma união de iguais, baseada em amizade, respeito e ideais compartilhados. A comunicação é fundamental. Seu charme libriano é irresistível, mas sua necessidade de independência (Áries/Aquário) é forte. O equilíbrio é a chave.",
           workAdvice: "Direito, política, artes, design, tecnologia e ativismo social são áreas onde você pode brilhar. Você trabalha melhor em equipe e tem um talento natural para a mediação. Sua coragem para iniciar novos projetos (Áries) é complementada por sua habilidade de criar consenso (Libra).",
-          starsAdvice: "Vênus, seu regente solar, está em um aspecto positivo com o seu Ascendente. Previsão: Um excelente dia para socializar e fazer novas conexões. Seu charme estará em alta e você pode atrair oportunidades através de outras pessoas. Bom dia para negociações ou para resolver um conflito de forma diplomática."
+          starsAdvice: "Vênus, seu regente solar, está em um aspecto positivo com o seu Ascendente. Previsão: Um excelente dia para socializar e fazer novas conexões. Seu charme estará em alta e você pode atrair oportunidades através de outras pessoas. Bom dia para negociações ou para resolver um conflito de forma diplomática.",
+          spiritualAdvice: "Seu caminho é aprender a ser um guerreiro pela paz. Use sua energia de Áries não para criar conflito, mas para defender a harmonia de Libra. Sua mente inovadora (Aquário) pode encontrar soluções únicas para velhos problemas. Lidere com seu carisma, não apenas com sua força."
       },
       '9': {
           summary: "Intenso, magnético e profundamente intuitivo. Seu Sol em Escorpião lhe dá uma paixão pela verdade e pela transformação. Sua Lua em Peixes amplifica sua sensibilidade, tornando-o um sonhador empático com uma forte conexão espiritual. Seu Ascendente em Touro, no entanto, o ancora, dando-lhe uma aparência calma, estável e apreciadora dos prazeres terrenos.",
           advice: "Você é uma ponte entre o mundo material (Touro) e o espiritual (Escorpião/Peixes). Sua missão é encontrar segurança na transformação e mostrar aos outros que a verdadeira estabilidade vem da profundidade emocional, não apenas de bens materiais. A arte, a música e a natureza são seus canais de cura.",
           loveAdvice: "Você busca uma fusão de almas, um amor que seja ao mesmo tempo terreno e transcendental. Lealdade e profundidade emocional são tudo para você. Sua aparência calma de Touro esconde um vulcão de paixão e devoção. Quando você se entrega, é para sempre.",
           workAdvice: "Áreas que envolvem cura, psicologia, investigação, finanças e artes são ideais para você. Sua capacidade de perceber o que está oculto (Escorpião) combinada com sua paciência e determinação (Touro) o torna extremamente poderoso em qualquer campo que escolher.",
-          starsAdvice: "Plutão, seu regente solar, está ativo hoje. Previsão: Um dia de intensidade emocional e potenciais revelações. Um segredo pode vir à tona ou você pode ter um insight profundo sobre uma situação. É um dia poderoso para terapia, cura ou para se livrar de algo que não lhe serve mais."
+          starsAdvice: "Plutão, seu regente solar, está ativo hoje. Previsão: Um dia de intensidade emocional e potenciais revelações. Um segredo pode vir à tona ou você pode ter um insight profundo sobre uma situação. É um dia poderoso para terapia, cura ou para se livrar de algo que não lhe serve mais.",
+          spiritualAdvice: "Você é uma ponte entre o mundo material (Touro) e o espiritual (Escorpião/Peixes). Sua missão é encontrar segurança na transformação e mostrar aos outros que a verdadeira estabilidade vem da profundidade emocional, não apenas de bens materiais. A arte, a música e a natureza são seus canais de cura."
       }
     };
 
@@ -371,17 +381,38 @@ export default function AstrologyPage() {
                             )}
                         </CardContent>
                     </Card>
-
-                    <div className="mt-4 flex justify-center">
-                        <Image
-                            src="/img/CORE ASTROL.gif"
-                            alt="Ornamento místico do núcleo astral"
-                            width={300}
-                            height={300}
-                            unoptimized
-                            data-ai-hint="astrology core ornament"
-                        />
-                    </div>
+                    <Card className="bg-card/70">
+                        <CardHeader className="pb-3">
+                            <CardTitle className="text-lg flex items-center gap-2"><Heart className="text-pink-400"/>Conselho Amoroso</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-foreground/80 text-justify">{personalizedAnalysisData.loveAdvice}</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-card/70">
+                        <CardHeader className="pb-3">
+                            <CardTitle className="text-lg flex items-center gap-2"><Shield className="text-red-500"/>Conselho de Trabalho</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-foreground/80 text-justify">{personalizedAnalysisData.workAdvice}</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-card/70">
+                        <CardHeader className="pb-3">
+                            <CardTitle className="text-lg flex items-center gap-2"><Star className="text-yellow-400"/>Conselho das Estrelas</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-foreground/80 text-justify">{personalizedAnalysisData.starsAdvice}</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-card/70">
+                        <CardHeader className="pb-3">
+                            <CardTitle className="text-lg flex items-center gap-2"><Wand2 className="text-purple-400"/>Conselho Espiritual</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-foreground/80 text-justify">{personalizedAnalysisData.spiritualAdvice}</p>
+                        </CardContent>
+                    </Card>
                  </div>
                  <div className="lg:col-span-2">
                      <div className="animated-aurora-background rounded-xl">
@@ -407,33 +438,6 @@ export default function AstrologyPage() {
                                 <div>
                                     <h3 className="text-lg font-semibold text-accent mb-3 flex items-center"><Diamond className="h-5 w-5 mr-2" /> Interpretação</h3>
                                     <p className="text-sm text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
-                                </div>
-                                <Separator />
-                                <div className="space-y-4">
-                                  <Card className="bg-card/70">
-                                      <CardHeader className="pb-3">
-                                          <CardTitle className="text-lg flex items-center gap-2"><Heart className="text-pink-400"/>Conselho Amoroso</CardTitle>
-                                      </CardHeader>
-                                      <CardContent>
-                                          <p className="text-sm text-foreground/80">{personalizedAnalysisData.loveAdvice}</p>
-                                      </CardContent>
-                                  </Card>
-                                  <Card className="bg-card/70">
-                                      <CardHeader className="pb-3">
-                                          <CardTitle className="text-lg flex items-center gap-2"><Shield className="text-red-500"/>Conselho de Trabalho</CardTitle>
-                                      </CardHeader>
-                                      <CardContent>
-                                          <p className="text-sm text-foreground/80">{personalizedAnalysisData.workAdvice}</p>
-                                      </CardContent>
-                                  </Card>
-                                  <Card className="bg-card/70">
-                                      <CardHeader className="pb-3">
-                                          <CardTitle className="text-lg flex items-center gap-2"><Star className="text-yellow-400"/>Conselho das Estrelas</CardTitle>
-                                      </CardHeader>
-                                      <CardContent>
-                                          <p className="text-sm text-foreground/80">{personalizedAnalysisData.starsAdvice}</p>
-                                      </CardContent>
-                                  </Card>
                                 </div>
                             </CardContent>
                         </Card>
@@ -471,3 +475,4 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
