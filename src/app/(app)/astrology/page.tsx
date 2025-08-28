@@ -227,7 +227,7 @@ export default function AstrologyPage() {
                     </div>
                     <div className="space-y-2">
                     <Label htmlFor="birthLocation">Cidade e Estado de Nascimento</Label>
-                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: São Paulo/SP" disabled={isSaving} />
+                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: São Paulo, SP" disabled={isSaving} />
                     </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
@@ -357,3 +357,5 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
+    
