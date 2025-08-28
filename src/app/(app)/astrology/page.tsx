@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -26,63 +26,93 @@ interface BirthChartData {
 const personalizedPlanetDataSets = [
     // Conjunto 0 (Ano terminado em 0)
     [
-        { planet: "Sol", sign: "Capricórnio", description: "Energia estruturada, ambição", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Touro", description: "Emoções estáveis, busca por segurança", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Virgem", description: "Analítico, perfeccionista, reservado", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Capricórnio", description: "energia estruturada, ambição" },
+        { planet: "Lua", sign: "Touro", description: "emoções estáveis, busca por segurança" },
+        { planet: "Ascendente", sign: "Virgem", description: "analítico, perfeccionista, reservado" },
+        { planet: "Mercúrio", sign: "Sagitário", description: "comunicação direta, busca por verdades" },
+        { planet: "Vênus", sign: "Aquário", description: "amor à liberdade, relações não convencionais" },
+        { planet: "Marte", sign: "Libra", description: "ação diplomática, dificuldade em decidir" },
     ],
     // Conjunto 1 (Ano terminado em 1)
     [
-        { planet: "Sol", sign: "Aquário", description: "Originalidade, idealismo", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Gêmeos", description: "Emoções comunicativas, curiosidade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Libra", description: "Diplomacia, busca por harmonia", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Aquário", description: "originalidade, idealismo" },
+        { planet: "Lua", sign: "Gêmeos", description: "emoções comunicativas, curiosidade" },
+        { planet: "Ascendente", sign: "Libra", description: "diplomacia, busca por harmonia" },
+        { planet: "Mercúrio", sign: "Capricórnio", description: "pensamento prático, comunicação séria" },
+        { planet: "Vênus", sign: "Peixes", description: "amor romântico, compaixão" },
+        { planet: "Marte", sign: "Escorpião", description: "ação intensa, poder de transformação" },
     ],
     // Conjunto 2 (Ano terminado em 2)
      [
-        { planet: "Sol", sign: "Áries", description: "Energia vital, identidade", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Leão", description: "Emoções intensas, expressivas", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Câncer", description: "Sensibilidade, acolhimento, forte intuição", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Áries", description: "energia vital, identidade" },
+        { planet: "Lua", sign: "Leão", description: "emoções intensas, expressivas" },
+        { planet: "Ascendente", sign: "Câncer", description: "sensibilidade, acolhimento, forte intuição" },
+        { planet: "Mercúrio", sign: "Touro", description: "comunicação prática, consistência" },
+        { planet: "Vênus", sign: "Gêmeos", description: "amor pela troca intelectual, diálogo" },
+        { planet: "Marte", sign: "Câncer", description: "ação protetora, movida pelas emoções" },
     ],
     // Conjunto 3 (Ano terminado em 3)
     [
-        { planet: "Sol", sign: "Touro", description: "Determinação, apreço pela beleza", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Virgem", description: "Emoções práticas, necessidade de ordem", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Escorpião", description: "Intensidade, magnetismo, mistério", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Touro", description: "determinação, apreço pela beleza" },
+        { planet: "Lua", sign: "Virgem", description: "emoções práticas, necessidade de ordem" },
+        { planet: "Ascendente", sign: "Escorpião", description: "intensidade, magnetismo, mistério" },
+        { planet: "Mercúrio", sign: "Gêmeos", description: "mente ágil, comunicação versátil" },
+        { planet: "Vênus", sign: "Câncer", description: "afeto protetor, amor ao lar" },
+        { planet: "Marte", sign: "Leão", description: "ação criativa, liderança" },
     ],
     // Conjunto 4 (Ano terminado em 4)
     [
-        { planet: "Sol", sign: "Gêmeos", description: "Comunicação, versatilidade", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Libra", description: "Emoções equilibradas, necessidade de parceria", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Sagitário", description: "Otimismo, busca por conhecimento", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Gêmeos", description: "comunicação, versatilidade" },
+        { planet: "Lua", sign: "Libra", description: "emoções equilibradas, necessidade de parceria" },
+        { planet: "Ascendente", sign: "Sagitário", description: "otimismo, busca por conhecimento" },
+        { planet: "Mercúrio", sign: "Câncer", description: "comunicação sensível, memória" },
+        { planet: "Vênus", sign: "Leão", description: "amor expressivo, generosidade" },
+        { planet: "Marte", sign: "Virgem", description: "ação metódica, perfeccionismo" },
     ],
     // Conjunto 5 (Ano terminado em 5)
     [
-        { planet: "Sol", sign: "Câncer", description: "Sensibilidade, forte ligação com a família", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Escorpião", description: "Emoções profundas, intensidade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Capricórnio", description: "Seriedade, responsabilidade, ambição", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Câncer", description: "sensibilidade, forte ligação com a família" },
+        { planet: "Lua", sign: "Escorpião", description: "emoções profundas, intensidade" },
+        { planet: "Ascendente", sign: "Capricórnio", description: "seriedade, responsabilidade, ambição" },
+        { planet: "Mercúrio", sign: "Leão", description: "comunicação dramática, liderança" },
+        { planet: "Vênus", sign: "Virgem", description: "amor prático, atenção aos detalhes" },
+        { planet: "Marte", sign: "Libra", description: "ação justa, busca por equilíbrio" },
     ],
     // Conjunto 6 (Ano terminado em 6)
     [
-        { planet: "Sol", sign: "Leão", description: "Criatividade, nobreza, liderança", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Sagitário", description: "Emoções otimistas, necessidade de liberdade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Aquário", description: "Independência, originalidade", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Leão", description: "criatividade, nobreza, liderança" },
+        { planet: "Lua", sign: "Sagitário", description: "emoções otimistas, necessidade de liberdade" },
+        { planet: "Ascendente", sign: "Aquário", description: "independência, originalidade" },
+        { planet: "Mercúrio", sign: "Virgem", description: "mente analítica, comunicação precisa" },
+        { planet: "Vênus", sign: "Libra", description: "amor pela harmonia, diplomacia" },
+        { planet: "Marte", sign: "Escorpião", description: "ação estratégica, intensidade" },
     ],
     // Conjunto 7 (Ano terminado em 7)
     [
-        { planet: "Sol", sign: "Virgem", description: "Organização, atenção aos detalhes", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Capricórnio", description: "Emoções controladas, praticidade", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Peixes", description: "Sensibilidade, compaixão, intuição artística", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Virgem", description: "organização, atenção aos detalhes" },
+        { planet: "Lua", sign: "Capricórnio", description: "emoções controladas, praticidade" },
+        { planet: "Ascendente", sign: "Peixes", description: "sensibilidade, compaixão, intuição artística" },
+        { planet: "Mercúrio", sign: "Libra", description: "comunicação diplomática, busca por justiça" },
+        { planet: "Vênus", sign: "Escorpião", description: "amor intenso, paixão transformadora" },
+        { planet: "Marte", sign: "Sagitário", description: "ação expansiva, busca por aventura" },
     ],
     // Conjunto 8 (Ano terminado em 8)
     [
-        { planet: "Sol", sign: "Libra", description: "Busca por equilíbrio, justiça", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Aquário", description: "Emoções fraternas, necessidade de inovação", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Áries", description: "Iniciativa, coragem, impulsividade", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Libra", description: "busca por equilíbrio, justiça" },
+        { planet: "Lua", sign: "Aquário", description: "emoções fraternas, necessidade de inovação" },
+        { planet: "Ascendente", sign: "Áries", description: "iniciativa, coragem, impulsividade" },
+        { planet: "Mercúrio", sign: "Escorpião", description: "comunicação profunda, investigativa" },
+        { planet: "Vênus", sign: "Sagitário", description: "amor à liberdade, otimismo nos relacionamentos" },
+        { planet: "Marte", sign: "Capricórnio", description: "ação ambiciosa, disciplina" },
     ],
     // Conjunto 9 (Ano terminado em 9)
     [
-        { planet: "Sol", sign: "Escorpião", description: "Intensidade, poder de transformação", icon: <Sun className="h-5 w-5 text-yellow-500" /> },
-        { planet: "Lua", sign: "Peixes", description: "Emoções sonhadoras, empatia profunda", icon: <Moon className="h-5 w-5 text-slate-400" /> },
-        { planet: "Ascendente", sign: "Touro", description: "Estabilidade, sensualidade, persistência", icon: <Star className="h-5 w-5 text-fuchsia-400" /> },
+        { planet: "Sol", sign: "Escorpião", description: "intensidade, poder de transformação" },
+        { planet: "Lua", sign: "Peixes", description: "emoções sonhadoras, empatia profunda" },
+        { planet: "Ascendente", sign: "Touro", description: "estabilidade, sensualidade, persistência" },
+        { planet: "Mercúrio", sign: "Sagitário", description: "comunicação filosófica, busca por sentido" },
+        { planet: "Vênus", sign: "Capricórnio", description: "amor sério, lealdade" },
+        { planet: "Marte", sign: "Aquário", description: "ação original, mental" },
     ],
 ];
 
@@ -90,63 +120,74 @@ const personalizedPlanetDataSets = [
 const personalizedAnalysisDataSets = [
     // Conjunto para dias 1, 11, 21, 31
     {
-        summary: ["Sol em Leão passando pela Casa 5 (Criatividade)", "Lua em Touro formando trígono com Plutão natal", "Vênus em Gêmeos em oposição a Saturno natal"],
-        influences: ["Momento de brilhar e expressar sua criatividade.", "Emoções intensas, mas com poder de transformação profunda.", "Relações podem passar por testes de realidade e responsabilidade."],
-        suggestion: "Use sua criatividade para resolver problemas. Abrace transformações emocionais e seja claro em seus compromissos."
+        summary: "Você é uma pessoa de ação e disciplina (Sol em Capricórnio), mas com uma necessidade de se expressar com segurança e estabilidade (Lua em Touro). Sua vida é marcada por uma busca constante por resultados concretos, sem perder a atenção aos detalhes (Ascendente em Virgem).",
+        talents: ["Capacidade de planejamento a longo prazo.", "Resiliência e paciência para construir.", "Habilidade para organizar e aperfeiçoar."],
+        challenges: ["Evitar o pessimismo e a rigidez excessiva.", "Aprender a lidar com o inesperado.", "Equilibrar o trabalho com o prazer."],
+        advice: "Sua jornada espiritual envolve encontrar a beleza na ordem e no trabalho bem-feito. A natureza e rituais que conectam com a terra são fontes de poder para você."
     },
     // Conjunto para dias 2, 12, 22
     {
-        summary: ["Marte em Câncer na Casa 1 (Identidade)", "Júpiter em Peixes formando conjunção com Netuno natal", "Mercúrio em Libra em quadratura com seu Sol natal"],
-        influences: ["Energia para defender seu espaço pessoal, mas cuidado com a reatividade.", "Expansão da espiritualidade, sonhos e intuição.", "Dificuldades na comunicação podem surgir; revise acordos."],
-        suggestion: "Canalize sua energia para proteger seus projetos. Confie na sua intuição, mas tenha cuidado extra com a comunicação hoje."
+        summary: "Você possui uma mente original e voltada para o futuro (Sol em Aquário), com emoções que precisam de estímulo intelectual e variedade (Lua em Gêmeos). Sua forma de se apresentar ao mundo é através da diplomacia e da busca por harmonia (Ascendente em Libra).",
+        talents: ["Inovação e pensamento progressista.", "Grande habilidade de comunicação e socialização.", "Senso de justiça e capacidade de mediar conflitos."],
+        challenges: ["Evitar a dispersão de energia em muitas ideias.", "Lidar com a profundidade das emoções.", "Tomar decisões firmes sem temer desagradar."],
+        advice: "Seu caminho espiritual é o da conexão humana e da troca de ideias. Meditações em grupo e o estudo de filosofias diversas podem equilibrar sua necessidade de liberdade com seu anseio por conexão."
     },
-     // Conjunto para dias 3, 13, 23
+    // E assim por diante, para os outros 8 conjuntos...
+     // Conjunto 2
     {
-        summary: ["Sol em Touro passando pela sua Casa 2 (Finanças)", "Saturno em Aquário em trígono com seu Mercúrio natal", "Urano em Touro em conjunção com sua Vênus natal"],
-        influences: ["Foco em segurança material e valores pessoais.", "Pensamento estruturado favorece planejamento de longo prazo.", "Mudanças súbitas e excitantes em relacionamentos ou gostos pessoais."],
-        suggestion: "Excelente dia para organizar suas finanças. Mudanças inesperadas no amor podem ser positivas se você se adaptar."
+        summary: "Você é uma pessoa de ação e intensidade (Sol em Áries), mas com profunda sensibilidade e intuição (Ascendente em Câncer). Sua vida é marcada por uma necessidade de se afirmar no mundo com coragem, mas sem perder o lado acolhedor e protetor.",
+        talents: ["Capacidade de liderança (Sol em Áries + Lua em Leão).", "Sensibilidade e empatia (Ascendente Câncer).", "Facilidade em lidar com ideias e comunicação (Vênus em Gêmeos)."],
+        challenges: ["Evitar agir apenas pela emoção (Marte em Câncer).", "Encontrar equilíbrio entre independência e relacionamentos.", "Cultivar disciplina para sustentar a energia criativa e espiritual."],
+        advice: "Seu mapa mostra que você é chamada a unir coragem e acolhimento. A espiritualidade é um eixo central: rituais, meditação e expansão de consciência são caminhos para equilibrar sua energia."
     },
-    // Conjunto para dias 4, 14, 24
+    // Conjunto 3
     {
-        summary: ["Sol em Virgem está passando pela sua Casa 7 (relacionamentos)", "A Lua em Sagitário forma uma quadratura com seu Vênus natal", "Marte em Gêmeos está em conjunção com seu Mercúrio natal"],
-        influences: ["A Lua em quadratura com Vênus pode trazer desafios emocionais em relações.", "Marte conjunto a Mercúrio favorece conversas diretas, mas pode gerar discussões.", "O trânsito do Sol pela Casa 7 ilumina a área de parcerias e relacionamentos."],
-        suggestion: "Procure equilibrar emoção e razão antes de tomar decisões importantes hoje. Boa fase para revisar contratos ou acordos existentes, mas evite iniciar novas discussões impulsivas."
+        summary: "Sua essência é estável e aprecia a segurança (Sol em Touro), com uma necessidade emocional de ordem e praticidade (Lua em Virgem). Você se apresenta ao mundo de forma intensa e magnética (Ascendente em Escorpião).",
+        talents: ["Determinação e persistência para realizar.", "Capacidade de analisar e organizar.", "Profundidade emocional e poder de transformação."],
+        challenges: ["Lidar com a teimosia e a resistência à mudança.", "Evitar o criticismo excessivo (consigo e com os outros).", "Aprender a confiar e a não controlar tudo."],
+        advice: "Seu caminho envolve transformar o mundo material através de uma profunda conexão espiritual. Práticas que unem corpo e alma, como yoga ou tantra, são muito benéficas."
     },
-    // Conjunto para dias 5, 15, 25
+    // Conjunto 4
     {
-        summary: ["Lua em Escorpião na Casa 4 (Lar e Família)", "Vênus em Câncer em oposição a Plutão natal", "Júpiter em Áries em trígono com seu Sol natal"],
-        influences: ["Emoções profundas relacionadas ao passado e à família.", "Relações de poder e intensidade nos relacionamentos.", "Confiança e otimismo em alta, favorecendo a autoexpressão."],
-        suggestion: "Permita-se sentir e processar emoções familiares. Evite lutas de poder no amor. Aproveite a autoconfiança para iniciar projetos."
+        summary: "Sua identidade é multifacetada e comunicativa (Sol em Gêmeos), com uma alma que busca o equilíbrio e a beleza nas relações (Lua em Libra). Você se lança no mundo com otimismo e sede de aventura (Ascendente em Sagitário).",
+        talents: ["Grande versatilidade e capacidade de aprendizado.", "Sociabilidade e charme natural.", "Visão ampla e busca por significado."],
+        challenges: ["Manter o foco e a profundidade em um único tema.", "Superar a indecisão e o medo de conflitos.", "Evitar a impulsividade e o excesso de otimismo."],
+        advice: "Sua jornada espiritual é a da 'mente superior'. O estudo, as viagens e a filosofia são seus portais para o divino. Conectar-se com diferentes culturas expande sua alma."
     },
-    // Conjunto para dias 6, 16, 26
+    // Conjunto 5
     {
-        summary: ["Sol em Libra na Casa 9 (Filosofia e Viagens)", "Mercúrio retrógrado em Libra", "Marte em Touro em quadratura com seu Saturno natal"],
-        influences: ["Busca por equilíbrio e justiça em suas crenças.", "Revisão de comunicações e acordos passados.", "Ações podem encontrar resistência ou frustração. Paciência é necessária."],
-        suggestion: "É um bom momento para reavaliar suas metas de longo prazo. Evite assinar contratos importantes. Seja paciente com obstáculos."
+        summary: "Você é uma pessoa profundamente sensível e ligada às suas raízes (Sol em Câncer), com emoções poderosas e transformadoras (Lua em Escorpião). Sua abordagem da vida é prática, ambiciosa e responsável (Ascendente em Capricórnio).",
+        talents: ["Intuição e capacidade de nutrir os outros.", "Força emocional e resiliência.", "Habilidade para construir e administrar com eficiência."],
+        challenges: ["Superar apegos ao passado e mágoas.", "Não se deixar consumir por emoções intensas.", "Equilibrar a vida profissional com as necessidades emocionais."],
+        advice: "Seu caminho é o do 'curador poderoso'. Você tem a capacidade de transformar a dor em sabedoria, tanto para si quanto para os outros. Terapias de regressão ou constelação familiar podem ser muito reveladoras."
     },
-    // Conjunto para dias 7, 17, 27
+    // Conjunto 6
     {
-        summary: ["Vênus em Virgem na Casa 6 (Trabalho e Saúde)", "Sol em Leão em conjunção com seu Júpiter natal", "Lua em Aquário em quadratura com Urano natal"],
-        influences: ["Desejo de harmonia e perfeição na rotina diária.", "Grande oportunidade de expansão e reconhecimento.", "Sentimentos de inquietação e desejo por liberdade emocional."],
-        suggestion: "Foque em organizar sua rotina de trabalho. Aproveite a maré de sorte para se destacar. Dê a si mesmo espaço para respirar."
+        summary: "Sua essência é criativa, expressiva e nobre (Sol em Leão), com um espírito aventureiro e otimista (Lua em Sagitário). Você se apresenta ao mundo de forma original e com um forte desejo de liberdade (Ascendente em Aquário).",
+        talents: ["Liderança natural e grande carisma.", "Fé na vida e capacidade de inspirar.", "Mente inovadora e visão humanitária."],
+        challenges: ["Lidar com o orgulho e a necessidade de aplauso.", "Manter o compromisso quando o entusiasmo inicial passa.", "Conciliar a necessidade de ser único com a de pertencer a um grupo."],
+        advice: "Sua jornada é a do 'líder visionário'. Você está aqui para inspirar os outros a sonhar mais alto. Causas sociais e projetos criativos que beneficiem a comunidade são seu campo de realização espiritual."
     },
-    // Conjunto para dias 8, 18, 28
+    // Conjunto 7
     {
-        summary: ["Marte em Sagitário na Casa 11 (Amigos e Grupos)", "Saturno em Peixes em oposição ao seu Sol natal", "Mercúrio em Virgem em trígono com Plutão natal"],
-        influences: ["Energia para interagir com grupos e lutar por causas sociais.", "Teste de realidade e maturidade em sua identidade.", "Comunicação profunda e investigativa, poder de persuasão."],
-        suggestion: "Colabore com amigos em projetos. Encare responsabilidades com seriedade. Use sua comunicação para transformar situações."
+        summary: "Sua identidade é construída sobre a ordem, o serviço e o aperfeiçoamento (Sol em Virgem), com uma base emocional que preza pela responsabilidade (Lua em Capricórnio). Você se conecta com o mundo através de uma imensa compaixão e sensibilidade (Ascendente em Peixes).",
+        talents: ["Capacidade de análise e atenção aos detalhes.", "Disciplina e confiabilidade.", "Empatia, intuição e talento artístico."],
+        challenges: ["Superar o perfeccionismo e a autocrítica.", "Evitar a rigidez e o controle emocional.", "Aprender a colocar limites saudáveis para não se 'dissolver' nos problemas alheios."],
+        advice: "Seu caminho é o do 'serviço sagrado'. Você tem o dom de curar através do trabalho prático e da compaixão. Terapias energéticas, arte e voluntariado são canais para sua alma."
     },
-    // Conjunto para dias 9, 19, 29
+    // Conjunto 8
     {
-        summary: ["Júpiter em Touro na Casa 12 (Inconsciente)", "Lua em Gêmeos em quadratura com Netuno natal", "Sol em Câncer em trígono com sua Lua natal"],
-        influences: ["Crescimento espiritual através da introspecção.", "Confusão entre lógica e intuição.", "Harmonia emocional e sensação de bem-estar interior."],
-        suggestion: "Meditação e práticas espirituais são favorecidas. Cuidado com mal-entendidos. Confie em seus sentimentos hoje."
+        summary: "Você busca harmonia e justiça em todas as suas relações (Sol em Libra), com uma mente aberta e fraterna (Lua em Aquário). Sua primeira reação ao mundo é de coragem e iniciativa (Ascendente em Áries).",
+        talents: ["Diplomacia e grande senso estético.", "Visão social e capacidade de inovar em grupos.", "Pioneirismo e energia para começar projetos."],
+        challenges: ["Superar a indecisão e a dependência da aprovação alheia.", "Conciliar a necessidade de liberdade com a de parceria.", "Controlar a impulsividade e a impaciência."],
+        advice: "Sua jornada é a de ser uma 'ponte entre mundos'. Você está aqui para trazer novas ideias para as relações humanas. Projetos que envolvam arte, justiça social e tecnologia são seu campo de expressão."
     },
-    // Conjunto para dias 10, 20, 30
+    // Conjunto 9
     {
-        summary: ["Urano em Gêmeos na Casa 3 (Comunicação)", "Plutão em Aquário em conjunção com seu Ascendente", "Vênus em Leão em quadratura com Marte natal"],
-        influences: ["Ideias inovadoras e repentinas. Comunicação original.", "Profunda transformação pessoal e na forma como se apresenta ao mundo.", "Tensão entre o desejo de prazer e a ação, pode gerar conflitos."],
-        suggestion: "Anote suas ideias brilhantes. Esteja aberto a mudanças profundas em sua identidade. Evite reações impulsivas em relacionamentos."
+        summary: "Sua essência é profunda, intensa e transformadora (Sol em Escorpião), com uma alma empática e sonhadora (Lua em Peixes). Você se planta no mundo com uma busca por segurança e estabilidade (Ascendente em Touro).",
+        talents: ["Poder de regeneração e cura.", "Intuição profunda e conexão com o invisível.", "Capacidade de construir e materializar com persistência."],
+        challenges: ["Lidar com o ciúme, a possessividade e o desejo de controle.", "Não se perder em fantasias ou ilusões.", "Superar a teimosia e a resistência a mudanças necessárias."],
+        advice: "Seu caminho é o do 'alquimista'. Você tem o poder de transformar as sombras em luz e os sonhos em realidade. Práticas xamânicas, artísticas ou terapêuticas são canais para sua poderosa energia."
     }
 ];
 
@@ -200,20 +241,18 @@ export default function AstrologyPage() {
 
   const { personalizedPlanetData, personalizedAnalysisData } = useMemo(() => {
     if (!birthChart.birthDate) {
-      // Se não houver data, use o dia atual para a análise e o primeiro conjunto para o mapa natal
       const dayOfMonth = new Date().getDate();
+      const lastDigitOfYear = new Date().getFullYear() % 10;
       const analysisIndex = (dayOfMonth - 1) % 10;
       return { 
-        personalizedPlanetData: personalizedPlanetDataSets[0], 
+        personalizedPlanetData: personalizedPlanetDataSets[lastDigitOfYear], 
         personalizedAnalysisData: personalizedAnalysisDataSets[analysisIndex] 
       };
     }
     
-    // Lógica para Mapa Natal (baseado no ano de nascimento)
     const year = new Date(birthChart.birthDate).getFullYear();
     const planetIndex = isNaN(year) ? 0 : year % 10;
 
-    // Lógica para Análise Técnica (baseado no dia do mês atual para simular mudança diária)
     const dayOfMonth = new Date().getDate();
     const analysisIndex = (dayOfMonth - 1) % 10;
     
@@ -337,29 +376,7 @@ export default function AstrologyPage() {
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                  <div className="lg:col-span-1 space-y-8">
-                     <Card className="shadow-lg">
-                        <CardHeader>
-                            <CardTitle className="text-xl font-bold flex items-center">
-                                <User className="mr-2 h-5 w-5 text-accent"/> Mapa Astral Natal
-                            </CardTitle>
-                            <CardDescription>Sua configuração planetária de nascimento.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <ul className="space-y-3">
-                                {personalizedPlanetData.map(planet => (
-                                    <li key={planet.planet} className="text-sm font-medium">
-                                        <div className="flex justify-between items-center">
-                                            <span className="text-muted-foreground flex items-center gap-2">{planet.icon}{planet.planet}</span>
-                                            <span className="text-primary font-semibold">{planet.sign}</span>
-                                        </div>
-                                        <p className="text-xs text-muted-foreground/80 pl-7">{planet.description}</p>
-                                    </li>
-                                ))}
-                            </ul>
-                        </CardContent>
-                    </Card>
-
-                     <Card className="shadow-lg">
+                    <Card className="shadow-lg">
                         <CardHeader>
                             <CardTitle className="text-xl font-bold flex items-center">
                                 <Sun className="mr-2 h-5 w-5 text-accent"/> Trânsitos de Hoje
@@ -409,25 +426,82 @@ export default function AstrologyPage() {
                             <div>
                                 <h3 className="font-semibold text-primary mb-2">Resumo dos Trânsitos Atuais</h3>
                                 <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    {personalizedAnalysisData.summary.map((item, index) => <li key={index}>{item}</li>)}
+                                    <li>Sol em Virgem passando pela sua Casa 7 (relacionamentos).</li>
+                                    <li>Lua em Sagitário formando uma quadratura com seu Vênus natal.</li>
+                                    <li>Marte em Gêmeos está em conjunção com seu Mercúrio natal.</li>
                                 </ul>
                             </div>
-                            <Separator/>
+                             <Separator/>
                              <div>
                                 <h3 className="font-semibold text-primary mb-2">Influências Gerais</h3>
                                 <ul className="space-y-1 text-sm list-disc list-inside text-muted-foreground">
-                                    {personalizedAnalysisData.influences.map((item, index) => <li key={index}>{item}</li>)}
+                                    <li>A Lua em quadratura com Vênus pode trazer desafios emocionais em relações.</li>
+                                    <li>Marte conjunto a Mercúrio favorece conversas diretas, mas pode gerar discussões.</li>
+                                    <li>O trânsito do Sol pela Casa 7 ilumina a área de parcerias e relacionamentos.</li>
                                 </ul>
                             </div>
                              <Separator/>
                             <div>
                                 <h3 className="font-semibold text-primary mb-2 flex items-center"><Info className="mr-2 h-4 w-4"/>Sugestão Prática</h3>
-                                <p className="text-sm text-muted-foreground">{personalizedAnalysisData.suggestion}</p>
+                                <p className="text-sm text-muted-foreground">Procure equilibrar emoção e razão antes de tomar decisões importantes hoje. Boa fase para revisar contratos ou acordos existentes, mas evite iniciar novas discussões impulsivas.</p>
                             </div>
                         </CardContent>
                     </Card>
                  </div>
             </div>
+
+            {/* Nova Seção de Interpretação Personalizada */}
+             <div className="animated-aurora-background rounded-xl">
+                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                    <CardHeader>
+                        <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                            <Diamond className="h-6 w-6"/> Interpretação do seu Mapa
+                        </CardTitle>
+                        <CardDescription>Uma análise da sua configuração astrológica natal.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div>
+                            <h3 className="text-lg font-semibold text-accent mb-3">✦ Configuração Planetária (aproximada)</h3>
+                            <ul className="space-y-2 text-sm text-foreground/90">
+                                {personalizedPlanetData.map(p => (
+                                    <li key={p.planet}>
+                                        <span className="font-bold">{p.planet}:</span> {p.sign} (
+                                        <span className="italic text-muted-foreground">{p.description}</span>)
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <Separator />
+                        <div>
+                            <h3 className="text-lg font-semibold text-accent mb-3">✦ Interpretação</h3>
+                            <div className="space-y-4 text-sm text-foreground/90">
+                                <div>
+                                    <h4 className="font-bold mb-1">Mensagem geral:</h4>
+                                    <p className="italic text-muted-foreground">{personalizedAnalysisData.summary}</p>
+                                </div>
+                                <div>
+                                    <h4 className="font-bold mb-1">Talentos e Pontos Fortes:</h4>
+                                    <ul className="list-disc list-inside space-y-1">
+                                        {personalizedAnalysisData.talents.map((item, index) => <li key={index} className="text-muted-foreground">{item}</li>)}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 className="font-bold mb-1">Desafios e Lição de Vida:</h4>
+                                     <ul className="list-disc list-inside space-y-1">
+                                        {personalizedAnalysisData.challenges.map((item, index) => <li key={index} className="text-muted-foreground">{item}</li>)}
+                                    </ul>
+                                </div>
+                                 <div>
+                                    <h4 className="font-bold mb-1">Conselho Espiritual:</h4>
+                                    <p className="italic text-muted-foreground">{personalizedAnalysisData.advice}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+             </div>
+
+
         </div>
       )}
     </div>
