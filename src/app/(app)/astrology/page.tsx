@@ -1,7 +1,8 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -14,6 +15,8 @@ import { updateUserProfile, type UserProfileData } from '@/services/userService'
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
+import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
+import Image from 'next/image';
 
 interface BirthChartData {
   name: string;
@@ -181,13 +184,15 @@ const personalizedAnalysisDataSets = [
         challenges: ["Superar a indecisão e a dependência da aprovação alheia.", "Conciliar a necessidade de liberdade com a de parceria.", "Controlar a impulsividade e a impaciência."],
         advice: "Sua jornada é a de ser uma 'ponte entre mundos'. Você está aqui para trazer novas ideias para as relações humanas. Projetos que envolvam arte, justiça social e tecnologia são seu campo de expressão."
     },
-    // Conjunto 9 (Ano terminado em 9) - Corresponde a Sol em Escorpião, etc.
-    {
-        summary: "Sua essência é profunda, intensa e transformadora (Sol em Escorpião), com uma alma empática e sonhadora (Lua em Peixes). Você se planta no mundo com uma busca por segurança e estabilidade (Ascendente em Touro).",
-        talents: ["Poder de regeneração e cura.", "Intuição profunda e conexão com o invisível.", "Capacidade de construir e materializar com persistência."],
-        challenges: ["Lidar com o ciúme, a possessividade e o desejo de controle.", "Não se perder em fantasias ou ilusões.", "Superar a teimosia e a resistência a mudanças necessárias."],
-        advice: "Seu caminho é o do 'alquimista'. Você tem o poder de transformar as sombras em luz e os sonhos em realidade. Práticas xamânicas, artísticas ou terapêuticas são canais para sua poderosa energia."
-    }
+    // Conjunto 9 (Ano terminado em 9)
+    [
+        { planet: "Sol", sign: "Escorpião", description: "intensidade, poder de transformação" },
+        { planet: "Lua", sign: "Peixes", description: "emoções sonhadoras, empatia profunda" },
+        { planet: "Ascendente", sign: "Touro", description: "estabilidade, sensualidade, persistência" },
+        { planet: "Mercúrio", sign: "Sagitário", description: "comunicação filosófica, busca por sentido" },
+        { planet: "Vênus", sign: "Capricórnio", description: "amor sério, lealdade" },
+        { planet: "Marte", sign: "Aquário", description: "ação original, mental" },
+    ],
 ];
 
 
@@ -206,6 +211,8 @@ export default function AstrologyPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [transits, setTransits] = useState<PlanetTransit[]>([]);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
+  const [astralImage, setAstralImage] = useState<GenerateAstralBlessingOutput | null>(null);
+  const [isLoadingImage, setIsLoadingImage] = useState(false);
 
 
   useEffect(() => {
@@ -255,6 +262,34 @@ export default function AstrologyPage() {
         personalizedAnalysisData: personalizedAnalysisDataSets[dataIndex]
     };
   }, [birthChart.birthDate]);
+
+  // Efeito para gerar a imagem astral quando os dados personalizados estiverem prontos
+  useEffect(() => {
+    const generateImage = async () => {
+      if (personalizedPlanetData && personalizedPlanetData.length >= 3 && !isEditing) {
+        setIsLoadingImage(true);
+        try {
+          const sun = personalizedPlanetData.find(p => p.planet === 'Sol')?.sign;
+          const moon = personalizedPlanetData.find(p => p.planet === 'Lua')?.sign;
+          const ascendant = personalizedPlanetData.find(p => p.planet === 'Ascendente')?.sign;
+
+          if (sun && moon && ascendant) {
+            const result = await generateAstralBlessing({ sunSign: sun, moonSign: moon, ascendantSign: ascendant });
+            setAstralImage(result);
+          }
+        } catch (error) {
+          console.error("Error generating astral image:", error);
+          // Não mostra toast de erro para não poluir, mas registra no console
+        } finally {
+          setIsLoadingImage(false);
+        }
+      }
+    };
+    
+    if (!isEditing && userProfile?.birthChart) {
+      generateImage();
+    }
+  }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -410,7 +445,28 @@ export default function AstrologyPage() {
                     </Card>
                  </div>
                  <div className="lg:col-span-2">
-                    {/* A Seção de Análise Técnica foi removida daqui */}
+                    {isLoadingImage ? (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
+                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                        </div>
+                    ) : astralImage?.imageUri ? (
+                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                           <Image
+                                src={astralImage.imageUri}
+                                alt={`Bênção astral para ${birthChart.name}`}
+                                data-ai-hint="astral blessing zodiac energy"
+                                width={512}
+                                height={512}
+                                className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            />
+                        </div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
+                            <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
+                            <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
+                        </div>
+                    )}
                  </div>
             </div>
 
@@ -471,3 +527,4 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
