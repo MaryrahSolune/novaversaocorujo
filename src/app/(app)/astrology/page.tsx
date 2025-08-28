@@ -599,6 +599,17 @@ export default function AstrologyPage() {
                 </Card>
             </div>
 
+            <div className="mt-12 flex justify-center">
+                <Image 
+                    src="/img/arvore-cosmo.gif" 
+                    alt="Árvore do Cosmo" 
+                    width={500} 
+                    height={500} 
+                    unoptimized 
+                    className="rounded-lg"
+                    data-ai-hint="cosmic tree animation"
+                />
+            </div>
 
             <div className="mt-8 space-y-4">
                     {isLoadingImage ? (
