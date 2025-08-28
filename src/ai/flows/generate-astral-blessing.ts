@@ -51,6 +51,9 @@ Create the image prompt in English, ensuring it follows all instructions to gene
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 const generateAstralBlessingFlow = ai.defineFlow(
   {
@@ -60,7 +63,24 @@ const generateAstralBlessingFlow = ai.defineFlow(
   },
   async (input) => {
     // 1. Generate the creative image prompt based on the astrological data.
-    const { output: promptData } = await astralImagePrompt(input);
+    let promptData;
+    const maxRetries = 3;
+    let attempt = 0;
+     while (attempt < maxRetries) {
+        try {
+            const { output } = await astralImagePrompt(input);
+            promptData = output;
+            break; // Success, exit loop
+        } catch (error: any) {
+            attempt++;
+            if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+                console.error(`Failed to generate astral prompt after ${attempt} attempts.`, error);
+                throw error;
+            }
+            console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
+            await sleep(attempt * 1000); // Wait 1s, then 2s
+        }
+    }
     
     if (!promptData || !promptData.imagePrompt) {
         throw new Error("Failed to generate a creative prompt for the astral image.");

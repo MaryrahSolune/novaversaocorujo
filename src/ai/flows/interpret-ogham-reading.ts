@@ -171,7 +171,3 @@ const interpretOghamReadingFlow = ai.defineFlow(
     };
   }
 );
-
-export async function interpretOghamReading(input: InterpretOghamReadingInput): Promise<InterpretOghamReadingOutput> {
-    return interpretOghamReadingFlow(input);
-}
