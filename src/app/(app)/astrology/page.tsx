@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -329,7 +328,7 @@ export default function AstrologyPage() {
               "Tendência ao Sacrifício: Sua natureza compassiva (Peixes) e seu senso de dever (Virgem) podem levá-lo a se sacrificar em excesso pelos outros, esquecendo-se de suas próprias necessidades.",
               "Preocupação e Pessimismo: A combinação de Virgem e Capricórnio pode criar uma tendência a se preocupar excessivamente com o futuro e a enxergar o pior cenário possível em cada situação.",
           ],
-          advice: "Seu desafio é integrar sua natureza prática com sua sensibilidade espiritual. Não deixe o perfeccionismo virginiano sufocar a intuição pisciana. Meditação, arte e serviço voluntário são caminhos poderosos para você. Sua missão é encontrar a magia no mundano e a ordem no divino."
+          advice: "Seu desafio é integrar sua naturezapráctica com sua sensibilidade espiritual. Não deixe o perfeccionismo virginiano sufocar a intuição pisciana. Meditação, arte e serviço voluntário são caminhos poderosos para você. Sua missão é encontrar a magia no mundano e a ordem no divino."
       },
       '8': {
           summary: "Você é o diplomata social com uma alma revolucionária. Seu Sol em Libra lhe dá um amor pela harmonia, beleza e justiça. Sua Lua em Aquário o torna um idealista que valoriza a amizade e a comunidade, e seu Ascendente em Áries o apresenta como alguém enérgico, direto e pioneiro. Você luta pela justiça social com charme e coragem.",
@@ -417,6 +416,7 @@ export default function AstrologyPage() {
     if (!isEditing && userProfile?.birthChart) {
       generateImage();
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
 
 
