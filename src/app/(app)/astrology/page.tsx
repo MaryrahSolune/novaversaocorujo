@@ -119,80 +119,78 @@ const personalizedPlanetDataSets = [
     ],
 ];
 
-// --- Dados de Análise Técnica Personalizados ---
+// --- Dados de Análise Técnica Personalizados e EXPANDIDOS ---
 const personalizedAnalysisDataSets = [
-    // Conjunto 0 (Ano terminado em 0) - Corresponde a Sol em Capricórnio, etc.
+    // Conjunto 0 (Ano terminado em 0)
     {
-        summary: "Você é uma pessoa de ação e disciplina (Sol em Capricórnio), mas com uma necessidade de se expressar com segurança e estabilidade (Lua em Touro). Sua vida é marcada por uma busca constante por resultados concretos, sem perder a atenção aos detalhes (Ascendente em Virgem).",
-        talents: ["Capacidade de planejamento a longo prazo.", "Resiliência e paciência para construir.", "Habilidade para organizar e aperfeiçoar."],
-        challenges: ["Evitar o pessimismo e a rigidez excessiva.", "Aprender a lidar com o inesperado.", "Equilibrar o trabalho com o prazer."],
-        advice: "Sua jornada espiritual envolve encontrar a beleza na ordem e no trabalho bem-feito. A natureza e rituais que conectam com a terra são fontes de poder para você."
+        summary: "Você é a personificação da ambição disciplinada (Sol em Capricórnio) com uma alma que anseia por segurança tangível e prazeres sensoriais (Lua em Touro). Sua forma de interagir com o mundo é metódica e precisa (Ascendente em Virgem). Você constrói seus sonhos tijolo por tijolo, com uma paciência que poucos possuem, e sua mente busca verdades expansivas (Mercúrio em Sagitário), mesmo que sua natureza seja pragmática. Seu coração, no entanto, anseia por conexões que desafiem o convencional e celebrem a liberdade (Vênus em Aquário). Você não busca um amor comum, mas uma parceria mental e idealista.",
+        talents: ["Planejamento estratégico de longo prazo e execução impecável.", "Resiliência inabalável; você vê obstáculos como degraus para o sucesso.", "Capacidade de analisar sistemas complexos e otimizá-los com eficiência.", "Comunicação honesta e direta, que inspira confiança e clareza."],
+        challenges: ["Evitar a rigidez excessiva e o pessimismo, aprendendo a fluir com o inesperado.", "Lidar com a dificuldade em tomar decisões rápidas em relacionamentos ou parcerias (Marte em Libra), buscando sempre um equilíbrio que pode levar à inação.", "Permitir-se vulnerabilidade emocional, equilibrando a necessidade de controle com a entrega."],
+        advice: "Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia. Permita que sua busca por verdades (Mercúrio em Sagitário) suavize sua natureza capricorniana, e que seu desejo por um amor livre (Vênus em Aquário) o ensine a equilibrar responsabilidade com espontaneidade. Seu maior poder reside em construir catedrais, tanto no mundo material quanto no espiritual."
     },
-    // Conjunto 1 (Ano terminado em 1) - Corresponde a Sol em Aquário, etc.
+    // Conjunto 1 (Ano terminado em 1)
     {
-        summary: "Você possui uma mente original e voltada para o futuro (Sol em Aquário), com emoções que precisam de estímulo intelectual e variedade (Lua em Gêmeos). Sua forma de se apresentar ao mundo é através da diplomacia e da busca por harmonia (Ascendente em Libra).",
-        talents: ["Inovação e pensamento progressista.", "Grande habilidade de comunicação e socialização.", "Senso de justiça e capacidade de mediar conflitos."],
-        challenges: ["Evitar a dispersão de energia em muitas ideias.", "Lidar com a profundidade das emoções.", "Tomar decisões firmes sem temer desagradar."],
-        advice: "Seu caminho espiritual é o da conexão humana e da troca de ideias. Meditações em grupo e o estudo de filosofias diversas podem equilibrar sua necessidade de liberdade com seu anseio por conexão."
+        summary: "Você é uma alma visionária, um farol de originalidade e idealismo (Sol em Aquário). Sua mente precisa de constante estímulo intelectual e suas emoções fluem através da comunicação (Lua em Gêmeos). Você se apresenta ao mundo com uma aura de diplomacia e uma busca incessante por harmonia e beleza (Ascendente em Libra). Embora sua essência seja voltada para o futuro, seu pensamento é prático e estruturado (Mercúrio em Capricórnio), o que lhe confere a rara habilidade de dar forma às suas ideias mais revolucionárias. No amor, você é um romântico sonhador, buscando uma conexão de almas (Vênus em Peixes).",
+        talents: ["Inovação e pensamento progressista que pode inspirar comunidades inteiras.", "Habilidade excepcional de comunicação e socialização, criando pontes entre pessoas e ideias.", "Senso de justiça apurado e uma capacidade natural para mediar conflitos.", "Intuição poderosa para a ação e transformação (Marte em Escorpião)."],
+        challenges: ["Manter o foco em uma única direção, evitando a dispersão de sua brilhante energia mental.", "Lidar com a profundidade de suas próprias emoções e as dos outros, sem intelectualizá-las excessivamente.", "Tomar decisões firmes sem o medo de desagradar ou quebrar a harmonia.", "Aprender a canalizar sua intensidade (Marte em Escorpião) de forma construtiva, sem se tornar autodestrutivo."],
+        advice: "Seu caminho espiritual é o da conexão humana em sua forma mais elevada. O estudo de filosofias humanitárias, o envolvimento em causas sociais e a prática de meditações em grupo podem satisfazer sua necessidade de liberdade e, ao mesmo tempo, de pertencimento. A arte, a música e a poesia são canais diretos para sua alma compassiva (Vênus em Peixes). Sua missão é trazer as utopias do futuro para a realidade do presente, usando seu charme e intelecto para unir as pessoas."
     },
-    // Conjunto 2 (Ano terminado em 2) - Corresponde a Sol em Áries, etc.
+    // Conjunto 2 (Ano terminado em 2)
     {
-        summary: "Você é uma pessoa de ação e intensidade (Sol em Áries), mas com profunda sensibilidade e intuição (Ascendente em Câncer). Sua vida é marcada por uma necessidade de se afirmar no mundo com coragem, mas sem perder o lado acolhedor e protetor.",
-        talents: ["Capacidade de liderança (Sol em Áries + Lua em Leão).", "Sensibilidade e empatia (Ascendente Câncer).", "Facilidade em lidar com ideias e comunicação (Vênus em Gêmeos)."],
-        challenges: ["Evitar agir apenas pela emoção (Marte em Câncer).", "Encontrar equilíbrio entre independência e relacionamentos.", "Cultivar disciplina para sustentar a energia criativa e espiritual."],
-        advice: "Seu mapa mostra que você é chamada a unir coragem e acolhimento. A espiritualidade é um eixo central: rituais, meditação e expansão de consciência são caminhos para equilibrar sua energia."
+        summary: "Você é uma força da natureza, uma centelha de pura energia vital e identidade (Sol em Áries). Seu coração pulsa com emoções intensas e expressivas, que precisam ser vistas e aplaudidas (Lua em Leão). No entanto, você se apresenta ao mundo com uma carapaça de sensibilidade e acolhimento (Ascendente em Câncer), revelando uma alma profundamente intuitiva e protetora por trás de sua fachada corajosa. Sua comunicação é prática e consistente (Mercúrio em Touro), e seus relacionamentos são nutridos pelo diálogo e pela troca intelectual (Vênus em Gêmeos).",
+        talents: ["Liderança natural e carismática, capaz de iniciar projetos com uma coragem contagiante.", "Um coração generoso e leal, com uma capacidade imensa de amar e proteger.", "Empatia e intuição aguçadas, que permitem sentir as necessidades dos outros.", "Comunicação estável e confiável, que transmite segurança."],
+        challenges: ["Controlar a impulsividade e a necessidade de gratificação instantânea.", "Equilibrar a necessidade de ser o centro das atenções (Lua em Leão) com a vulnerabilidade do seu Ascendente em Câncer.", "Agir de forma menos reativa e emocional (Marte em Câncer), especialmente quando se sente ameaçado ou inseguro.", "Manter a consistência em seus múltiplos interesses (Vênus em Gêmeos)."],
+        advice: "Seu propósito é ser um 'líder-guardião', aquele que usa sua força para proteger e nutrir. A espiritualidade é seu porto seguro. Práticas que conectem você com o elemento água, como meditar perto de um rio ou do mar, podem acalmar seu fogo interior. Aprender a diferenciar proteção de controle é uma de suas grandes lições. Ao canalizar sua imensa energia criativa para projetos que beneficiem sua 'tribo' (família, amigos, comunidade), você encontrará sua maior realização."
     },
-    // Conjunto 3 (Ano terminado em 3) - Corresponde a Sol em Touro, etc.
+    // Conjunto 3 (Ano terminado em 3)
     {
-        summary: "Sua essência é estável e aprecia a segurança (Sol em Touro), com uma necessidade emocional de ordem e praticidade (Lua em Virgem). Você se apresenta ao mundo de forma intensa e magnética (Ascendente em Escorpião).",
-        talents: ["Determinação e persistência para realizar.", "Capacidade de analisar e organizar.", "Profundidade emocional e poder de transformação."],
-        challenges: ["Lidar com a teimosia e a resistência à mudança.", "Evitar o criticismo excessivo (consigo e com os outros).", "Aprender a confiar e a não controlar tudo."],
-        advice: "Seu caminho envolve transformar o mundo material através de uma profunda conexão espiritual. Práticas que unem corpo e alma, como yoga ou tantra, são muito benéficas."
+        summary: "Sua essência é estável e sensual, com um profundo apreço pela beleza e segurança do mundo material (Sol em Touro). Suas emoções são regidas pela praticidade e uma necessidade de ordem (Lua em Virgem), o que faz de você alguém que demonstra afeto através de atos de serviço. Contudo, sua persona pública é magnética, intensa e misteriosa (Ascendente em Escorpião), escondendo uma profundidade que poucos conseguem acessar. Sua mente é ágil e versátil (Mercúrio em Gêmeos), e seu coração busca um amor protetor e familiar (Vênus em Câncer).",
+        talents: ["Determinação e persistência para construir projetos sólidos e duradouros.", "Capacidade analítica e atenção aos detalhes, percebendo o que os outros ignoram.", "Inteligência emocional profunda e um poder de transformação e regeneração.", "Ação criativa e uma presença de palco natural (Marte em Leão)."],
+        challenges: ["Superar a teimosia e a resistência à mudança, mesmo quando ela é necessária.", "Evitar o criticismo excessivo, tanto consigo mesmo quanto com os outros, aprendendo a aceitar a 'perfeita imperfeição'.", "Aprender a confiar e a delegar, soltando a necessidade de controlar todos os aspectos da sua vida.", "Lidar com o orgulho e a necessidade de reconhecimento em suas ações (Marte em Leão)."],
+        advice: "Sua jornada espiritual envolve encontrar a beleza na transformação. Você está aqui para provar que o material e o espiritual não são opostos, mas sim duas faces da mesma moeda. Práticas que unem corpo e alma, como yoga, tantra ou artes marciais, são extremamente benéficas. Aprenda a usar seu poder de investigação (Ascendente em Escorpião) para curar, não para controlar. Seu lar (Vênus em Câncer) deve ser seu santuário de recarga emocional."
     },
-    // Conjunto 4 (Ano terminado em 4) - Corresponde a Sol em Gêmeos, etc.
+    // Conjunto 4 (Ano terminado em 4)
     {
-        summary: "Sua identidade é multifacetada e comunicativa (Sol em Gêmeos), com uma alma que busca o equilíbrio e a beleza nas relações (Lua em Libra). Você se lança no mundo com otimismo e sede de aventura (Ascendente em Sagitário).",
-        talents: ["Grande versatilidade e capacidade de aprendizado.", "Sociabilidade e charme natural.", "Visão ampla e busca por significado."],
-        challenges: ["Manter o foco e a profundidade em um único tema.", "Superar a indecisão e o medo de conflitos.", "Evitar a impulsividade e o excesso de otimismo."],
-        advice: "Sua jornada espiritual é a da 'mente superior'. O estudo, as viagens e a filosofia são seus portais para o divino. Conectar-se com diferentes culturas expande sua alma."
+        summary: "Você é um comunicador nato, um ser de curiosidade e versatilidade infinitas (Sol em Gêmeos). Sua alma anseia por equilíbrio, harmonia e parcerias justas (Lua em Libra). Você se lança no mundo com um otimismo contagiante e uma sede insaciável por conhecimento e aventura (Ascendente em Sagitário). Sua mente, embora rápida, é profundamente tingida pela emoção e pela memória (Mercúrio em Câncer), tornando sua comunicação tanto intelectual quanto afetiva. Você ama de forma expressiva e generosa (Vênus em Leão) e age de maneira metódica e precisa (Marte em Virgem).",
+        talents: ["Extraordinária capacidade de aprendizado e de conectar ideias aparentemente díspares.", "Charme, sociabilidade e uma habilidade natural para a diplomacia.", "Visão ampla e filosófica, que inspira os outros a expandirem seus horizontes.", "Atenção meticulosa aos detalhes na execução de suas tarefas."],
+        challenges: ["Manter o foco e a profundidade em um único assunto, evitando a superficialidade.", "Superar a indecisão e o medo de conflitos para tomar posições firmes.", "Equilibrar a necessidade de liberdade (Ascendente em Sagitário) com o desejo de parceria (Lua em Libra).", "Evitar a autocrítica paralisante em suas ações (Marte em Virgem)."],
+        advice: "Seu caminho espiritual é o do 'mensageiro filósofo'. Você está aqui para aprender, ensinar e conectar mundos. Viagens, estudo de outras culturas, filosofia e espiritualidade são seus portais para o divino. Sua missão é traduzir grandes verdades (Sagitário) em diálogos harmoniosos (Libra) e informações acessíveis (Gêmeos). Práticas que acalmem a mente, como a meditação focada na respiração, são essenciais para organizar seu fluxo constante de ideias."
     },
-    // Conjunto 5 (Ano terminado em 5) - Corresponde a Sol em Câncer, etc.
+    // Conjunto 5 (Ano terminado em 5)
     {
-        summary: "Você é uma pessoa profundamente sensível e ligada às suas raízes (Sol em Câncer), com emoções poderosas e transformadoras (Lua em Escorpião). Sua abordagem da vida é prática, ambiciosa e responsável (Ascendente em Capricórnio).",
-        talents: ["Intuição e capacidade de nutrir os outros.", "Força emocional e resiliência.", "Habilidade para construir e administrar com eficiência."],
-        challenges: ["Superar apegos ao passado e mágoas.", "Não se deixar consumir por emoções intensas.", "Equilibrar a vida profissional com as necessidades emocionais."],
-        advice: "Seu caminho é o do 'curador poderoso'. Você tem a capacidade de transformar a dor em sabedoria, tanto para si quanto para os outros. Terapias de regressão ou constelação familiar podem ser muito reveladoras."
+        summary: "Você é a personificação da sensibilidade e da conexão com as raízes (Sol em Câncer). Suas emoções são um oceano de intensidade e poder transformador (Lua em Escorpião). Você aborda a vida com uma seriedade e responsabilidade admiráveis, sempre com um olho no topo da montanha (Ascendente em Capricórnio). Sua comunicação é grandiosa e cheia de autoridade (Mercúrio em Leão), e você demonstra amor de forma prática e detalhista (Vênus em Virgem). Sua forma de agir busca sempre a justiça e o equilíbrio (Marte em Libra).",
+        talents: ["Uma intuição quase psíquica e uma imensa capacidade de nutrir e proteger quem ama.", "Resiliência emocional extraordinária, capaz de renascer das cinzas.", "Habilidade para construir impérios, tanto emocionais quanto materiais, com disciplina e eficiência.", "Liderança nata e capacidade de inspirar lealdade através de suas palavras."],
+        challenges: ["Desapegar-se do passado, de mágoas e de pessoas que não fazem mais parte do seu caminho.", "Não se deixar consumir pela intensidade de suas próprias emoções, como ciúme e possessividade.", "Equilibrar a ambição profissional (Ascendente em Capricórnio) com as necessidades de seu sensível coração canceriano.", "Superar a indecisão na hora de agir (Marte em Libra)."],
+        advice: "Sua missão é a do 'curador poderoso'. Você possui a rara capacidade de mergulhar nas sombras (Lua em Escorpião) e trazer de lá a cura, tanto para si quanto para os outros. Terapias de autoconhecimento profundo, como constelação familiar ou análise de sonhos, são caminhos reveladores. Aprenda a transformar sua sensibilidade em sua maior força. Ao construir estruturas seguras (Capricórnio) que também sejam lares acolhedores (Câncer), você materializa seu propósito."
     },
-    // Conjunto 6 (Ano terminado em 6) - Corresponde a Sol em Leão, etc.
+    // Conjunto 6 (Ano terminado em 6)
     {
-        summary: "Sua essência é criativa, expressiva e nobre (Sol em Leão), com um espírito aventureiro e otimista (Lua em Sagitário). Você se apresenta ao mundo de forma original e com um forte desejo de liberdade (Ascendente em Aquário).",
-        talents: ["Liderança natural e grande carisma.", "Fé na vida e capacidade de inspirar.", "Mente inovadora e visão humanitária."],
-        challenges: ["Lidar com o orgulho e a necessidade de aplauso.", "Manter o compromisso quando o entusiasmo inicial passa.", "Conciliar a necessidade de ser único com a de pertencer a um grupo."],
-        advice: "Sua jornada é a do 'líder visionário'. Você está aqui para inspirar os outros a sonhar mais alto. Causas sociais e projetos criativos que beneficiem a comunidade são seu campo de realização espiritual."
+        summary: "Sua essência brilha com criatividade, nobreza e um forte senso de identidade (Sol em Leão). Seu espírito é otimista e aventureiro, sempre em busca de liberdade e significado (Lua em Sagitário). Você se apresenta ao mundo como alguém original, independente e com uma forte consciência social (Ascendente em Aquário). Sua mente é analítica e precisa (Mercúrio em Virgem), e você busca harmonia e beleza em seus relacionamentos (Vênus em Libra). Sua ação é movida por uma intensidade estratégica e transformadora (Marte em Escorpião).",
+        talents: ["Liderança carismática e uma capacidade natural de inspirar e motivar os outros.", "Fé inabalável na vida e uma visão otimista que contagia quem está ao seu redor.", "Mente inovadora e um desejo genuíno de contribuir para um mundo melhor.", "Capacidade de agir com profundidade e poder para alcançar seus objetivos."],
+        challenges: ["Lidar com o orgulho e a necessidade de reconhecimento, sem depender da aprovação alheia.", "Manter o compromisso e a disciplina quando o entusiasmo inicial de uma aventura passa.", "Conciliar a necessidade de ser único e especial (Leão) com o desejo de pertencer a uma comunidade (Aquário).", "Controlar a intensidade e a tendência ao tudo ou nada em suas ações (Marte em Escorpião)."],
+        advice: "Sua jornada é a do 'líder visionário'. Você não está aqui apenas para brilhar, mas para iluminar o caminho para os outros. Encontre uma causa ou um ideal maior que você (Aquário) e dedique sua imensa criatividade (Leão) a ele. Projetos que envolvam arte, educação e inovação social são seu campo de realização espiritual. Aprenda a equilibrar seu coração caloroso com a mente lógica para tomar decisões que beneficiem a todos, não apenas a si mesmo."
     },
-    // Conjunto 7 (Ano terminado em 7) - Corresponde a Sol em Virgem, etc.
+    // Conjunto 7 (Ano terminado em 7)
     {
-        summary: "Sua identidade é construída sobre a ordem, o serviço e o aperfeiçoamento (Sol em Virgem), com uma base emocional que preza pela responsabilidade (Lua em Capricórnio). Você se conecta com o mundo através de uma imensa compaixão e sensibilidade (Ascendente em Peixes).",
-        talents: ["Capacidade de análise e atenção aos detalhes.", "Disciplina e confiabilidade.", "Empatia, intuição e talento artístico."],
-        challenges: ["Superar o perfeccionismo e a autocrítica.", "Evitar a rigidez e o controle emocional.", "Aprender a colocar limites saudáveis para não se 'dissolver' nos problemas alheios."],
-        advice: "Seu caminho é o do 'serviço sagrado'. Você tem o dom de curar através do trabalho prático e da compaixão. Terapias energéticas, arte e voluntariado são canais para sua alma."
+        summary: "Sua identidade é construída sobre a ordem, o serviço e a busca pelo aperfeiçoamento (Sol em Virgem). Sua base emocional é prática e preza pela responsabilidade e pelo controle (Lua em Capricórnio). No entanto, você se conecta com o mundo através de uma imensa compaixão e uma sensibilidade quase mediúnica (Ascendente em Peixes). Sua comunicação busca a justiça e a diplomacia (Mercúrio em Libra), mas seu coração ama com uma intensidade transformadora (Vênus em Escorpião). Sua ação é expansiva e movida pela busca de aventura e verdade (Marte em Sagitário).",
+        talents: ["Capacidade analítica e uma atenção aos detalhes que beira a perfeição.", "Disciplina, confiabilidade e um forte senso de dever.", "Empatia profunda, intuição artística e uma capacidade natural para a cura.", "Paixão e lealdade intensas nos relacionamentos."],
+        challenges: ["Superar o perfeccionismo paralisante e a autocrítica excessiva.", "Permitir-se sentir e expressar emoções de forma mais fluida, sem tentar controlá-las (Lua em Capricórnio).", "Aprender a estabelecer limites saudáveis para não se 'dissolver' nos problemas alheios (Ascendente em Peixes).", "Controlar a franqueza excessiva e a impaciência em suas ações (Marte em Sagitário)."],
+        advice: "Seu caminho é o do 'serviço sagrado'. Você tem o dom de curar o mundo através do trabalho prático (Virgem) e da compaixão universal (Peixes). Terapias energéticas, trabalho voluntário, arte e práticas espirituais que envolvam a dissolução do ego, como a meditação, são seus canais para a alma. Sua lição é aprender a servir sem se sacrificar, a organizar o caos sem perder a magia e a amar profundamente sem se perder no outro."
     },
-    // Conjunto 8 (Ano terminado em 8) - Corresponde a Sol em Libra, etc.
+    // Conjunto 8 (Ano terminado em 8)
     {
-        summary: "Você busca harmonia e justiça em todas as suas relações (Sol em Libra), com uma mente aberta e fraterna (Lua em Aquário). Sua primeira reação ao mundo é de coragem e iniciativa (Ascendente em Áries).",
-        talents: ["Diplomacia e grande senso estético.", "Visão social e capacidade de inovar em grupos.", "Pioneirismo e energia para começar projetos."],
-        challenges: ["Superar a indecisão e a dependência da aprovação alheia.", "Conciliar a necessidade de liberdade com a de parceria.", "Controlar a impulsividade e a impaciência."],
-        advice: "Sua jornada é a de ser uma 'ponte entre mundos'. Você está aqui para trazer novas ideias para as relações humanas. Projetos que envolvam arte, justiça social e tecnologia são seu campo de expressão."
+        summary: "Você é um diplomata nato, sempre em busca de harmonia, justiça e beleza em suas relações (Sol em Libra). Sua mente é aberta, fraterna e anseia por inovação e liberdade (Lua em Aquário). Você reage ao mundo com uma energia pioneira, corajosa e impulsiva (Ascendente em Áries), criando um fascinante contraste entre sua busca por paz e sua necessidade de ação. Sua comunicação é profunda e investigativa (Mercúrio em Escorpião), e seu amor é otimista e aventureiro (Vênus em Sagitário). Sua ação é ambiciosa e disciplinada (Marte em Capricórnio).",
+        talents: ["Grande senso estético e uma capacidade natural para criar harmonia e mediar conflitos.", "Visão social, humanitária e a capacidade de inovar em grupos.", "Coragem para iniciar projetos e desbravar novos caminhos.", "Disciplina para construir e alcançar metas ambiciosas."],
+        challenges: ["Superar a indecisão crônica e a dependência da aprovação dos outros para agir.", "Conciliar sua necessidade de independência e ação imediata (Ascendente em Áries) com seu desejo de paz e parceria (Sol em Libra).", "Evitar a comunicação cortante ou manipuladora quando se sente ameaçado (Mercúrio em Escorpião).", "Equilibrar a busca por liberdade nos relacionamentos (Vênus em Sagitário) com a necessidade de construir algo sólido (Marte em Capricórnio)."],
+        advice: "Sua jornada é a de ser uma 'ponte entre o eu e o outro'. Você está aqui para trazer novas formas de relacionamento e de justiça para o mundo. Use sua coragem (Áries) para lutar pelas causas em que acredita (Libra e Aquário). Projetos que envolvam arte, direito, tecnologia e ativismo social são seu campo de expressão. A chave para seu equilíbrio é aprender a ser um guerreiro pela paz, usando sua força para criar harmonia, e não para dominar."
     },
     // Conjunto 9 (Ano terminado em 9)
-    [
-        { planet: "Sol", sign: "Escorpião", description: "intensidade, poder de transformação" },
-        { planet: "Lua", sign: "Peixes", description: "emoções sonhadoras, empatia profunda" },
-        { planet: "Ascendente", sign: "Touro", description: "estabilidade, sensualidade, persistência" },
-        { planet: "Mercúrio", sign: "Sagitário", description: "comunicação filosófica, busca por sentido" },
-        { planet: "Vênus", sign: "Capricórnio", description: "amor sério, lealdade" },
-        { planet: "Marte", sign: "Aquário", description: "ação original, mental" },
-    ],
+    {
+        summary: "Você é uma alma intensa, com um imenso poder de transformação e uma capacidade de ver além da superfície (Sol em Escorpião). Suas emoções são um oceano de sonhos, empatia e sensibilidade (Lua em Peixes). Você se apresenta ao mundo com uma presença calma, estável e sensual (Ascendente em Touro), o que cria um porto seguro para sua turbulenta vida interior. Sua comunicação busca um sentido maior e filosófico (Mercúrio em Sagitário), e seu amor é sério e leal (Vênus em Capricórnio). Sua forma de agir é original, mental e, por vezes, imprevisível (Marte em Aquário).",
+        talents: ["Profundidade psicológica e uma capacidade natural para a cura e a transformação.", "Empatia e compaixão universais, com uma forte conexão espiritual.", "Persistência para construir e manifestar seus sonhos no mundo material.", "Capacidade de agir de forma inovadora e por um bem coletivo."],
+        challenges: ["Lidar com a intensidade de suas emoções, evitando o pessimismo e a desconfiança.", "Não se deixar levar por ilusões ou escapar da realidade (Lua em Peixes).", "Superar a teimosia e a possessividade em seus relacionamentos e com seus bens (Ascendente em Touro).", "Conciliar a necessidade de segurança com o desejo por ação não convencional (Marte em Aquário)."],
+        advice: "Seu caminho espiritual é o do 'xamã urbano'. Você tem a capacidade de mergulhar nos mundos invisíveis (Escorpião e Peixes) e trazer de lá tesouros para ancorar no mundo material (Touro). Práticas como meditação, análise de sonhos, terapias energéticas e qualquer forma de arte são essenciais para você canalizar sua imensa sensibilidade. Sua maior lição é aprender a confiar, tanto no universo quanto nas pessoas, e a usar seu poder não para controlar, mas para curar e transformar."
+    }
 ];
 
 
@@ -247,6 +245,7 @@ export default function AstrologyPage() {
 
   const { personalizedPlanetData, personalizedAnalysisData } = useMemo(() => {
     if (!birthChart.birthDate) {
+      // Fallback for when data is not yet loaded or set
       const defaultIndex = new Date().getFullYear() % 10;
       return { 
         personalizedPlanetData: personalizedPlanetDataSets[defaultIndex], 
@@ -254,6 +253,7 @@ export default function AstrologyPage() {
       };
     }
     
+    // Use the last digit of the birth year to select the dataset
     const year = new Date(birthChart.birthDate).getFullYear();
     const dataIndex = isNaN(year) ? 0 : year % 10;
     
@@ -396,7 +396,7 @@ export default function AstrologyPage() {
                         <Edit className="h-4 w-4" />
                     </Button>
                 </div>
-                <div className="flex justify-center items-center gap-4 mt-2 text-muted-foreground font-semibold">
+                <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
                     <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
                     <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> {birthChart.birthTime || 'N/A'}</div>
                     <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
@@ -411,7 +411,7 @@ export default function AstrologyPage() {
                                 <Sun className="mr-2 h-5 w-5 text-accent"/> Trânsitos de Hoje
                             </CardTitle>
                             <CardDescription>
-                                As posições planetárias atuais. Cada signo possui 30 graus, e a posição de um planeta indica o quão avançado ele está em sua jornada por aquele signo.
+                                As posições planetárias atuais que influenciam o dia de todos. A análise do seu mapa interpreta como estas energias interagem com você.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -423,17 +423,17 @@ export default function AstrologyPage() {
                                 <ul className="space-y-3">
                                     {transits.map(transit => (
                                         <li key={transit.planet} className="flex justify-between items-center text-sm font-medium">
-                                            <span className="text-muted-foreground flex items-center">
-                                                {transit.planet === 'Sol' && <Sun className="mr-2 h-4 w-4 text-yellow-500"/>}
-                                                {transit.planet === 'Lua' && <Moon className="mr-2 h-4 w-4 text-slate-400"/>}
-                                                {transit.planet === 'Mercúrio' && <BrainCircuit className="mr-2 h-4 w-4 text-cyan-400" />}
-                                                {transit.planet === 'Vênus' && <Heart className="mr-2 h-4 w-4 text-pink-400" />}
-                                                {transit.planet === 'Marte' && <Bot className="mr-2 h-4 w-4 text-red-500" />}
-                                                {transit.planet === 'Júpiter' && <Atom className="mr-2 h-4 w-4 text-purple-400" />}
-                                                {transit.planet === 'Saturno' && <Shield className="mr-2 h-4 w-4 text-amber-600" />}
-                                                {transit.planet === 'Urano' && <Wind className="mr-2 h-4 w-4 text-sky-400" />}
-                                                {transit.planet === 'Netuno' && <Waves className="mr-2 h-4 w-4 text-blue-400" />}
-                                                {transit.planet === 'Plutão' && <Mountain className="mr-2 h-4 w-4 text-gray-500" />}
+                                            <span className="text-muted-foreground flex items-center gap-2">
+                                                {transit.planet === 'Sol' && <Sun className="h-4 w-4 text-yellow-500"/>}
+                                                {transit.planet === 'Lua' && <Moon className="h-4 w-4 text-slate-400"/>}
+                                                {transit.planet === 'Mercúrio' && <BrainCircuit className="h-4 w-4 text-cyan-400" />}
+                                                {transit.planet === 'Vênus' && <Heart className="h-4 w-4 text-pink-400" />}
+                                                {transit.planet === 'Marte' && <Bot className="h-4 w-4 text-red-500" />}
+                                                {transit.planet === 'Júpiter' && <Atom className="h-4 w-4 text-purple-400" />}
+                                                {transit.planet === 'Saturno' && <Shield className="h-4 w-4 text-amber-600" />}
+                                                {transit.planet === 'Urano' && <Wind className="h-4 w-4 text-sky-400" />}
+                                                {transit.planet === 'Netuno' && <Waves className="h-4 w-4 text-blue-400" />}
+                                                {transit.planet === 'Plutão' && <Mountain className="h-4 w-4 text-gray-500" />}
                                                 {transit.planet}
                                             </span>
                                             <span className="text-primary font-semibold">{transit.position}</span>
@@ -445,86 +445,84 @@ export default function AstrologyPage() {
                     </Card>
                  </div>
                  <div className="lg:col-span-2">
-                    {isLoadingImage ? (
-                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
-                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
-                        </div>
-                    ) : astralImage?.imageUri ? (
-                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
-                           <Image
-                                src={astralImage.imageUri}
-                                alt={`Bênção astral para ${birthChart.name}`}
-                                data-ai-hint="astral blessing zodiac energy"
-                                width={512}
-                                height={512}
-                                className="w-full h-auto object-contain relative z-10 bg-black/10"
-                            />
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
-                            <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
-                            <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
-                        </div>
-                    )}
+                     <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader>
+                                <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                                    <Diamond className="h-6 w-6"/> Interpretação do seu Mapa
+                                </CardTitle>
+                                <CardDescription>Uma análise da sua configuração astrológica natal.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="text-lg font-semibold text-accent mb-3">✦ Configuração Planetária (aproximada)</h3>
+                                    <ul className="space-y-2 text-sm text-foreground/90">
+                                        {personalizedPlanetData.map(p => (
+                                            <li key={p.planet}>
+                                                <span className="font-bold">{p.planet}:</span> {p.sign} (
+                                                <span className="italic text-muted-foreground">{p.description}</span>)
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <Separator />
+                                <div>
+                                    <h3 className="text-lg font-semibold text-accent mb-3">✦ Interpretação</h3>
+                                    <div className="space-y-4 text-sm text-foreground/90 prose-base dark:prose-invert max-w-none">
+                                        <div>
+                                            <h4 className="font-bold mb-1">Mensagem geral:</h4>
+                                            <p className="italic text-muted-foreground">{personalizedAnalysisData.summary}</p>
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold mb-1">Talentos e Pontos Fortes:</h4>
+                                            <ul className="list-disc list-inside space-y-1">
+                                                {personalizedAnalysisData.talents.map((item, index) => <li key={index} className="text-muted-foreground">{item}</li>)}
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold mb-1">Desafios e Lição de Vida:</h4>
+                                            <ul className="list-disc list-inside space-y-1">
+                                                {personalizedAnalysisData.challenges.map((item, index) => <li key={index} className="text-muted-foreground">{item}</li>)}
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold mb-1">Conselho Espiritual:</h4>
+                                            <p className="italic text-muted-foreground">{personalizedAnalysisData.advice}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+
+                    <div className="mt-8">
+                         {isLoadingImage ? (
+                            <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
+                                <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                                <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                            </div>
+                        ) : astralImage?.imageUri ? (
+                            <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                            <Image
+                                    src={astralImage.imageUri}
+                                    alt={`Bênção astral para ${birthChart.name}`}
+                                    data-ai-hint="astral blessing zodiac energy"
+                                    width={512}
+                                    height={512}
+                                    className="w-full h-auto object-contain relative z-10 bg-black/10"
+                                />
+                            </div>
+                        ) : (
+                            <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
+                                <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
+                                <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
+                            </div>
+                        )}
+                    </div>
                  </div>
             </div>
-
-            {/* Nova Seção de Interpretação Personalizada */}
-             <div className="animated-aurora-background rounded-xl">
-                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader>
-                        <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                            <Diamond className="h-6 w-6"/> Interpretação do seu Mapa
-                        </CardTitle>
-                        <CardDescription>Uma análise da sua configuração astrológica natal.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div>
-                            <h3 className="text-lg font-semibold text-accent mb-3">✦ Configuração Planetária (aproximada)</h3>
-                            <ul className="space-y-2 text-sm text-foreground/90">
-                                {personalizedPlanetData.map(p => (
-                                    <li key={p.planet}>
-                                        <span className="font-bold">{p.planet}:</span> {p.sign} (
-                                        <span className="italic text-muted-foreground">{p.description}</span>)
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <Separator />
-                        <div>
-                            <h3 className="text-lg font-semibold text-accent mb-3">✦ Interpretação</h3>
-                            <div className="space-y-4 text-sm text-foreground/90">
-                                <div>
-                                    <h4 className="font-bold mb-1">Mensagem geral:</h4>
-                                    <p className="italic text-muted-foreground">{personalizedAnalysisData.summary}</p>
-                                </div>
-                                <div>
-                                    <h4 className="font-bold mb-1">Talentos e Pontos Fortes:</h4>
-                                    <ul className="list-disc list-inside space-y-1">
-                                        {personalizedAnalysisData.talents.map((item, index) => <li key={index} className="text-muted-foreground">{item}</li>)}
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h4 className="font-bold mb-1">Desafios e Lição de Vida:</h4>
-                                     <ul className="list-disc list-inside space-y-1">
-                                        {personalizedAnalysisData.challenges.map((item, index) => <li key={index} className="text-muted-foreground">{item}</li>)}
-                                    </ul>
-                                </div>
-                                 <div>
-                                    <h4 className="font-bold mb-1">Conselho Espiritual:</h4>
-                                    <p className="italic text-muted-foreground">{personalizedAnalysisData.advice}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-             </div>
-
-
         </div>
       )}
     </div>
   );
 }
-
