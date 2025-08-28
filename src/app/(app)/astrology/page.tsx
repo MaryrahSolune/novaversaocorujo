@@ -118,71 +118,70 @@ const personalizedPlanetDataSets = [
 
 // --- Dados de Análise Técnica Personalizados ---
 const personalizedAnalysisDataSets = [
-    // Conjunto para dias 1, 11, 21, 31
+    // Conjunto 0 (Ano terminado em 0) - Corresponde a Sol em Capricórnio, etc.
     {
         summary: "Você é uma pessoa de ação e disciplina (Sol em Capricórnio), mas com uma necessidade de se expressar com segurança e estabilidade (Lua em Touro). Sua vida é marcada por uma busca constante por resultados concretos, sem perder a atenção aos detalhes (Ascendente em Virgem).",
         talents: ["Capacidade de planejamento a longo prazo.", "Resiliência e paciência para construir.", "Habilidade para organizar e aperfeiçoar."],
         challenges: ["Evitar o pessimismo e a rigidez excessiva.", "Aprender a lidar com o inesperado.", "Equilibrar o trabalho com o prazer."],
         advice: "Sua jornada espiritual envolve encontrar a beleza na ordem e no trabalho bem-feito. A natureza e rituais que conectam com a terra são fontes de poder para você."
     },
-    // Conjunto para dias 2, 12, 22
+    // Conjunto 1 (Ano terminado em 1) - Corresponde a Sol em Aquário, etc.
     {
         summary: "Você possui uma mente original e voltada para o futuro (Sol em Aquário), com emoções que precisam de estímulo intelectual e variedade (Lua em Gêmeos). Sua forma de se apresentar ao mundo é através da diplomacia e da busca por harmonia (Ascendente em Libra).",
         talents: ["Inovação e pensamento progressista.", "Grande habilidade de comunicação e socialização.", "Senso de justiça e capacidade de mediar conflitos."],
         challenges: ["Evitar a dispersão de energia em muitas ideias.", "Lidar com a profundidade das emoções.", "Tomar decisões firmes sem temer desagradar."],
         advice: "Seu caminho espiritual é o da conexão humana e da troca de ideias. Meditações em grupo e o estudo de filosofias diversas podem equilibrar sua necessidade de liberdade com seu anseio por conexão."
     },
-    // E assim por diante, para os outros 8 conjuntos...
-     // Conjunto 2
+    // Conjunto 2 (Ano terminado em 2) - Corresponde a Sol em Áries, etc.
     {
         summary: "Você é uma pessoa de ação e intensidade (Sol em Áries), mas com profunda sensibilidade e intuição (Ascendente em Câncer). Sua vida é marcada por uma necessidade de se afirmar no mundo com coragem, mas sem perder o lado acolhedor e protetor.",
         talents: ["Capacidade de liderança (Sol em Áries + Lua em Leão).", "Sensibilidade e empatia (Ascendente Câncer).", "Facilidade em lidar com ideias e comunicação (Vênus em Gêmeos)."],
         challenges: ["Evitar agir apenas pela emoção (Marte em Câncer).", "Encontrar equilíbrio entre independência e relacionamentos.", "Cultivar disciplina para sustentar a energia criativa e espiritual."],
         advice: "Seu mapa mostra que você é chamada a unir coragem e acolhimento. A espiritualidade é um eixo central: rituais, meditação e expansão de consciência são caminhos para equilibrar sua energia."
     },
-    // Conjunto 3
+    // Conjunto 3 (Ano terminado em 3) - Corresponde a Sol em Touro, etc.
     {
         summary: "Sua essência é estável e aprecia a segurança (Sol em Touro), com uma necessidade emocional de ordem e praticidade (Lua em Virgem). Você se apresenta ao mundo de forma intensa e magnética (Ascendente em Escorpião).",
         talents: ["Determinação e persistência para realizar.", "Capacidade de analisar e organizar.", "Profundidade emocional e poder de transformação."],
         challenges: ["Lidar com a teimosia e a resistência à mudança.", "Evitar o criticismo excessivo (consigo e com os outros).", "Aprender a confiar e a não controlar tudo."],
         advice: "Seu caminho envolve transformar o mundo material através de uma profunda conexão espiritual. Práticas que unem corpo e alma, como yoga ou tantra, são muito benéficas."
     },
-    // Conjunto 4
+    // Conjunto 4 (Ano terminado em 4) - Corresponde a Sol em Gêmeos, etc.
     {
         summary: "Sua identidade é multifacetada e comunicativa (Sol em Gêmeos), com uma alma que busca o equilíbrio e a beleza nas relações (Lua em Libra). Você se lança no mundo com otimismo e sede de aventura (Ascendente em Sagitário).",
         talents: ["Grande versatilidade e capacidade de aprendizado.", "Sociabilidade e charme natural.", "Visão ampla e busca por significado."],
         challenges: ["Manter o foco e a profundidade em um único tema.", "Superar a indecisão e o medo de conflitos.", "Evitar a impulsividade e o excesso de otimismo."],
         advice: "Sua jornada espiritual é a da 'mente superior'. O estudo, as viagens e a filosofia são seus portais para o divino. Conectar-se com diferentes culturas expande sua alma."
     },
-    // Conjunto 5
+    // Conjunto 5 (Ano terminado em 5) - Corresponde a Sol em Câncer, etc.
     {
         summary: "Você é uma pessoa profundamente sensível e ligada às suas raízes (Sol em Câncer), com emoções poderosas e transformadoras (Lua em Escorpião). Sua abordagem da vida é prática, ambiciosa e responsável (Ascendente em Capricórnio).",
         talents: ["Intuição e capacidade de nutrir os outros.", "Força emocional e resiliência.", "Habilidade para construir e administrar com eficiência."],
         challenges: ["Superar apegos ao passado e mágoas.", "Não se deixar consumir por emoções intensas.", "Equilibrar a vida profissional com as necessidades emocionais."],
         advice: "Seu caminho é o do 'curador poderoso'. Você tem a capacidade de transformar a dor em sabedoria, tanto para si quanto para os outros. Terapias de regressão ou constelação familiar podem ser muito reveladoras."
     },
-    // Conjunto 6
+    // Conjunto 6 (Ano terminado em 6) - Corresponde a Sol em Leão, etc.
     {
         summary: "Sua essência é criativa, expressiva e nobre (Sol em Leão), com um espírito aventureiro e otimista (Lua em Sagitário). Você se apresenta ao mundo de forma original e com um forte desejo de liberdade (Ascendente em Aquário).",
         talents: ["Liderança natural e grande carisma.", "Fé na vida e capacidade de inspirar.", "Mente inovadora e visão humanitária."],
         challenges: ["Lidar com o orgulho e a necessidade de aplauso.", "Manter o compromisso quando o entusiasmo inicial passa.", "Conciliar a necessidade de ser único com a de pertencer a um grupo."],
         advice: "Sua jornada é a do 'líder visionário'. Você está aqui para inspirar os outros a sonhar mais alto. Causas sociais e projetos criativos que beneficiem a comunidade são seu campo de realização espiritual."
     },
-    // Conjunto 7
+    // Conjunto 7 (Ano terminado em 7) - Corresponde a Sol em Virgem, etc.
     {
         summary: "Sua identidade é construída sobre a ordem, o serviço e o aperfeiçoamento (Sol em Virgem), com uma base emocional que preza pela responsabilidade (Lua em Capricórnio). Você se conecta com o mundo através de uma imensa compaixão e sensibilidade (Ascendente em Peixes).",
         talents: ["Capacidade de análise e atenção aos detalhes.", "Disciplina e confiabilidade.", "Empatia, intuição e talento artístico."],
         challenges: ["Superar o perfeccionismo e a autocrítica.", "Evitar a rigidez e o controle emocional.", "Aprender a colocar limites saudáveis para não se 'dissolver' nos problemas alheios."],
         advice: "Seu caminho é o do 'serviço sagrado'. Você tem o dom de curar através do trabalho prático e da compaixão. Terapias energéticas, arte e voluntariado são canais para sua alma."
     },
-    // Conjunto 8
+    // Conjunto 8 (Ano terminado em 8) - Corresponde a Sol em Libra, etc.
     {
         summary: "Você busca harmonia e justiça em todas as suas relações (Sol em Libra), com uma mente aberta e fraterna (Lua em Aquário). Sua primeira reação ao mundo é de coragem e iniciativa (Ascendente em Áries).",
         talents: ["Diplomacia e grande senso estético.", "Visão social e capacidade de inovar em grupos.", "Pioneirismo e energia para começar projetos."],
         challenges: ["Superar a indecisão e a dependência da aprovação alheia.", "Conciliar a necessidade de liberdade com a de parceria.", "Controlar a impulsividade e a impaciência."],
         advice: "Sua jornada é a de ser uma 'ponte entre mundos'. Você está aqui para trazer novas ideias para as relações humanas. Projetos que envolvam arte, justiça social e tecnologia são seu campo de expressão."
     },
-    // Conjunto 9
+    // Conjunto 9 (Ano terminado em 9) - Corresponde a Sol em Escorpião, etc.
     {
         summary: "Sua essência é profunda, intensa e transformadora (Sol em Escorpião), com uma alma empática e sonhadora (Lua em Peixes). Você se planta no mundo com uma busca por segurança e estabilidade (Ascendente em Touro).",
         talents: ["Poder de regeneração e cura.", "Intuição profunda e conexão com o invisível.", "Capacidade de construir e materializar com persistência."],
@@ -241,24 +240,19 @@ export default function AstrologyPage() {
 
   const { personalizedPlanetData, personalizedAnalysisData } = useMemo(() => {
     if (!birthChart.birthDate) {
-      const dayOfMonth = new Date().getDate();
-      const lastDigitOfYear = new Date().getFullYear() % 10;
-      const analysisIndex = (dayOfMonth - 1) % 10;
+      const defaultIndex = new Date().getFullYear() % 10;
       return { 
-        personalizedPlanetData: personalizedPlanetDataSets[lastDigitOfYear], 
-        personalizedAnalysisData: personalizedAnalysisDataSets[analysisIndex] 
+        personalizedPlanetData: personalizedPlanetDataSets[defaultIndex], 
+        personalizedAnalysisData: personalizedAnalysisDataSets[defaultIndex] 
       };
     }
     
     const year = new Date(birthChart.birthDate).getFullYear();
-    const planetIndex = isNaN(year) ? 0 : year % 10;
-
-    const dayOfMonth = new Date().getDate();
-    const analysisIndex = (dayOfMonth - 1) % 10;
+    const dataIndex = isNaN(year) ? 0 : year % 10;
     
     return { 
-        personalizedPlanetData: personalizedPlanetDataSets[planetIndex],
-        personalizedAnalysisData: personalizedAnalysisDataSets[analysisIndex]
+        personalizedPlanetData: personalizedPlanetDataSets[dataIndex],
+        personalizedAnalysisData: personalizedAnalysisDataSets[dataIndex]
     };
   }, [birthChart.birthDate]);
 
