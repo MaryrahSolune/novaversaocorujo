@@ -393,6 +393,7 @@ export default function AstrologyPage() {
                     <Card className="shadow-lg">
                         <CardHeader>
                             <CardTitle className="text-xl font-bold flex items-center"><BookOpenText className="mr-2 h-5 w-5 text-accent"/>Análise Técnica</CardTitle>
+                            <CardDescription>Esta é a interpretação de como os trânsitos atuais interagem com seu mapa natal. A combinação dessas energias molda as tendências do dia.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             
