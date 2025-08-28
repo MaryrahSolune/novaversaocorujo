@@ -84,7 +84,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Virgem', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Sagitário', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Aquário', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Peixes', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Peixes', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Leão', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Câncer', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '1': [
             { planet: 'Sol', sign: 'Aquário', characteristic: 'Essência e Vontade' },
@@ -92,7 +97,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Libra', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Capricórnio', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Peixes', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Áries', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Áries', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Virgem', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Leão', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '2': [
             { planet: 'Sol', sign: 'Áries', characteristic: 'Essência e Vontade' },
@@ -100,7 +110,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Câncer', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Touro', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Gêmeos', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Câncer', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Câncer', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Libra', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Virgem', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '3': [
             { planet: 'Sol', sign: 'Touro', characteristic: 'Essência e Vontade' },
@@ -108,7 +123,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Escorpião', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Gêmeos', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Câncer', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Leão', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Leão', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Escorpião', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Libra', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '4': [
             { planet: 'Sol', sign: 'Gêmeos', characteristic: 'Essência e Vontade' },
@@ -116,7 +136,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Sagitário', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Câncer', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Leão', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Virgem', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Virgem', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Sagitário', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Escorpião', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '5': [
             { planet: 'Sol', sign: 'Câncer', characteristic: 'Essência e Vontade' },
@@ -124,7 +149,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Capricórnio', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Leão', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Virgem', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Libra', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Libra', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Capricórnio', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Sagitário', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '6': [
             { planet: 'Sol', sign: 'Leão', characteristic: 'Essência e Vontade' },
@@ -132,7 +162,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Aquário', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Virgem', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Libra', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Escorpião', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Escorpião', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Aquário', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Capricórnio', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '7': [
             { planet: 'Sol', sign: 'Virgem', characteristic: 'Essência e Vontade' },
@@ -140,7 +175,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Peixes', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Libra', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Escorpião', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Sagitário', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Sagitário', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Peixes', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Aquário', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '8': [
             { planet: 'Sol', sign: 'Libra', characteristic: 'Essência e Vontade' },
@@ -148,7 +188,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Áries', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Escorpião', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Sagitário', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Capricórnio', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Capricórnio', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Áries', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Peixes', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ],
         '9': [
             { planet: 'Sol', sign: 'Escorpião', characteristic: 'Essência e Vontade' },
@@ -156,7 +201,12 @@ export default function AstrologyPage() {
             { planet: 'Ascendente', sign: 'Touro', characteristic: 'Personalidade e Caminho' },
             { planet: 'Mercúrio', sign: 'Sagitário', characteristic: 'Mente e Comunicação' },
             { planet: 'Vênus', sign: 'Capricórnio', characteristic: 'Amor e Valores' },
-            { planet: 'Marte', sign: 'Aquário', characteristic: 'Ação e Desejo' }
+            { planet: 'Marte', sign: 'Aquário', characteristic: 'Ação e Desejo' },
+            { planet: 'Júpiter', sign: 'Touro', characteristic: 'Expansão e Sorte' },
+            { planet: 'Saturno', sign: 'Áries', characteristic: 'Estrutura e Limites' },
+            { planet: 'Urano', sign: 'Peixes', characteristic: 'Revolução e Originalidade' },
+            { planet: 'Netuno', sign: 'Aquário', characteristic: 'Intuição e Ilusão' },
+            { planet: 'Plutão', sign: 'Sagitário', characteristic: 'Transformação e Poder' }
         ]
     };
 
