@@ -319,7 +319,12 @@ export default function AstrologyPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setBirthChart(prev => ({ ...prev, [name]: value }));
+    // Special handling for birthLocation to make it uppercase
+    if (name === 'birthLocation') {
+      setBirthChart(prev => ({ ...prev, [name]: value.toUpperCase() }));
+    } else {
+      setBirthChart(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -399,7 +404,7 @@ export default function AstrologyPage() {
                     </div>
                     <div className="space-y-2">
                     <Label htmlFor="birthLocation">Cidade e Estado de Nascimento</Label>
-                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: São Paulo, SP" disabled={isSaving} />
+                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="SÃO PAULO / SP" disabled={isSaving} />
                     </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
