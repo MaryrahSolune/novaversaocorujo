@@ -245,15 +245,12 @@ export default function AstrologyPage() {
 
   const { personalizedPlanetData, personalizedAnalysisData } = useMemo(() => {
     if (!birthChart.birthDate) {
-      // Fallback for when data is not yet loaded or set
       const defaultIndex = new Date().getFullYear() % 10;
       return { 
         personalizedPlanetData: personalizedPlanetDataSets[defaultIndex], 
         personalizedAnalysisData: personalizedAnalysisDataSets[defaultIndex] 
       };
     }
-    
-    // Use the last digit of the birth year to select the dataset
     const year = new Date(birthChart.birthDate).getFullYear();
     const dataIndex = isNaN(year) ? 0 : year % 10;
     
@@ -263,7 +260,6 @@ export default function AstrologyPage() {
     };
   }, [birthChart.birthDate]);
 
-  // Efeito para gerar a imagem astral quando os dados personalizados estiverem prontos
   useEffect(() => {
     const generateImage = async () => {
       if (personalizedPlanetData && personalizedPlanetData.length >= 3 && !isEditing) {
@@ -279,7 +275,6 @@ export default function AstrologyPage() {
           }
         } catch (error) {
           console.error("Error generating astral image:", error);
-          // Não mostra toast de erro para não poluir, mas registra no console
         } finally {
           setIsLoadingImage(false);
         }
@@ -451,7 +446,7 @@ export default function AstrologyPage() {
                                 <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
                                     <Diamond className="h-6 w-6"/> Interpretação do seu Mapa
                                 </CardTitle>
-                                <CardDescription>Uma análise da sua configuração astrológica natal.</CardDescription>
+                                <CardDescription>Uma análise da sua configuração astrológica natal, baseada no seu ano de nascimento. A interpretação abaixo é uma simulação de como os trânsitos planetários atuais interagem com esta configuração.</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 <div>
@@ -468,7 +463,7 @@ export default function AstrologyPage() {
                                 <Separator />
                                 <div>
                                     <h3 className="text-lg font-semibold text-accent mb-3">✦ Interpretação</h3>
-                                    <div className="space-y-4 text-sm text-foreground/90 prose-base dark:prose-invert max-w-none">
+                                    <div className="space-y-4 text-sm text-foreground/90 prose-base dark:prose-invert max-w-none text-justify">
                                         <div>
                                             <h4 className="font-bold mb-1">Mensagem geral:</h4>
                                             <p className="italic text-muted-foreground">{personalizedAnalysisData.summary}</p>
