@@ -87,7 +87,7 @@ export default function AstrologyPage() {
             { planet: 'Marte em Peixes', sign: '', characteristic: 'Sua ação é movida pela intuição e compaixão, agindo de forma fluida e, por vezes, indireta.' },
             { planet: 'Júpiter em Leão', sign: '', characteristic: 'Sua sorte se expande através da criatividade, da generosidade e da autoexpressão confiante.' },
             { planet: 'Saturno em Câncer', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à família, às emoções e à criação de um porto seguro.' },
-            { planet: 'Urano em Escorpião', sign: '', characteristic: 'Sua geração vivencia revoluções através da intensidade, do poder e da transformação de tabus.' },
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
             { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de expansão de fronteiras, otimismo e busca por um sentido filosófico para a vida.' },
             { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
@@ -100,7 +100,7 @@ export default function AstrologyPage() {
             { planet: 'Marte em Áries', sign: '', characteristic: 'Sua ação é direta, corajosa e impulsiva, um pioneiro que não hesita em tomar a iniciativa.' },
             { planet: 'Júpiter em Virgem', sign: '', characteristic: 'Sua sorte se expande através do trabalho diligente, da atenção aos detalhes e do desejo de servir e ser útil.' },
             { planet: 'Saturno em Leão', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à autoexpressão, à criatividade e ao medo de não ser reconhecido.' },
-            { planet: 'Urano em Escorpião', sign: '', characteristic: 'Sua geração vivencia revoluções através da intensidade, do poder e da transformação de tabus.' },
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
             { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de expansão de fronteiras, otimismo e busca por um sentido filosófico para a vida.' },
             { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
@@ -281,7 +281,7 @@ export default function AstrologyPage() {
           futurePrediction: "Seu futuro aponta para a construção de um grande poder e segurança material, provavelmente através de um projeto que exige persistência e atenção aos detalhes. A chave será aprender a lidar com as transformações (Escorpião) sem perder sua base (Touro). Um relacionamento profundo e transformador será um marco em sua jornada."
         },
       '4': {
-          summary: "Sua essência é curiosa e comunicativa (Sol em Gêmeos), com emoções que buscam harmonia (Lua em Libra) e uma persona pública otimista e expansiva (Ascendente em Sagitário). Sua mente é intuitiva (Mercúrio em Câncer), seu amor é generoso (Vênus em Leão) e sua ação é precisa (Marte em Virgem). Você é um eterno estudante e professor, alguém que anseia por liberdade e por compartilhar conhecimento.",
+          summary: "Sua essência é comunicativa, curiosa e adaptável (Sol em Gêmeos), com emoções que buscam harmonia (Lua em Libra) e uma persona pública otimista e expansiva (Ascendente em Sagitário). Sua mente é intuitiva (Mercúrio em Câncer), seu amor é generoso (Vênus em Leão) e sua ação é precisa (Marte em Virgem). Você é um eterno estudante e professor, alguém que anseia por liberdade e por compartilhar conhecimento.",
           talents: [
               "Você tem o dom da palavra e da conexão. Consegue absorver informações complexas e traduzi-las de forma clara e envolvente para diferentes públicos. Seu ascendente em Sagitário lhe dá uma perspectiva filosófica e otimista sobre a vida, inspirando os outros a acreditarem em um futuro melhor. A combinação de Gêmeos e Libra o torna uma pessoa extremamente sociável e charmosa, capaz de construir pontes entre as pessoas com diplomacia e inteligência."
           ],
@@ -698,6 +698,18 @@ export default function AstrologyPage() {
                            </CardHeader>
                            <CardContent className="p-0">
                              <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.workAdvice}</p>
+                           </CardContent>
+                        </Card>
+                    </div>
+
+                     <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                           <CardHeader className="p-0 mb-4">
+                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Sparkles className="h-6 w-6 mr-2" /> Previsão para o Futuro</CardTitle>
+                             <Separator className="my-4 bg-accent" />
+                           </CardHeader>
+                           <CardContent className="p-0">
+                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.futurePrediction}</p>
                            </CardContent>
                         </Card>
                     </div>
