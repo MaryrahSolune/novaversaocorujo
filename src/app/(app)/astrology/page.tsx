@@ -533,12 +533,12 @@ export default function AstrologyPage() {
                 <div className="lg:col-span-1 space-y-6">
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
-                            <CardHeader className="p-0 mb-6">
+                            <CardHeader className="p-0 mb-4">
                                 <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                                    <BookOpenText className="h-6 w-6"/> Sua Configuração Astral (Simulada)
+                                    <BookOpenText className="h-6 w-6"/> Sua Configuração Astral
                                 </CardTitle>
-                                <CardDescription>Uma análise da sua configuração astrológica natal, baseada no seu ano de nascimento.</CardDescription>
                             </CardHeader>
+                             <Separator className="mb-6 bg-accent" />
                             <CardContent className="p-0">
                                 <ul className="space-y-4 text-foreground/90 font-medium">
                                     {personalizedPlanetData.map(p => (
