@@ -372,7 +372,7 @@ export default function AstrologyPage() {
           challenges: [
               "Necessidade de Reconhecimento: A energia de Leão precisa de aplausos e reconhecimento. Seu desafio é não deixar que sua autoestima dependa da aprovação externa, encontrando validação em sua própria integridade.",
               "Impaciência com o Mundano: A combinação de Sagitário e Aquário pode torná-lo avesso a detalhes, rotinas e tarefas administrativas. Você prefere pensar no 'grande quadro' e pode negligenciar os pequenos passos necessários para chegar lá.",
-              "Rebeldia e Distanciamento: Sua necessidade de ser único e diferente pode, às vezes, levá-lo a se distanciar ou a se rebelar sem uma causa justa, apenas para afirmar sua individualidade.",
+              "Rebeldia e Distanciamento: Sua necessidade de ser único e diferente pode, por vezes, levá-lo a se distanciar ou a se rebelar sem uma causa justa, apenas para afirmar sua individualidade.",
           ],
           advice: "Sua jornada é equilibrar seu desejo de reconhecimento pessoal (Leão) com seu anseio de contribuir com a comunidade (Aquário). Use seu palco para dar voz a causas importantes. Sua fé e otimismo (Sagitário) são contagiantes. Não tema ser diferente; sua originalidade é sua maior força.",
           loveAdvice: "No amor, você é um parceiro caloroso, justo e idealista (Vênus em Libra). Você precisa de um relacionamento que seja uma parceria de iguais, onde a beleza e a harmonia prevaleçam. Sua Lua em Sagitário anseia por liberdade, então evite relacionamentos que o façam se sentir preso. A chave é uma união que celebre a individualidade de ambos.",
@@ -461,23 +461,19 @@ export default function AstrologyPage() {
           futurePrediction: "Seu futuro o levará a uma profunda jornada de autoconhecimento e cura, que eventualmente se tornará um serviço aos outros. Você pode se tornar uma fonte de inspiração e conforto para muitos. Uma grande obra artística ou um ato de compaixão marcará seu caminho, trazendo a realização que sua alma busca."
         }
     };
-    
     const signIndex = getZodiacSignIndex(birthChart.birthDate);
     const signKey = String(signIndex);
-    
     return { 
         personalizedPlanetData: planetDataSets[signKey] || planetDataSets['0'], 
         personalizedAnalysisData: personalizedAnalysisDataSets[signKey] || personalizedAnalysisDataSets['0'] 
     };
   }, [birthChart.birthDate]);
-
   useEffect(() => {
     const generateImage = async () => {
       if (personalizedPlanetData && !isEditing) {
           const sunSign = personalizedPlanetData.find(p => p.planet.includes('Sol'))?.planet.split(' em ')[1];
           const moonSign = personalizedPlanetData.find(p => p.planet.includes('Lua'))?.planet.split(' em ')[1];
           const ascendantSign = personalizedPlanetData.find(p => p.planet.includes('Ascendente'))?.planet.split(' em ')[1];
-
         if (sunSign && moonSign && ascendantSign) {
             setIsLoadingImage(true);
             try {
@@ -502,14 +498,11 @@ export default function AstrologyPage() {
         }
       }
     };
-    
     if (!isEditing && userProfile?.birthChart) {
       generateImage();
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
-
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     // Special handling for birthLocation to make it uppercase
@@ -519,11 +512,9 @@ export default function AstrologyPage() {
       setBirthChart(prev => ({ ...prev, [name]: value }));
     }
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userProfile) return;
-
     if (!birthChart.name || !birthChart.birthDate || !birthChart.birthTime || !birthChart.birthLocation) {
         toast({
             title: t('errorGenericTitle'),
@@ -532,7 +523,6 @@ export default function AstrologyPage() {
         });
         return;
     }
-
     setIsSaving(true);
     try {
       await updateUserProfile(userProfile.uid, { birthChart });
@@ -553,7 +543,6 @@ export default function AstrologyPage() {
       setIsSaving(false);
     }
   };
-
   const getPlanetIcon = (planetName: string) => {
     const planetKey = planetName.split(' ')[0]; // Pega "Sol" de "Sol em Capricórnio"
     const iconMap: { [key: string]: React.ReactNode } = {
@@ -571,7 +560,6 @@ export default function AstrologyPage() {
     };
     return iconMap[planetKey] || <Star className="h-5 w-5" />;
   }
-
   const dailyMessages: Record<string, string> = {
     'Áries': "Áries, sua energia pioneira está em alta. É um dia excelente para iniciar projetos e tomar a frente. Cuidado com a impulsividade, canalize sua força para a ação construtiva.",
     'Touro': "Touro, hoje o foco é no conforto e na segurança. Valorize o que é seu e desfrute dos prazeres simples. Um bom dia para cuidar das finanças e fortalecer suas bases.",
@@ -586,11 +574,8 @@ export default function AstrologyPage() {
     'Aquário': "Aquário, sua originalidade e seu lado humanitário estão em destaque. Ótimo dia para estar com amigos, para pensar no futuro e para projetos em grupo. Inove e lute por seus ideais.",
     'Peixes': "Peixes, sua sensibilidade e sua conexão com o espiritual estão mais fortes. Um dia perfeito para meditar, para atividades artísticas e para praticar a compaixão. Confie na sua intuição."
   };
-  
   const sunSign = personalizedPlanetData.find(p => p.planet.includes('Sol'))?.planet.split(' em ')[1] || 'Capricórnio';
   const dailyMessage = dailyMessages[sunSign] || "Que os astros iluminem seu caminho hoje. Concentre-se em seus pontos fortes e enfrente os desafios com coragem.";
-
-  
   if (authLoading) {
     return (
         <div className="container mx-auto p-8 flex justify-center">
@@ -598,7 +583,6 @@ export default function AstrologyPage() {
         </div>
     );
   }
-
   return (
     <div className="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8 space-y-8">
       <header className="text-center">
@@ -610,7 +594,6 @@ export default function AstrologyPage() {
           Cadastre seus dados e receba insights diários baseados na sua configuração astral natal.
         </p>
       </header>
-
       {isEditing ? (
          <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl">
             <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl p-6 md:p-8">
@@ -662,9 +645,7 @@ export default function AstrologyPage() {
                     <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
                 </div>
             </div>
-            
              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                {/* Coluna da Esquerda: Configuração Astral, GIF e Mensagem Diária */}
                 <div className="lg:col-span-1 space-y-6">
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
@@ -689,9 +670,39 @@ export default function AstrologyPage() {
                             </CardContent>
                         </Card>
                     </div>
+                    <div className="flex justify-center">
+                        <Image 
+                            src="/img/CORE ASTROL.gif" 
+                            alt="Núcleo Astral em Animação" 
+                            width={500} 
+                            height={500} 
+                            unoptimized 
+                            className="rounded-lg"
+                            data-ai-hint="astral core animation"
+                        />
+                    </div>
+                    <div className="animated-aurora-background rounded-xl">
+                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                           <CardHeader className="p-0 mb-4 text-center">
+                               <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
+                                   <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
+                               </CardTitle>
+                           </CardHeader>
+                           <CardContent className="p-0 text-center">
+                               <p className="text-lg italic text-foreground/90">
+                               "{dailyMessage}"
+                               </p>
+                               <Button asChild className='mt-6'>
+                                   <Link href="/whatsapp-mode">
+                                       <MessageCircle className="h-5 w-5 mr-2" />
+                                       Receba no WhatsApp
+                                   </Link>
+                               </Button>
+                           </CardContent>
+                       </Card>
+                   </div>
                 </div>
 
-                {/* Coluna da Direita: Interpretação */}
                 <div className="lg:col-span-2 space-y-6">
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
@@ -755,7 +766,7 @@ export default function AstrologyPage() {
                            </CardContent>
                         </Card>
                     </div>
-
+                    
                      <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                            <CardHeader className="p-0 mb-4">
@@ -767,66 +778,34 @@ export default function AstrologyPage() {
                            </CardContent>
                         </Card>
                     </div>
-                     <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                            <CardHeader className="p-0 mb-4 text-center">
-                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
-                                    <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0 text-center">
-                                <p className="text-lg italic text-foreground/90">
-                                "{dailyMessage}"
-                                </p>
-                                <Button asChild className='mt-6'>
-                                    <Link href="/whatsapp-mode">
-                                        <MessageCircle className="h-5 w-5 mr-2" />
-                                        Receba no WhatsApp
-                                    </Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
+
+                    <div className="flex justify-center">
+                        {isLoadingImage ? (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                        </div>
+                    ) : astralImage?.imageUri ? (
+                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
+                        <Image
+                                src={astralImage.imageUri}
+                                alt={`Bênção astral para ${birthChart.name}`}
+                                data-ai-hint="astral blessing zodiac energy"
+                                width={512}
+                                height={512}
+                                className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            />
+                        </div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                            <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
+                            <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
+                        </div>
+                    )}
                     </div>
                 </div>
             </div>
 
-             <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <div className="flex justify-center">
-                    <Image 
-                        src="/img/CORE ASTROL.gif" 
-                        alt="Núcleo Astral em Animação" 
-                        width={500} 
-                        height={500} 
-                        unoptimized 
-                        className="rounded-lg"
-                        data-ai-hint="astral core animation"
-                    />
-                </div>
-                <div className="flex justify-center">
-                    {isLoadingImage ? (
-                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                        <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                        <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
-                    </div>
-                ) : astralImage?.imageUri ? (
-                    <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
-                    <Image
-                            src={astralImage.imageUri}
-                            alt={`Bênção astral para ${birthChart.name}`}
-                            data-ai-hint="astral blessing zodiac energy"
-                            width={512}
-                            height={512}
-                            className="w-full h-auto object-contain relative z-10 bg-black/10"
-                        />
-                    </div>
-                ) : (
-                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                        <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
-                        <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
-                    </div>
-                )}
-                </div>
-            </div>
             <div className="mt-8 space-y-4">
                 <AdSlot id="ad-astrology-bottom" />
             </div>
