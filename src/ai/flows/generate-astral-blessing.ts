@@ -32,22 +32,23 @@ const astralImagePrompt = ai.definePrompt({
     name: 'astralImagePrompt',
     input: { schema: GenerateAstralBlessingInputSchema },
     output: { schema: z.object({
-        imagePrompt: z.string().describe("A poetic and concise image prompt in English to generate a visual blessing capturing the essence of the Sun-Moon-Ascendant combination. The style must be a mystical, cosmic, and cinematic (8k) digital oil painting, focusing on the sign's animal/symbol integrated into a celestial scene with cosmic elements. It MUST include representations of the sun, moon, and constellations. Example: 'Cinematic 8k digital oil painting of a majestic lion with a cosmic mane made of stars (Sun in Leo) roaring towards a luminous full moon in the background (Moon), under a glowing crab-shaped constellation in the cosmic sky (Ascendant Cancer).'")
+        imagePrompt: z.string().describe("A poetic and concise image prompt in English to generate a visual blessing capturing the essence of the Sun-Moon-Ascendant combination. The style must be a mystical, cosmic, and cinematic (8k) digital oil painting. The MAIN SUBJECT MUST be the animal/symbol of the SUN SIGN. Example: 'Cinematic 8k digital oil painting of a majestic LION with a cosmic mane of stars (Sun in Leo), roaring towards a luminous full moon in the background (Moon), under a glowing crab-shaped constellation in the cosmic sky (Ascendant Cancer).'")
     })},
     prompt: `You are a poet-astrologer. Your task is to create a powerful and concise image prompt in English to generate a mystical visual blessing. The prompt must merge the archetypal symbols of the user's Sun, Moon, and Ascendant signs into a single, cohesive, cosmic scene. The style should be a cinematic 8k digital oil painting.
 
 **Crucial Instructions:**
+- **TOP PRIORITY:** The main subject of the image MUST be the animal or core symbol of the user's **Sun Sign**. This is the most important rule.
 - The scene MUST be cosmic and celestial.
-- It MUST incorporate visual representations of the Sun, the Moon, and a constellation.
-- Focus on the animal or core symbol of the Sun sign and integrate it into this celestial environment.
-- Avoid generic human figures. The focus is on cosmic and symbolic representation.
+- It MUST incorporate visual representations of the Sun and the Moon.
+- The Ascendant sign should be represented as a background element, like a glowing constellation or a subtle atmospheric effect.
+- Avoid generic human figures. The focus is on the cosmic and symbolic representation of the signs.
 
 **User's Data:**
-- **Sun (Essence/Symbol):** {{sunSign}}
-- **Moon (Emotions/Background Element):** {{moonSign}}
-- **Ascendant (Path/Constellation):** {{ascendantSign}}
+- **Sun (Main Subject):** {{sunSign}}
+- **Moon (Secondary Element, e.g., in the sky):** {{moonSign}}
+- **Ascendant (Background Element, e.g., constellation):** {{ascendantSign}}
 
-Create the image prompt in English, ensuring it follows all instructions to generate a truly astrological and cosmic image.
+Create the image prompt in English, ensuring it follows all instructions to generate a truly astrological and cosmic image where the Sun sign is the undeniable protagonist.
 `,
 });
 
