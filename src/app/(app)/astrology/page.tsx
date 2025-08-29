@@ -45,6 +45,33 @@ interface PersonalizedPlanet {
   characteristic: string;
 }
 
+// Helper function to get the correct sign index based on birth date.
+const getZodiacSignIndex = (birthDate: string): number => {
+    if (!birthDate) return 0; // Default to Capricorn
+    
+    try {
+        const date = new Date(birthDate + 'T00:00:00'); // Ensure timezone consistency
+        const day = date.getDate();
+        const month = date.getMonth() + 1; // getMonth is 0-indexed
+
+        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 1; // Aquarius
+        if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return 11; // Pisces (Index 11 in our data)
+        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 2; // Aries
+        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 3; // Taurus
+        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 4; // Gemini
+        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 5; // Cancer
+        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 6; // Leo
+        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 7; // Virgo
+        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 8; // Libra
+        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 9; // Scorpio
+        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 10; // Sagittarius (Index 10)
+        return 0; // Capricorn
+    } catch(e) {
+        console.error("Error parsing birth date:", e);
+        return 0;
+    }
+}
+
 
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading } = useAuth();
@@ -208,6 +235,32 @@ export default function AstrologyPage() {
             { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
             { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
             { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
+        ],
+        '10': [ // Sagittarius
+            { planet: 'Sol em Sagitário', sign: '', characteristic: 'Sua essência é otimista, filosófica e amante da liberdade, sempre em busca de aventura e conhecimento.' },
+            { planet: 'Lua em Áries', sign: '', characteristic: 'Sua alma é corajosa e independente, encontrando segurança na ação e na conquista de novos desafios.' },
+            { planet: 'Ascendente em Gêmeos', sign: '', characteristic: 'Você se apresenta ao mundo de forma curiosa, comunicativa e versátil, com uma mente sempre ativa.' },
+            { planet: 'Mercúrio em Escorpião', sign: '', characteristic: 'Sua mente é profunda e investigativa, comunicando-se com intensidade e um desejo de ir além da superfície.' },
+            { planet: 'Vênus em Libra', sign: '', characteristic: 'No amor, você busca harmonia, beleza e uma parceria intelectual, valorizando a justiça e a diplomacia.' },
+            { planet: 'Marte em Virgem', sign: '', characteristic: 'Sua ação é metódica, precisa e eficiente, focada em aperfeiçoar e servir com diligência.' },
+            { planet: 'Júpiter em Touro', sign: '', characteristic: 'Sua sorte se expande através da paciência, da construção de valores sólidos e da conexão com a natureza.' },
+            { planet: 'Saturno em Gêmeos', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à comunicação, ao aprendizado e ao medo da superficialidade.' },
+            { planet: 'Urano em Libra', sign: '', characteristic: 'Vivencia revoluções através dos relacionamentos, da arte e da busca por novas formas de justiça.' },
+            { planet: 'Netuno em Virgem', sign: '', characteristic: 'Compartilha um sonho de purificação, serviço e busca pela ordem em meio ao caos.' },
+            { planet: 'Plutão em Leão', sign: '', characteristic: 'Tem o poder de transformar a criatividade, a liderança e a forma como a autoexpressão é percebida.' }
+        ],
+         '11': [ // Pisces
+            { planet: 'Sol em Peixes', sign: '', characteristic: 'Sua essência é compassiva, sonhadora e artística, com uma profunda conexão com o mundo espiritual e o inconsciente coletivo.' },
+            { planet: 'Lua em Câncer', sign: '', characteristic: 'Sua alma é protetora e sensível, encontrando segurança nos laços familiares, na intimidade e no cuidado emocional.' },
+            { planet: 'Ascendente em Escorpião', sign: '', characteristic: 'Você se apresenta ao mundo com uma aura magnética, intensa e misteriosa, escondendo uma grande profundidade.' },
+            { planet: 'Mercúrio em Aquário', sign: '', characteristic: 'Sua mente é inovadora e humanitária, comunicando-se de forma original e com foco em ideias progressistas.' },
+            { planet: 'Vênus em Touro', sign: '', characteristic: 'No amor, você busca segurança, estabilidade e prazer sensorial, valorizando a lealdade e a construção de um relacionamento sólido.' },
+            { planet: 'Marte em Gêmeos', sign: '', characteristic: 'Sua ação é versátil e mental, agindo através da comunicação, da curiosidade e da adaptação a diferentes situações.' },
+            { planet: 'Júpiter em Leão', sign: '', characteristic: 'Sua sorte se expande através da criatividade, da generosidade e da autoexpressão confiante.' },
+            { planet: 'Saturno em Câncer', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à família, às emoções e à criação de um porto seguro.' },
+            { planet: 'Urano em Libra', sign: '', characteristic: 'Vivencia revoluções através dos relacionamentos, da arte e da busca por novas formas de justiça.' },
+            { planet: 'Netuno em Virgem', sign: '', characteristic: 'Compartilha um sonho de purificação, serviço e busca pela ordem em meio ao caos.' },
+            { planet: 'Plutão em Leão', sign: '', characteristic: 'Tem o poder de transformar a criatividade, a liderança e a forma como a autoexpressão é percebida.' }
         ]
     };
 
@@ -370,20 +423,51 @@ export default function AstrologyPage() {
           loveAdvice: "Com Vênus em Capricórnio, você leva o amor a sério. Busca um parceiro leal, ambicioso e que ofereça segurança. Sua alma pisciana sonha com uma conexão espiritual, enquanto seu Sol em Escorpião anseia por uma fusão total. Encontre alguém que seja seu porto seguro (Touro/Capricórnio) e sua grande paixão transformadora (Escorpião/Peixes).",
           workAdvice: "Carreiras que exigem profundidade, investigação, intuição e resiliência são ideais para você. Psicologia, terapia, finanças, artes ou qualquer trabalho que envolva transformação e cura. Seu Marte em Aquário lhe dá um toque inovador, permitindo que you encontre soluções únicas para problemas antigos e complexos.",
           futurePrediction: "Seu futuro será marcado por uma grande transformação pessoal que o levará a uma posição de poder e influência. Você se tornará um curador ou um guia para outros, ajudando-os a navegar por suas próprias profundezas. A construção de uma segurança material sólida (Touro) será o alicerce para sua poderosa jornada espiritual."
+        },
+      '10': {
+          summary: "Sua essência é otimista, filosófica e amante da liberdade (Sol em Sagitário), com uma alma corajosa e independente (Lua em Áries). Você se apresenta ao mundo de forma curiosa e comunicativa (Ascendente em Gêmeos). Sua mente é profunda (Mercúrio em Escorpião), seu amor é harmonioso (Vênus em Libra) e sua ação é precisa (Marte em Virgem). Você é um explorador da verdade, sempre em busca de novas aventuras para a mente e o espírito.",
+          talents: [
+              "Otimismo Contagiante: Você possui uma fé inabalável na vida e no futuro, o que inspira todos ao seu redor. Sua capacidade de ver o lado bom das coisas é um de seus maiores dons.",
+              "Busca pelo Conhecimento: Você é um eterno estudante e professor. Sua sede por conhecimento é insaciável, e você adora compartilhar o que aprende com os outros, seja através de conversas, ensino ou escrita.",
+              "Adaptabilidade e Versatilidade: Com Gêmeos no ascendente, você se adapta facilmente a novas situações e pessoas. Sua curiosidade o torna um excelente comunicador e um aprendiz rápido.",
+              "Independência e Aventura: Você precisa de liberdade para explorar o mundo e suas próprias ideias. Sua coragem ariana o impulsiona a desbravar novos territórios, tanto físicos quanto mentais."
+          ],
+          challenges: [
+              "Inquietação e Falta de Foco: Sua necessidade de liberdade e sua curiosidade podem torná-lo inquieto e com dificuldade de se comprometer com um único caminho ou projeto.",
+              "Franqueza Excessiva: Sua busca pela verdade pode, por vezes, torná-lo excessivamente direto e franco, o que pode magoar os outros sem intenção.",
+              "Aversão a Detalhes: Você prefere a 'grande imagem' e pode negligenciar os detalhes práticos e as responsabilidades do dia a dia, o que pode criar problemas a longo prazo."
+          ],
+          advice: "Sua jornada espiritual é a de um filósofo-aventureiro. Abrace sua necessidade de explorar, mas aprenda a encontrar sabedoria também na quietude e no compromisso. Canalize sua energia mental para um grande propósito. Viagens, estudos e ensino são caminhos poderosos para sua alma.",
+          loveAdvice: "No amor, você busca um parceiro que seja seu companheiro de aventuras e de debates filosóficos. Sua Vênus em Libra anseia por uma união justa e harmoniosa. Você precisa de espaço para ser você mesmo, então um relacionamento que respeite sua independência é fundamental. A sinceridade é a base de suas relações.",
+          workAdvice: "Carreiras em educação, turismo, publicações, direito ou qualquer área que envolva a expansão de fronteiras (físicas ou mentais) são ideais. Sua mente investigativa (Mercúrio em Escorpião) e sua ação precisa (Marte em Virgem) o tornam capaz de aprofundar em qualquer assunto que desperte seu interesse.",
+          futurePrediction: "Seu futuro será marcado por uma grande viagem, uma descoberta filosófica ou um trabalho que expandirá sua visão de mundo e a de muitos outros. Você pode se tornar uma autoridade em sua área de conhecimento. O desafio será encontrar um lugar para chamar de 'lar' sem sentir que perdeu sua liberdade."
+        },
+      '11': {
+          summary: "Com o Sol em Peixes, sua essência é compassiva, sonhadora e artística. Sua Lua em Câncer lhe dá uma alma profundamente protetora e sensível, enquanto o Ascendente em Escorpião o apresenta ao mundo com uma aura magnética e misteriosa. Sua mente é inovadora (Mercúrio em Aquário), seu amor é estável (Vênus em Touro) e sua ação é comunicativa (Marte em Gêmeos). Você é o oceano profundo das emoções, com uma capacidade única de curar e transformar.",
+          talents: [
+              "Empatia e Compaixão: Você sente o mundo em um nível muito profundo. Sua capacidade de se colocar no lugar dos outros é sua maior força, fazendo de você um curador e conselheiro natural.",
+              "Intuição Poderosa: Sua conexão com o inconsciente é extraordinária. Você muitas vezes 'sabe' das coisas sem saber como sabe. Confiar nessa intuição é a chave para seu caminho.",
+              "Criatividade e Imaginação: Você possui um mundo interior rico e uma imaginação sem limites, o que o torna um artista natural, seja na música, na escrita, nas artes visuais ou em qualquer forma de expressão.",
+              "Lealdade e Profundidade Emocional: Quando você se conecta com alguém, é para valer. Sua capacidade de amar e de se entregar é imensa, buscando sempre uma fusão de almas."
+          ],
+          challenges: [
+              "Absorção de Energias Negativas: Sua sensibilidade pode fazer com que você absorva as emoções e os problemas dos outros como uma esponja, o que pode ser extremamente desgastante.",
+              "Tendência ao Escapismo: Quando a realidade se torna muito dura, sua primeira reação pode ser a de escapar para um mundo de fantasia, através de sonhos, arte ou outros meios.",
+              "Dificuldade com Limites: Dizer 'não' e estabelecer limites saudáveis pode ser um grande desafio para você, pois seu desejo de ajudar muitas vezes se sobrepõe às suas próprias necessidades.",
+          ],
+          advice: "Sua jornada espiritual é aprender a navegar no oceano das emoções sem se afogar. Use sua sensibilidade como um dom, não como uma maldição. Práticas de ancoragem, como o contato com a natureza (Vênus em Touro), e de proteção energética são fundamentais para você. A arte é seu canal de expressão mais sagrado.",
+          loveAdvice: "Você busca um amor que seja um porto seguro (Vênus em Touro) para sua alma sensível. A lealdade, o conforto e a estabilidade são essenciais. Seu desafio é não se perder no outro, mantendo sua individualidade. A comunicação clara sobre seus sentimentos (Marte em Gêmeos) é crucial para evitar mal-entendidos.",
+          workAdvice: "Carreiras nas artes, na terapia, na cura, na espiritualidade ou em causas humanitárias são perfeitas para você. Qualquer trabalho que permita que você use sua compaixão e intuição será gratificante. Evite ambientes excessivamente competitivos ou frios.",
+          futurePrediction: "Seu futuro o levará a uma profunda jornada de autoconhecimento e cura, que eventualmente se tornará um serviço aos outros. Você pode se tornar uma fonte de inspiração e conforto para muitos. Uma grande obra artística ou um ato de compaixão marcará seu caminho, trazendo a realização que sua alma busca."
         }
     };
     
-    // Simula a personalização baseada na data de nascimento
-    if (!birthChart.birthDate) {
-      // Retorna dados padrão se a data não estiver definida
-      return { personalizedPlanetData: planetDataSets['0'], personalizedAnalysisData: personalizedAnalysisDataSets['0'] };
-    }
-    const year = new Date(birthChart.birthDate).getFullYear();
-    const lastDigit = String(year % 10);
+    const signIndex = getZodiacSignIndex(birthChart.birthDate);
+    const signKey = String(signIndex);
     
     return { 
-        personalizedPlanetData: planetDataSets[lastDigit] || planetDataSets['0'], 
-        personalizedAnalysisData: personalizedAnalysisDataSets[lastDigit] || personalizedAnalysisDataSets['0'] 
+        personalizedPlanetData: planetDataSets[signKey] || planetDataSets['0'], 
+        personalizedAnalysisData: personalizedAnalysisDataSets[signKey] || personalizedAnalysisDataSets['0'] 
     };
   }, [birthChart.birthDate]);
 
@@ -605,37 +689,6 @@ export default function AstrologyPage() {
                             </CardContent>
                         </Card>
                     </div>
-                    <div className="mt-8 flex justify-center">
-                        <Image 
-                            src="/img/CORE ASTROL.gif" 
-                            alt="Núcleo Astral em Animação" 
-                            width={500} 
-                            height={500} 
-                            unoptimized 
-                            className="rounded-lg"
-                            data-ai-hint="astral core animation"
-                        />
-                    </div>
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                            <CardHeader className="p-0 mb-4 text-center">
-                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
-                                    <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0 text-center">
-                                <p className="text-lg italic text-foreground/90">
-                                "{dailyMessage}"
-                                </p>
-                                <Button asChild className='mt-6'>
-                                    <Link href="/whatsapp-mode">
-                                        <MessageCircle className="h-5 w-5 mr-2" />
-                                        Receba no WhatsApp
-                                    </Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
-                    </div>
                 </div>
 
                 {/* Coluna da Direita: Interpretação */}
@@ -714,17 +767,49 @@ export default function AstrologyPage() {
                            </CardContent>
                         </Card>
                     </div>
+                     <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4 text-center">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
+                                    <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="p-0 text-center">
+                                <p className="text-lg italic text-foreground/90">
+                                "{dailyMessage}"
+                                </p>
+                                <Button asChild className='mt-6'>
+                                    <Link href="/whatsapp-mode">
+                                        <MessageCircle className="h-5 w-5 mr-2" />
+                                        Receba no WhatsApp
+                                    </Link>
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </div>
             </div>
 
-            <div className="mt-8 space-y-4">
+             <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div className="flex justify-center">
+                    <Image 
+                        src="/img/CORE ASTROL.gif" 
+                        alt="Núcleo Astral em Animação" 
+                        width={500} 
+                        height={500} 
+                        unoptimized 
+                        className="rounded-lg"
+                        data-ai-hint="astral core animation"
+                    />
+                </div>
+                <div className="flex justify-center">
                     {isLoadingImage ? (
-                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
+                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
                         <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
                         <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
                     </div>
                 ) : astralImage?.imageUri ? (
-                    <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                    <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
                     <Image
                             src={astralImage.imageUri}
                             alt={`Bênção astral para ${birthChart.name}`}
@@ -735,11 +820,14 @@ export default function AstrologyPage() {
                         />
                     </div>
                 ) : (
-                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px]">
+                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
                         <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
                         <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
                     </div>
                 )}
+                </div>
+            </div>
+            <div className="mt-8 space-y-4">
                 <AdSlot id="ad-astrology-bottom" />
             </div>
         </div>
@@ -747,5 +835,3 @@ export default function AstrologyPage() {
     </div>
   );
 }
-
-    
