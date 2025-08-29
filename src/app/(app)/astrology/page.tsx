@@ -578,13 +578,14 @@ export default function AstrologyPage() {
                              <CardContent className="p-0 space-y-6">
                                 <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
                                 
+                                <Separator className="my-6 bg-accent" />
                                 <div>
                                    <h4 className="text-xl font-semibold text-primary mb-2">Talentos e Pontos Fortes</h4>
                                     <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
                                         {personalizedAnalysisData.talents.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
                                     </ul>
                                 </div>
-
+                                <Separator className="my-6 bg-accent" />
                                 <div>
                                    <h4 className="text-xl font-semibold text-primary mb-2">Desafios e Lição de Vida</h4>
                                     <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
