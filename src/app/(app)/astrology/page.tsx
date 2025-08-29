@@ -680,7 +680,7 @@ export default function AstrologyPage() {
                             data-ai-hint="astral core animation"
                         />
                     </div>
-                    <div className="animated-aurora-background rounded-xl">
+                     <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                            <CardHeader className="p-0 mb-4 text-center">
                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
@@ -777,35 +777,34 @@ export default function AstrologyPage() {
                            </CardContent>
                         </Card>
                     </div>
-
-                    <div className="flex justify-center">
-                        {isLoadingImage ? (
-                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
-                        </div>
-                    ) : astralImage?.imageUri ? (
-                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
-                        <Image
-                                src={astralImage.imageUri}
-                                alt={`Bênção astral para ${birthChart.name}`}
-                                data-ai-hint="astral blessing zodiac energy"
-                                width={512}
-                                height={512}
-                                className="w-full h-auto object-contain relative z-10 bg-black/10"
-                            />
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                            <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
-                            <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
-                        </div>
-                    )}
-                    </div>
                 </div>
             </div>
 
             <div className="mt-8 space-y-4">
+                 <div className="flex justify-center">
+                    {isLoadingImage ? (
+                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                        <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                        <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                    </div>
+                ) : astralImage?.imageUri ? (
+                    <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
+                    <Image
+                            src={astralImage.imageUri}
+                            alt={`Bênção astral para ${birthChart.name}`}
+                            data-ai-hint="astral blessing zodiac energy"
+                            width={1024}
+                            height={1024}
+                            className="w-full h-auto object-contain relative z-10 bg-black/10"
+                        />
+                    </div>
+                ) : (
+                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                        <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
+                        <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
+                    </div>
+                )}
+                </div>
                 <AdSlot id="ad-astrology-bottom" />
             </div>
         </div>
