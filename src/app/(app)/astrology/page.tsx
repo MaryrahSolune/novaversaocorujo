@@ -368,7 +368,7 @@ export default function AstrologyPage() {
           ],
           advice: "Você é uma ponte entre o mundo material (Touro) e o espiritual (Escorpião/Peixes). Sua missão é encontrar segurança na transformação e mostrar aos outros que a verdadeira estabilidade vem da profundidade emocional, não apenas de bens materiais. A arte, a música e a natureza são seus canais de cura.",
           loveAdvice: "Com Vênus em Capricórnio, você leva o amor a sério. Busca um parceiro leal, ambicioso e que ofereça segurança. Sua alma pisciana sonha com uma conexão espiritual, enquanto seu Sol em Escorpião anseia por uma fusão total. Encontre alguém que seja seu porto seguro (Touro/Capricórnio) e sua grande paixão transformadora (Escorpião/Peixes).",
-          workAdvice: "Carreiras que exigem profundidade, investigação, intuição e resiliência são ideais para você. Psicologia, terapia, finanças, artes ou qualquer trabalho que envolva transformação e cura. Seu Marte em Aquário lhe dá um toque inovador, permitindo que você encontre soluções únicas para problemas antigos e complexos.",
+          workAdvice: "Carreiras que exigem profundidade, investigação, intuição e resiliência são ideais para você. Psicologia, terapia, finanças, artes ou qualquer trabalho que envolva transformação e cura. Seu Marte em Aquário lhe dá um toque inovador, permitindo que you encontre soluções únicas para problemas antigos e complexos.",
           futurePrediction: "Seu futuro será marcado por uma grande transformação pessoal que o levará a uma posição de poder e influência. Você se tornará um curador ou um guia para outros, ajudando-os a navegar por suas próprias profundezas. A construção de uma segurança material sólida (Touro) será o alicerce para sua poderosa jornada espiritual."
         }
     };
@@ -487,6 +487,25 @@ export default function AstrologyPage() {
     };
     return iconMap[planetKey] || <Star className="h-5 w-5" />;
   }
+
+  const dailyMessages: Record<string, string> = {
+    'Áries': "Áries, sua energia pioneira está em alta. É um dia excelente para iniciar projetos e tomar a frente. Cuidado com a impulsividade, canalize sua força para a ação construtiva.",
+    'Touro': "Touro, hoje o foco é no conforto e na segurança. Valorize o que é seu e desfrute dos prazeres simples. Um bom dia para cuidar das finanças e fortalecer suas bases.",
+    'Gêmeos': "Gêmeos, sua mente está ágil e a comunicação flui. Ótimo dia para aprender, ensinar e trocar ideias. Evite a dispersão e foque em uma coisa de cada vez.",
+    'Câncer': "Câncer, suas emoções e intuição estão mais fortes. Ouça sua voz interior e cuide de quem você ama. Um dia propício para assuntos familiares e para nutrir sua alma.",
+    'Leão': "Leão, seu brilho pessoal está em evidência. É um dia para expressar sua criatividade e liderar com o coração. Não tenha medo de ser o centro das atenções.",
+    'Virgem': "Virgem, seu lado prático e organizado está em alta. Dia perfeito para colocar a vida em ordem, cuidar da saúde e prestar atenção aos detalhes. O serviço aos outros traz satisfação.",
+    'Libra': "Libra, a busca por harmonia guia seu dia. Ótimo para relacionamentos, parcerias e atividades artísticas. Use sua diplomacia para resolver conflitos e criar beleza.",
+    'Escorpião': "Escorpião, sua intensidade e poder de transformação estão em foco. Dia excelente para investigações, para ir fundo em questões emocionais e para se desapegar do que não serve mais.",
+    'Sagitário': "Sagitário, seu otimismo e desejo por aventura estão em alta. Um dia favorável para estudos, viagens e para expandir seus horizontes. Busque a verdade e compartilhe sua filosofia.",
+    'Capricórnio': "Capricórnio, hoje a disciplina é sua aliada. Foco nas metas de longo prazo trará recompensas duradouras. A paciência na comunicação evita mal-entendidos. Um bom dia para estruturar e construir.",
+    'Aquário': "Aquário, sua originalidade e seu lado humanitário estão em destaque. Ótimo dia para estar com amigos, para pensar no futuro e para projetos em grupo. Inove e lute por seus ideais.",
+    'Peixes': "Peixes, sua sensibilidade e sua conexão com o espiritual estão mais fortes. Um dia perfeito para meditar, para atividades artísticas e para praticar a compaixão. Confie na sua intuição."
+  };
+  
+  const sunSign = personalizedPlanetData.find(p => p.planet.includes('Sol'))?.planet.split(' em ')[1] || 'Capricórnio';
+  const dailyMessage = dailyMessages[sunSign] || "Que os astros iluminem seu caminho hoje. Concentre-se em seus pontos fortes e enfrente os desafios com coragem.";
+
   
   if (authLoading) {
     return (
@@ -555,7 +574,7 @@ export default function AstrologyPage() {
                     </CardHeader>
                     <CardContent className="p-0 text-center">
                         <p className="text-lg italic text-foreground/90">
-                           "Capricórnio, hoje a disciplina é sua aliada. Foco nas metas de longo prazo trará recompensas duradouras. A paciência na comunicação evita mal-entendidos. Um bom dia para estruturar e construir."
+                           "{dailyMessage}"
                         </p>
                         <Button asChild className='mt-6'>
                             <Link href="/whatsapp-mode">
