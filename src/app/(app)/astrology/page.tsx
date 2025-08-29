@@ -465,7 +465,7 @@ export default function AstrologyPage() {
   }
 
   return (
-    <div className="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8 space-y-8">
+    <div className="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary flex items-center justify-center gap-3">
           <Sparkles className="h-10 w-10" />
@@ -528,52 +528,74 @@ export default function AstrologyPage() {
                 </div>
             </div>
             
-            <div className="animated-aurora-background rounded-xl">
-                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader>
-                        <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                            <BookOpenText className="h-6 w-6"/> Sua Configuração Astral (Simulada)
-                        </CardTitle>
-                        <CardDescription>Uma análise da sua configuração astrológica natal, baseada no seu ano de nascimento.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div>
-                             <ul className="space-y-3 text-foreground/90 font-medium">
-                                {personalizedPlanetData.map(p => (
-                                    <li key={p.planet} className='flex items-start gap-3'>
-                                        <div className='pt-1'>{getPlanetIcon(p.planet)}</div>
-                                        <div>
-                                            <span className="font-bold">{p.planet}</span> 
-                                            <p className="text-sm text-muted-foreground">{p.characteristic}</p>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <Separator />
-                        <div>
-                             <h3 className="text-xl font-bold font-serif text-accent mb-3 flex items-center"><Diamond className="h-5 w-5 mr-2" /> Interpretação</h3>
-                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
-                        </div>
-                        <div>
-                           <h4 className="text-lg font-semibold text-primary mb-2">Talentos e Pontos Fortes</h4>
-                            <div className="prose-sm md:prose dark:prose-invert text-foreground/80 text-justify">
-                                <p>{personalizedAnalysisData.talents}</p>
-                            </div>
-                        </div>
-                        <div>
-                           <h4 className="text-lg font-semibold text-primary mb-2">Desafios e Lição de Vida</h4>
-                            <ul className="list-disc list-inside space-y-1 text-foreground/80 text-justify">
-                                {personalizedAnalysisData.challenges.map((item, index) => <li key={`challenge-${index}`}>{item}</li>)}
-                            </ul>
-                        </div>
-                         <div>
-                             <h3 className="text-xl font-bold font-serif text-accent mb-3 flex items-center"><Wand2 className="h-5 w-5 mr-2" /> Conselho Espiritual</h3>
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                {/* Coluna da Esquerda: Configuração Astral */}
+                <div className="lg:col-span-1">
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
+                            <CardHeader className="p-0 mb-6">
+                                <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                                    <BookOpenText className="h-6 w-6"/> Sua Configuração Astral (Simulada)
+                                </CardTitle>
+                                <CardDescription>Uma análise da sua configuração astrológica natal, baseada no seu ano de nascimento.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="p-0">
+                                <ul className="space-y-4 text-foreground/90 font-medium">
+                                    {personalizedPlanetData.map(p => (
+                                        <li key={p.planet} className='flex items-start gap-3'>
+                                            <div className='pt-1'>{getPlanetIcon(p.planet)}</div>
+                                            <div>
+                                                <span className="font-bold">{p.planet}</span> 
+                                                <p className="text-sm text-muted-foreground">{p.characteristic}</p>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+
+                {/* Coluna da Direita: Interpretação */}
+                <div className="lg:col-span-2 space-y-6">
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                             <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Diamond className="h-6 w-6 mr-2" /> Interpretação</CardTitle>
+                             </CardHeader>
+                             <CardContent className="p-0 space-y-6">
+                                <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
+                                
+                                <div>
+                                   <h4 className="text-xl font-semibold text-primary mb-2">Talentos e Pontos Fortes</h4>
+                                    <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
+                                        {personalizedAnalysisData.talents.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
+                                    </ul>
+                                </div>
+
+                                <div>
+                                   <h4 className="text-xl font-semibold text-primary mb-2">Desafios e Lição de Vida</h4>
+                                    <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
+                                        {personalizedAnalysisData.challenges.map((item, index) => <li key={`challenge-${index}`}>{item}</li>)}
+                                    </ul>
+                                </div>
+                             </CardContent>
+                        </Card>
+                    </div>
+
+                     <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                           <CardHeader className="p-0 mb-4">
+                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual</CardTitle>
+                           </CardHeader>
+                           <CardContent className="p-0">
                              <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.advice}</p>
-                        </div>
-                    </CardContent>
-                </Card>
+                           </CardContent>
+                        </Card>
+                    </div>
+                </div>
             </div>
+
 
             <div className="mt-12 flex justify-center">
                 <Image 
