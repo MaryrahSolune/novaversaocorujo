@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -87,9 +88,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Peixes', sign: '', characteristic: 'Sua ação é movida pela intuição e compaixão, agindo de forma fluida e, por vezes, indireta.' },
             { planet: 'Júpiter em Leão', sign: '', characteristic: 'Sua sorte se expande através da criatividade, da generosidade e da autoexpressão confiante.' },
             { planet: 'Saturno em Câncer', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à família, às emoções e à criação de um porto seguro.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de expansão de fronteiras, otimismo e busca por um sentido filosófico para a vida.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de expansão de fronteiras, otimismo e busca por um sentido filosófico para a vida.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '1': [
             { planet: 'Sol em Aquário', sign: '', characteristic: 'Sua essência é inovadora e humanitária, com uma mente voltada para o futuro e para o bem coletivo.' },
@@ -100,9 +101,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Áries', sign: '', characteristic: 'Sua ação é direta, corajosa e impulsiva, um pioneiro que não hesita em tomar a iniciativa.' },
             { planet: 'Júpiter em Virgem', sign: '', characteristic: 'Sua sorte se expande através do trabalho diligente, da atenção aos detalhes e do desejo de servir e ser útil.' },
             { planet: 'Saturno em Leão', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à autoexpressão, à criatividade e ao medo de não ser reconhecido.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de expansão de fronteiras, otimismo e busca por um sentido filosófico para a vida.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de expansão de fronteiras, otimismo e busca por um sentido filosófico para a vida.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '2': [
             { planet: 'Sol em Áries', sign: '', characteristic: 'Sua essência é pioneira, corajosa e cheia de iniciativa, sempre pronta para começar algo novo e desbravar caminhos.' },
@@ -113,9 +114,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Câncer', sign: '', characteristic: 'Sua ação é motivada pela emoção e pela necessidade de proteger os seus, agindo de forma defensiva e tenaz.' },
             { planet: 'Júpiter em Libra', sign: '', characteristic: 'Sua sorte se expande através de parcerias justas, da diplomacia e da busca pela beleza e harmonia.' },
             { planet: 'Saturno em Virgem', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados ao perfeccionismo, ao trabalho e à necessidade de ser útil e eficiente.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '3': [
             { planet: 'Sol em Touro', sign: '', characteristic: 'Sua essência é estável, sensual e determinada, buscando segurança e prazer no mundo material.' },
@@ -126,9 +127,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Leão', sign: '', characteristic: 'Sua ação é dramática, confiante e criativa, buscando sempre deixar sua marca pessoal e ser o centro das atenções.' },
             { planet: 'Júpiter em Escorpião', sign: '', characteristic: 'Sua sorte se expande ao mergulhar fundo nos mistérios, nas transformações e no poder compartilhado.' },
             { planet: 'Saturno em Libra', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos relacionamentos, à justiça e à dificuldade de tomar decisões.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '4': [
             { planet: 'Sol em Gêmeos', sign: '', characteristic: 'Sua essência é comunicativa, curiosa e adaptável, sempre em busca de novas informações e conexões.' },
@@ -139,9 +140,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Virgem', sign: '', characteristic: 'Sua ação é metódica, precisa e eficiente, focada em aperfeiçoar e servir com diligência.' },
             { planet: 'Júpiter em Sagitário', sign: '', characteristic: 'Sua sorte se expande através de viagens, estudos superiores e da busca por um propósito maior e pela verdade.' },
             { planet: 'Saturno em Escorpião', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados ao poder, à intimidade e ao medo de perdas e transformações.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '5': [
             { planet: 'Sol em Câncer', sign: '', characteristic: 'Sua essência é protetora, sensível e profundamente ligada às emoções, à família e ao passado.' },
@@ -152,9 +153,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Libra', sign: '', characteristic: 'Sua ação é motivada pela busca por justiça e harmonia, agindo com diplomacia mas hesitando em confrontos diretos.' },
             { planet: 'Júpiter em Capricórnio', sign: '', characteristic: 'Sua sorte se expande através da disciplina, do trabalho árduo e da construção de estruturas duradouras.' },
             { planet: 'Saturno em Sagitário', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados às suas crenças, à busca pela verdade e ao medo de se sentir limitado.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '6': [
             { planet: 'Sol em Leão', sign: '', characteristic: 'Sua essência é criativa, generosa e confiante, com uma necessidade inata de brilhar e ser reconhecido.' },
@@ -165,9 +166,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Escorpião', sign: '', characteristic: 'Sua ação é intensa, estratégica e poderosa, movida por paixões profundas e um desejo de controle.' },
             { planet: 'Júpiter em Aquário', sign: '', characteristic: 'Sua sorte se expande através de grupos, amizades e da busca por ideais humanitários e inovadores.' },
             { planet: 'Saturno em Capricórnio', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à ambição, à responsabilidade e ao medo do fracasso.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '7': [
             { planet: 'Sol em Virgem', sign: '', characteristic: 'Sua essência é prática, analítica e dedicada, com um forte desejo de servir, aperfeiçoar e trazer ordem ao caos.' },
@@ -178,9 +179,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Sagitário', sign: '', characteristic: 'Sua ação é movida por ideais e pela busca da verdade, agindo com otimismo, franqueza e um desejo de aventura.' },
             { planet: 'Júpiter em Peixes', sign: '', characteristic: 'Sua sorte se expande através da compaixão, da espiritualidade e da conexão com o todo, com grande fé e intuição.' },
             { planet: 'Saturno em Aquário', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Sua geração vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Sua geração compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Sua geração tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
+            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
+            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
         ],
         '8': [
             { planet: 'Sol em Libra', sign: '', characteristic: 'Sua essência busca harmonia, justiça e beleza, com um forte foco nos relacionamentos e na cooperação.' },
@@ -191,9 +192,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Capricórnio', sign: '', characteristic: 'Sua ação é disciplinada, estratégica e ambiciosa, com um foco incansável em atingir seus objetivos.' },
             { planet: 'Júpiter em Áries', sign: '', characteristic: 'Sua sorte se expande através da coragem, da iniciativa e da liderança, ao desbravar novos caminhos.' },
             { planet: 'Saturno em Peixes', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos seus medos, ao inconsciente e à necessidade de dissolver limites.' },
-            { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Sua geração vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
-            { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Sua geração compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
-            { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Sua geração tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
+            { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
+            { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
+            { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
         ],
         '9': [
             { planet: 'Sol em Escorpião', sign: '', characteristic: 'Sua essência é intensa, magnética e transformadora, com uma paixão por desvendar mistérios e ir fundo na alma.' },
@@ -204,9 +205,9 @@ export default function AstrologyPage() {
             { planet: 'Marte em Aquário', sign: '', characteristic: 'Sua ação é movida por ideais e pela busca por inovação, agindo de forma original, independente e, por vezes, rebelde.' },
             { planet: 'Júpiter em Touro', sign: '', characteristic: 'Sua sorte se expande através da paciência, da construção de valores sólidos e da conexão com a natureza.' },
             { planet: 'Saturno em Áries', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à iniciativa, à impaciência e ao medo de não conseguir ser o primeiro.' },
-            { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Sua geração vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
-            { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Sua geração compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
-            { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Sua geração tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
+            { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
+            { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
+            { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
         ]
     };
 
@@ -746,3 +747,5 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
+    
