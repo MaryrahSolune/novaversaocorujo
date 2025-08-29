@@ -34,8 +34,6 @@ import {
 interface BirthChartData {
   name: string;
   birthDate: string;
-  birthTime: string;
-  birthLocation: string;
 }
 
 interface PersonalizedPlanet {
@@ -80,8 +78,6 @@ export default function AstrologyPage() {
   const [birthChart, setBirthChart] = useState<BirthChartData>({
     name: '',
     birthDate: '',
-    birthTime: '',
-    birthLocation: 'SÃO PAULO / SP',
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -422,42 +418,6 @@ export default function AstrologyPage() {
           loveAdvice: "Com Vênus em Capricórnio, você leva o amor a sério. Busca um parceiro leal, ambicioso e que ofereça segurança. Sua alma pisciana sonha com uma conexão espiritual, enquanto seu Sol em Escorpião anseia por uma fusão total. Encontre alguém que seja seu porto seguro (Touro/Capricórnio) e sua grande paixão transformadora (Escorpião/Peixes).",
           workAdvice: "Carreiras que exigem profundidade, investigação, intuição e resiliência são ideais para você. Psicologia, terapia, finanças, artes ou qualquer trabalho que envolva transformação e cura. Seu Marte em Aquário lhe dá um toque inovador, permitindo que you encontre soluções únicas para problemas antigos e complexos.",
           futurePrediction: "Seu futuro será marcado por uma grande transformação pessoal que o levará a uma posição de poder e influência. Você se tornará um curador ou um guia para outros, ajudando-os a navegar por suas próprias profundezas. A construção de uma segurança material sólida (Touro) será o alicerce para sua poderosa jornada espiritual."
-        },
-      '10': {
-          summary: "Sua essência é otimista, filosófica e amante da liberdade (Sol em Sagitário), com uma alma corajosa e independente (Lua em Áries). Você se apresenta ao mundo de forma curiosa e comunicativa (Ascendente em Gêmeos). Sua mente é profunda (Mercúrio em Escorpião), seu amor é harmonioso (Vênus em Libra) e sua ação é precisa (Marte em Virgem). Você é um explorador da verdade, sempre em busca de novas aventuras para a mente e o espírito.",
-          talents: [
-              "Otimismo Contagiante: Você possui uma fé inabalável na vida e no futuro, o que inspira todos ao seu redor. Sua capacidade de ver o lado bom das coisas é um de seus maiores dons.",
-              "Busca pelo Conhecimento: Você é um eterno estudante e professor. Sua sede por conhecimento é insaciável, e você adora compartilhar o que aprende com os outros, seja através de conversas, ensino ou escrita.",
-              "Adaptabilidade e Versatilidade: Com Gêmeos no ascendente, você se adapta facilmente a novas situações e pessoas. Sua curiosidade o torna um excelente comunicador e um aprendiz rápido.",
-              "Independência e Aventura: Você precisa de liberdade para explorar o mundo e suas próprias ideias. Sua coragem ariana o impulsiona a desbravar novos territórios, tanto físicos quanto mentais."
-          ],
-          challenges: [
-              "Inquietação e Falta de Foco: Sua necessidade de liberdade e sua curiosidade podem torná-lo inquieto e com dificuldade de se comprometer com um único caminho ou projeto.",
-              "Franqueza Excessiva: Sua busca pela verdade pode, por vezes, torná-lo excessivamente direto e franco, o que pode magoar os outros sem intenção.",
-              "Aversão a Detalhes: Você prefere a 'grande imagem' e pode negligenciar os detalhes práticos e as responsabilidades do dia a dia, o que pode criar problemas a longo prazo."
-          ],
-          advice: "Sua jornada espiritual é a de um filósofo-aventureiro. Abrace sua necessidade de explorar, mas aprenda a encontrar sabedoria também na quietude e no compromisso. Canalize sua energia mental para um grande propósito. Viagens, estudos e ensino são caminhos poderosos para sua alma.",
-          loveAdvice: "No amor, você busca um parceiro que seja seu companheiro de aventuras e de debates filosóficos. Sua Vênus em Libra anseia por uma união justa e harmoniosa. Você precisa de espaço para ser você mesmo, então um relacionamento que respeite sua independência é fundamental. A sinceridade é a base de suas relações.",
-          workAdvice: "Carreiras em educação, turismo, publicações, direito ou qualquer área que envolva a expansão de fronteiras (físicas ou mentais) são ideais. Sua mente investigativa (Mercúrio em Escorpião) e sua ação precisa (Marte em Virgem) o tornam capaz de aprofundar em qualquer assunto que desperte seu interesse.",
-          futurePrediction: "Seu futuro será marcado por uma grande viagem, uma descoberta filosófica ou um trabalho que expandirá sua visão de mundo e a de muitos outros. Você pode se tornar uma autoridade em sua área de conhecimento. O desafio será encontrar um lugar para chamar de 'lar' sem sentir que perdeu sua liberdade."
-        },
-      '11': {
-          summary: "Com o Sol em Peixes, sua essência é compassiva, sonhadora e artística. Sua Lua em Câncer lhe dá uma alma profundamente protetora e sensível, enquanto o Ascendente em Escorpião o apresenta ao mundo com uma aura magnética e misteriosa. Sua mente é inovadora (Mercúrio em Aquário), seu amor é estável (Vênus em Touro) e sua ação é comunicativa (Marte em Gêmeos). Você é o oceano profundo das emoções, com uma capacidade única de curar e transformar.",
-          talents: [
-              "Empatia e Compaixão: Você sente o mundo em um nível muito profundo. Sua capacidade de se colocar no lugar dos outros é sua maior força, fazendo de você um curador e conselheiro natural.",
-              "Intuição Poderosa: Sua conexão com o inconsciente é extraordinária. Você muitas vezes 'sabe' das coisas sem saber como sabe. Confiar nessa intuição é a chave para seu caminho.",
-              "Criatividade e Imaginação: Você possui um mundo interior rico e uma imaginação sem limites, o que o torna um artista natural, seja na música, na escrita, nas artes visuais ou em qualquer forma de expressão.",
-              "Lealdade e Profundidade Emocional: Quando você se conecta com alguém, é para valer. Sua capacidade de amar e de se entregar é imensa, buscando sempre uma fusão de almas."
-          ],
-          challenges: [
-              "Absorção de Energias Negativas: Sua sensibilidade pode fazer com que você absorva as emoções e os problemas dos outros como uma esponja, o que pode ser extremamente desgastante.",
-              "Tendência ao Escapismo: Quando a realidade se torna muito dura, sua primeira reação pode ser a de escapar para um mundo de fantasia, através de sonhos, arte ou outros meios.",
-              "Dificuldade com Limites: Dizer 'não' e estabelecer limites saudáveis pode ser um grande desafio para você, pois seu desejo de ajudar muitas vezes se sobrepõe às suas próprias necessidades.",
-          ],
-          advice: "Sua jornada espiritual é aprender a navegar no oceano das emoções sem se afogar. Use sua sensibilidade como um dom, não como uma maldição. Práticas de ancoragem, como o contato com a natureza (Vênus em Touro), e de proteção energética são fundamentais para você. A arte é seu canal de expressão mais sagrado.",
-          loveAdvice: "Você busca um amor que seja um porto seguro (Vênus em Touro) para sua alma sensível. A lealdade, o conforto e a estabilidade são essenciais. Seu desafio é não se perder no outro, mantendo sua individualidade. A comunicação clara sobre seus sentimentos (Marte em Gêmeos) é crucial para evitar mal-entendidos.",
-          workAdvice: "Carreiras nas artes, na terapia, na cura, na espiritualidade ou em causas humanitárias são perfeitas para você. Qualquer trabalho que permita que você use sua compaixão e intuição será gratificante. Evite ambientes excessivamente competitivos ou frios.",
-          futurePrediction: "Seu futuro o levará a uma profunda jornada de autoconhecimento e cura, que eventualmente se tornará um serviço aos outros. Você pode se tornar uma fonte de inspiração e conforto para muitos. Uma grande obra artística ou um ato de compaixão marcará seu caminho, trazendo a realização que sua alma busca."
         }
     };
     const signIndex = getZodiacSignIndex(birthChart.birthDate);
@@ -514,7 +474,7 @@ export default function AstrologyPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userProfile) return;
-    if (!birthChart.name || !birthChart.birthDate || !birthChart.birthTime || !birthChart.birthLocation) {
+    if (!birthChart.name || !birthChart.birthDate) {
         toast({
             title: t('errorGenericTitle'),
             description: "Por favor, preencha todos os campos do mapa astral.",
@@ -610,14 +570,6 @@ export default function AstrologyPage() {
                     <Label htmlFor="birthDate">Data de Nascimento</Label>
                     <Input id="birthDate" name="birthDate" type="date" value={birthChart.birthDate} onChange={handleInputChange} disabled={isSaving} />
                     </div>
-                    <div className="space-y-2">
-                    <Label htmlFor="birthTime">Hora de Nascimento</Label>
-                    <Input id="birthTime" name="birthTime" type="time" value={birthChart.birthTime} onChange={handleInputChange} disabled={isSaving} />
-                    </div>
-                    <div className="space-y-2">
-                    <Label htmlFor="birthLocation">Cidade e Estado de Nascimento</Label>
-                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="SÃO PAULO / SP" disabled={isSaving} />
-                    </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
                     {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
@@ -640,8 +592,6 @@ export default function AstrologyPage() {
                 </div>
                 <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
                     <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
-                    <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> {birthChart.birthTime || 'N/A'}</div>
-                    <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
                 </div>
             </div>
              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -779,34 +729,35 @@ export default function AstrologyPage() {
                     </div>
                 </div>
             </div>
-
+            
             <div className="mt-8 space-y-4">
-                 <div className="flex justify-center">
+                <div className="flex justify-center">
                     {isLoadingImage ? (
-                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                        <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                        <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
-                    </div>
-                ) : astralImage?.imageUri ? (
-                    <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
-                    <Image
-                            src={astralImage.imageUri}
-                            alt={`Bênção astral para ${birthChart.name}`}
-                            data-ai-hint="astral blessing zodiac energy"
-                            width={1024}
-                            height={1024}
-                            className="w-full h-auto object-contain relative z-10 bg-black/10"
-                        />
-                    </div>
-                ) : (
-                    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                        <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
-                        <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
-                    </div>
-                )}
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                        </div>
+                    ) : astralImage?.imageUri ? (
+                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
+                            <Image
+                                src={astralImage.imageUri}
+                                alt={`Bênção astral para ${birthChart.name}`}
+                                data-ai-hint="astral blessing zodiac energy"
+                                width={1024}
+                                height={1024}
+                                className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            />
+                        </div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                            <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
+                            <p className="font-semibold text-muted-foreground text-center">Sua bênção astral aparecerá aqui.</p>
+                        </div>
+                    )}
                 </div>
                 <AdSlot id="ad-astrology-bottom" />
             </div>
+
         </div>
       )}
     </div>
