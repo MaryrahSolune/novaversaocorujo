@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -209,7 +209,7 @@ export default function AstrologyPage() {
         ]
     };
 
-    const personalizedAnalysisDataSets: Record<string, { summary: string; talents: string[]; challenges: string[]; advice: string; }> = {
+    const personalizedAnalysisDataSets: Record<string, { summary: string; talents: string[]; challenges: string[]; advice: string; loveAdvice: string; workAdvice: string; futurePrediction: string; }> = {
         '0': {
           summary: "Você é a personificação da ambição disciplinada (Sol em Capricórnio) com uma alma que anseia por segurança tangível e prazeres sensoriais (Lua em Touro). Sua forma de interagir com o mundo é metódica e precisa (Ascendente em Virgem). Sua mente é expansiva e filosófica (Mercúrio em Sagitário), seus valores são originais e humanitários (Vênus em Aquário) e sua ação é movida pela intuição e compaixão (Marte em Peixes). Você constrói seus sonhos tijolo por tijolo, com uma paciência que poucos possuem.",
           talents: [
@@ -223,8 +223,11 @@ export default function AstrologyPage() {
               "Pessimismo e Autocrítica: Sua natureza prática pode, às vezes, descambar para o pessimismo. Você tende a focar nos possíveis problemas e a ser excessivamente duro consigo mesmo.",
               "Dificuldade em Delegar: A crença de que 'se você quer algo bem feito, faça você mesmo' é forte, o que pode levar à sobrecarga e a dificuldade em confiar no trabalho dos outros.",
           ],
-          advice: "Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia e conectar você com a paciência e a resiliência do seu núcleo astrológico."
-      },
+          advice: "Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia e conectar você com a paciência e a resiliência do seu núcleo astrológico.",
+          loveAdvice: "No amor, sua lealdade é um tesouro, mas permita-se ser vulnerável. Sua Vênus em Aquário anseia por amizade e liberdade na relação; encontre um parceiro que seja seu melhor amigo e respeite seu espaço. Evite controlar excessivamente por medo da instabilidade. A verdadeira segurança afetiva vem da confiança mútua, não da posse.",
+          workAdvice: "Sua disciplina capricorniana e seu olhar virginiano para detalhes o tornam um profissional excepcional. Canalize sua ambição para projetos que tenham significado e impacto a longo prazo. Aprenda a delegar para não se sobrecarregar. Sua maior contribuição está na construção de estruturas sólidas e na execução impecável.",
+          futurePrediction: "O futuro reserva a colheita dos frutos de sua paciência e trabalho duro. Grandes realizações materiais e a construção de um legado sólido estão em seu caminho, mas o verdadeiro sucesso virá ao equilibrar sua ambição com a compaixão e a conexão humana. Uma grande estrutura, seja uma família ou uma empresa, florescerá sob sua liderança."
+        },
       '1': {
         summary: "Com o Sol em Aquário, sua essência é a de um visionário, sempre à frente do seu tempo. Sua Lua em Gêmeos lhe dá uma mente ágil e uma necessidade de comunicação, enquanto o Ascendente em Libra o torna um mediador charmoso e sociável. Sua mente é estruturada (Mercúrio em Capricórnio), seu amor é idealista (Vênus em Peixes) e sua ação é corajosa (Marte em Áries). Você é a cola que une diferentes grupos de pessoas.",
         talents: [
@@ -238,7 +241,10 @@ export default function AstrologyPage() {
             "Dispersão e Inconstância: A curiosidade da Lua em Gêmeos e a visão ampla de Aquário podem fazer com que você comece muitos projetos, mas tenha dificuldade em finalizá-los.",
             "Teimosia Intelectual: Quando acredita em uma ideia, pode ser difícil convencê-lo do contrário. Sua convicção pode, por vezes, se transformar em uma forma de teimosia intelectual.",
         ],
-        advice: "Sua missão espiritual é ser a ponte entre o futuro e o presente. Conecte pessoas e ideias, mas cuidado para não se perder na superficialidade. A meditação pode ajudar a acalmar sua mente geminiana. Encontre causas que ressoem com seu espírito humanitário para dar propósito à sua sociabilidade."
+        advice: "Sua missão espiritual é ser a ponte entre o futuro e o presente. Conecte pessoas e ideias, mas cuidado para não se perder na superficialidade. A meditação pode ajudar a acalmar sua mente geminiana. Encontre causas que ressoem com seu espírito humanitário para dar propósito à sua sociabilidade.",
+        loveAdvice: "No amor, você precisa de um parceiro que seja, antes de tudo, um amigo e um estímulo intelectual. Sua Vênus em Peixes busca uma conexão de alma, mas seu Sol em Aquário exige liberdade. A chave é encontrar um equilíbrio onde a união não sufoque a individualidade. A comunicação é seu superpoder nos relacionamentos.",
+        workAdvice: "Sua carreira floresce em ambientes inovadores, colaborativos e que visam o bem comum. Você é um excelente líder de equipe, capaz de unir pessoas em torno de um ideal. Use sua coragem ariana para iniciar projetos, mas aprenda a manter o foco para levá-los até o fim. Áreas como tecnologia, causas sociais e comunicação são muito favoráveis.",
+        futurePrediction: "Seu futuro está ligado à sua capacidade de inovar e conectar. Você liderará ou fará parte de um movimento ou projeto que terá um impacto significativo na comunidade. O desafio será manter os pés no chão e o coração aberto enquanto sua mente voa alto. Uma grande amizade pode se transformar na parceria mais importante da sua vida."
       },
        '2': {
           summary: "Você é uma força da natureza. Sua essência é pura iniciativa e coragem (Sol em Áries), suas emoções são expansivas e dramáticas (Lua em Leão), e sua persona pública é protetora e sensível (Ascendente em Câncer). Sua mente é prática (Mercúrio em Touro), seu amor é curioso (Vênus em Gêmeos) e sua ação é defensiva (Marte em Câncer). Você lidera com o coração e defende os seus com unhas e dentes.",
@@ -253,8 +259,11 @@ export default function AstrologyPage() {
               "Suscetibilidade Emocional: Por trás da armadura de Áries, há um coração sensível de Câncer. Críticas ou a sensação de não ser valorizado podem feri-lo profundamente, embora nem sempre demonstre.",
               "Necessidade de Controle: O desejo de proteger pode se transformar em uma necessidade de controlar as situações e as pessoas ao seu redor. Aprender a confiar e a deixar ir é uma lição importante.",
           ],
-          advice: "Seu propósito é ser um 'líder-guardião', aquele que usa sua força para proteger e nutrir. A espiritualidade é seu porto seguro. Práticas que conectem você com o elemento água, como meditar perto de um rio ou do mar, podem acalmar seu fogo interior. Aprender a diferenciar proteção de controle é sua grande lição."
-      },
+          advice: "Seu propósito é ser um 'líder-guardião', aquele que usa sua força para proteger e nutrir. A espiritualidade é seu porto seguro. Práticas que conectem você com o elemento água, como meditar perto de um rio ou do mar, podem acalmar seu fogo interior. Aprender a diferenciar proteção de controle é sua grande lição.",
+          loveAdvice: "Você ama com paixão e protege com ferocidade. Sua Lua em Leão precisa de admiração, enquanto seu ascendente em Câncer busca segurança. Procure um parceiro que o admire, mas que também ofereça um porto seguro emocional. Sua Vênus em Gêmeos indica que a comunicação e a novidade são essenciais para manter a chama acesa.",
+          workAdvice: "Você nasceu para liderar e empreender. Sua coragem ariana o impulsiona a iniciar projetos, e sua mente taurina lhe dá a praticidade para construí-los. Canalize sua energia para cargos de liderança ou para o seu próprio negócio. O desafio é não deixar que as emoções (Marte em Câncer) interfiram nas decisões profissionais.",
+          futurePrediction: "O futuro lhe reserva uma posição de grande destaque e liderança, provavelmente ligada à proteção de um grupo ou à criação de algo novo e ousado. Sua jornada envolverá aprender a equilibrar sua força impulsiva com sua necessidade de segurança emocional. Uma grande conquista criativa ou familiar marcará seu caminho."
+        },
       '3': {
           summary: "Sua essência é estável e sensual (Sol em Touro), e suas emoções são regidas pela praticidade (Lua em Virgem). Contudo, sua persona pública é magnética e misteriosa (Ascendente em Escorpião). Sua mente é ágil (Mercúrio em Gêmeos), seu amor é protetor (Vênus em Câncer) e sua ação é confiante (Marte em Leão). Você é alguém que demonstra afeto através de atos de serviço, escondendo uma profundidade que poucos conseguem acessar.",
           talents: [
@@ -265,8 +274,11 @@ export default function AstrologyPage() {
               "Intensidade e Desconfiança: O lado escorpiano pode torná-lo desconfiado e, por vezes, possessivo. Você precisa aprender a equilibrar sua necessidade de controle com a fé nos outros e na vida.",
               "Preocupação Excessiva: Sua mente virginiana tende a focar nos detalhes e nos possíveis erros, o que pode levar a um estado de preocupação e ansiedade constantes. Aprender a relaxar e a confiar que tudo dará certo é fundamental.",
           ],
-          advice: "Seu caminho espiritual envolve aprender a confiar na intuição (Escorpião) e a se desapegar do controle excessivo (Touro/Virgem). Você tem um talento natural para transformar o caos em ordem. Práticas como a meditação ou o yoga podem ajudar a conectar sua mente prática com sua alma profunda. Não tema a intensidade; é nela que reside seu maior poder."
-      },
+          advice: "Seu caminho espiritual envolve aprender a confiar na intuição (Escorpião) e a se desapegar do controle excessivo (Touro/Virgem). Você tem um talento natural para transformar o caos em ordem. Práticas como a meditação ou o yoga podem ajudar a conectar sua mente prática com sua alma profunda. Não tema a intensidade; é nela que reside seu maior poder.",
+          loveAdvice: "No amor, você busca profundidade, segurança e lealdade (Vênus em Câncer). Seu Ascendente em Escorpião adiciona uma camada de intensidade e paixão. Você se entrega por completo, mas pode se tornar possessivo. Encontre um parceiro que entenda sua necessidade de segurança, mas que também o desafie a sair da sua zona de conforto.",
+          workAdvice: "Você prospera em carreiras que exigem determinação, praticidade e uma mente analítica. Finanças, gestão, artes e áreas ligadas à cura são favoráveis. Seu Marte em Leão lhe dá um toque de liderança criativa, mas sua essência taurina e virginiana prefere construir com segurança. Não tenha medo de assumir posições de destaque.",
+          futurePrediction: "Seu futuro aponta para a construção de um grande poder e segurança material, provavelmente através de um projeto que exige persistência e atenção aos detalhes. A chave será aprender a lidar com as transformações (Escorpião) sem perder sua base (Touro). Um relacionamento profundo e transformador será um marco em sua jornada."
+        },
       '4': {
           summary: "Sua essência é curiosa e comunicativa (Sol em Gêmeos), com emoções que buscam harmonia (Lua em Libra) e uma persona pública otimista e expansiva (Ascendente em Sagitário). Sua mente é intuitiva (Mercúrio em Câncer), seu amor é generoso (Vênus em Leão) e sua ação é precisa (Marte em Virgem). Você é um eterno estudante e professor, alguém que anseia por liberdade e por compartilhar conhecimento.",
           talents: [
@@ -277,8 +289,11 @@ export default function AstrologyPage() {
               "Indecisão: A necessidade de pesar todos os lados (Libra) combinada com a dualidade de Gêmeos pode levar a uma paralisia na hora de tomar decisões importantes. Você teme fazer a escolha 'errada'.",
               "Aversão ao Conflito e à Rotina: Você preza tanto a harmonia que pode evitar confrontos necessários. Além disso, a rotina e as tarefas mundanas podem parecer uma prisão para seu espírito aventureiro."
           ],
-          advice: "Sua missão é traduzir grandes filosofias (Sagitário) em linguagem acessível (Gêmeos). Seu desafio é encontrar foco em meio a tantos interesses. Práticas de 'mindfulness' podem ajudar a ancorar sua mente inquieta, permitindo que você compartilhe sua sabedoria sem se dispersar."
-      },
+          advice: "Sua missão é traduzir grandes filosofias (Sagitário) em linguagem acessível (Gêmeos). Seu desafio é encontrar foco em meio a tantos interesses. Práticas de 'mindfulness' podem ajudar a ancorar sua mente inquieta, permitindo que você compartilhe sua sabedoria sem se dispersar.",
+          loveAdvice: "Você busca um amor que seja uma grande aventura (Sagitário) e uma parceria intelectual (Gêmeos/Libra). Sua Vênus em Leão o torna um parceiro generoso e apaixonado, que adora ser o centro das atenções. Encontre alguém que admire sua inteligência, compartilhe de sua sede por conhecimento e que brilhe ao seu lado.",
+          workAdvice: "Carreiras ligadas à comunicação, ensino, viagens, direito e filosofia são extremamente favoráveis. Sua mente é rápida (Gêmeos) e seu Marte em Virgem lhe dá a capacidade de organizar suas ideias de forma eficiente. O maior desafio é manter o foco em um único caminho profissional, pois sua curiosidade é infinita.",
+          futurePrediction: "Seu futuro será marcado por uma grande viagem, um projeto educacional ou a publicação de um trabalho que levará sua mensagem a muitas pessoas. Você se tornará uma referência em sua área de conhecimento. A chave para o sucesso será aprender a canalizar sua vasta energia mental em um propósito claro e definido."
+        },
       '5': {
           summary: "Protetor, sensível e emocionalmente profundo, você é a personificação do cuidador. Seu Sol em Câncer lhe dá uma forte conexão com o lar, sua Lua em Escorpião intensifica suas emoções e sua paixão, e seu Ascendente em Capricórnio o apresenta com uma fachada séria. Sua mente é criativa (Mercúrio em Leão), seu amor é prático (Vênus em Virgem) e sua ação é diplomática (Marte em Libra).",
           talents: [
@@ -289,8 +304,11 @@ export default function AstrologyPage() {
               "Apego ao Passado: A energia de Câncer pode prendê-lo a memórias e mágoas do passado. Aprender a perdoar e a deixar ir é uma lição crucial para sua paz de espírito.",
               "Ciúme e Possessividade: A intensidade de Escorpião, se não for bem gerenciada, pode se manifestar como ciúme ou uma necessidade de controlar as pessoas que ama, por medo de perdê-las.",
           ],
-          advice: "Sob sua aparência reservada de Capricórnio, existe um oceano de emoções. Seu caminho é aprender a expressar essa profundidade sem medo de ser vulnerável. Você tem o dom natural de criar espaços seguros para os outros. Use essa habilidade para curar e transformar, tanto a si mesmo quanto o mundo ao seu redor."
-      },
+          advice: "Sob sua aparência reservada de Capricórnio, existe um oceano de emoções. Seu caminho é aprender a expressar essa profundidade sem medo de ser vulnerável. Você tem o dom natural de criar espaços seguros para os outros. Use essa habilidade para curar e transformar, tanto a si mesmo quanto o mundo ao seu redor.",
+          loveAdvice: "No amor, você é o parceiro que cuida, nutre e protege. Sua Vênus em Virgem mostra afeto através de atos de serviço. Você anseia por uma conexão profunda e transformadora (Lua em Escorpião), mas sua casca de Capricórnio pode dificultar a demonstração de vulnerabilidade. Permita-se ser cuidado também.",
+          workAdvice: "Sua ambição capricorniana, combinada com sua intuição canceriana, o torna um excelente gestor, líder ou cuidador em qualquer área. Carreiras em saúde, imobiliário, gastronomia ou gestão de empresas familiares são muito favoráveis. Você sabe como construir estruturas que dão segurança emocional e material aos outros.",
+          futurePrediction: "Seu futuro envolverá a construção de um grande legado, seja através de uma família forte, de um negócio próspero ou de uma obra que traga cura e segurança para muitos. Sua jornada será marcada pelo desafio de equilibrar sua vida pública e sua necessidade de refúgio emocional, culminando em uma posição de grande poder e respeito."
+        },
       '6': {
           summary: "Seu espírito é generoso, criativo e otimista. Com o Sol em Leão, você nasceu para brilhar. Sua Lua em Sagitário anseia por aventura e conhecimento, e seu Ascendente em Aquário o torna um indivíduo único e humanitário. Sua mente é analítica (Mercúrio em Virgem), seu amor é harmonioso (Vênus em Libra) e sua ação é intensa (Marte em Escorpião). Você é o líder carismático que inspira o grupo a buscar um futuro melhor.",
           talents: [
@@ -301,8 +319,11 @@ export default function AstrologyPage() {
               "Impaciência com o Mundano: A combinação de Sagitário e Aquário pode torná-lo avesso a detalhes, rotinas e tarefas administrativas. Você prefere pensar no 'grande quadro' e pode negligenciar os pequenos passos necessários para chegar lá.",
               "Rebeldia e Distanciamento: Sua necessidade de ser único e diferente pode, às vezes, levá-lo a se distanciar ou a se rebelar sem uma causa justa, apenas para afirmar sua individualidade.",
           ],
-          advice: "Sua jornada é equilibrar seu desejo de reconhecimento pessoal (Leão) com seu anseio de contribuir com a comunidade (Aquário). Use seu palco para dar voz a causas importantes. Sua fé e otimismo (Sagitário) são contagiantes. Não tema ser diferente; sua originalidade é sua maior força."
-      },
+          advice: "Sua jornada é equilibrar seu desejo de reconhecimento pessoal (Leão) com seu anseio de contribuir com a comunidade (Aquário). Use seu palco para dar voz a causas importantes. Sua fé e otimismo (Sagitário) são contagiantes. Não tema ser diferente; sua originalidade é sua maior força.",
+          loveAdvice: "No amor, você é um parceiro caloroso, justo e idealista (Vênus em Libra). Você precisa de um relacionamento que seja uma parceria de iguais, onde a beleza e a harmonia prevaleçam. Sua Lua em Sagitário anseia por liberdade, então evite relacionamentos que o façam se sentir preso. A chave é uma união que celebre a individualidade de ambos.",
+          workAdvice: "Você é um líder natural, feito para o palco. Carreiras nas artes, entretenimento, política, ou como porta-voz de grandes causas são muito favoráveis. Sua mente virginiana lhe dá a capacidade de analisar os detalhes, enquanto seu Sol em Leão lhe dá o carisma para vender a visão. Encontre um trabalho onde possa brilhar e inspirar.",
+          futurePrediction: "Seu futuro reserva uma posição de grande visibilidade e influência. Você será reconhecido por sua criatividade, generosidade e por suas ideias inovadoras. O caminho pode envolver a liderança de um grupo ou movimento que busca um ideal maior. Sua maior conquista será usar seu brilho pessoal para iluminar o caminho dos outros."
+        },
       '7': {
           summary: "Preciso, analítico e com um forte senso de dever (Sol em Virgem), você tem uma alma ambiciosa e resiliente (Lua em Capricórnio), mas se apresenta ao mundo com uma aura sonhadora e compassiva (Ascendente em Peixes). Sua mente é diplomática (Mercúrio em Libra), seu amor é intenso (Vênus em Escorpião) e sua ação é aventureira (Marte em Sagitário). Você é o curador que busca trazer ordem ao caos.",
           talents: [
@@ -313,8 +334,11 @@ export default function AstrologyPage() {
               "Tendência ao Sacrifício: Sua natureza compassiva (Peixes) e seu senso de dever (Virgem) podem levá-lo a se sacrificar em excesso pelos outros, esquecendo-se de suas próprias necessidades.",
               "Preocupação e Pessimismo: A combinação de Virgem e Capricórnio pode criar uma tendência a se preocupar excessivamente com o futuro e a enxergar o pior cenário possível em cada situação.",
           ],
-          advice: "Seu desafio é integrar sua natureza prática com sua sensibilidade espiritual. Não deixe o perfeccionismo virginiano sufocar a intuição pisciana. Meditação, arte e serviço voluntário são caminhos poderosos para você. Sua missão é encontrar a magia no mundano e a ordem no divino."
-      },
+          advice: "Seu desafio é integrar sua natureza prática com sua sensibilidade espiritual. Não deixe o perfeccionismo virginiano sufocar a intuição pisciana. Meditação, arte e serviço voluntário são caminhos poderosos para você. Sua missão é encontrar a magia no mundano e a ordem no divino.",
+          loveAdvice: "Seu amor é profundo, intenso e transformador (Vênus em Escorpião). Você busca uma fusão de almas, não um relacionamento superficial. No entanto, seu lado virginiano pode torná-lo crítico, e sua Lua em Capricórnio pode ter dificuldade em expressar emoções. A chave é confiar em sua intuição pisciana para se conectar com seu parceiro em um nível mais profundo e vulnerável.",
+          workAdvice: "Carreiras que combinam análise e serviço são perfeitas para você: saúde, pesquisa, terapia, contabilidade ou qualquer área que exija precisão e um desejo de ajudar. Seu Marte em Sagitário lhe dá a energia para buscar grandes metas. Evite trabalhos que sejam caóticos ou que não tenham um propósito claro de servir.",
+          futurePrediction: "Seu futuro o levará a uma posição de mestria em sua área de atuação, onde seu trabalho meticuloso será reconhecido como uma forma de arte. Você encontrará a realização ao servir a um propósito maior, seja curando pessoas, organizando sistemas complexos ou trazendo beleza ao mundo de forma prática. Uma grande viagem ou estudo poderá ser o catalisador para sua maior obra."
+        },
       '8': {
           summary: "Você é o diplomata social com uma alma revolucionária. Seu Sol em Libra lhe dá um amor pela harmonia, sua Lua em Aquário o torna um idealista comunitário, e seu Ascendente em Áries o apresenta como alguém enérgico e pioneiro. Sua mente é profunda (Mercúrio em Escorpião), seu amor é aventureiro (Vênus em Sagitário) e sua ação é ambiciosa (Marte em Capricórnio). Você luta pela justiça social com charme e coragem.",
           talents: [
@@ -325,8 +349,11 @@ export default function AstrologyPage() {
               "Impaciência com a Injustiça: Sua energia ariana pode explodir com impaciência quando confrontada com lentidão ou injustiça, minando sua própria habilidade diplomática.",
               "Racionalização dos Sentimentos: Você tende a analisar as emoções de forma lógica e distanciada (Libra/Aquário), o que pode dificultar a conexão com seus próprios sentimentos e os dos outros em um nível mais profundo."
           ],
-          advice: "Seu caminho é aprender a ser um guerreiro pela paz. Use sua energia de Áries não para criar conflito, mas para defender a harmonia de Libra. Sua mente inovadora (Aquário) pode encontrar soluções únicas para velhos problemas. Lidere com seu carisma, não apenas com sua força."
-      },
+          advice: "Seu caminho é aprender a ser um guerreiro pela paz. Use sua energia de Áries não para criar conflito, mas para defender a harmonia de Libra. Sua mente inovadora (Aquário) pode encontrar soluções únicas para velhos problemas. Lidere com seu carisma, não apenas com sua força.",
+          loveAdvice: "Com Vênus em Sagitário, você busca um amor que seja uma aventura filosófica. Você precisa de um parceiro que expanda seus horizontes e respeite sua necessidade de liberdade. Sua essência libriana busca uma parceria justa e equilibrada. O desafio é conciliar sua necessidade de independência (Áries/Aquário) com o compromisso que uma relação exige. A comunicação sincera é fundamental.",
+          workAdvice: "Sua combinação astrológica é perfeita para carreiras em direito, diplomacia, relações públicas, ativismo social ou gestão de projetos inovadores. Você sabe como lutar por uma causa (Áries) com diplomacia (Libra) e ambição (Marte em Capricórnio). Você é um líder que une as pessoas em torno de um objetivo comum.",
+          futurePrediction: "Seu futuro o verá em uma posição de liderança, mediando um grande acordo ou liderando uma causa que trará mais justiça e equilíbrio ao mundo. Você será um pioneiro em sua área, iniciando um projeto ou uma ideia que mudará as regras do jogo. Sua maior realização virá de uma grande parceria, seja ela profissional ou pessoal."
+        },
       '9': {
           summary: "Intenso, magnético e profundamente intuitivo. Seu Sol em Escorpião lhe dá uma paixão pela verdade, sua Lua em Peixes amplifica sua sensibilidade espiritual, e seu Ascendente em Touro o ancora com uma aparência calma e estável. Sua mente é filosófica (Mercúrio em Sagitário), seu amor é responsável (Vênus em Capricórnio) e sua ação é inovadora (Marte em Aquário).",
           talents: [
@@ -337,8 +364,11 @@ export default function AstrologyPage() {
               "Apego e Possessividade: O medo da perda, uma sombra de Escorpião, pode se manifestar como ciúme ou possessividade. Você precisa aprender a confiar e a entender que o verdadeiro amor floresce na liberdade.",
               "Tendência ao Isolamento: Quando ferido, sua primeira reação pode ser a de se retirar para seu mundo interior, construindo muros que são difíceis de derrubar. Aprender a se abrir novamente é um ato de coragem.",
           ],
-          advice: "Você é uma ponte entre o mundo material (Touro) e o espiritual (Escorpião/Peixes). Sua missão é encontrar segurança na transformação e mostrar aos outros que a verdadeira estabilidade vem da profundidade emocional, não apenas de bens materiais. A arte, a música e a natureza são seus canais de cura."
-      }
+          advice: "Você é uma ponte entre o mundo material (Touro) e o espiritual (Escorpião/Peixes). Sua missão é encontrar segurança na transformação e mostrar aos outros que a verdadeira estabilidade vem da profundidade emocional, não apenas de bens materiais. A arte, a música e a natureza são seus canais de cura.",
+          loveAdvice: "Com Vênus em Capricórnio, você leva o amor a sério. Busca um parceiro leal, ambicioso e que ofereça segurança. Sua alma pisciana sonha com uma conexão espiritual, enquanto seu Sol em Escorpião anseia por uma fusão total. Encontre alguém que seja seu porto seguro (Touro/Capricórnio) e sua grande paixão transformadora (Escorpião/Peixes).",
+          workAdvice: "Carreiras que exigem profundidade, investigação, intuição e resiliência são ideais para você. Psicologia, terapia, finanças, artes ou qualquer trabalho que envolva transformação e cura. Seu Marte em Aquário lhe dá um toque inovador, permitindo que você encontre soluções únicas para problemas antigos e complexos.",
+          futurePrediction: "Seu futuro será marcado por uma grande transformação pessoal que o levará a uma posição de poder e influência. Você se tornará um curador ou um guia para outros, ajudando-os a navegar por suas próprias profundezas. A construção de uma segurança material sólida (Touro) será o alicerce para sua poderosa jornada espiritual."
+        }
     };
     
     // Simula a personalização baseada na data de nascimento
@@ -535,7 +565,7 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
                             <CardHeader className="p-0 mb-4">
                                 <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                                    <BookOpenText className="h-6 w-6"/> Sua Configuração Astral
+                                    Sua Configuração Astrológica
                                 </CardTitle>
                                 <Separator className="mt-3 bg-accent" />
                             </CardHeader>
@@ -573,7 +603,6 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                              <CardHeader className="p-0 mb-4">
                                 <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Diamond className="h-6 w-6 mr-2" /> Interpretação</CardTitle>
-                                <Separator className="bg-accent" />
                              </CardHeader>
                              <CardContent className="p-0 space-y-6">
                                 <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
@@ -585,6 +614,7 @@ export default function AstrologyPage() {
                                         {personalizedAnalysisData.talents.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
                                     </ul>
                                 </div>
+
                                 <Separator className="my-6 bg-accent" />
                                 <div>
                                    <h4 className="text-xl font-semibold text-primary mb-2">Desafios e Lição de Vida</h4>
@@ -600,13 +630,50 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                            <CardHeader className="p-0 mb-4">
                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual</CardTitle>
-                             <Separator className="bg-accent" />
+                             <Separator className="my-4 bg-accent" />
                            </CardHeader>
                            <CardContent className="p-0">
                              <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.advice}</p>
                            </CardContent>
                         </Card>
                     </div>
+
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                           <CardHeader className="p-0 mb-4">
+                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Heart className="h-6 w-6 mr-2" /> Conselho Amoroso</CardTitle>
+                             <Separator className="my-4 bg-accent" />
+                           </CardHeader>
+                           <CardContent className="p-0">
+                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.loveAdvice}</p>
+                           </CardContent>
+                        </Card>
+                    </div>
+
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                           <CardHeader className="p-0 mb-4">
+                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Briefcase className="h-6 w-6 mr-2" /> Conselho de Trabalho</CardTitle>
+                             <Separator className="my-4 bg-accent" />
+                           </CardHeader>
+                           <CardContent className="p-0">
+                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.workAdvice}</p>
+                           </CardContent>
+                        </Card>
+                    </div>
+
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                           <CardHeader className="p-0 mb-4">
+                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Star className="h-6 w-6 mr-2" /> Previsão para o Futuro</CardTitle>
+                             <Separator className="my-4 bg-accent" />
+                           </CardHeader>
+                           <CardContent className="p-0">
+                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.futurePrediction}</p>
+                           </CardContent>
+                        </Card>
+                    </div>
+
                 </div>
             </div>
 
