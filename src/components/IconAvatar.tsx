@@ -1,7 +1,7 @@
 
 'use client';
 
-import { icons } from 'lucide-react';
+import { icons, UserCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ComponentProps, ElementType } from 'react';
 
@@ -31,7 +31,7 @@ export const IconAvatar = ({ iconName, gradientName, className, ...props }: Icon
   // OR if the icon lookup results in `undefined` (because the name is invalid),
   // it immediately falls back to a known safe default ('UserCircle2').
   // This ensures `LucideIcon` is always a valid component, preventing the crash.
-  const LucideIcon: ElementType = (iconName && icons[iconName as keyof typeof icons]) || icons['UserCircle2'];
+  const LucideIcon: ElementType = (iconName && icons[iconName as keyof typeof icons]) || UserCircle2;
     
   // A similar robust fallback for the gradient.
   const gradientClass = (gradientName && gradientMap[gradientName]) || gradientMap['aurora'];
@@ -39,7 +39,7 @@ export const IconAvatar = ({ iconName, gradientName, className, ...props }: Icon
   // This is an absolute fallback in case the primary fallback fails,
   // which should not happen. It prevents a crash.
   if (!LucideIcon) {
-    const FallbackIcon = icons['UserCircle2'];
+    const FallbackIcon = UserCircle2;
     return (
        <div
         className={cn(
