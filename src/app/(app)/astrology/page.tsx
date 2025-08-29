@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -17,6 +18,7 @@ import { Separator } from '@/components/ui/separator';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
+import Link from 'next/link';
 import { 
   SunIcon as CustomSunIcon, 
   MoonIcon as CustomMoonIcon,
@@ -544,6 +546,28 @@ export default function AstrologyPage() {
         </div>
       ) : (
         <div className="space-y-8">
+            <div className="animated-aurora-background rounded-xl">
+                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                    <CardHeader className="p-0 mb-4 text-center">
+                        <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
+                            <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0 text-center">
+                        <p className="text-lg italic text-foreground/90">
+                           "Capricórnio, hoje a disciplina é sua aliada. Foco nas metas de longo prazo trará recompensas duradouras. A paciência na comunicação evita mal-entendidos. Um bom dia para estruturar e construir."
+                        </p>
+                        <Button asChild className='mt-6'>
+                            <Link href="/whatsapp-mode">
+                                <MessageCircle className="h-5 w-5 mr-2" />
+                                Receba no WhatsApp
+                            </Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            </div>
+
+
             <div className="text-center">
                 <div className="flex justify-center items-center gap-4">
                     <h2 className="text-3xl font-serif text-foreground">Análise Astral para {birthChart.name}</h2>
