@@ -530,7 +530,7 @@ export default function AstrologyPage() {
             
              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                 {/* Coluna da Esquerda: Configuração Astral */}
-                <div className="lg:col-span-1">
+                <div className="lg:col-span-1 space-y-6">
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
                             <CardHeader className="p-0 mb-6">
@@ -553,6 +553,17 @@ export default function AstrologyPage() {
                                 </ul>
                             </CardContent>
                         </Card>
+                    </div>
+                     <div className="mt-8 flex justify-center">
+                        <Image 
+                            src="/img/CORE ASTROL.gif" 
+                            alt="Núcleo Astral em Animação" 
+                            width={500} 
+                            height={500} 
+                            unoptimized 
+                            className="rounded-lg"
+                            data-ai-hint="astral core animation"
+                        />
                     </div>
                 </div>
 
@@ -594,19 +605,6 @@ export default function AstrologyPage() {
                         </Card>
                     </div>
                 </div>
-            </div>
-
-
-            <div className="mt-12 flex justify-center">
-                <Image 
-                    src="/img/arvore-cosmo.gif" 
-                    alt="Árvore do Cosmo" 
-                    width={500} 
-                    height={500} 
-                    unoptimized 
-                    className="rounded-lg"
-                    data-ai-hint="cosmic tree animation"
-                />
             </div>
 
             <div className="mt-8 space-y-4">
