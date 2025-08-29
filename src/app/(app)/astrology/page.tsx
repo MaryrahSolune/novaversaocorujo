@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -565,28 +564,6 @@ export default function AstrologyPage() {
         </div>
       ) : (
         <div className="space-y-8">
-            <div className="animated-aurora-background rounded-xl">
-                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4 text-center">
-                        <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
-                            <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0 text-center">
-                        <p className="text-lg italic text-foreground/90">
-                           "{dailyMessage}"
-                        </p>
-                        <Button asChild className='mt-6'>
-                            <Link href="/whatsapp-mode">
-                                <MessageCircle className="h-5 w-5 mr-2" />
-                                Receba no WhatsApp
-                            </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
-            </div>
-
-
             <div className="text-center">
                 <div className="flex justify-center items-center gap-4">
                     <h2 className="text-3xl font-serif text-foreground">Análise Astral para {birthChart.name}</h2>
@@ -602,7 +579,7 @@ export default function AstrologyPage() {
             </div>
             
              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                {/* Coluna da Esquerda: Configuração Astral */}
+                {/* Coluna da Esquerda: Configuração Astral, GIF e Mensagem Diária */}
                 <div className="lg:col-span-1 space-y-6">
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
@@ -627,7 +604,7 @@ export default function AstrologyPage() {
                             </CardContent>
                         </Card>
                     </div>
-                     <div className="mt-8 flex justify-center">
+                    <div className="mt-8 flex justify-center">
                         <Image 
                             src="/img/CORE ASTROL.gif" 
                             alt="Núcleo Astral em Animação" 
@@ -637,6 +614,26 @@ export default function AstrologyPage() {
                             className="rounded-lg"
                             data-ai-hint="astral core animation"
                         />
+                    </div>
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4 text-center">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
+                                    <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="p-0 text-center">
+                                <p className="text-lg italic text-foreground/90">
+                                "{dailyMessage}"
+                                </p>
+                                <Button asChild className='mt-6'>
+                                    <Link href="/whatsapp-mode">
+                                        <MessageCircle className="h-5 w-5 mr-2" />
+                                        Receba no WhatsApp
+                                    </Link>
+                                </Button>
+                            </CardContent>
+                        </Card>
                     </div>
                 </div>
 
@@ -704,19 +701,6 @@ export default function AstrologyPage() {
                            </CardContent>
                         </Card>
                     </div>
-
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                           <CardHeader className="p-0 mb-4">
-                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Star className="h-6 w-6 mr-2" /> Previsão para o Futuro</CardTitle>
-                             <Separator className="my-4 bg-accent" />
-                           </CardHeader>
-                           <CardContent className="p-0">
-                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.futurePrediction}</p>
-                           </CardContent>
-                        </Card>
-                    </div>
-
                 </div>
             </div>
 
@@ -750,5 +734,3 @@ export default function AstrologyPage() {
     </div>
   );
 }
-
-    
