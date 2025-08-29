@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -281,7 +280,7 @@ export default function AstrologyPage() {
           advice: "Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia e conectar você com a paciência e a resiliência do seu núcleo astrológico.",
           loveAdvice: "No amor, sua lealdade é um tesouro, mas permita-se ser vulnerável. Sua Vênus em Aquário anseia por amizade e liberdade na relação; encontre um parceiro que seja seu melhor amigo e respeite seu espaço. Evite controlar excessivamente por medo da instabilidade. A verdadeira segurança afetiva vem da confiança mútua, não da posse.",
           workAdvice: "Sua disciplina capricorniana e seu olhar virginiano para detalhes o tornam um profissional excepcional. Canalize sua ambição para projetos que tenham significado e impacto a longo prazo. Aprenda a delegar para não se sobrecarregar. Sua maior contribuição está na construção de estruturas sólidas e na execução impecável.",
-          futurePrediction: "O futuro reserva a colheita dos frutos de sua paciência e trabalho duro. Grandes realizações materiais e a construção de um legado sólido estão em seu caminho, mas o verdadeiro sucesso virá ao equilibrar sua ambição com a compaixão e a conexão humana. Uma grande estrutura, seja uma família ou uma empresa, florescerá sob sua liderança."
+          futurePrediction: "Seu futuro reserva a colheita dos frutos de sua paciência e trabalho duro. Grandes realizações materiais e a construção de um legado sólido estão em seu caminho, mas o verdadeiro sucesso virá ao equilibrar sua ambição com a compaixão e a conexão humana. Uma grande estrutura, seja uma família ou uma empresa, florescerá sob sua liderança."
         },
       '1': {
         summary: "Com o Sol em Aquário, sua essência é a de um visionário, sempre à frente do seu tempo. Sua Lua em Gêmeos lhe dá uma mente ágil e uma necessidade de comunicação, enquanto o Ascendente em Libra o torna um mediador charmoso e sociável. Sua mente é estruturada (Mercúrio em Capricórnio), seu amor é idealista (Vênus em Peixes) e sua ação é corajosa (Marte em Áries). Você é a cola que une diferentes grupos de pessoas.",
