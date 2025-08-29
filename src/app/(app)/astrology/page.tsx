@@ -420,11 +420,10 @@ export default function AstrologyPage() {
           futurePrediction: "Seu futuro será marcado por uma grande transformação pessoal que o levará a uma posição de poder e influência. Você se tornará um curador ou um guia para outros, ajudando-os a navegar por suas próprias profundezas. A construção de uma segurança material sólida (Touro) será o alicerce para sua poderosa jornada espiritual."
         }
     };
-    const signIndex = getZodiacSignIndex(birthChart.birthDate);
-    const signKey = String(signIndex);
+    const signIndex = String(new Date(birthChart.birthDate).getFullYear() % 10);
     return { 
-        personalizedPlanetData: planetDataSets[signKey] || planetDataSets['0'], 
-        personalizedAnalysisData: personalizedAnalysisDataSets[signKey] || personalizedAnalysisDataSets['0'] 
+        personalizedPlanetData: planetDataSets[signIndex] || planetDataSets['0'], 
+        personalizedAnalysisData: personalizedAnalysisDataSets[signIndex] || personalizedAnalysisDataSets['0'] 
     };
   }, [birthChart.birthDate]);
   useEffect(() => {
@@ -464,11 +463,10 @@ export default function AstrologyPage() {
   }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    // Special handling for birthLocation to make it uppercase
-    if (name === 'birthLocation') {
-      setBirthChart(prev => ({ ...prev, [name]: value.toUpperCase() }));
+    if (name === 'name') {
+        setBirthChart(prev => ({ ...prev, [name]: value.toUpperCase() }));
     } else {
-      setBirthChart(prev => ({ ...prev, [name]: value }));
+        setBirthChart(prev => ({ ...prev, [name]: value }));
     }
   };
   const handleSubmit = async (e: React.FormEvent) => {
@@ -619,7 +617,7 @@ export default function AstrologyPage() {
                             </CardContent>
                         </Card>
                     </div>
-                    <div className="flex justify-center">
+                     <div className="flex justify-center">
                         <Image 
                             src="/img/CORE ASTROL.gif" 
                             alt="Núcleo Astral em Animação" 
@@ -630,7 +628,7 @@ export default function AstrologyPage() {
                             data-ai-hint="astral core animation"
                         />
                     </div>
-                     <div className="animated-aurora-background rounded-xl">
+                   <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                            <CardHeader className="p-0 mb-4 text-center">
                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
@@ -731,7 +729,7 @@ export default function AstrologyPage() {
             </div>
             
             <div className="mt-8 space-y-4">
-                <div className="flex justify-center">
+                <div className="flex justify-center w-full">
                     {isLoadingImage ? (
                         <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
                             <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
