@@ -537,8 +537,8 @@ export default function AstrologyPage() {
                                 <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
                                     <BookOpenText className="h-6 w-6"/> Sua Configuração Astral
                                 </CardTitle>
+                                <Separator className="mt-3 bg-accent" />
                             </CardHeader>
-                             <Separator className="mb-6 bg-accent" />
                             <CardContent className="p-0">
                                 <ul className="space-y-4 text-foreground/90 font-medium">
                                     {personalizedPlanetData.map(p => (
@@ -573,6 +573,7 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                              <CardHeader className="p-0 mb-4">
                                 <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Diamond className="h-6 w-6 mr-2" /> Interpretação</CardTitle>
+                                <Separator className="bg-accent" />
                              </CardHeader>
                              <CardContent className="p-0 space-y-6">
                                 <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
@@ -598,6 +599,7 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                            <CardHeader className="p-0 mb-4">
                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual</CardTitle>
+                             <Separator className="bg-accent" />
                            </CardHeader>
                            <CardContent className="p-0">
                              <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.advice}</p>
