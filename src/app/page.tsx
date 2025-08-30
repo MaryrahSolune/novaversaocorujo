@@ -90,7 +90,7 @@ export default function HomePage() {
       titleKey: "missionPrecisionTitle",
        descriptionParts: [
         { text: "Descreva seu ", isHighlighted: false },
-        { text: "Sonhos", isHighlighted: true, color: "text-fuchsia-500" },
+        { text: "Sonhos", isHighlighted: true, color: "text-pink-400" },
         { text: " detalhados para obter interpretação profética.", isHighlighted: false },
       ],
     },
@@ -106,7 +106,10 @@ export default function HomePage() {
     {
       icon: <Grid3x3 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "mesaRealTitle",
-      descriptionKey: "mesaRealDescription"
+      descriptionParts: [
+        { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
+        { text: "Baralho Cigano de 36 cartas.", isHighlighted: true, color: "text-red-400" }
+      ]
     },
     {
       icon: <BookCopy className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
