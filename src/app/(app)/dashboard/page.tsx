@@ -1,3 +1,4 @@
+
 // src/app/(app)/dashboard/page.tsx
 'use client';
 
@@ -132,30 +133,20 @@ export default function DashboardPage() {
   const handleClaimDailyReward = async () => {
     if (!currentUser?.uid || isClaimingReward || cooldownEndTime) return;
 
-    console.log('[DEBUG] handleClaimDailyReward: Function called.');
-    console.log('[DEBUG] handleClaimDailyReward: User UID:', currentUser.uid);
-
     setIsClaimingReward(true);
     try {
       const result = await claimDailyReward(currentUser.uid);
-      
-      console.log('[DEBUG] handleClaimDailyReward: Result from service:', JSON.stringify(result, null, 2));
       
       if (result.success && result.reward) {
         toast({ 
           title: t('rewardClaimedSuccessTitle'), 
           description: t('rewardClaimedSuccessDescription', { reward: `${result.reward.value} ${t(result.reward.type as TranslationKey)}` }) 
         });
-        console.log('[DEBUG] handleClaimDailyReward: Success. Refreshing profile and credits.');
         await refreshUserProfile();
         await refreshCredits();
       } else {
-        // If the claim failed, we still want to refresh the user profile
-        // to get the most up-to-date `lastClaimTimestamp`.
-        console.log('[DEBUG] handleClaimDailyReward: Claim failed. Refreshing profile to sync state.');
         await refreshUserProfile();
         
-        // The service now returns a specific cooldown time if that was the reason for failure.
         if (result.cooldownEndTime) {
             const remaining = result.cooldownEndTime - Date.now();
             if (remaining > 0) {
@@ -166,13 +157,9 @@ export default function DashboardPage() {
                 description: t('rewardClaimErrorCooldown', { time: formattedTime }),
                 variant: 'destructive',
               });
-               // This is the crucial part: set the cooldown timer on the client
-               // based on the accurate time returned from the server.
-              console.log(`[DEBUG] handleClaimDailyReward: Cooldown active. Setting cooldown end time to: ${new Date(result.cooldownEndTime).toISOString()}`);
               setCooldownEndTime(result.cooldownEndTime);
             }
         } else {
-           // Handle other generic errors
            toast({
             title: t('rewardClaimErrorTitle'),
             description: result.message || t('rewardClaimErrorGeneric'),
@@ -182,9 +169,8 @@ export default function DashboardPage() {
       }
     } catch (error) {
       toast({ title: t('rewardClaimErrorTitle'), description: t('rewardClaimErrorGeneric'), variant: 'destructive' });
-      console.error("[DEBUG] handleClaimDailyReward: CATCH BLOCK - Error claiming daily reward:", error);
+      console.error("Error claiming daily reward:", error);
     } finally {
-      console.log('[DEBUG] handleClaimDailyReward: FINALLY block. Setting isClaimingReward to false.');
       setIsClaimingReward(false);
     }
   };
