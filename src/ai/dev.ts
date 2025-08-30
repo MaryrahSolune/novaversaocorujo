@@ -1,4 +1,3 @@
-
 import { config } from 'dotenv';
 config();
 
@@ -15,7 +14,3 @@ import '@/ai/flows/interpret-i-ching-reading.ts';
 import '@/ai/flows/generate-astral-blessing.ts';
 import '@/ai/flows/generate-daily-astrology-reading.ts';
 import '@/ai/flows/interpret-buzios-reading.ts';
-
-
-
-

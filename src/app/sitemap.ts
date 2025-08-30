@@ -1,4 +1,3 @@
-
 import { type MetadataRoute } from 'next'
  
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terms',
     '/astrology',
     '/buzios',
+    '/i-ching',
+    '/mesa-real',
+    '/ogham',
+    '/yidams',
   ];
 
   return staticRoutes.map((route) => ({
