@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 import { rtdb } from '@/lib/firebase';
 import { ref, onValue, off, get, set, serverTimestamp, query, orderByChild, equalTo } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
-import { getUserProfileByEmail, type UserProfileData, createUserProfileWithPassword } from '@/services/userService';
+import { getUserProfileByEmail, type UserProfileData, createUserProfileWithPassword, getUserProfile } from '@/services/userService';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
@@ -35,75 +35,30 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [creditsLoading, setCreditsLoading] = useState(true);
   const router = useRouter();
   const { toast } = useToast();
-
-  const fetchUserSpecificData = useCallback(async (uid: string) => {
-    setLoading(true);
-    setCreditsLoading(true);
-    try {
-        const profileRef = ref(rtdb, `users/${uid}/profile`);
-        const creditsRef = ref(rtdb, `users/${uid}/credits`);
-
-        const profileSnapshot = await get(profileRef);
-        const creditsSnapshot = await get(creditsRef);
-
-        if (profileSnapshot.exists()) {
-            const profileData = profileSnapshot.val();
-            const fullProfile = { uid, ...profileData };
-            setCurrentUser(fullProfile);
-            sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
-        } else {
-            // Se o perfil não existe, desloga
-            await logout();
-            return;
-        }
-
-        if (creditsSnapshot.exists()) {
-            setUserCredits(creditsSnapshot.val() as UserCreditsData);
-        }
-
-    } catch (error) {
-        console.error("Error fetching user data on login/refresh:", error);
-        await logout(); // Desloga em caso de erro para evitar estado inconsistente
-    } finally {
-        setLoading(false);
-        setCreditsLoading(false);
-    }
-  }, []);
-
-  // Effect to handle initial auth state from sessionStorage
+  
+  // Revised useEffect for session initialization
   useEffect(() => {
     let isMounted = true;
-    const initializeSession = async () => {
-        setLoading(true);
+    const sessionUserStr = sessionStorage.getItem('currentUser');
+    if (sessionUserStr) {
         try {
-            const storedUser = sessionStorage.getItem('currentUser');
-            if (storedUser) {
-                const userData: CurrentUserType = JSON.parse(storedUser);
-                if (isMounted) {
-                    setCurrentUser(userData);
-                    // Fetch latest data on initial load for the logged-in user
-                    await fetchUserSpecificData(userData.uid);
-                }
-            } else {
-                 if(isMounted) {
-                    setCreditsLoading(false);
-                 }
+            const sessionUser: CurrentUserType = JSON.parse(sessionUserStr);
+            if (sessionUser && sessionUser.uid && isMounted) {
+                setCurrentUser(sessionUser);
+                refreshCredits(sessionUser.uid); // Pass uid directly
             }
         } catch (error) {
-            console.error("Failed to parse user from sessionStorage", error);
+            console.error("Failed to parse user from sessionStorage:", error);
             sessionStorage.removeItem('currentUser');
-             if(isMounted) {
-                setCreditsLoading(false);
-             }
-        } finally {
-             if (isMounted) {
-                setLoading(false);
-             }
         }
-    };
-    initializeSession();
+    }
+    if (isMounted) {
+      setLoading(false);
+      setCreditsLoading(false);
+    }
     return () => { isMounted = false; };
-  }, [fetchUserSpecificData]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<boolean> => {
     setLoading(true);
@@ -112,7 +67,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const userRecord = await getUserProfileByEmail(email);
 
       if (userRecord && userRecord.password === password_DO_NOT_USE) {
-        await fetchUserSpecificData(userRecord.uid);
+        const fullProfile: CurrentUserType = { uid: userRecord.uid, ...userRecord.profile };
+        setCurrentUser(fullProfile);
+        sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
+        await refreshCredits(userRecord.uid);
         return true;
       } else {
         toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive"});
@@ -140,15 +98,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
         const newUser = await createUserProfileWithPassword(displayName, email, password_DO_NOT_USE);
         if(newUser) {
-            await fetchUserSpecificData(newUser.uid);
+            const fullProfile: CurrentUserType = { uid: newUser.uid, ...newUser.profile };
+            setCurrentUser(fullProfile);
+            sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
+            await refreshCredits(newUser.uid);
             return true;
         }
         return false;
-    } catch (error) {
+    } catch (error: any) {
         console.error("Signup page error:", error);
         toast({
             title: "Falha no Cadastro",
-            description: (error as Error).message || "Ocorreu um erro desconhecido.",
+            description: error.message || "Ocorreu um erro desconhecido.",
             variant: "destructive",
         });
         return false;
@@ -170,12 +131,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const refreshUserProfile = useCallback(async () => {
      if (currentUser?.uid) {
         setLoading(true);
-        const profileRef = ref(rtdb, `users/${currentUser.uid}/profile`);
         try {
-            const snapshot = await get(profileRef);
-            if(snapshot.exists()){
-                const profileData = snapshot.val();
-                const fullProfile = { uid: currentUser.uid, ...profileData };
+            const profileData = await getUserProfile(currentUser.uid);
+            if(profileData){
+                const fullProfile: CurrentUserType = { uid: currentUser.uid, ...profileData };
                 setCurrentUser(fullProfile);
                 sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
             } else {
@@ -188,12 +147,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             setLoading(false);
         }
      }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser?.uid]);
 
-  const refreshCredits = useCallback(async () => {
-    if (currentUser?.uid) {
+  const refreshCredits = useCallback(async (uid?: string) => {
+    const userId = uid || currentUser?.uid;
+    if (userId) {
        setCreditsLoading(true);
-       const creditsRef = ref(rtdb, `users/${currentUser.uid}/credits`);
+       const creditsRef = ref(rtdb, `users/${userId}/credits`);
        try {
           const snapshot = await get(creditsRef);
           if (snapshot.exists()) {

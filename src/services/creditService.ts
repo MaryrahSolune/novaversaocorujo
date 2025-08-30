@@ -88,15 +88,23 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   try {
     const transactionResult = await runTransaction(userRef, (currentUserData) => {
       if (!currentUserData || !currentUserData.profile) {
-        return; // Abort if user or profile doesn't exist
+        // This can happen for new users, so we initialize the profile part
+        if (currentUserData) {
+            currentUserData.profile = {
+                dailyRewardStreak: 0,
+                lastClaimTimestamp: null,
+            };
+        } else {
+            return; // Abort if user data is completely null
+        }
       }
       
       const now = Date.now();
       const lastClaim = currentUserData.profile.lastClaimTimestamp || 0;
 
       // Check for cooldown within the transaction for atomicity
-      if (now - lastClaim < (GIFT_COOLDOWN_MILLISECONDS - 1000) ) { // 1s grace period
-        return; 
+      if (now - lastClaim < (GIFT_COOLDOWN_MILLISECONDS - 2000) ) { // 2s grace period for clock differences
+        return; // Abort transaction
       }
       
       let streak = currentUserData.profile.dailyRewardStreak || 0;
@@ -130,8 +138,8 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       await runTransaction(creditsRef, (currentCredits) => {
           if (currentCredits) {
               currentCredits.balance = (currentCredits.balance || 0) + reward.value;
-          } else {
-            return { balance: reward.value, freeCreditClaimed: false };
+          } else { // Initialize credits if they don't exist for some reason
+            return { balance: (INITIAL_CREDITS + reward.value), freeCreditClaimed: false };
           }
           return currentCredits;
       });
