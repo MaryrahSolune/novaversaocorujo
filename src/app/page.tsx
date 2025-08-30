@@ -116,7 +116,11 @@ export default function HomePage() {
     {
       icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "oghamOracleTitle",
-      descriptionKey: "oghamOracleDescription"
+      descriptionParts: [
+        { text: "Vibre na frequência das ", isHighlighted: false },
+        { text: "Árvores Sagradas", isHighlighted: true, color: "text-amber-700" },
+        { text: " e inicie sua Descoberta Espiritual.", isHighlighted: false },
+      ]
     },
      {
       icon: <Shell className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
