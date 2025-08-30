@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { getReadingById, type ReadingData } from '@/services/readingService';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy, Download, AlertTriangle } from 'lucide-react';
@@ -243,38 +243,6 @@ export default function ViewReadingPage() {
             )}
           </CardHeader>
           <CardContent className="space-y-8">
-
-            {reading.type === 'mesa_real' && (
-               <div className="space-y-4 p-4 border border-primary/20 rounded-lg bg-card/50">
-                    <Button onClick={handleGenerateAudio} disabled={isGeneratingAudio} className="w-full sm:w-auto">
-                        {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlayCircle className="mr-2 h-4 w-4" />}
-                        {isGeneratingAudio ? "Gerando narração..." : `Ouvir Leitura (-${AUDIO_GENERATION_COST} crédito)`}
-                    </Button>
-                    {audioUrl && (
-                        <div className="mt-4 space-y-3">
-                             <Alert>
-                                <AlertTriangle className="h-4 w-4" />
-                                <AlertTitle>Atenção</AlertTitle>
-                                <AlertDescription>
-                                    O áudio gerado é temporário. Salve-o em seu computador (clicando nos três pontos do player e em "Fazer o download") pois ele será perdido se a página for atualizada.
-                                </AlertDescription>
-                            </Alert>
-                            <audio controls src={audioUrl} className="w-full">
-                                Seu navegador não suporta o elemento de áudio.
-                            </audio>
-                             <Button asChild variant="link" size="sm">
-                                <a href={audioUrl} download={`leitura_mesa_real_${reading.id}.wav`}>
-                                    <Download className="mr-2 h-4 w-4"/>
-                                    Download do Áudio
-                                </a>
-                            </Button>
-                        </div>
-                    )}
-                    {audioError && <p className="text-destructive text-sm mt-2">{audioError}</p>}
-                </div>
-            )}
-
-
             {(reading.type === 'tarot' || reading.type === 'cigano') && (
               <>
                 <div>
@@ -606,6 +574,44 @@ export default function ViewReadingPage() {
             </div>
 
           </CardContent>
+          <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4">
+             {reading.type === 'mesa_real' && (
+               <div className="space-y-4 p-4 rounded-lg bg-card/50 w-full">
+                    <Button onClick={handleGenerateAudio} disabled={isGeneratingAudio} className="w-full sm:w-auto" variant="mystic-glow">
+                        {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlayCircle className="mr-2 h-4 w-4" />}
+                        {isGeneratingAudio ? "Gerando narração..." : `Ouvir Leitura (-${AUDIO_GENERATION_COST} crédito)`}
+                    </Button>
+                    {audioUrl && (
+                        <div className="mt-4 space-y-3">
+                             <Alert>
+                                <AlertTriangle className="h-4 w-4" />
+                                <AlertTitle>Atenção</AlertTitle>
+                                <AlertDescription>
+                                    O áudio gerado é temporário. Salve-o em seu computador (clicando nos três pontos do player e em "Fazer o download") pois ele será perdido se a página for atualizada.
+                                </AlertDescription>
+                            </Alert>
+                            <audio controls src={audioUrl} className="w-full">
+                                Seu navegador não suporta o elemento de áudio.
+                            </audio>
+                             <Button asChild variant="link" size="sm">
+                                <a href={audioUrl} download={`leitura_mesa_real_${reading.id}.wav`}>
+                                    <Download className="mr-2 h-4 w-4"/>
+                                    Download do Áudio
+                                </a>
+                            </Button>
+                        </div>
+                    )}
+                    {audioError && <p className="text-destructive text-sm mt-2">{audioError}</p>}
+                </div>
+            )}
+
+             <Button asChild variant="outline" size="lg">
+                <Link href="/dashboard">
+                  <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Link>
+              </Button>
+
+          </CardFooter>
         </Card>
       </div>
     </div>
