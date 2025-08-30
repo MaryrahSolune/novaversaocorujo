@@ -329,27 +329,15 @@ export default function BuziosPage() {
       </div>
 
        <div className="mt-12 flex justify-center">
-        { !readingStarted ? (
-            <Image 
-                src="/img/buzios.gif" 
-                alt="Animação de búzios caindo" 
-                width={500} 
-                height={500} 
-                unoptimized 
-                className="rounded-lg"
-                data-ai-hint="cowrie shells falling animation"
-            />
-        ) : (
-            <Image
-                src="/img/maos coraçao.gif"
-                alt="Animação de mãos formando um coração"
-                data-ai-hint="hands forming heart animation"
-                width={500}
-                height={500}
-                unoptimized
-                className="rounded-lg"
-            />
-        )}
+        <Image
+            src="/img/maos coraçao.gif"
+            alt="Animação de mãos formando um coração"
+            data-ai-hint="hands forming heart animation"
+            width={500}
+            height={500}
+            unoptimized
+            className="rounded-lg"
+        />
       </div>
     </div>
   );
