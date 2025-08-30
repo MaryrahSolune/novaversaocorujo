@@ -1,3 +1,4 @@
+
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -359,6 +360,9 @@ export type TranslationKey =
   | 'yidamsMenuDescription'
   | 'astrologyMenuDescription'
   | 'creditsMenuDescription'
+  | 'buziosOracle'
+  | 'buziosMenuDescription'
+  | 'consultarBuzios'
   ;
 
 interface LanguageContextType {
@@ -718,6 +722,9 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
     astrologyMenuDescription: 'Register your birth chart and get daily insights.',
     creditsMenuDescription: 'Purchase more credits to continue your journey.',
+    buziosOracle: 'Búzios Oracle',
+    buziosMenuDescription: 'Consult the sacred cowrie shells and receive guidance from the Orixás.',
+    consultarBuzios: 'Consult Búzios',
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -791,7 +798,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyGiftSuccessToastTitle: 'Presente Resgatado!',
     dailyGiftSuccessToastDescription: "Você recebeu: {reward}!",
     dailyGiftErrorToastTitle: 'Erro ao Resgatar',
-    dailyGiftErrorCooldown: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
+    dailyGiftCooldownError: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
     dailyGiftErrorGeneric: "Não foi possível resgatar a recompensa. Tente novamente.",
     recentReadingsTitle: 'Leituras Recentes',
     noRecentReadings: 'Nenhuma leitura recente encontrada.',
@@ -1069,6 +1076,9 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
     astrologyMenuDescription: 'Cadastre seu mapa astral e receba insights diários.',
     creditsMenuDescription: 'Compre mais créditos para continuar sua jornada.',
+    buziosOracle: 'Oráculo de Búzios',
+    buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
+    consultarBuzios: 'Consultar Búzios',
   }
 };
 
