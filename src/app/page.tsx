@@ -89,7 +89,7 @@ export default function HomePage() {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionPrecisionTitle",
       descriptionParts: [
-        { text: "Descreva seus ", isHighlighted: false },
+        { text: "Descreva seu ", isHighlighted: false },
         { text: "Sonhos", isHighlighted: true, color: "text-fuchsia-500" },
         { text: " detalhados para obter interpretação profética.", isHighlighted: false },
       ],
@@ -107,7 +107,11 @@ export default function HomePage() {
     {
       icon: <BookCopy className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "iChingOracle",
-      descriptionKey: "iChingMenuDescription"
+      descriptionParts: [
+        { text: "Consulte o antigo ", isHighlighted: false },
+        { text: "oráculo chinês", isHighlighted: true, color: "text-green-400" },
+        { text: " para obter sabedoria.", isHighlighted: false },
+      ],
     },
     {
       icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
