@@ -238,35 +238,8 @@ export default function AstrologyPage() {
             { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
             { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
             { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
-        ],
-        '10': [ // Sagittarius
-            { planet: 'Sol em Sagitário', sign: '', characteristic: 'Sua essência é otimista, filosófica e amante da liberdade, sempre em busca de aventura e conhecimento.' },
-            { planet: 'Lua em Áries', sign: '', characteristic: 'Sua alma é corajosa e independente, encontrando segurança na ação e na conquista de novos desafios.' },
-            { planet: 'Ascendente em Gêmeos', sign: '', characteristic: 'Você se apresenta ao mundo de forma curiosa, comunicativa e versátil, com uma mente sempre ativa.' },
-            { planet: 'Mercúrio em Escorpião', sign: '', characteristic: 'Sua mente é profunda e investigativa, comunicando-se com intensidade e um desejo de ir além da superfície.' },
-            { planet: 'Vênus em Libra', sign: '', characteristic: 'No amor, você busca harmonia, beleza e uma parceria intelectual, valorizando a justiça e a diplomacia.' },
-            { planet: 'Marte em Virgem', sign: '', characteristic: 'Sua ação é metódica, precisa e eficiente, focada em aperfeiçoar e servir com diligência.' },
-            { planet: 'Júpiter em Touro', sign: '', characteristic: 'Sua sorte se expande através da paciência, da construção de valores sólidos e da conexão com a natureza.' },
-            { planet: 'Saturno em Gêmeos', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à comunicação, ao aprendizado e ao medo da superficialidade.' },
-            { planet: 'Urano em Libra', sign: '', characteristic: 'Vivencia revoluções através dos relacionamentos, da arte e da busca por novas formas de justiça.' },
-            { planet: 'Netuno em Virgem', sign: '', characteristic: 'Compartilha um sonho de purificação, serviço e busca pela ordem em meio ao caos.' },
-            { planet: 'Plutão em Leão', sign: '', characteristic: 'Tem o poder de transformar a criatividade, a liderança e a forma como a autoexpressão é percebida.' }
-        ],
-         '11': [ // Pisces
-            { planet: 'Sol em Peixes', sign: '', characteristic: 'Sua essência é compassiva, sonhadora e artística, com uma profunda conexão com o mundo espiritual e o inconsciente coletivo.' },
-            { planet: 'Lua em Câncer', sign: '', characteristic: 'Sua alma é protetora e sensível, encontrando segurança nos laços familiares, na intimidade e no cuidado emocional.' },
-            { planet: 'Ascendente em Escorpião', sign: '', characteristic: 'Você se apresenta ao mundo com uma aura magnética, intensa e misteriosa, escondendo uma grande profundidade.' },
-            { planet: 'Mercúrio em Aquário', sign: '', characteristic: 'Sua mente é inovadora e humanitária, comunicando-se de forma original e com foco em ideias progressistas.' },
-            { planet: 'Vênus em Touro', sign: '', characteristic: 'No amor, você busca segurança, estabilidade e prazer sensorial, valorizando a lealdade e a construção de um relacionamento sólido.' },
-            { planet: 'Marte em Gêmeos', sign: '', characteristic: 'Sua ação é versátil e mental, agindo através da comunicação, da curiosidade e da adaptação a diferentes situações.' },
-            { planet: 'Júpiter em Leão', sign: '', characteristic: 'Sua sorte se expande através da criatividade, da generosidade e da autoexpressão confiante.' },
-            { planet: 'Saturno em Câncer', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados à família, às emoções e à criação de um porto seguro.' },
-            { planet: 'Urano em Libra', sign: '', characteristic: 'Vivencia revoluções através dos relacionamentos, da arte e da busca por novas formas de justiça.' },
-            { planet: 'Netuno em Virgem', sign: '', characteristic: 'Compartilha um sonho de purificação, serviço e busca pela ordem em meio ao caos.' },
-            { planet: 'Plutão em Leão', sign: '', characteristic: 'Tem o poder de transformar a criatividade, a liderança e a forma como a autoexpressão é percebida.' }
         ]
     };
-
     const personalizedAnalysisDataSets: Record<string, { summary: string; talents: string[]; challenges: string[]; advice: string; loveAdvice: string; workAdvice: string; futurePrediction: string; }> = {
         '0': {
           summary: "Você é a personificação da ambição disciplinada (Sol em Capricórnio) com uma alma que anseia por segurança tangível e prazeres sensoriais (Lua em Touro). Sua forma de interagir com o mundo é metódica e precisa (Ascendente em Virgem). Sua mente é expansiva e filosófica (Mercúrio em Sagitário), seus valores são originais e humanitários (Vênus em Aquário) e sua ação é movida pela intuição e compaixão (Marte em Peixes). Você constrói seus sonhos tijolo por tijolo, com uma paciência que poucos possuem.",
@@ -862,4 +835,3 @@ export default function AstrologyPage() {
     </div>
   );
 }
-
