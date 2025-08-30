@@ -90,7 +90,7 @@ export default function HomePage() {
       titleKey: "missionPrecisionTitle",
        descriptionParts: [
         { text: "Descreva seu ", isHighlighted: false },
-        { text: "Sonhos", isHighlighted: true, color: "text-pink-400" },
+        { text: "Sonho", isHighlighted: true, color: "text-pink-400" },
         { text: " detalhados para obter interpretação profética.", isHighlighted: false },
       ],
     },
@@ -124,7 +124,7 @@ export default function HomePage() {
     {
       icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "oghamOracleTitle",
-      descriptionParts: [
+       descriptionParts: [
         { text: "Vibre na frequência das ", isHighlighted: false },
         { text: "Árvores Sagradas", isHighlighted: true, color: "text-amber-700" },
         { text: " e inicie sua Descoberta Espiritual.", isHighlighted: false },
@@ -133,7 +133,7 @@ export default function HomePage() {
      {
       icon: <Shell className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "buziosOracle",
-      descriptionParts: [
+       descriptionParts: [
         { text: "Consulte os ", isHighlighted: false },
         { text: "Búzios Sagrados", isHighlighted: true, color: "text-cyan-400" },
         { text: " e receba a orientação dos ", isHighlighted: false },
@@ -144,7 +144,10 @@ export default function HomePage() {
     {
       icon: <Flower className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "yidamsPathTitle",
-      descriptionKey: "yidamsPathDescription"
+      descriptionParts: [
+        { text: "Escolha uma carta a aprenda sobre ", isHighlighted: false },
+        { text: "A Divindade de sua jornada.", isHighlighted: true, color: "text-orange-400" },
+      ],
     },
     {
       icon: <Sparkles className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
