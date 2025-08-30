@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2 } from 'lucide-react';
+import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2, BookCopy } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/AppHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -95,6 +95,11 @@ export default function HomePage() {
       icon: <Grid3x3 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "mesaRealTitle",
       descriptionKey: "mesaRealDescription"
+    },
+    {
+      icon: <BookCopy className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      titleKey: "iChingOracle",
+      descriptionKey: "iChingMenuDescription"
     },
     {
       icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
