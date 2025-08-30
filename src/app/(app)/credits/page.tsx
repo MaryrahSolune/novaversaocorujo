@@ -68,7 +68,7 @@ export default function CreditsPage() {
       
       let redirectUrl = 'https://buy.stripe.com/test_28E7sLbgO0VobAg4XO6Na00'; // Default for package 1 (Seeker's Pack)
       if (pkgId === 2) {
-        redirectUrl = 'https://buy.stripe.com/test_bJecN54Sq7jM8o4cqg6Na01'; // Link for package 2 (Oracle's Bundle)
+        redirectUrl = 'https://buy.stripe.com/test_bJecN54Sqg6Na01'; // Link for package 2 (Oracle's Bundle)
       }
       if (pkgId === 3) {
         redirectUrl = 'https://buy.stripe.com/test_00w14n98G6fI47O75W6Na02'; // Link for package 3 (Mystic's Trove)
@@ -149,8 +149,8 @@ export default function CreditsPage() {
                     <CardFooter className="mt-2">
                       <Button
                         onClick={handlePixPurchase}
-                        className="w-full text-lg py-3 animated-aurora-background"
-                        variant={'outline'}
+                        className="w-full text-lg py-3"
+                        variant={'mystic-glow'}
                         disabled={claimingFreeCredit || redirecting}
                       >
                         Pagar com Pix
@@ -187,4 +187,3 @@ export default function CreditsPage() {
     </div>
   );
 }
-

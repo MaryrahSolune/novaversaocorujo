@@ -119,50 +119,71 @@ export default function AppHeader() {
           </span>
         </Link>
         
+        {/* Desktop Menu */}
+        {isClient && showAppMenu && (
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "transition-colors hover:text-primary/90",
+                  pathname === link.href ? "text-primary font-semibold" : "text-muted-foreground"
+                )}
+              >
+                {t(link.labelKey)}
+              </Link>
+            ))}
+          </nav>
+        )}
+
         <div className="flex-grow"></div>
 
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
 
+          {/* Mobile Menu Trigger */}
           {isClient && showAppMenu && (
-             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-              <SheetTrigger asChild>
-                  <Button variant="ghost" className="text-lg font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary hover:text-accent font-bold">
-                      <Menu className="mr-2 h-5 w-5" />
-                      Menu
-                  </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-card/95 backdrop-blur-lg flex flex-col p-0">
-                  <SheetHeader className="p-6">
-                      <SheetTitle className="text-2xl font-serif text-primary">Nossos Oráculos</SheetTitle>
-                      <SheetDescription>
-                          Explore as ferramentas de sabedoria para iluminar seu caminho.
-                      </SheetDescription>
-                  </SheetHeader>
-                  <ScrollArea className="flex-1">
-                    <div className="py-4 space-y-2 px-6">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className={cn(
-                                "flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-primary/10",
-                                pathname === link.href ? "bg-primary/20" : "bg-transparent"
-                                )}
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <div>{link.icon}</div>
-                                <div className="flex-grow">
-                                <p className="font-semibold text-foreground">{t(link.labelKey)}</p>
-                                <p className="text-sm text-muted-foreground">{t(link.descriptionKey)}</p>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
-                  </ScrollArea>
-              </SheetContent>
-            </Sheet>
+             <div className="md:hidden">
+                <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <Menu className="h-6 w-6" />
+                        <span className="sr-only">Abrir Menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-card/95 backdrop-blur-lg flex flex-col p-0">
+                    <SheetHeader className="p-6">
+                        <SheetTitle className="text-2xl font-serif text-primary">Nossos Oráculos</SheetTitle>
+                        <SheetDescription>
+                            Explore as ferramentas de sabedoria para iluminar seu caminho.
+                        </SheetDescription>
+                    </SheetHeader>
+                    <ScrollArea className="flex-1">
+                      <div className="py-4 space-y-2 px-6">
+                          {navLinks.map((link) => (
+                              <Link
+                                  key={link.href}
+                                  href={link.href}
+                                  className={cn(
+                                  "flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-primary/10",
+                                  pathname === link.href ? "bg-primary/20" : "bg-transparent"
+                                  )}
+                                  onClick={() => setIsMenuOpen(false)}
+                              >
+                                  <div>{link.icon}</div>
+                                  <div className="flex-grow">
+                                  <p className="font-semibold text-foreground">{t(link.labelKey)}</p>
+                                  <p className="text-sm text-muted-foreground">{t(link.descriptionKey)}</p>
+                                  </div>
+                              </Link>
+                          ))}
+                      </div>
+                    </ScrollArea>
+                </SheetContent>
+                </Sheet>
+             </div>
           )}
 
           {isClient && authLoading && <Loader2 className="h-6 w-6 animate-spin text-primary"/>}

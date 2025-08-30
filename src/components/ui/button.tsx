@@ -13,7 +13,7 @@ const buttonVariants = cva(
         default:
           "bg-gradient-to-br from-[hsl(var(--primary))] to-[hsl(var(--secondary))] text-primary-foreground shadow-md hover:shadow-[0_0_8px_1px_hsl(var(--accent)/0.4)] hover:brightness-110 active:brightness-90 transform hover:scale-[1.02] active:scale-[0.98]",
         "mystic-glow":
-          "border border-accent/30 bg-background text-accent font-semibold shadow-[0_0_8px_1px_hsl(var(--accent)/0.2)] transform hover:scale-[1.03] hover:font-bold hover:shadow-[0_0_12px_2px_hsl(var(--accent)/0.3)] active:scale-[0.98]",
+          "border border-green-400/30 bg-gradient-to-br from-green-900/80 to-background text-yellow-300 font-semibold shadow-[0_0_10px_2px_hsl(var(--accent)/0.2)] transform hover:scale-[1.03] hover:font-bold hover:shadow-[0_0_15px_4px_hsl(var(--accent)/0.3)] active:scale-[0.98]",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:shadow-[0_0_10px_hsl(var(--destructive)/0.4)]",
         outline:
@@ -27,7 +27,7 @@ const buttonVariants = cva(
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8 text-base", // Increased text size for lg
+        lg: "h-11 rounded-md px-8 text-base",
         icon: "h-10 w-10",
       },
     },
