@@ -303,59 +303,61 @@ export default function MesaRealPage() {
                         </CardFooter>
                     </form>
                 ) : (
-                    <CardContent>
-                         <div className="text-center mb-6">
-                            <p className="text-muted-foreground font-semibold">Sua questão:</p>
-                            <p className="text-lg italic text-primary">"{query}"</p>
-                        </div>
-                        <div className="grid grid-cols-4 sm:grid-cols-9 gap-1 sm:gap-2 w-full">
-                         {Array.from({ length: 36 }).map((_, index) => {
-                            const position = index + 1;
-                            const isVisible = index < visibleCardCount;
-                            return (
-                                <div key={`slot-${position}`} className="aspect-[2/3] border border-primary/20 rounded-md flex items-center justify-center relative bg-muted/20">
-                                   {isVisible && renderCardInPosition(position)}
-                                   <div className="absolute -top-1 -right-1 text-[9px] font-bold bg-background/70 text-foreground rounded-full h-4 w-4 flex items-center justify-center">{position}</div>
-                                </div>
-                            )
-                         })}
-                        </div>
-                        <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                            {creditsLoading ? (
-                                <Skeleton className="h-5 w-40 mx-auto" />
-                            ) : (
-                               `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
-                            )}
-                        </div>
-                        <div className="flex justify-center gap-4 mt-6">
+                    <>
+                        <CardContent>
+                            <div className="text-center mb-6">
+                                <p className="text-muted-foreground font-semibold">Sua questão:</p>
+                                <p className="text-lg italic text-primary">"{query}"</p>
+                            </div>
+                            <div className="grid grid-cols-4 sm:grid-cols-9 gap-1 sm:gap-2 w-full">
+                            {Array.from({ length: 36 }).map((_, index) => {
+                                const position = index + 1;
+                                const isVisible = index < visibleCardCount;
+                                return (
+                                    <div key={`slot-${position}`} className="aspect-[2/3] border border-primary/20 rounded-md flex items-center justify-center relative bg-muted/20">
+                                    {isVisible && renderCardInPosition(position)}
+                                    <div className="absolute -top-1 -right-1 text-[9px] font-bold bg-background/70 text-foreground rounded-full h-4 w-4 flex items-center justify-center">{position}</div>
+                                    </div>
+                                )
+                            })}
+                            </div>
+                            <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
+                                {creditsLoading ? (
+                                    <Skeleton className="h-5 w-40 mx-auto" />
+                                ) : (
+                                `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
+                                )}
+                            </div>
+                        </CardContent>
+                        <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4">
                             <Button onClick={handleShuffle} variant="outline" disabled={isLoading || isShuffling}>
                                 <Shuffle className="mr-2 h-4 w-4" /> Embaralhar Novamente
                             </Button>
-                             <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                              <AlertDialogTrigger asChild>
-                                  <Button disabled={isLoading || isShuffling || creditsLoading || !hasSufficientCredits}>
-                                      <Sparkles className="mr-2 h-4 w-4" />
-                                      Ver Interpretação
-                                  </Button>
-                              </AlertDialogTrigger>
-                              <AlertDialogContent>
-                                  <AlertDialogHeader>
-                                  <AlertDialogTitle>Confirmar Leitura da Mesa Real</AlertDialogTitle>
-                                  <AlertDialogDescription>
-                                     Esta ação usará {READING_COST} créditos. Você tem {creditsBalance} créditos. Deseja continuar?
-                                  </AlertDialogDescription>
-                                  </AlertDialogHeader>
-                                  <AlertDialogFooter>
-                                  <AlertDialogCancel disabled={isLoading}>Cancelar</AlertDialogCancel>
-                                  <AlertDialogAction onClick={handleInterpretation} disabled={isLoading}>
-                                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                                    Confirmar e Ler
-                                  </AlertDialogAction>
-                                  </AlertDialogFooter>
-                              </AlertDialogContent>
-                             </AlertDialog>
-                        </div>
-                    </CardContent>
+                            <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                                <AlertDialogTrigger asChild>
+                                    <Button disabled={isLoading || isShuffling || creditsLoading || !hasSufficientCredits || visibleCardCount < 36}>
+                                        <Sparkles className="mr-2 h-4 w-4" />
+                                        Ver Interpretação
+                                    </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                    <AlertDialogTitle>Confirmar Leitura da Mesa Real</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        Esta ação usará {READING_COST} créditos. Você tem {creditsBalance} créditos. Deseja continuar?
+                                    </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                    <AlertDialogCancel disabled={isLoading}>Cancelar</AlertDialogCancel>
+                                    <AlertDialogAction onClick={handleInterpretation} disabled={isLoading}>
+                                        {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                        Confirmar e Ler
+                                    </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                        </CardFooter>
+                    </>
                 )}
             </Card>
         </div>
