@@ -80,15 +80,15 @@ export default function HomePage() {
       titleKey: "missionIntuitionTitle",
       descriptionParts: [
         { text: "Carregue a ", isHighlighted: false },
-        { text: "foto de sua Tiragem de Tarô", isHighlighted: true },
+        { text: "foto de sua Tiragem de Tarô", isHighlighted: true, color: "text-yellow-400" },
         { text: " para obter a interpretação mística da ", isHighlighted: false },
-        { text: "Mestra Coruja.", isHighlighted: true },
+        { text: "Mestra Coruja.", isHighlighted: true, color: "text-yellow-400" },
       ],
     },
     {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionPrecisionTitle",
-      descriptionParts: [
+       descriptionParts: [
         { text: "Descreva seu ", isHighlighted: false },
         { text: "Sonhos", isHighlighted: true, color: "text-fuchsia-500" },
         { text: " detalhados para obter interpretação profética.", isHighlighted: false },
@@ -97,7 +97,11 @@ export default function HomePage() {
     {
       icon: <Library className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "ciganoReadingType",
-      descriptionKey: "ciganoReadingDescription"
+      descriptionParts: [
+        { text: "Carregue a ", isHighlighted: false },
+        { text: "foto da tiragem de seu Baralho Cigano", isHighlighted: true, color: "text-blue-400" },
+        { text: " e receba a mensagem com a sua Energia Personalizada.", isHighlighted: false },
+      ],
     },
     {
       icon: <Grid3x3 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -183,7 +187,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex justify-between items-center px-4 h-24 sm:h-36">
           <Link href="/" className="flex items-center space-x-2 sm:space-x-4">
-            <Image src="/img/simples.png" alt="Coruja Mística Logo" width={100} height={100} className="w-16 h-16 sm:w-24 sm:h-24 md:w-[120px] md:h-[120px]" />
+            <Image src="/img/simples.png" alt="Coruja Mística Logo" width={100} height={100} className="w-16 h-16 sm:w-24 sm:w-24 md:w-[120px] md:h-[120px]" />
             <span className="hidden sm:inline-block text-2xl md:text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
               {t('mysticInsights')}
             </span>
