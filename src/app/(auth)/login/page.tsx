@@ -18,6 +18,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/AuthContext';
+import Image from 'next/image';
 
 
 const loginSchema = z.object({
@@ -182,7 +183,7 @@ export default function LoginPage() {
           </p>
         </CardFooter>
       </Card>
-      <img src="/img/mulher fumaça.gif" alt="Mystic Smoke Woman GIF" className="mx-auto mt-8" />
+      <Image src="/img/mulher fumaça.gif" alt="Mystic Smoke Woman GIF" width={300} height={300} unoptimized className="mx-auto mt-8" />
     </>
   );
 }

@@ -308,7 +308,7 @@ export default function MesaRealPage() {
                             <p className="text-muted-foreground font-semibold">Sua questão:</p>
                             <p className="text-lg italic text-primary">"{query}"</p>
                         </div>
-                        <div className="grid grid-cols-9 gap-1 sm:gap-2 w-full">
+                        <div className="grid grid-cols-4 sm:grid-cols-9 gap-1 sm:gap-2 w-full">
                          {Array.from({ length: 36 }).map((_, index) => {
                             const position = index + 1;
                             const isVisible = index < visibleCardCount;

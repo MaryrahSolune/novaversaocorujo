@@ -252,9 +252,9 @@ export default function YidamsPage() {
                   )}
                 </div>
                 
-                <div className="relative flex justify-center items-center w-full min-h-[550px]">
+                <div className="relative flex justify-center items-center w-full min-h-[300px] sm:min-h-[550px]">
                    <div 
-                      className="relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center"
+                      className="relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center scale-75 sm:scale-100"
                       style={{ perspective: '1000px' }}
                     >
                       {renderSymbolRing(outerSymbols, 220, 0)}

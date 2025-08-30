@@ -155,10 +155,10 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex justify-between items-center px-4 h-36">
-          <Link href="/" className="flex items-center space-x-4">
-            <Image src="/img/simples.png" alt="Coruja Mística Logo" width={120} height={120} />
-            <span className="hidden sm:inline-block text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
+        <div className="container mx-auto flex justify-between items-center px-4 h-24 sm:h-36">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-4">
+            <Image src="/img/simples.png" alt="Coruja Mística Logo" width={100} height={100} className="w-16 h-16 sm:w-24 sm:h-24 md:w-[120px] md:h-[120px]" />
+            <span className="hidden sm:inline-block text-2xl md:text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
               {t('mysticInsights')}
             </span>
           </Link>

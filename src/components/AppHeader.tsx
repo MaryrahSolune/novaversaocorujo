@@ -111,28 +111,28 @@ export default function AppHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-36 max-w-screen-2xl items-center">
-        <Link href={logoLink} className="mr-6 flex items-center space-x-2">
-          <Image src="/img/simples.png" alt="Coruja Mística Logo" width={130} height={130} />
-          <span className="hidden sm:inline-block text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
+      <div className="container flex h-24 sm:h-36 max-w-screen-2xl items-center">
+        <Link href={logoLink} className="mr-6 flex items-center space-x-2 sm:space-x-4">
+          <Image src="/img/simples.png" alt="Coruja Mística Logo" width={100} height={100} className="h-16 w-16 sm:h-24 sm:w-24"/>
+          <span className="hidden sm:inline-block text-2xl md:text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
             {t('mysticInsights')}
           </span>
         </Link>
 
         {!pathname.startsWith('/login') && !pathname.startsWith('/signup') && pathname !== '/' && currentUser && !isAdmin && (
-          <nav className="flex items-center gap-4 text-sm lg:gap-6 flex-grow">
+          <nav className="flex items-center gap-2 text-sm lg:gap-4 xl:gap-6 flex-grow">
             {currentNavLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'transition-colors duration-300',
+                  'transition-colors duration-300 font-semibold',
                   'hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-accent hover:via-primary-foreground hover:to-accent hover:bg-[length:200%_auto] hover:animate-text-gradient-flow',
-                  pathname === link.href ? 'text-foreground font-semibold' : 'text-foreground/60'
+                  pathname === link.href ? 'text-foreground' : 'text-foreground/60'
                 )}
               >
-                <span className="hidden md:inline">{t(link.labelKey)}</span>
-                <span className="md:hidden" title={t(link.labelKey)}>{React.cloneElement(link.icon as React.ReactElement, { className: 'h-5 w-5' })}</span>
+                <span className="hidden lg:inline">{t(link.labelKey)}</span>
+                <span className="lg:hidden" title={t(link.labelKey)}>{React.cloneElement(link.icon as React.ReactElement, { className: 'h-5 w-5' })}</span>
               </Link>
             ))}
           </nav>

@@ -27,9 +27,9 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <Image 
           src="/img/simples.png" 
           alt="Coruja Mística Logo" 
-          width={180} 
-          height={180} 
-          className="" 
+          width={120} 
+          height={120} 
+          className="sm:w-[180px] sm:h-[180px]" 
           data-ai-hint="mystical owl logo"
         />
         <h1 className="text-4xl sm:text-5xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
