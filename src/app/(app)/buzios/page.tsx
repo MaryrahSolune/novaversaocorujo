@@ -213,146 +213,144 @@ export default function BuziosPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-      <AnimatePresence mode="wait">
-        {!readingStarted ? (
-          <motion.div
-            key="form"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
-                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                    <form onSubmit={(e) => { e.preventDefault(); handleStartReading(); }}>
-                        <CardHeader>
-                            <CardTitle className="text-3xl font-serif flex items-center">
-                                <Shell className="h-8 w-8 mr-3 text-primary" />
-                                Oráculo de Búzios
-                            </CardTitle>
-                            <CardDescription>
-                                Concentre-se, faça sua pergunta ao sagrado e receba a orientação dos Orixás.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div className="space-y-2">
-                                <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
-                                <Textarea
-                                    id="query"
-                                    value={query}
-                                    onChange={(e) => setQuery(e.target.value)}
-                                    placeholder="Peço aos Orixás um conselho sobre meu caminho profissional..."
-                                    rows={4}
-                                    className="resize-none"
-                                />
-                            </div>
-                            <div className="text-center text-sm font-semibold text-muted-foreground">
-                                {creditsLoading ? (
-                                    <Skeleton className="h-5 w-40 mx-auto" />
-                                ) : (
-                                    t('creditsAvailable', { count: creditsBalance })
-                                )}
-                            </div>
-                        </CardContent>
-                        <CardFooter>
-                            <Button 
-                                type="submit"
-                                className="w-full text-lg py-6" 
-                                disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits}
-                            >
-                                <Dices className="mr-2 h-5 w-5" />
-                                Jogar Búzios (-{READING_COST} {t('creditsUnit')})
-                            </Button>
-                        </CardFooter>
-                    </form>
-                </Card>
-            </div>
-             <div className="mt-12 flex justify-center">
-                <Image 
-                    src="/img/buzios.gif" 
-                    alt="Animação de búzios caindo" 
-                    width={500} 
-                    height={500} 
-                    unoptimized 
-                    className="rounded-lg"
-                    data-ai-hint="cowrie shells falling animation"
-                />
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="casting"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
-                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                     <CardContent className="p-6">
-                        <div className="text-center mb-6">
-                           <p className="text-muted-foreground font-semibold">Sua questão:</p>
-                           <p className="text-lg italic text-primary">"{query}"</p>
-                        </div>
-                        
-                        <div 
-                            className="relative w-full h-[300px] flex items-center justify-center bg-center bg-cover rounded-full"
-                            style={{backgroundImage: "url('/img/cesta-de-palha.png')"}}
-                            data-ai-hint="straw basket texture"
+      <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
+        <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+          <AnimatePresence mode="wait">
+            {!readingStarted ? (
+              <motion.div
+                key="form"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <form onSubmit={(e) => { e.preventDefault(); handleStartReading(); }}>
+                  <CardHeader>
+                    <CardTitle className="text-3xl font-serif flex items-center">
+                      <Shell className="h-8 w-8 mr-3 text-primary" />
+                      Oráculo de Búzios
+                    </CardTitle>
+                    <CardDescription>
+                      Concentre-se, faça sua pergunta ao sagrado e receba a orientação dos Orixás.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
+                      <Textarea
+                        id="query"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Peço aos Orixás um conselho sobre meu caminho profissional..."
+                        rows={4}
+                        className="resize-none"
+                      />
+                    </div>
+                    <div className="text-center text-sm font-semibold text-muted-foreground">
+                      {creditsLoading ? (
+                        <Skeleton className="h-5 w-40 mx-auto" />
+                      ) : (
+                        t('creditsAvailable', { count: creditsBalance })
+                      )}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <Button 
+                      type="submit"
+                      className="w-full text-lg py-6" 
+                      disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits}
+                    >
+                      <Dices className="mr-2 h-5 w-5" />
+                      Jogar Búzios (-{READING_COST} {t('creditsUnit')})
+                    </Button>
+                  </CardFooter>
+                </form>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="casting"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                <CardContent className="p-6">
+                  <div className="text-center mb-6">
+                    <p className="text-muted-foreground font-semibold">Sua questão:</p>
+                    <p className="text-lg italic text-primary">"{query}"</p>
+                  </div>
+                  
+                  <div 
+                    className="relative w-full h-[300px] flex items-center justify-center bg-center bg-cover rounded-full"
+                    style={{backgroundImage: "url('/img/cesta-de-palha.png')"}}
+                    data-ai-hint="straw basket texture"
+                  >
+                    <AnimatePresence>
+                      {isCasting && buzios.map((buzio) => (
+                       <motion.div
+                            key={buzio.id}
+                            className="absolute"
+                            initial={{ x: 0, y: 0, rotate: 0, opacity: 0 }}
+                            animate={{ 
+                                x: buzio.position.x, 
+                                y: buzio.position.y,
+                                rotate: buzio.position.rotate,
+                                opacity: 1
+                            }}
+                            transition={{
+                                type: 'spring',
+                                stiffness: 50,
+                                damping: 10,
+                                delay: Math.random() * 0.5,
+                            }}
                         >
-                          <AnimatePresence>
-                            {isCasting && buzios.map((buzio) => (
-                             <motion.div
-                                  key={buzio.id}
-                                  className="absolute"
-                                  initial={{ x: 0, y: 0, rotate: 0, opacity: 0 }}
-                                  animate={{ 
-                                      x: buzio.position.x, 
-                                      y: buzio.position.y,
-                                      rotate: buzio.position.rotate,
-                                      opacity: 1
-                                  }}
-                                  transition={{
-                                      type: 'spring',
-                                      stiffness: 50,
-                                      damping: 10,
-                                      delay: Math.random() * 0.5,
-                                  }}
-                              >
-                                  <Image
-                                      src={buzio.isOpen ? "/img/buzio-aberto.png" : "/img/buzio-fechado.png"}
-                                      alt={buzio.isOpen ? "Búzio Aberto" : "Búzio Fechado"}
-                                      width={40}
-                                      height={40}
-                                      className="drop-shadow-lg"
-                                      data-ai-hint="cowrie shell"
-                                  />
-                              </motion.div>
-                           ))}
-                         </AnimatePresence>
-                         {isLoading && (
-                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 rounded-full">
-                                <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                                <p className="text-primary-foreground font-semibold mt-2">Interpretando o Axé...</p>
-                            </div>
-                         )}
-                       </div>
-                    </CardContent>
-                </Card>
-            </div>
-             <div className="mt-12 flex justify-center">
-                <Image
-                    src="/img/maos coraçao.gif"
-                    alt="Animação de mãos formando um coração"
-                    data-ai-hint="hands forming heart animation"
-                    width={500}
-                    height={500}
-                    unoptimized
-                    className="rounded-lg"
-                />
-            </div>
-          </motion.div>
+                            <Image
+                                src={buzio.isOpen ? "/img/buzio-aberto.png" : "/img/buzio-fechado.png"}
+                                alt={buzio.isOpen ? "Búzio Aberto" : "Búzio Fechado"}
+                                width={40}
+                                height={40}
+                                className="drop-shadow-lg"
+                                data-ai-hint="cowrie shell"
+                            />
+                        </motion.div>
+                     ))}
+                   </AnimatePresence>
+                   {isLoading && (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 rounded-full">
+                          <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                          <p className="text-primary-foreground font-semibold mt-2">Interpretando o Axé...</p>
+                      </div>
+                   )}
+                 </div>
+                </CardContent>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Card>
+      </div>
+
+       <div className="mt-12 flex justify-center">
+        { !readingStarted ? (
+            <Image 
+                src="/img/buzios.gif" 
+                alt="Animação de búzios caindo" 
+                width={500} 
+                height={500} 
+                unoptimized 
+                className="rounded-lg"
+                data-ai-hint="cowrie shells falling animation"
+            />
+        ) : (
+            <Image
+                src="/img/maos coraçao.gif"
+                alt="Animação de mãos formando um coração"
+                data-ai-hint="hands forming heart animation"
+                width={500}
+                height={500}
+                unoptimized
+                className="rounded-lg"
+            />
         )}
-      </AnimatePresence>
+      </div>
     </div>
   );
 }
