@@ -64,8 +64,7 @@ export default function BuziosPage() {
   const creditsBalance = userCredits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
 
-  const handleStartReading = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleStartReading = async () => {
     if (!currentUser) {
         toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
         return;
@@ -214,10 +213,18 @@ export default function BuziosPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+      <AnimatePresence mode="wait">
         {!readingStarted ? (
+          <motion.div
+            key="form"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+          >
             <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
                 <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                    <form onSubmit={handleStartReading}>
+                    <form onSubmit={(e) => { e.preventDefault(); handleStartReading(); }}>
                         <CardHeader>
                             <CardTitle className="text-3xl font-serif flex items-center">
                                 <Shell className="h-8 w-8 mr-3 text-primary" />
@@ -260,7 +267,25 @@ export default function BuziosPage() {
                     </form>
                 </Card>
             </div>
+             <div className="mt-12 flex justify-center">
+                <Image 
+                    src="/img/buzios.gif" 
+                    alt="Animação de búzios caindo" 
+                    width={500} 
+                    height={500} 
+                    unoptimized 
+                    className="rounded-lg"
+                    data-ai-hint="cowrie shells falling animation"
+                />
+            </div>
+          </motion.div>
         ) : (
+          <motion.div
+            key="casting"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          >
             <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
                 <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
                      <CardContent className="p-6">
@@ -299,6 +324,7 @@ export default function BuziosPage() {
                                       width={40}
                                       height={40}
                                       className="drop-shadow-lg"
+                                      data-ai-hint="cowrie shell"
                                   />
                               </motion.div>
                            ))}
@@ -313,21 +339,20 @@ export default function BuziosPage() {
                     </CardContent>
                 </Card>
             </div>
-        )}
-
-        {!readingStarted && !result && (
-            <div className="mt-12 flex justify-center">
-                <Image 
-                    src="/img/buzios.gif" 
-                    alt="Animação de búzios caindo" 
-                    width={500} 
-                    height={500} 
-                    unoptimized 
+             <div className="mt-12 flex justify-center">
+                <Image
+                    src="/img/maos coraçao.gif"
+                    alt="Animação de mãos formando um coração"
+                    data-ai-hint="hands forming heart animation"
+                    width={500}
+                    height={500}
+                    unoptimized
                     className="rounded-lg"
-                    data-ai-hint="cowrie shells falling animation"
                 />
             </div>
+          </motion.div>
         )}
+      </AnimatePresence>
     </div>
   );
 }
