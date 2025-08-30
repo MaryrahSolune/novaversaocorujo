@@ -258,10 +258,10 @@ export default function BuziosPage() {
                             <Button 
                                 type="submit"
                                 className="w-full text-lg py-6" 
-                                disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits || readingStarted}
+                                disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits}
                             >
                                 <Dices className="mr-2 h-5 w-5" />
-                                Jogar Búzios (-{READING_COST} créditos)
+                                Jogar Búzios (-{READING_COST} {t('creditsUnit')})
                             </Button>
                         </CardFooter>
                     </form>
