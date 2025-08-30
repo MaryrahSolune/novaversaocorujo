@@ -7,6 +7,8 @@ import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, 
 export interface BirthChartData {
   name: string;
   birthDate: string;
+  birthTime: string;
+  birthLocation: string;
 }
 
 // A senha não deve ser armazenada aqui na vida real.

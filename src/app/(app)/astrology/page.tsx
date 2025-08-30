@@ -34,6 +34,8 @@ import {
 interface BirthChartData {
   name: string;
   birthDate: string;
+  birthTime: string;
+  birthLocation: string;
 }
 
 interface PersonalizedPlanet {
@@ -78,6 +80,8 @@ export default function AstrologyPage() {
   const [birthChart, setBirthChart] = useState<BirthChartData>({
     name: '',
     birthDate: '',
+    birthTime: '',
+    birthLocation: 'SÃO PAULO / SP',
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -160,11 +164,11 @@ export default function AstrologyPage() {
             { planet: 'Mercúrio em Câncer', sign: '', characteristic: 'Sua mente é intuitiva e emocional, comunicando-se com sensibilidade e uma forte conexão com o passado.' },
             { planet: 'Vênus em Leão', sign: '', characteristic: 'No amor, você é generoso, dramático e leal, buscando um parceiro que o admire e que brilhe ao seu lado.' },
             { planet: 'Marte em Virgem', sign: '', characteristic: 'Sua ação é metódica, precisa e eficiente, focada em aperfeiçoar e servir com diligência.' },
-            { planet: 'Júpiter em Sagitário', sign: '', characteristic: 'Sua sorte se expande através de viagens, estudos superiores e da busca por um propósito maior e pela verdade.' },
-            { planet: 'Saturno em Escorpião', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados ao poder, à intimidade e ao medo de perdas e transformações.' },
-            { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
-            { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
-            { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
+            { planet: 'Júpiter em Libra', sign: '', characteristic: 'Sua sorte se expande através de parcerias justas, da diplomacia e da busca pela beleza e harmonia.' },
+            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
+            { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
+            { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
+            { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
         ],
         '5': [
             { planet: 'Sol em Câncer', sign: '', characteristic: 'Sua essência é protetora, sensível e profundamente ligada às emoções, à família e ao passado.' },
@@ -276,7 +280,7 @@ export default function AstrologyPage() {
           advice: "Sua jornada espiritual consiste em encontrar o sagrado na estrutura, na ordem e no trabalho bem-feito. A terra é seu elemento de poder. Práticas como jardinagem, cerâmica ou longas caminhadas na natureza podem ancorar sua energia e conectar você com a paciência e a resiliência do seu núcleo astrológico.",
           loveAdvice: "No amor, sua lealdade é um tesouro, mas permita-se ser vulnerável. Sua Vênus em Aquário anseia por amizade e liberdade na relação; encontre um parceiro que seja seu melhor amigo e respeite seu espaço. Evite controlar excessivamente por medo da instabilidade. A verdadeira segurança afetiva vem da confiança mútua, não da posse.",
           workAdvice: "Sua disciplina capricorniana e seu olhar virginiano para detalhes o tornam um profissional excepcional. Canalize sua ambição para projetos que tenham significado e impacto a longo prazo. Aprenda a delegar para não se sobrecarregar. Sua maior contribuição está na construção de estruturas sólidas e na execução impecável.",
-          futurePrediction: "Seu futuro reserva a colheita dos frutos de sua paciência e trabalho duro. Grandes realizações materiais e a construção de um legado sólido estão em seu caminho, mas o verdadeiro sucesso virá ao equilibrar sua ambição com a compaixão e a conexão humana. Uma grande estrutura, seja uma família ou uma empresa, florescerá sob sua liderança."
+          futurePrediction: "O futuro reserva a colheita dos frutos de sua paciência e trabalho duro. Grandes realizações materiais e a construção de um legado sólido estão em seu caminho, mas o verdadeiro sucesso virá ao equilibrar sua ambição com a compaixão e a conexão humana. Uma grande estrutura, seja uma família ou uma empresa, florescerá sob sua liderança."
         },
       '1': {
         summary: "Com o Sol em Aquário, sua essência é a de um visionário, sempre à frente do seu tempo. Sua Lua em Gêmeos lhe dá uma mente ágil e uma necessidade de comunicação, enquanto o Ascendente em Libra o torna um mediador charmoso e sociável. Sua mente é estruturada (Mercúrio em Capricórnio), seu amor é idealista (Vênus em Peixes) e sua ação é corajosa (Marte em Áries). Você é a cola que une diferentes grupos de pessoas.",
@@ -476,7 +480,7 @@ export default function AstrologyPage() {
     e.preventDefault();
     if (!userProfile) return;
 
-    if (!birthChart.name || !birthChart.birthDate) {
+    if (!birthChart.name || !birthChart.birthDate || !birthChart.birthTime || !birthChart.birthLocation) {
         toast({
             title: t('errorGenericTitle'),
             description: "Por favor, preencha todos os campos do mapa astral.",
@@ -578,6 +582,14 @@ export default function AstrologyPage() {
                     <Label htmlFor="birthDate">Data de Nascimento</Label>
                     <Input id="birthDate" name="birthDate" type="date" value={birthChart.birthDate} onChange={handleInputChange} disabled={isSaving} />
                     </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="birthTime">Hora de Nascimento</Label>
+                    <Input id="birthTime" name="birthTime" type="time" value={birthChart.birthTime} onChange={handleInputChange} disabled={isSaving} />
+                    </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="birthLocation">Cidade/Estado de Nascimento</Label>
+                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: SÃO PAULO / SP" disabled={isSaving} />
+                    </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
                     {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
@@ -600,6 +612,8 @@ export default function AstrologyPage() {
                 </div>
                 <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
                     <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
+                    <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> {birthChart.birthTime || 'N/A'}</div>
+                    <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
                 </div>
             </div>
 
