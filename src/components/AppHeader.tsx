@@ -1,4 +1,3 @@
-
 // src/components/AppHeader.tsx
 'use client';
 
@@ -14,29 +13,28 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage, type Locale, type TranslationKey } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, Globe, BrainCircuit, ShieldCheck, UserPlus, LogIn, MessageCircle, TreeDeciduous, Flower, Grid3x3, Loader2, BookCopy } from 'lucide-react';
+import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, Globe, BrainCircuit, ShieldCheck, UserPlus, LogIn, MessageCircle, TreeDeciduous, Flower, Grid3x3, Loader2, BookCopy, Menu } from 'lucide-react';
+import { OghamIcon } from './MysticIcons';
 import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
 
-const navLinksRegularUser: { href: string; labelKey: TranslationKey; icon: React.ReactNode }[] = [
-  { href: '/dashboard', labelKey: 'dashboard', icon: <LayoutDashboard className="mr-2 h-4 w-4" /> },
-  { href: '/new-reading', labelKey: 'newReading', icon: <ScanLine className="mr-2 h-4 w-4" /> },
-  { href: '/mesa-real', labelKey: 'mesaRealTitle', icon: <Grid3x3 className="mr-2 h-4 w-4" /> },
-  { href: '/dream-interpretation', labelKey: 'dreamInterpretation', icon: <BrainCircuit className="mr-2 h-4 w-4" /> },
-  { href: '/i-ching', labelKey: 'iChingOracle', icon: <BookCopy className="mr-2 h-4 w-4" /> },
-  { href: '/ogham', labelKey: 'oghamOracle', icon: <TreeDeciduous className="mr-2 h-4 w-4" /> },
-  { href: '/yidams', labelKey: 'yidamsPath', icon: <Flower className="mr-2 h-4 w-4" /> },
-  { href: '/astrology', labelKey: 'astrology', icon: <Sparkles className="mr-2 h-4 w-4" /> },
-  { href: '/credits', labelKey: 'credits', icon: <CreditCard className="mr-2 h-4 w-4" /> },
+const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: TranslationKey; icon: React.ReactNode }[] = [
+  { href: '/dashboard', labelKey: 'dashboard', descriptionKey: 'dashboardMenuDescription', icon: <LayoutDashboard className="h-6 w-6 text-primary" /> },
+  { href: '/new-reading', labelKey: 'newReading', descriptionKey: 'newReadingMenuDescription', icon: <ScanLine className="h-6 w-6 text-primary" /> },
+  { href: '/mesa-real', labelKey: 'mesaRealTitle', descriptionKey: 'mesaRealMenuDescription', icon: <Grid3x3 className="h-6 w-6 text-primary" /> },
+  { href: '/dream-interpretation', labelKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationMenuDescription', icon: <BrainCircuit className="h-6 w-6 text-primary" /> },
+  { href: '/i-ching', labelKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription', icon: <BookCopy className="h-6 w-6 text-primary" /> },
+  { href: '/ogham', labelKey: 'oghamOracle', descriptionKey: 'oghamMenuDescription', icon: <OghamIcon className="h-6 w-6 text-primary" /> },
+  { href: '/yidams', labelKey: 'yidamsPath', descriptionKey: 'yidamsMenuDescription', icon: <Flower className="h-6 w-6 text-primary" /> },
+  { href: '/astrology', labelKey: 'astrology', descriptionKey: 'astrologyMenuDescription', icon: <Sparkles className="h-6 w-6 text-primary" /> },
+  { href: '/credits', labelKey: 'credits', descriptionKey: 'creditsMenuDescription', icon: <CreditCard className="h-6 w-6 text-primary" /> },
 ];
 
-const navLinksAdmin: { href: string; labelKey: TranslationKey; icon: React.ReactNode }[] = [
-  // Admin links can be added here if needed in the main nav area
-];
 
 export const LanguageSwitcher = () => {
   const { locale, setLocale, t } = useLanguage();
@@ -76,6 +74,7 @@ export default function AppHeader() {
   const pathname = usePathname();
 
   const [isClient, setIsClient] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     setIsClient(true);
@@ -95,7 +94,6 @@ export default function AppHeader() {
   };
 
   const isAdmin = userProfile?.role === 'admin';
-  const currentNavLinks = isAdmin ? navLinksAdmin : navLinksRegularUser;
   
   // Dynamic logo link logic
   let logoLink = "/"; // Default for logged-out users
@@ -108,6 +106,7 @@ export default function AppHeader() {
 
  
   const showAuthLinks = !currentUser && (pathname === '/' || pathname.startsWith('/login') || pathname.startsWith('/signup'));
+  const showAppMenu = currentUser && !isAdmin && !pathname.startsWith('/login') && !pathname.startsWith('/signup') && pathname !== '/';
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -118,30 +117,51 @@ export default function AppHeader() {
             {t('mysticInsights')}
           </span>
         </Link>
-
-        {!pathname.startsWith('/login') && !pathname.startsWith('/signup') && pathname !== '/' && currentUser && !isAdmin && (
-          <nav className="flex items-center gap-2 text-sm lg:gap-4 xl:gap-6 flex-grow">
-            {currentNavLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'transition-colors duration-300 font-semibold',
-                  'hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-accent hover:via-primary-foreground hover:to-accent hover:bg-[length:200%_auto] hover:animate-text-gradient-flow',
-                  pathname === link.href ? 'text-foreground' : 'text-foreground/60'
-                )}
-              >
-                <span className="hidden lg:inline">{t(link.labelKey)}</span>
-                <span className="lg:hidden" title={t(link.labelKey)}>{React.cloneElement(link.icon as React.ReactElement, { className: 'h-5 w-5' })}</span>
-              </Link>
-            ))}
-          </nav>
-        )}
-         { (pathname.startsWith('/login') || pathname.startsWith('/signup') || (pathname === '/' && !currentUser) || (currentUser && isAdmin)) && <div className="flex-grow"></div> }
+        
+        <div className="flex-grow"></div>
 
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
+
+          {isClient && showAppMenu && (
+             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                  <Button variant="ghost" className="text-lg font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary hover:text-accent font-bold">
+                      <Menu className="mr-2 h-5 w-5" />
+                      Menu
+                  </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-card/95 backdrop-blur-lg">
+                  <SheetHeader>
+                      <SheetTitle className="text-2xl font-serif text-primary">Nossos Oráculos</SheetTitle>
+                      <SheetDescription>
+                          Explore as ferramentas de sabedoria para iluminar seu caminho.
+                      </SheetDescription>
+                  </SheetHeader>
+                  <div className="py-4 space-y-2">
+                      {navLinks.map((link) => (
+                           <Link
+                              key={link.href}
+                              href={link.href}
+                              className={cn(
+                                "flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-primary/10",
+                                pathname === link.href ? "bg-primary/20" : "bg-transparent"
+                              )}
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              <div>{link.icon}</div>
+                              <div className="flex-grow">
+                                <p className="font-semibold text-foreground">{t(link.labelKey)}</p>
+                                <p className="text-sm text-muted-foreground">{t(link.descriptionKey)}</p>
+                              </div>
+                            </Link>
+                      ))}
+                  </div>
+              </SheetContent>
+            </Sheet>
+          )}
+
           {isClient && authLoading && <Loader2 className="h-6 w-6 animate-spin text-primary"/>}
           {isClient && !authLoading && currentUser && !pathname.startsWith('/login') && !pathname.startsWith('/signup') && (
             <>

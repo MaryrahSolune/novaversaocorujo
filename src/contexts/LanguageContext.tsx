@@ -1,4 +1,3 @@
-
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -351,6 +350,15 @@ export type TranslationKey =
   | 'iChingOracle'
   | 'astrology'
   | 'astrologyHomepageDescription'
+  | 'dashboardMenuDescription'
+  | 'newReadingMenuDescription'
+  | 'mesaRealMenuDescription'
+  | 'dreamInterpretationMenuDescription'
+  | 'iChingMenuDescription'
+  | 'oghamMenuDescription'
+  | 'yidamsMenuDescription'
+  | 'astrologyMenuDescription'
+  | 'creditsMenuDescription'
   ;
 
 interface LanguageContextType {
@@ -701,6 +709,15 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     iChingOracle: "I Ching",
     astrology: "Astrology",
     astrologyHomepageDescription: "Register your birth chart and receive daily forecasts.",
+    dashboardMenuDescription: 'Access your personal space for insights and rewards.',
+    newReadingMenuDescription: 'Get a new reading with Tarot or Cigano cards.',
+    mesaRealMenuDescription: 'Discover all areas of your life in a 36-card reading.',
+    dreamInterpretationMenuDescription: 'Unveil the hidden messages from your dreams.',
+    iChingMenuDescription: 'Consult the ancient Chinese oracle for wisdom.',
+    oghamMenuDescription: 'Connect with the sacred wisdom of the Celtic trees.',
+    yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
+    astrologyMenuDescription: 'Register your birth chart and get daily insights.',
+    creditsMenuDescription: 'Purchase more credits to continue your journey.',
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -775,7 +792,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyGiftSuccessToastDescription: "Você recebeu: {reward}!",
     dailyGiftErrorToastTitle: 'Erro ao Resgatar',
     dailyGiftErrorCooldown: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
-    dailyGiftGenericError: "Não foi possível resgatar a recompensa. Tente novamente.",
+    dailyGiftErrorGeneric: "Não foi possível resgatar a recompensa. Tente novamente.",
     recentReadingsTitle: 'Leituras Recentes',
     noRecentReadings: 'Nenhuma leitura recente encontrada.',
     noRecentReadingsPrompt_start: 'Inicie uma',
@@ -1043,6 +1060,15 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     iChingOracle: "I Ching",
     astrology: "Astrologia",
     astrologyHomepageDescription: "Cadastre seu mapa astral e receba previsões diárias.",
+    dashboardMenuDescription: 'Acesse seu espaço pessoal para insights e recompensas.',
+    newReadingMenuDescription: 'Faça uma nova leitura com cartas de Tarô ou Cigano.',
+    mesaRealMenuDescription: 'Descubra todas as áreas da sua vida em uma leitura de 36 cartas.',
+    dreamInterpretationMenuDescription: 'Desvende as mensagens ocultas dos seus sonhos.',
+    iChingMenuDescription: 'Consulte o antigo oráculo chinês para obter sabedoria.',
+    oghamMenuDescription: 'Conecte-se com a sabedoria sagrada das árvores celtas.',
+    yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
+    astrologyMenuDescription: 'Cadastre seu mapa astral e receba insights diários.',
+    creditsMenuDescription: 'Compre mais créditos para continuar sua jornada.',
   }
 };
 
