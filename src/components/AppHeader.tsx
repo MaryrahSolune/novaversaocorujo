@@ -22,6 +22,7 @@ import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, G
 import { OghamIcon } from './MysticIcons';
 import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: TranslationKey; icon: React.ReactNode }[] = [
   { href: '/dashboard', labelKey: 'dashboard', descriptionKey: 'dashboardMenuDescription', icon: <LayoutDashboard className="h-6 w-6 text-primary" /> },
@@ -132,32 +133,34 @@ export default function AppHeader() {
                       Menu
                   </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-card/95 backdrop-blur-lg">
-                  <SheetHeader>
+              <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-card/95 backdrop-blur-lg flex flex-col p-0">
+                  <SheetHeader className="p-6">
                       <SheetTitle className="text-2xl font-serif text-primary">Nossos Oráculos</SheetTitle>
                       <SheetDescription>
                           Explore as ferramentas de sabedoria para iluminar seu caminho.
                       </SheetDescription>
                   </SheetHeader>
-                  <div className="py-4 space-y-2">
-                      {navLinks.map((link) => (
-                           <Link
-                              key={link.href}
-                              href={link.href}
-                              className={cn(
+                  <ScrollArea className="flex-1">
+                    <div className="py-4 space-y-2 px-6">
+                        {navLinks.map((link) => (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                className={cn(
                                 "flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-primary/10",
                                 pathname === link.href ? "bg-primary/20" : "bg-transparent"
-                              )}
-                              onClick={() => setIsMenuOpen(false)}
+                                )}
+                                onClick={() => setIsMenuOpen(false)}
                             >
-                              <div>{link.icon}</div>
-                              <div className="flex-grow">
+                                <div>{link.icon}</div>
+                                <div className="flex-grow">
                                 <p className="font-semibold text-foreground">{t(link.labelKey)}</p>
                                 <p className="text-sm text-muted-foreground">{t(link.descriptionKey)}</p>
-                              </div>
+                                </div>
                             </Link>
-                      ))}
-                  </div>
+                        ))}
+                    </div>
+                  </ScrollArea>
               </SheetContent>
             </Sheet>
           )}
