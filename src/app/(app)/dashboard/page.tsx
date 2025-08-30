@@ -144,8 +144,11 @@ export default function DashboardPage() {
         await refreshUserProfile();
         await refreshCredits();
       } else {
+        // If the claim failed, we still want to refresh the user profile
+        // to get the most up-to-date `lastClaimTimestamp`.
         await refreshUserProfile();
         
+        // The service now returns a specific cooldown time if that was the reason for failure.
         if (result.cooldownEndTime) {
             const remaining = result.cooldownEndTime - Date.now();
             if (remaining > 0) {
@@ -156,8 +159,12 @@ export default function DashboardPage() {
                 description: t('rewardClaimErrorCooldown', { time: formattedTime }),
                 variant: 'destructive',
               });
+               // This is the crucial part: set the cooldown timer on the client
+               // based on the accurate time returned from the server.
+              setCooldownEndTime(result.cooldownEndTime);
             }
         } else {
+           // Handle other generic errors
            toast({
             title: t('rewardClaimErrorTitle'),
             description: result.message || t('rewardClaimErrorGeneric'),
