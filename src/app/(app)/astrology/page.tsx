@@ -33,7 +33,7 @@ import {
   PlutoIcon
 } from '@/components/MysticIcons';
 
-interface BirthChartData {
+export interface BirthChartData {
   name: string;
   birthDate: string;
   birthTime: string;
@@ -83,7 +83,7 @@ export default function AstrologyPage() {
     name: '',
     birthDate: '',
     birthTime: '',
-    birthLocation: 'SÃO PAULO / SP',
+    birthLocation: '',
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -169,7 +169,7 @@ export default function AstrologyPage() {
             { planet: 'Vênus em Leão', sign: '', characteristic: 'No amor, você é generoso, dramático e leal, buscando um parceiro que o admire e que brilhe ao seu lado.' },
             { planet: 'Marte em Virgem', sign: '', characteristic: 'Sua ação é metódica, precisa e eficiente, focada em aperfeiçoar e servir com diligência.' },
             { planet: 'Júpiter em Libra', sign: '', characteristic: 'Sua sorte se expande através de parcerias justas, da diplomacia e da busca pela beleza e harmonia.' },
-            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Vivencia desafios ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
+            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
             { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
             { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
             { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
@@ -510,7 +510,7 @@ export default function AstrologyPage() {
     e.preventDefault();
     if (!userProfile) return;
 
-    if (!birthChart.name || !birthChart.birthDate) {
+    if (!birthChart.name || !birthChart.birthDate || !birthChart.birthTime || !birthChart.birthLocation) {
         toast({
             title: t('errorGenericTitle'),
             description: "Por favor, preencha todos os campos do mapa astral.",
@@ -655,7 +655,7 @@ export default function AstrologyPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
               <div className="lg:col-span-1 space-y-6">
                 <div className="animated-aurora-background rounded-xl">
                   <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
@@ -862,3 +862,4 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
