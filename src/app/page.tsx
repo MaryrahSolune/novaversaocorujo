@@ -105,6 +105,11 @@ export default function HomePage() {
       icon: <Flower className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "yidamsPathTitle",
       descriptionKey: "yidamsPathDescription"
+    },
+    {
+      icon: <Sparkles className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      titleKey: "astrology",
+      descriptionKey: "astrologyHomepageDescription"
     }
   ];
 

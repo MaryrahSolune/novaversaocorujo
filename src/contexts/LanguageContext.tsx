@@ -368,6 +368,7 @@ export type TranslationKey =
   | 'whatsappSettingsSavedDescription'
   | 'iChingOracle'
   | 'astrology'
+  | 'astrologyHomepageDescription'
   ;
 
 interface LanguageContextType {
@@ -735,6 +736,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
     iChingOracle: "I Ching",
     astrology: "Astrology",
+    astrologyHomepageDescription: "Register your birth chart and receive daily forecasts.",
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -808,7 +810,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyGiftSuccessToastTitle: 'Presente Resgatado!',
     dailyGiftSuccessToastDescription: "Você recebeu: {reward}!",
     dailyGiftErrorToastTitle: 'Erro ao Resgatar',
-    dailyGiftCooldownError: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
+    dailyGiftErrorCooldown: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
     dailyGiftGenericError: "Não foi possível resgatar a recompensa. Tente novamente.",
     recentReadingsTitle: 'Leituras Recentes',
     noRecentReadings: 'Nenhuma leitura recente encontrada.',
@@ -1094,6 +1096,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
     iChingOracle: "I Ching",
     astrology: "Astrologia",
+    astrologyHomepageDescription: "Cadastre seu mapa astral e receba previsões diárias.",
   }
 };
 
