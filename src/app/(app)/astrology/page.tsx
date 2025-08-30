@@ -604,13 +604,13 @@ export default function AstrologyPage() {
         </div>
         <div className="flex justify-center mt-8">
             <Image 
-                src="/img/lotus.gif"
-                alt="Lótus Místico"
+                src="/img/delicate.gif"
+                alt="Delicate Místico"
                 width={400}
                 height={400}
                 unoptimized
                 className="rounded-lg"
-                data-ai-hint="mystical lotus animation"
+                data-ai-hint="delicate mystical animation"
             />
         </div>
         </>
