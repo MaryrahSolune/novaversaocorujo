@@ -152,7 +152,10 @@ export default function HomePage() {
     {
       icon: <Sparkles className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "astrology",
-      descriptionKey: "astrologyHomepageDescription"
+      descriptionParts: [
+        { text: "Veja sua configuração Astrológica e receba diariamente mensagens dos ", isHighlighted: false },
+        { text: "Cosmos.", isHighlighted: true, color: "text-purple-400" },
+      ],
     }
   ];
 
