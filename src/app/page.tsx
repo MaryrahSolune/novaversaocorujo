@@ -78,7 +78,8 @@ export default function HomePage() {
     {
       icon: <Wand2 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
-      descriptionPart1: "Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô com a ",
+      descriptionPart1: "para obter a interpretação mística e ainda Aprenda Tarô com a ",
+      highlightedText: "Carregue sua tiragem de tarô",
       signature: "Mestra Coruja."
     },
     {
@@ -223,8 +224,9 @@ export default function HomePage() {
                     <p className="text-lg font-semibold text-foreground/80">
                       {oracle.descriptionKey ? t(oracle.descriptionKey as any) : (
                         <>
+                          {oracle.highlightedText && <span className="font-signature text-2xl text-accent">{oracle.highlightedText} </span>}
                           {oracle.descriptionPart1}
-                          <span className="font-signature text-2xl text-accent">{oracle.signature}</span>
+                          {oracle.signature && <span className="font-signature text-2xl text-accent">{oracle.signature}</span>}
                         </>
                       )}
                     </p>
