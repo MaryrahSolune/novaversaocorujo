@@ -19,7 +19,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { AdSlot } from '@/components/AdSlot';
 import { Separator } from '@/components/ui/separator';
 
-const READING_COST = 5;
+const READING_COST = 3;
 
 export default function BuziosPage() {
   const [query, setQuery] = useState('');
