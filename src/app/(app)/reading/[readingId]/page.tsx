@@ -1,3 +1,4 @@
+
 // src/app/(app)/reading/[readingId]/page.tsx
 'use client';
 
@@ -574,7 +575,7 @@ export default function ViewReadingPage() {
             </div>
 
           </CardContent>
-           <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4 border-t border-border/20 pt-6">
+          <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4 border-t border-border/20 pt-6">
              <div className="space-y-4 p-4 rounded-lg bg-card/50 w-full">
                 <Button 
                   onClick={handleGenerateAudio} 
@@ -610,7 +611,7 @@ export default function ViewReadingPage() {
             
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
               <Link href="/dashboard">
-                <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                <ArrowLeft className="mr-2 h-5 w-5" /> Fazer Nova Consulta
               </Link>
             </Button>
           </CardFooter>
