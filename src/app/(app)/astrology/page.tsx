@@ -566,6 +566,7 @@ export default function AstrologyPage() {
       </header>
 
       {isEditing ? (
+        <>
          <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl">
             <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl p-6 md:p-8">
                 <form onSubmit={handleSubmit}>
@@ -601,167 +602,181 @@ export default function AstrologyPage() {
                 </form>
             </Card>
         </div>
+        <div className="flex justify-center mt-8">
+            <Image 
+                src="/img/lotus.gif"
+                alt="Lótus Místico"
+                width={400}
+                height={400}
+                unoptimized
+                className="rounded-lg"
+                data-ai-hint="mystical lotus animation"
+            />
+        </div>
+        </>
       ) : (
-        <div className="space-y-8">
-            <div className="text-center">
-                <div className="flex justify-center items-center gap-4">
-                    <h2 className="text-3xl font-serif text-foreground">Análise Astral para {birthChart.name}</h2>
-                    <Button variant="outline" size="icon" onClick={() => setIsEditing(true)}>
-                        <Edit className="h-4 w-4" />
-                    </Button>
+        <>
+            <div className="space-y-8">
+                <div className="text-center">
+                    <div className="flex justify-center items-center gap-4">
+                        <h2 className="text-3xl font-serif text-foreground">Análise Astral para {birthChart.name}</h2>
+                        <Button variant="outline" size="icon" onClick={() => setIsEditing(true)}>
+                            <Edit className="h-4 w-4" />
+                        </Button>
+                    </div>
+                    <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
+                        <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
+                        <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> {birthChart.birthTime || 'N/A'}</div>
+                        <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
+                    </div>
                 </div>
-                <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
-                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
-                    <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> {birthChart.birthTime || 'N/A'}</div>
-                    <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {birthChart.birthLocation || 'N/A'}</div>
-                </div>
-            </div>
 
-             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                <div className="lg:col-span-1 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div className="lg:col-span-1 space-y-6">
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
+                                <CardHeader className="p-0 mb-4">
+                                    <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                                        Sua Configuração Astrológica
+                                    </CardTitle>
+                                    <Separator className="mt-3 bg-accent" />
+                                </CardHeader>
+                                <CardContent className="p-0">
+                                    <ul className="space-y-4 text-foreground/90 font-medium">
+                                        {personalizedPlanetData.map(p => (
+                                            <li key={p.planet} className='flex items-start gap-3'>
+                                                <div className='pt-1'>{getPlanetIcon(p.planet)}</div>
+                                                <div>
+                                                    <span className="font-bold">{p.planet}</span> 
+                                                    <p className="text-sm text-muted-foreground">{p.characteristic}</p>
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </CardContent>
+                            </Card>
+                        </div>
+                        <div className="flex justify-center">
+                            <Image 
+                                src="/img/CORE ASTROL.gif" 
+                                alt="Núcleo Astral em Animação" 
+                                width={500} 
+                                height={500} 
+                                unoptimized 
+                                className="rounded-lg"
+                                data-ai-hint="astral core animation"
+                            />
+                        </div>
                     <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
-                            <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                                    Sua Configuração Astrológica
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4 text-center">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
+                                    <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
                                 </CardTitle>
-                                <Separator className="mt-3 bg-accent" />
                             </CardHeader>
-                            <CardContent className="p-0">
-                                <ul className="space-y-4 text-foreground/90 font-medium">
-                                    {personalizedPlanetData.map(p => (
-                                        <li key={p.planet} className='flex items-start gap-3'>
-                                            <div className='pt-1'>{getPlanetIcon(p.planet)}</div>
-                                            <div>
-                                                <span className="font-bold">{p.planet}</span> 
-                                                <p className="text-sm text-muted-foreground">{p.characteristic}</p>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
+                            <CardContent className="p-0 text-center">
+                                <p className="text-lg italic text-foreground/90">
+                                "{dailyMessage}"
+                                </p>
+                                <Button asChild className='mt-6'>
+                                    <Link href="/whatsapp-mode">
+                                        <MessageCircle className="h-5 w-5 mr-2" />
+                                        Receba no WhatsApp
+                                    </Link>
+                                </Button>
                             </CardContent>
                         </Card>
                     </div>
-                     <div className="flex justify-center">
-                        <Image 
-                            src="/img/CORE ASTROL.gif" 
-                            alt="Núcleo Astral em Animação" 
-                            width={500} 
-                            height={500} 
-                            unoptimized 
-                            className="rounded-lg"
-                            data-ai-hint="astral core animation"
-                        />
-                    </div>
-                   <div className="animated-aurora-background rounded-xl">
-                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                           <CardHeader className="p-0 mb-4 text-center">
-                               <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
-                                   <Star className="h-6 w-6"/> Mensagem do Dia para seu Sol
-                               </CardTitle>
-                           </CardHeader>
-                           <CardContent className="p-0 text-center">
-                               <p className="text-lg italic text-foreground/90">
-                               "{dailyMessage}"
-                               </p>
-                               <Button asChild className='mt-6'>
-                                   <Link href="/whatsapp-mode">
-                                       <MessageCircle className="h-5 w-5 mr-2" />
-                                       Receba no WhatsApp
-                                   </Link>
-                               </Button>
-                           </CardContent>
-                       </Card>
-                   </div>
-                </div>
-
-                <div className="lg:col-span-2 space-y-6">
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                             <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Diamond className="h-6 w-6 mr-2" /> Interpretação</CardTitle>
-                             </CardHeader>
-                             <CardContent className="p-0 space-y-6">
-                                <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
-                                
-                                <Separator className="my-6 bg-accent" />
-                                <div>
-                                   <h4 className="text-xl font-semibold text-primary mb-2">Talentos e Pontos Fortes</h4>
-                                    <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
-                                        {personalizedAnalysisData.talents.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
-                                    </ul>
-                                </div>
-
-                                <Separator className="my-6 bg-accent" />
-                                <div>
-                                   <h4 className="text-xl font-semibold text-primary mb-2">Desafios e Lição de Vida</h4>
-                                    <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
-                                        {personalizedAnalysisData.challenges.map((item, index) => <li key={`challenge-${index}`}>{item}</li>)}
-                                    </ul>
-                                </div>
-                             </CardContent>
-                        </Card>
                     </div>
 
-                     <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                           <CardHeader className="p-0 mb-4">
-                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual</CardTitle>
-                             <Separator className="my-4 bg-accent" />
-                           </CardHeader>
-                           <CardContent className="p-0">
-                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.advice}</p>
-                           </CardContent>
-                        </Card>
-                    </div>
+                    <div className="lg:col-span-2 space-y-6">
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                <CardHeader className="p-0 mb-4">
+                                    <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Diamond className="h-6 w-6 mr-2" /> Interpretação</CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-0 space-y-6">
+                                    <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.summary}</p>
+                                    
+                                    <Separator className="my-6 bg-accent" />
+                                    <div>
+                                    <h4 className="text-xl font-semibold text-primary mb-2">Talentos e Pontos Fortes</h4>
+                                        <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
+                                            {personalizedAnalysisData.talents.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
+                                        </ul>
+                                    </div>
 
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                           <CardHeader className="p-0 mb-4">
-                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Heart className="h-6 w-6 mr-2" /> Conselho Amoroso</CardTitle>
-                             <Separator className="my-4 bg-accent" />
-                           </CardHeader>
-                           <CardContent className="p-0">
-                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.loveAdvice}</p>
-                           </CardContent>
-                        </Card>
-                    </div>
+                                    <Separator className="my-6 bg-accent" />
+                                    <div>
+                                    <h4 className="text-xl font-semibold text-primary mb-2">Desafios e Lição de Vida</h4>
+                                        <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
+                                            {personalizedAnalysisData.challenges.map((item, index) => <li key={`challenge-${index}`}>{item}</li>)}
+                                        </ul>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
 
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                           <CardHeader className="p-0 mb-4">
-                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Briefcase className="h-6 w-6 mr-2" /> Conselho de Trabalho</CardTitle>
-                             <Separator className="my-4 bg-accent" />
-                           </CardHeader>
-                           <CardContent className="p-0">
-                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.workAdvice}</p>
-                           </CardContent>
-                        </Card>
-                    </div>
-                    
-                     <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                           <CardHeader className="p-0 mb-4">
-                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Sparkles className="h-6 w-6 mr-2" /> Previsão para o Futuro</CardTitle>
-                             <Separator className="my-4 bg-accent" />
-                           </CardHeader>
-                           <CardContent className="p-0">
-                             <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.futurePrediction}</p>
-                           </CardContent>
-                        </Card>
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual</CardTitle>
+                                <Separator className="my-4 bg-accent" />
+                            </CardHeader>
+                            <CardContent className="p-0">
+                                <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.advice}</p>
+                            </CardContent>
+                            </Card>
+                        </div>
+
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Heart className="h-6 w-6 mr-2" /> Conselho Amoroso</CardTitle>
+                                <Separator className="my-4 bg-accent" />
+                            </CardHeader>
+                            <CardContent className="p-0">
+                                <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.loveAdvice}</p>
+                            </CardContent>
+                            </Card>
+                        </div>
+
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Briefcase className="h-6 w-6 mr-2" /> Conselho de Trabalho</CardTitle>
+                                <Separator className="my-4 bg-accent" />
+                            </CardHeader>
+                            <CardContent className="p-0">
+                                <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.workAdvice}</p>
+                            </CardContent>
+                            </Card>
+                        </div>
+                        
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center"><Sparkles className="h-6 w-6 mr-2" /> Previsão para o Futuro</CardTitle>
+                                <Separator className="my-4 bg-accent" />
+                            </CardHeader>
+                            <CardContent className="p-0">
+                                <p className="text-foreground/90 italic text-justify">{personalizedAnalysisData.futurePrediction}</p>
+                            </CardContent>
+                            </Card>
+                        </div>
                     </div>
                 </div>
             </div>
             
             <div className="mt-8 space-y-4">
-                <div className="flex justify-center w-full">
+                <div className="w-full">
                     {isLoadingImage ? (
                         <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
                             <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
                             <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
                         </div>
                     ) : astralImage?.imageUri ? (
-                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg w-full">
+                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
                             <Image
                                 src={astralImage.imageUri}
                                 alt={`Bênção astral para ${birthChart.name}`}
@@ -780,7 +795,7 @@ export default function AstrologyPage() {
                 </div>
                 <AdSlot id="ad-astrology-bottom" />
             </div>
-        </div>
+        </>
       )}
     </div>
   );
