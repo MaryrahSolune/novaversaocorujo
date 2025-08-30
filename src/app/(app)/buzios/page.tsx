@@ -1,3 +1,4 @@
+
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -64,7 +65,8 @@ export default function BuziosPage() {
   const creditsBalance = userCredits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
 
-  const handleStartReading = async () => {
+  const handleStartReading = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!currentUser) {
         toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
         return;
@@ -213,52 +215,54 @@ export default function BuziosPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-        {!readingStarted && !result ? (
+        {!readingStarted ? (
             <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
                 <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                    <CardHeader>
-                        <CardTitle className="text-3xl font-serif flex items-center">
-                            <Shell className="h-8 w-8 mr-3 text-primary" />
-                            Oráculo de Búzios
-                        </CardTitle>
-                        <CardDescription>
-                            Concentre-se, faça sua pergunta ao sagrado e receba a orientação dos Orixás.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div className="space-y-2">
-                            <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
-                            <Textarea
-                                id="query"
-                                value={query}
-                                onChange={(e) => setQuery(e.target.value)}
-                                placeholder="Peço aos Orixás um conselho sobre meu caminho profissional..."
-                                rows={4}
-                                className="resize-none"
-                            />
-                        </div>
-                        <div className="text-center text-sm font-semibold text-muted-foreground">
-                            {creditsLoading ? (
-                                <Skeleton className="h-5 w-40 mx-auto" />
-                            ) : (
-                                t('creditsAvailable', { count: creditsBalance })
-                            )}
-                        </div>
-                    </CardContent>
-                    <CardFooter>
-                        <Button 
-                            onClick={handleStartReading}
-                            className="w-full text-lg py-6" 
-                            disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits || readingStarted}
-                        >
-                            {isLoading || isCasting ? (
-                                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                            ) : (
-                                <Dices className="mr-2 h-5 w-5" />
-                            )}
-                            {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Jogar Búzios (-${READING_COST} créditos)`)}
-                        </Button>
-                    </CardFooter>
+                    <form onSubmit={handleStartReading}>
+                        <CardHeader>
+                            <CardTitle className="text-3xl font-serif flex items-center">
+                                <Shell className="h-8 w-8 mr-3 text-primary" />
+                                Oráculo de Búzios
+                            </CardTitle>
+                            <CardDescription>
+                                Concentre-se, faça sua pergunta ao sagrado e receba a orientação dos Orixás.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div className="space-y-2">
+                                <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
+                                <Textarea
+                                    id="query"
+                                    value={query}
+                                    onChange={(e) => setQuery(e.target.value)}
+                                    placeholder="Peço aos Orixás um conselho sobre meu caminho profissional..."
+                                    rows={4}
+                                    className="resize-none"
+                                />
+                            </div>
+                            <div className="text-center text-sm font-semibold text-muted-foreground">
+                                {creditsLoading ? (
+                                    <Skeleton className="h-5 w-40 mx-auto" />
+                                ) : (
+                                    t('creditsAvailable', { count: creditsBalance })
+                                )}
+                            </div>
+                        </CardContent>
+                        <CardFooter>
+                            <Button 
+                                type="submit"
+                                className="w-full text-lg py-6" 
+                                disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits || readingStarted}
+                            >
+                                {isLoading || isCasting ? (
+                                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                                ) : (
+                                    <Dices className="mr-2 h-5 w-5" />
+                                )}
+                                {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Iniciar Leitura (-${READING_COST} créditos)`)}
+                            </Button>
+                        </CardFooter>
+                    </form>
                 </Card>
             </div>
         ) : (
@@ -332,3 +336,4 @@ export default function BuziosPage() {
     </div>
   );
 }
+
