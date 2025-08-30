@@ -15,6 +15,7 @@ export default {
         sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
         serif: ['Georgia', 'Times New Roman', 'serif'], // Explicit system serifs
         celtic: ['var(--font-celtic)', ...defaultTheme.fontFamily.serif],
+        signature: ['var(--font-signature)', ...defaultTheme.fontFamily.serif],
       },
   		backgroundImage: {
         'shiva-hero-bg': "url('/img/shiva.jpg')",
@@ -193,7 +194,6 @@ export default {
         'icon-flow': 'icon-color-flow 4s linear infinite',
         'text-gradient-flow': 'text-gradient-flow 4s ease infinite',
         'float-quad': 'float-quad 30s linear infinite alternate',
-        'leaf-fade': 'fade-in-out-leaf 8s ease-in-out infinite',
         'fall-and-fade': 'fall-and-fade linear infinite',
         'gentle-rotate': 'gentle-rotate 5s ease-out',
         'fall-and-fade-petal': 'fall-and-fade-petal linear infinite',
@@ -202,5 +202,3 @@ export default {
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
-
-    

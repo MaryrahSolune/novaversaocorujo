@@ -85,7 +85,9 @@ export default function HomePage() {
     {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionPrecisionTitle",
-      descriptionKey: "missionPrecisionDescription"
+      descriptionPart1: "Descreva seus",
+      highlightedText: "Sonhos",
+      descriptionPart2: "detalhados para obter interpretação profética.",
     },
     {
       icon: <Library className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -224,8 +226,16 @@ export default function HomePage() {
                     <p className="text-lg font-semibold text-foreground/80">
                       {oracle.descriptionKey ? t(oracle.descriptionKey as any) : (
                         <>
-                          {oracle.highlightedText && <span className="font-signature text-2xl text-accent">{oracle.highlightedText} </span>}
-                          {oracle.descriptionPart1}
+                          {oracle.descriptionPart1 && <span>{oracle.descriptionPart1}</span>}
+                          {oracle.highlightedText && (
+                            <span className={cn(
+                              "font-signature text-2xl",
+                              oracle.titleKey === 'missionPrecisionTitle' ? "text-fuchsia-500" : "text-accent"
+                            )}>
+                              {oracle.highlightedText}
+                            </span>
+                          )}
+                          {oracle.descriptionPart2 && <span>{oracle.descriptionPart2}</span>}
                           {oracle.signature && <span className="font-signature text-2xl text-accent">{oracle.signature}</span>}
                         </>
                       )}
