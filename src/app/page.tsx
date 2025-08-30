@@ -78,16 +78,21 @@ export default function HomePage() {
     {
       icon: <Wand2 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
-      descriptionPart1: "para obter a interpretação mística e ainda Aprenda Tarô com a ",
-      highlightedText: "Carregue sua tiragem de tarô",
-      signature: "Mestra Coruja."
+      descriptionParts: [
+        { text: "Carregue ", isHighlighted: false },
+        { text: "sua Tiragem de Tarô", isHighlighted: true },
+        { text: " para obter a interpretação mística da ", isHighlighted: false },
+        { text: "Mestra Coruja.", isHighlighted: true },
+      ],
     },
     {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionPrecisionTitle",
-      descriptionPart1: "Descreva seus",
-      highlightedText: "Sonhos",
-      descriptionPart2: "detalhados para obter interpretação profética.",
+      descriptionParts: [
+        { text: "Descreva seus ", isHighlighted: false },
+        { text: "Sonhos", isHighlighted: true, color: "text-fuchsia-500" },
+        { text: " detalhados para obter interpretação profética.", isHighlighted: false },
+      ],
     },
     {
       icon: <Library className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -226,17 +231,15 @@ export default function HomePage() {
                     <p className="text-lg font-semibold text-foreground/80">
                       {oracle.descriptionKey ? t(oracle.descriptionKey as any) : (
                         <>
-                          {oracle.descriptionPart1 && <span>{oracle.descriptionPart1}</span>}
-                          {oracle.highlightedText && (
-                            <span className={cn(
-                              "font-signature text-2xl",
-                              oracle.titleKey === 'missionPrecisionTitle' ? "text-fuchsia-500" : "text-accent"
-                            )}>
-                              {oracle.highlightedText}
-                            </span>
+                          {oracle.descriptionParts?.map((part, partIndex) => 
+                            part.isHighlighted ? (
+                              <span key={partIndex} className={cn("font-signature text-2xl", part.color || "text-accent")}>
+                                {part.text}
+                              </span>
+                            ) : (
+                              <span key={partIndex}>{part.text}</span>
+                            )
                           )}
-                          {oracle.descriptionPart2 && <span>{oracle.descriptionPart2}</span>}
-                          {oracle.signature && <span className="font-signature text-2xl text-accent">{oracle.signature}</span>}
                         </>
                       )}
                     </p>
