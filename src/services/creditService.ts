@@ -83,52 +83,49 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
 }
 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; reward?: DailyReward; cooldownEndTime?: number }> {
-  const userRef = ref(rtdb, `users/${uid}`);
+  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
   
   try {
-    const transactionResult = await runTransaction(userRef, (currentUserData) => {
-      if (!currentUserData || !currentUserData.profile) {
-        // This can happen for new users, so we initialize the profile part
-        if (currentUserData) {
-            currentUserData.profile = {
-                dailyRewardStreak: 0,
-                lastClaimTimestamp: null,
-            };
-        } else {
-            return; // Abort if user data is completely null
-        }
+    const transactionResult = await runTransaction(userProfileRef, (profile: UserProfileData | null) => {
+      if (!profile) {
+        return; // Abort if profile doesn't exist
       }
-      
-      const now = Date.now();
-      const lastClaim = currentUserData.profile.lastClaimTimestamp || 0;
 
-      // Check for cooldown within the transaction for atomicity
-      if (now - lastClaim < (GIFT_COOLDOWN_MILLISECONDS - 2000) ) { // 2s grace period for clock differences
-        return; // Abort transaction
+      const now = Date.now();
+      const lastClaim = profile.lastClaimTimestamp || 0;
+
+      // 1. Check for cooldown
+      if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
+        return; // Abort transaction if on cooldown
       }
-      
-      let streak = currentUserData.profile.dailyRewardStreak || 0;
-      // Reset streak if more than 48 hours have passed
+
+      // 2. Check and update streak
+      let currentStreak = profile.dailyRewardStreak || 0;
       if (now - lastClaim > STREAK_RESET_MILLISECONDS) {
-        streak = 0;
+        currentStreak = 0; // Reset streak
       }
       
-      currentUserData.profile.dailyRewardStreak = streak + 1;
-      currentUserData.profile.lastClaimTimestamp = serverTimestamp(); // Use server-side timestamp
+      // 3. Update profile data
+      profile.dailyRewardStreak = currentStreak + 1;
+      profile.lastClaimTimestamp = serverTimestamp();
       
-      return currentUserData;
+      return profile;
     });
 
+    // 4. Handle transaction result
     if (!transactionResult.committed) {
-       // Cooldown is active. Fetch the last claim time to return to the user.
-       const userSnapshot = await get(userRef);
-       const lastClaimTimestamp = userSnapshot.val()?.profile?.lastClaimTimestamp || 0;
-       return { success: false, message: "Daily reward is still on cooldown.", cooldownEndTime: lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS };
+       const userSnapshot = await get(userProfileRef);
+       const lastClaimTimestamp = userSnapshot.val()?.lastClaimTimestamp || 0;
+       return { 
+         success: false, 
+         message: "Daily reward is still on cooldown.", 
+         cooldownEndTime: lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS 
+       };
     }
     
-    // After a successful transaction, get the reward details and update credits
-    const newProfile = transactionResult.snapshot.val().profile as UserProfileData;
-    const newStreak = newProfile.dailyRewardStreak || 1;
+    // 5. If successful, get reward and update credits
+    const newProfile = transactionResult.snapshot.val() as UserProfileData;
+    const newStreak = newProfile.dailyRewardStreak;
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     
     const reward = await getRewardForDay(claimedDay);
@@ -138,15 +135,14 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       await runTransaction(creditsRef, (currentCredits) => {
           if (currentCredits) {
               currentCredits.balance = (currentCredits.balance || 0) + reward.value;
-          } else { // Initialize credits if they don't exist for some reason
+          } else { 
             return { balance: (INITIAL_CREDITS + reward.value), freeCreditClaimed: false };
           }
           return currentCredits;
       });
     }
     
-    const finalResult = { success: true, message: "Reward claimed!", reward };
-    return finalResult;
+    return { success: true, message: "Reward claimed!", reward };
 
   } catch (error: any) {
     console.error("Error claiming daily reward:", error);

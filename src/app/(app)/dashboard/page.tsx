@@ -63,8 +63,11 @@ export default function DashboardPage() {
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const dateFnsLocale = locale === 'pt-BR' ? ptBR : enUS;
 
-  const displayName = userProfile?.displayName || userProfile?.email?.split('@')[0] || t('defaultSeekerName');
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => setIsClient(true), []);
   
+  const displayName = isClient && userProfile ? (userProfile.displayName || userProfile.email?.split('@')[0] || t('defaultSeekerName')) : '';
+
   const updateCountdown = useCallback(() => {
     if (cooldownEndTime) {
       const now = Date.now();
@@ -145,7 +148,7 @@ export default function DashboardPage() {
         await refreshUserProfile();
         await refreshCredits();
       } else {
-        await refreshUserProfile();
+        await refreshUserProfile(); // Refresh profile even on failure to get latest cooldown info
         
         if (result.cooldownEndTime) {
             const remaining = result.cooldownEndTime - Date.now();
@@ -188,7 +191,11 @@ export default function DashboardPage() {
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold font-serif mb-2">
-          <span>{t('welcomeMessage', { name: displayName })}</span>
+          {displayName ? (
+            <span>{t('welcomeMessage', { name: displayName })}</span>
+          ) : (
+            <Skeleton className="h-10 w-3/4" />
+          )}
         </h1>
         <p className="text-lg text-muted-foreground font-semibold">
           {t('dashboardSubtitle')}

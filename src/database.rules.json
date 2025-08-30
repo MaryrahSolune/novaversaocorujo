@@ -7,9 +7,15 @@
       ".indexOn": ["profile/email"],
       "$uid": {
         "profile": {
-          ".validate": "newData.hasChildren(['uid', 'displayName', 'email', 'createdAt', 'role', 'password_DO_NOT_USE']) && newData.child('uid').val() === $uid && newData.child('displayName').isString() && newData.child('displayName').val().length > 0 && newData.child('displayName').val().length < 100 && newData.child('email').isString() && newData.child('email').val().contains('@') && (newData.child('createdAt').hasChild('.sv') && newData.child('createdAt').child('.sv').val() === 'timestamp') && newData.child('role').isString() && (newData.child('role').val() === 'user' || newData.child('role').val() === 'admin') && newData.child('password_DO_NOT_USE').isString() && newData.child('password_DO_NOT_USE').val().length >= 6",
+          ".validate": "newData.hasChildren(['uid', 'displayName', 'email', 'createdAt', 'role', 'password_DO_NOT_USE']) && newData.child('uid').val() === $uid && newData.child('displayName').isString() && newData.child('displayName').val().length < 100 && newData.child('email').isString() && newData.child('email').val().contains('@') && (newData.child('createdAt').hasChild('.sv') && newData.child('createdAt').child('.sv').val() === 'timestamp') && newData.child('role').isString() && (newData.child('role').val() === 'user' || newData.child('role').val() === 'admin') && newData.child('password_DO_NOT_USE').isString() && newData.child('password_DO_NOT_USE').val().length >= 6",
           "birthChart": {
             ".validate": "newData.hasChildren(['name', 'birthDate', 'birthTime', 'birthLocation']) && newData.child('name').isString() && newData.child('birthDate').isString() && newData.child('birthTime').isString() && newData.child('birthLocation').isString()"
+          },
+          "dailyRewardStreak": {
+            ".write": "auth != null && auth.uid == $uid"
+          },
+          "lastClaimTimestamp": {
+             ".write": "auth != null && auth.uid == $uid"
           }
         },
         "credits": {
