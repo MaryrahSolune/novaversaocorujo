@@ -348,24 +348,6 @@ export type TranslationKey =
   | 'mesaRealDescription'
   | 'ciganoReadingType'
   | 'ciganoReadingDescription'
-  | 'whatsappModeTitle'
-  | 'whatsappModeDescription'
-  | 'whatsappEnableLabel'
-  | 'whatsappEnableDescription'
-  | 'whatsappPhoneNumberLabel'
-  | 'whatsappPhoneNumberDescription'
-  | 'whatsappInvalidPhoneNumber'
-  | 'whatsappFrequencyLabel'
-  | 'whatsappFrequencyDescription'
-  | 'whatsappFrequency3h'
-  | 'whatsappFrequency6h'
-  | 'whatsappFrequency9h'
-  | 'whatsappFrequencyDaily'
-  | 'whatsappFrequencyWeekly'
-  | 'whatsappCreditUsageTitle'
-  | 'whatsappCreditUsageDescription'
-  | 'whatsappSettingsSavedTitle'
-  | 'whatsappSettingsSavedDescription'
   | 'iChingOracle'
   | 'astrology'
   | 'astrologyHomepageDescription'
@@ -716,24 +698,6 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     mesaRealDescription: "Todas as áreas da sua vida reveladas no Baralho Cigano de 36 cartas.",
     ciganoReadingType: "Seu Baralho Cigano",
     ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e receba a mensagem com a sua Energia Personalizada.",
-    whatsappModeTitle: "WhatsApp Mode",
-    whatsappModeDescription: "Configure para receber leituras e insights diretamente no seu WhatsApp.",
-    whatsappEnableLabel: "Ativar Modo WhatsApp",
-    whatsappEnableDescription: "Receba notificações e leituras periódicas.",
-    whatsappPhoneNumberLabel: "Número do WhatsApp",
-    whatsappPhoneNumberDescription: "Insira seu número com código do país (ex: +55 11 912345678).",
-    whatsappInvalidPhoneNumber: "Por favor, insira um número de telefone válido.",
-    whatsappFrequencyLabel: "Frequência das Mensagens",
-    whatsappFrequencyDescription: "Escolha com que frequência deseja receber insights.",
-    whatsappFrequency3h: "A cada 3 horas",
-    whatsappFrequency6h: "A cada 6 horas",
-    whatsappFrequency9h: "A cada 9 horas",
-    whatsappFrequencyDaily: "Diariamente",
-    whatsappFrequencyWeekly: "Semanalmente",
-    whatsappCreditUsageTitle: "Uso de Créditos",
-    whatsappCreditUsageDescription: "Cada mensagem proativa da Coruja Mística consumirá 1 crédito do seu saldo.",
-    whatsappSettingsSavedTitle: "Configurações Salvas",
-    whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
     iChingOracle: "I Ching",
     astrology: "Astrology",
     astrologyHomepageDescription: "Register your birth chart and receive daily forecasts.",
@@ -1076,24 +1040,6 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     mesaRealDescription: "Todas as áreas da sua vida reveladas no Baralho Cigano de 36 cartas.",
     ciganoReadingType: "Seu Baralho Cigano",
     ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e receba a mensagem com a sua Energia Personalizada.",
-    whatsappModeTitle: "Modo WhatsApp",
-    whatsappModeDescription: "Configure para receber leituras e insights diretamente no seu WhatsApp.",
-    whatsappEnableLabel: "Ativar Modo WhatsApp",
-    whatsappEnableDescription: "Receba notificações e leituras periódicas.",
-    whatsappPhoneNumberLabel: "Número do WhatsApp",
-    whatsappPhoneNumberDescription: "Insira seu número com código do país (ex: +55 11 912345678).",
-    whatsappInvalidPhoneNumber: "Por favor, insira um número de telefone válido.",
-    whatsappFrequencyLabel: "Frequência das Mensagens",
-    whatsappFrequencyDescription: "Escolha com que frequência deseja receber insights.",
-    whatsappFrequency3h: "A cada 3 horas",
-    whatsappFrequency6h: "A cada 6 horas",
-    whatsappFrequency9h: "A cada 9 horas",
-    whatsappFrequencyDaily: "Diariamente",
-    whatsappFrequencyWeekly: "Semanalmente",
-    whatsappCreditUsageTitle: "Uso de Créditos",
-    whatsappCreditUsageDescription: "Cada mensagem proativa da Coruja Mística consumirá 1 crédito do seu saldo.",
-    whatsappSettingsSavedTitle: "Configurações Salvas",
-    whatsappSettingsSavedDescription: "Suas preferências do Modo WhatsApp foram atualizadas.",
     iChingOracle: "I Ching",
     astrology: "Astrologia",
     astrologyHomepageDescription: "Cadastre seu mapa astral e receba previsões diárias.",

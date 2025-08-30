@@ -200,12 +200,6 @@ export default function AppHeader() {
                         </Link>
                     </DropdownMenuItem>
                    )}
-                   <DropdownMenuItem asChild>
-                    <Link href="/whatsapp-mode">
-                      <MessageCircle className="mr-2 h-4 w-4" />
-                      <span>{t('whatsappModeTitle')}</span>
-                    </Link>
-                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout}>
                     <LogOut className="mr-2 h-4 w-4" />

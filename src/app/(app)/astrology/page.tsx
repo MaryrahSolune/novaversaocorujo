@@ -712,12 +712,6 @@ export default function AstrologyPage() {
                           &quot;{dailyMessage}&quot;
                         </p>
                       )}
-                      <Button asChild className="mt-6">
-                        <Link href="/whatsapp-mode">
-                          <MessageCircle className="h-5 w-5 mr-2" />
-                          Receba no WhatsApp
-                        </Link>
-                      </Button>
                     </CardContent>
                   </Card>
                 </div>
