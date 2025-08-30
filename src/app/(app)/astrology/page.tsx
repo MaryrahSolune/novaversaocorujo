@@ -420,12 +420,13 @@ export default function AstrologyPage() {
           futurePrediction: "Seu futuro será marcado por uma grande transformação pessoal que o levará a uma posição de poder e influência. Você se tornará um curador ou um guia para outros, ajudando-os a navegar por suas próprias profundezas. A construção de uma segurança material sólida (Touro) será o alicerce para sua poderosa jornada espiritual."
         }
     };
-    const signIndex = String(new Date(birthChart.birthDate).getFullYear() % 10);
+    const signIndex = String(getZodiacSignIndex(birthChart.birthDate));
     return { 
         personalizedPlanetData: planetDataSets[signIndex] || planetDataSets['0'], 
         personalizedAnalysisData: personalizedAnalysisDataSets[signIndex] || personalizedAnalysisDataSets['0'] 
     };
   }, [birthChart.birthDate]);
+
   useEffect(() => {
     const generateImage = async () => {
       if (personalizedPlanetData && !isEditing) {
@@ -461,6 +462,7 @@ export default function AstrologyPage() {
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     if (name === 'name') {
@@ -469,9 +471,11 @@ export default function AstrologyPage() {
         setBirthChart(prev => ({ ...prev, [name]: value }));
     }
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userProfile) return;
+
     if (!birthChart.name || !birthChart.birthDate) {
         toast({
             title: t('errorGenericTitle'),
@@ -480,6 +484,7 @@ export default function AstrologyPage() {
         });
         return;
     }
+
     setIsSaving(true);
     try {
       await updateUserProfile(userProfile.uid, { birthChart });
@@ -500,6 +505,7 @@ export default function AstrologyPage() {
       setIsSaving(false);
     }
   };
+
   const getPlanetIcon = (planetName: string) => {
     const planetKey = planetName.split(' ')[0]; // Pega "Sol" de "Sol em Capricórnio"
     const iconMap: { [key: string]: React.ReactNode } = {
@@ -517,6 +523,7 @@ export default function AstrologyPage() {
     };
     return iconMap[planetKey] || <Star className="h-5 w-5" />;
   }
+
   const dailyMessages: Record<string, string> = {
     'Áries': "Áries, sua energia pioneira está em alta. É um dia excelente para iniciar projetos e tomar a frente. Cuidado com a impulsividade, canalize sua força para a ação construtiva.",
     'Touro': "Touro, hoje o foco é no conforto e na segurança. Valorize o que é seu e desfrute dos prazeres simples. Um bom dia para cuidar das finanças e fortalecer suas bases.",
@@ -533,6 +540,7 @@ export default function AstrologyPage() {
   };
   const sunSign = personalizedPlanetData.find(p => p.planet.includes('Sol'))?.planet.split(' em ')[1] || 'Capricórnio';
   const dailyMessage = dailyMessages[sunSign] || "Que os astros iluminem seu caminho hoje. Concentre-se em seus pontos fortes e enfrente os desafios com coragem.";
+
   if (authLoading) {
     return (
         <div className="container mx-auto p-8 flex justify-center">
@@ -540,6 +548,7 @@ export default function AstrologyPage() {
         </div>
     );
   }
+  
   return (
     <div className="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8 space-y-8">
       <header className="text-center">
@@ -551,6 +560,7 @@ export default function AstrologyPage() {
           Cadastre seus dados e receba insights diários baseados na sua configuração astral natal.
         </p>
       </header>
+
       {isEditing ? (
          <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl">
             <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl p-6 md:p-8">
@@ -592,6 +602,7 @@ export default function AstrologyPage() {
                     <div className="flex items-center gap-2"><Calendar className="h-4 w-4"/> {birthChart.birthDate ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR') : 'N/A'}</div>
                 </div>
             </div>
+
              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                 <div className="lg:col-span-1 space-y-6">
                     <div className="animated-aurora-background rounded-xl">
@@ -755,7 +766,6 @@ export default function AstrologyPage() {
                 </div>
                 <AdSlot id="ad-astrology-bottom" />
             </div>
-
         </div>
       )}
     </div>
