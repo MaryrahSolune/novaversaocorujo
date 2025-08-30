@@ -26,6 +26,63 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 type ReadingWithId = ReadingData & { id: string };
 const AUDIO_GENERATION_COST = 1;
 
+
+/**
+ * Helper function to extract all narratable text from a reading object.
+ * This keeps the text-gathering logic separate from the component rendering.
+ * @param reading The reading object.
+ * @returns A single string containing all text to be narrated.
+ */
+const getTextToNarrate = (reading: ReadingWithId | null): string => {
+    if (!reading) return "";
+  
+    let textToNarrate = '';
+  
+    switch (reading.type) {
+      case 'tarot':
+      case 'cigano':
+        textToNarrate = `Consulta sobre: ${reading.query}. Interpretação: ${reading.interpretationText}`;
+        break;
+      case 'dream':
+        textToNarrate = `Sonho sobre: ${reading.dreamDescription}. Interpretação do dicionário: ${reading.dictionaryInterpretation}. Interpretação profética: ${reading.interpretationSegments.filter(s => s.type === 'text').map(s => s.content).join('\n\n')}`;
+        break;
+      case 'ogham':
+        textToNarrate = `Consulta sobre: ${reading.query}. Letra sorteada: ${reading.oghamLetter}. Interpretação: ${reading.interpretationText}`;
+        break;
+      case 'yidams':
+        textToNarrate = [
+          `Consulta sobre: ${reading.query}.`,
+          `Divindade revelada: ${reading.deityName}.`,
+          reading.introduction,
+          reading.storyAndElement,
+          reading.connectionToQuery,
+          reading.adviceAndMudra,
+          `Mantra: ${reading.mantra}. ${reading.mantraPronunciation}.`,
+          `Conselho da Mandala: ${reading.mandalaCouncil}`
+        ].join('\n\n');
+        break;
+      case 'mesa_real':
+        textToNarrate = `Consulta sobre: ${reading.query}. Interpretações da Mesa Real: ` + reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
+        break;
+      case 'i-ching':
+        textToNarrate = [
+          `Consulta sobre: ${reading.query}.`,
+          `Hexagrama: ${reading.hexagram.name_portuguese}.`,
+          `Julgamento: ${reading.hexagram.judgment}.`,
+          `Interpretação: ${reading.interpretation}.`,
+          `Conselho: ${reading.advice}`,
+          reading.changingLinesInterpretation ? `Linhas Mutáveis: ${reading.changingLinesInterpretation}` : '',
+          reading.meditationVerse ? `Verso de Meditação: ${reading.meditationVerse}` : ''
+        ].filter(Boolean).join('\n\n');
+        break;
+      default:
+        textToNarrate = "Não há texto disponível para narração para este tipo de leitura.";
+    }
+    
+    return textToNarrate.trim();
+  };
+
+
 export default function ViewReadingPage() {
   const params = useParams();
   const readingId = params.readingId as string;
@@ -85,51 +142,19 @@ export default function ViewReadingPage() {
     setAudioError(null);
 
     try {
+        const textToNarrate = getTextToNarrate(reading);
+
+        if (!textToNarrate.trim() || textToNarrate.startsWith("Não há texto")) {
+            setAudioError("Não há texto para narrar.");
+            setIsGeneratingAudio(false);
+            return;
+        }
+
         const deductionResult = await deductCredit(currentUser.uid, AUDIO_GENERATION_COST);
         if (!deductionResult.success) {
             throw new Error(deductionResult.message || "Falha ao deduzir crédito.");
         }
         await refreshCredits();
-
-        let textToNarrate = '';
-
-        switch (reading.type) {
-            case 'tarot':
-            case 'cigano':
-                textToNarrate = reading.interpretationText;
-                break;
-            case 'dream':
-                textToNarrate = reading.interpretationSegments.filter(s => s.type === 'text').map(s => s.content).join('\n\n');
-                break;
-            case 'ogham':
-                textToNarrate = reading.interpretationText;
-                break;
-            case 'yidams':
-                textToNarrate = [
-                    reading.introduction,
-                    reading.storyAndElement,
-                    reading.connectionToQuery,
-                    reading.adviceAndMudra
-                ].join('\n\n');
-                break;
-            case 'mesa_real':
-                textToNarrate = reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
-                break;
-            case 'i-ching':
-                textToNarrate = [
-                    reading.interpretation,
-                    reading.advice,
-                    reading.changingLinesInterpretation || '',
-                    reading.meditationVerse || ''
-                ].join('\n\n');
-                break;
-        }
-        
-        if (!textToNarrate.trim()) {
-            setAudioError("Não há texto para narrar.");
-            setIsGeneratingAudio(false);
-            return;
-        }
         
         const input: GenerateAudioInput = { textToNarrate };
         const result = await generateAudio(input);
