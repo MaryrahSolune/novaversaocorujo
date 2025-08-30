@@ -108,7 +108,8 @@ export default function HomePage() {
       titleKey: "mesaRealTitle",
       descriptionParts: [
         { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
-        { text: "Baralho Cigano de 36 cartas.", isHighlighted: true, color: "text-red-400" }
+        { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-red-400" },
+        { text: ".", isHighlighted: false }
       ]
     },
     {
@@ -132,7 +133,13 @@ export default function HomePage() {
      {
       icon: <Shell className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "buziosOracle",
-      descriptionKey: "buziosMenuDescription"
+      descriptionParts: [
+        { text: "Consulte os ", isHighlighted: false },
+        { text: "Búzios Sagrados", isHighlighted: true, color: "text-cyan-400" },
+        { text: " e receba a orientação dos ", isHighlighted: false },
+        { text: "Orixás", isHighlighted: true, color: "text-cyan-400" },
+        { text: ".", isHighlighted: false },
+      ],
     },
     {
       icon: <Flower className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
