@@ -1,3 +1,4 @@
+
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -348,13 +349,13 @@ export type TranslationKey =
   | 'ciganoReadingType'
   | 'ciganoReadingDescription'
   | 'iChingOracle'
+  | 'iChingMenuDescription'
   | 'astrology'
   | 'astrologyHomepageDescription'
   | 'dashboardMenuDescription'
   | 'newReadingMenuDescription'
   | 'mesaRealMenuDescription'
   | 'dreamInterpretationMenuDescription'
-  | 'iChingMenuDescription'
   | 'oghamMenuDescription'
   | 'yidamsMenuDescription'
   | 'astrologyMenuDescription'
@@ -599,7 +600,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     freeCreditAlreadyClaimedToast: "You have already claimed your free trial credit.",
     freeCreditClaimFailedToast: "Failed to claim free credit. Please try again later.",
     ourOraclesTitle: "Our Oracles",
-    ourOraclesSubtitle: "Explore the wisdom of the Cards, Dreams, Ogham, and Yidams.",
+    ourOraclesSubtitle: "Explore the wisdom of the Cards, Dreams, Ogham, I Ching and Yidams.",
     missionIntuitionTitle: "Your Tarot",
     missionIntuitionDescription: "Upload your tarot spread to get a mystical interpretation.",
     missionPrecisionTitle: "Dream Interpretation",
@@ -710,20 +711,20 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     ciganoReadingType: "Seu Baralho Cigano",
     ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e receba a mensagem com a sua Energia Personalizada.",
     iChingOracle: "I Ching",
+    iChingMenuDescription: 'Consult the ancient Chinese oracle for wisdom.',
     astrology: "Astrology",
     astrologyHomepageDescription: "See your Astrological configuration and receive daily messages from the Cosmos.",
     dashboardMenuDescription: 'Access your personal space for insights and rewards.',
     newReadingMenuDescription: 'Get a new reading with Tarot or Cigano cards.',
     mesaRealMenuDescription: 'Discover all areas of your life in a 36-card reading.',
     dreamInterpretationMenuDescription: 'Unveil the hidden messages from your dreams.',
-    iChingMenuDescription: 'Consult the ancient Chinese oracle for wisdom.',
     oghamMenuDescription: 'Connect with the sacred wisdom of the Celtic trees.',
     yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
     astrologyMenuDescription: 'Register your birth chart and get daily insights.',
     creditsMenuDescription: 'Purchase more credits to continue your journey.',
-    buziosOracle: 'Búzios Oracle',
-    buziosMenuDescription: 'Consult the sacred cowrie shells and receive guidance from the Orixás.',
-    consultarBuzios: 'Consult Búzios',
+    buziosOracle: 'Oráculo de Búzios',
+    buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
+    consultarBuzios: 'Consultar Búzios',
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -953,7 +954,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     freeCreditAlreadyClaimedToast: "Você já resgatou seu crédito de teste gratuito.",
     freeCreditClaimFailedToast: "Falha ao resgatar crédito gratuito. Tente novamente mais tarde.",
     ourOraclesTitle: "Nossos Oráculos",
-    ourOraclesSubtitle: "Explore a sabedoria das Cartas, Sonhos, Ogham e Yidams.",
+    ourOraclesSubtitle: "Explore a sabedoria das Cartas, Sonhos, Ogham, I Ching e Yidams.",
     missionIntuitionTitle: 'Seu Tarôt',
     missionIntuitionDescription: 'Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô com a Mestra Coruja.',
     missionPrecisionTitle: 'Interpretação de Sonhos',
@@ -1064,13 +1065,13 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     ciganoReadingType: "Seu Baralho Cigano",
     ciganoReadingDescription: "Carregue a foto da tiragem de seu Baralho Cigano e receba a mensagem com a sua Energia Personalizada.",
     iChingOracle: "I Ching",
+    iChingMenuDescription: "Consulte o antigo oráculo chinês para obter sabedoria.",
     astrology: "Astrologia",
     astrologyHomepageDescription: "Veja sua configuração Astrológica e receba diariamente mensagens dos Cosmos.",
     dashboardMenuDescription: 'Acesse seu espaço pessoal para insights e recompensas.',
     newReadingMenuDescription: 'Faça uma nova leitura com cartas de Tarô ou Cigano.',
     mesaRealMenuDescription: 'Descubra todas as áreas da sua vida em uma leitura de 36 cartas.',
     dreamInterpretationMenuDescription: 'Desvende as mensagens ocultas dos seus sonhos.',
-    iChingMenuDescription: 'Consulte o antigo oráculo chinês para obter sabedoria.',
     oghamMenuDescription: 'Conecte-se com a sabedoria sagrada das árvores celtas.',
     yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
     astrologyMenuDescription: 'Cadastre seu mapa astral e receba insights diários.',
