@@ -825,7 +825,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     errorGenericTitle: 'Ocorreu um Erro',
     errorOccurredCardTitle: 'Erro',
     yourPropheticInterpretationTitle: 'Sua Interpretação Profética',
-    dreamInterpretationTitle: 'Dicionário de Sonhos',
+    dreamInterpretationTitle: 'Interpretação de Sonhos',
     dreamInterpretationDescription: 'Descreva seu sonho e deixe o Profeta desvendar seu significado.',
     creditsAvailable: '({count} créditos disponíveis)',
     yourDreamLabel: 'Seu Sonho',

@@ -89,8 +89,8 @@ export default function HomePage() {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionPrecisionTitle",
        descriptionParts: [
-        { text: "Descreva seu ", isHighlighted: false },
-        { text: "Sonho", isHighlighted: true, color: "text-pink-400" },
+        { text: "Descreva seus ", isHighlighted: false },
+        { text: "Sonhos", isHighlighted: true, color: "text-pink-400" },
         { text: " detalhados para obter interpretação profética.", isHighlighted: false },
       ],
     },
