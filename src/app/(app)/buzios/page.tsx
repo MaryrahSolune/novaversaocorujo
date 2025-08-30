@@ -1,4 +1,3 @@
-
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -254,12 +253,8 @@ export default function BuziosPage() {
                                 className="w-full text-lg py-6" 
                                 disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits || readingStarted}
                             >
-                                {isLoading || isCasting ? (
-                                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                ) : (
-                                    <Dices className="mr-2 h-5 w-5" />
-                                )}
-                                {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Iniciar Leitura (-${READING_COST} créditos)`)}
+                                <Dices className="mr-2 h-5 w-5" />
+                                Jogar Búzios (-{READING_COST} créditos)
                             </Button>
                         </CardFooter>
                     </form>
@@ -336,4 +331,3 @@ export default function BuziosPage() {
     </div>
   );
 }
-
