@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -15,6 +16,7 @@ import { getTodayTransits, type PlanetTransit } from '@/services/astrologyServic
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
+import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -34,6 +36,8 @@ import {
 interface BirthChartData {
   name: string;
   birthDate: string;
+  birthTime: string;
+  birthLocation: string;
 }
 
 interface PersonalizedPlanet {
@@ -78,11 +82,15 @@ export default function AstrologyPage() {
   const [birthChart, setBirthChart] = useState<BirthChartData>({
     name: '',
     birthDate: '',
+    birthTime: '',
+    birthLocation: 'SÃO PAULO / SP',
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [astralImage, setAstralImage] = useState<GenerateAstralBlessingOutput | null>(null);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
+  const [dailyMessage, setDailyMessage] = useState<string | null>(null);
+  const [isLoadingMessage, setIsLoadingMessage] = useState(false);
 
 
   useEffect(() => {
@@ -94,7 +102,7 @@ export default function AstrologyPage() {
         setIsEditing(true); 
       }
       if (userProfile.displayName && !userProfile.birthChart?.name) {
-        setBirthChart(prev => ({ ...prev, name: userProfile.displayName! }));
+        setBirthChart(prev => ({ ...prev, name: userProfile.displayName!.toUpperCase() }));
       }
     }
   }, [userProfile]);
@@ -161,7 +169,7 @@ export default function AstrologyPage() {
             { planet: 'Vênus em Leão', sign: '', characteristic: 'No amor, você é generoso, dramático e leal, buscando um parceiro que o admire e que brilhe ao seu lado.' },
             { planet: 'Marte em Virgem', sign: '', characteristic: 'Sua ação é metódica, precisa e eficiente, focada em aperfeiçoar e servir com diligência.' },
             { planet: 'Júpiter em Libra', sign: '', characteristic: 'Sua sorte se expande através de parcerias justas, da diplomacia e da busca pela beleza e harmonia.' },
-            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
+            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Vivencia desafios ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
             { planet: 'Urano em Capricórnio', sign: '', characteristic: 'Vivencia revoluções através da reestruturação de governos, ambição e praticidade.' },
             { planet: 'Netuno em Capricórnio', sign: '', characteristic: 'Compartilha um sonho de materializar ideais, trazendo a espiritualidade para o mundo prático.' },
             { planet: 'Plutão em Escorpião', sign: '', characteristic: 'Tem o poder de transformar as estruturas de poder, a sexualidade e os segredos da psique.' }
@@ -200,7 +208,7 @@ export default function AstrologyPage() {
             { planet: 'Vênus em Escorpião', sign: '', characteristic: 'No amor, você busca intensidade, profundidade e fusão, com sentimentos passionais e um toque de possessividade.' },
             { planet: 'Marte em Sagitário', sign: '', characteristic: 'Sua ação é movida por ideais e pela busca da verdade, agindo com otimismo, franqueza e um desejo de aventura.' },
             { planet: 'Júpiter em Peixes', sign: '', characteristic: 'Sua sorte se expande através da compaixão, da espiritualidade e da conexão com o todo, com grande fé e intuição.' },
-            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Sua estrutura e seus maiores desafios estão ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
+            { planet: 'Saturno em Aquário', sign: '', characteristic: 'Vivencia desafios ligados aos grupos, à amizade e ao equilíbrio entre individualidade e coletivo.' },
             { planet: 'Urano em Sagitário', sign: '', characteristic: 'Vivencia revoluções através da filosofia, das viagens e da expansão de crenças.' },
             { planet: 'Netuno em Sagitário', sign: '', characteristic: 'Compartilha um sonho de liberdade, espiritualidade e busca por verdades universais.' },
             { planet: 'Plutão em Libra', sign: '', characteristic: 'Tem o poder de transformar os relacionamentos, a justiça e a busca por equilíbrio nas parcerias.' }
@@ -463,6 +471,32 @@ export default function AstrologyPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
 
+
+  // New effect to generate the daily message
+  useEffect(() => {
+    const getDailyMessage = async () => {
+      if (personalizedPlanetData && !isEditing && userProfile?.birthChart) {
+        setIsLoadingMessage(true);
+        try {
+          const sunSign = personalizedPlanetData.find(p => p.planet.includes('Sol'))?.planet.split(' em ')[1];
+          if (sunSign) {
+            const transits = await getTodayTransits();
+            const result = await generateDailyAstrologyReading({ sunSign, transits });
+            setDailyMessage(result.dailyMessage);
+          }
+        } catch (error) {
+          console.error("Error generating daily astrology message:", error);
+          // Fallback to a generic message on error
+          setDailyMessage("Que os astros iluminem seu caminho hoje. Concentre-se em seus pontos fortes e enfrente os desafios com coragem.");
+        } finally {
+          setIsLoadingMessage(false);
+        }
+      }
+    };
+    getDailyMessage();
+  }, [personalizedPlanetData, isEditing, userProfile?.birthChart]);
+
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     if (name === 'name') {
@@ -524,23 +558,6 @@ export default function AstrologyPage() {
     return iconMap[planetKey] || <Star className="h-5 w-5" />;
   }
 
-  const dailyMessages: Record<string, string> = {
-    'Áries': "Áries, sua energia pioneira está em alta. É um dia excelente para iniciar projetos e tomar a frente. Cuidado com a impulsividade, canalize sua força para a ação construtiva.",
-    'Touro': "Touro, hoje o foco é no conforto e na segurança. Valorize o que é seu e desfrute dos prazeres simples. Um bom dia para cuidar das finanças e fortalecer suas bases.",
-    'Gêmeos': "Gêmeos, sua mente está ágil e a comunicação flui. Ótimo dia para aprender, ensinar e trocar ideias. Evite a dispersão e foque em uma coisa de cada vez.",
-    'Câncer': "Câncer, suas emoções e intuição estão mais fortes. Ouça sua voz interior e cuide de quem você ama. Um dia propício para assuntos familiares e para nutrir sua alma.",
-    'Leão': "Leão, seu brilho pessoal está em evidência. É um dia para expressar sua criatividade e liderar com o coração. Não tenha medo de ser o centro das atenções.",
-    'Virgem': "Virgem, seu lado prático e organizado está em alta. Dia perfeito para colocar a vida em ordem, cuidar da saúde e prestar atenção aos detalhes. O serviço aos outros traz satisfação.",
-    'Libra': "Libra, a busca por harmonia guia seu dia. Ótimo para relacionamentos, parcerias e atividades artísticas. Use sua diplomacia para resolver conflitos e criar beleza.",
-    'Escorpião': "Escorpião, sua intensidade e poder de transformação estão em foco. Dia excelente para investigações, para ir fundo em questões emocionais e para se desapegar do que não serve mais.",
-    'Sagitário': "Sagitário, seu otimismo e desejo por aventura estão em alta. Um dia favorável para estudos, viagens e para expandir seus horizontes. Busque a verdade e compartilhe sua filosofia.",
-    'Capricórnio': "Capricórnio, hoje a disciplina é sua aliada. Foco nas metas de longo prazo trará recompensas duradouras. A paciência na comunicação evita mal-entendidos. Um bom dia para estruturar e construir.",
-    'Aquário': "Aquário, sua originalidade e seu lado humanitário estão em destaque. Ótimo dia para estar com amigos, para pensar no futuro e para projetos em grupo. Inove e lute por seus ideais.",
-    'Peixes': "Peixes, sua sensibilidade e sua conexão com o espiritual estão mais fortes. Um dia perfeito para meditar, para atividades artísticas e para praticar a compaixão. Confie na sua intuição."
-  };
-  const sunSign = personalizedPlanetData.find(p => p.planet.includes('Sol'))?.planet.split(' em ')[1] || 'Capricórnio';
-  const dailyMessage = dailyMessages[sunSign] || "Que os astros iluminem seu caminho hoje. Concentre-se em seus pontos fortes e enfrente os desafios com coragem.";
-
   if (authLoading) {
     return (
         <div className="container mx-auto p-8 flex justify-center">
@@ -575,9 +592,17 @@ export default function AstrologyPage() {
                     <Label htmlFor="name">Nome Completo</Label>
                     <Input id="name" name="name" value={birthChart.name} onChange={handleInputChange} placeholder="Ex: Maria da Silva" disabled={isSaving} />
                     </div>
-                    <div className="space-y-2 md:col-span-2">
+                    <div className="space-y-2">
                     <Label htmlFor="birthDate">Data de Nascimento</Label>
                     <Input id="birthDate" name="birthDate" type="date" value={birthChart.birthDate} onChange={handleInputChange} disabled={isSaving} />
+                    </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="birthTime">Hora de Nascimento</Label>
+                    <Input id="birthTime" name="birthTime" type="time" value={birthChart.birthTime} onChange={handleInputChange} disabled={isSaving} />
+                    </div>
+                     <div className="space-y-2 md:col-span-2">
+                    <Label htmlFor="birthLocation">Cidade/Estado de Nascimento</Label>
+                    <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: SÃO PAULO / SP" disabled={isSaving} />
                     </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
@@ -621,6 +646,12 @@ export default function AstrologyPage() {
                     ? new Date(birthChart.birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
                     : 'N/A'}
                 </div>
+                 <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4" /> {birthChart.birthTime || 'N/A'}
+                </div>
+                <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4" /> {birthChart.birthLocation || 'N/A'}
+                </div>
               </div>
             </div>
 
@@ -663,16 +694,24 @@ export default function AstrologyPage() {
                   />
                 </div>
                 <div className="animated-aurora-background rounded-xl">
-                  <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                   <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 min-h-[200px]">
                     <CardHeader className="p-0 mb-4 text-center">
                       <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
                         <Star className="h-6 w-6" /> Mensagem do Dia para seu Sol
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-0 text-center">
-                      <p className="text-lg italic text-foreground/90">
-                        &quot;{dailyMessage}&quot;
-                      </p>
+                      {isLoadingMessage ? (
+                        <div className="space-y-2">
+                           <Skeleton className="h-4 w-full" />
+                           <Skeleton className="h-4 w-full" />
+                           <Skeleton className="h-4 w-3/4" />
+                        </div>
+                      ): (
+                        <p className="text-lg italic text-foreground/90">
+                          &quot;{dailyMessage}&quot;
+                        </p>
+                      )}
                       <Button asChild className="mt-6">
                         <Link href="/whatsapp-mode">
                           <MessageCircle className="h-5 w-5 mr-2" />
