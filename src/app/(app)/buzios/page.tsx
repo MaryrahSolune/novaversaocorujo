@@ -1,4 +1,4 @@
-{// src/app/(app)/buzios/page.tsx
+// src/app/(app)/buzios/page.tsx
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -213,99 +213,111 @@ export default function BuziosPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-        <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
-            <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                <CardHeader>
-                    <CardTitle className="text-3xl font-serif flex items-center">
-                        <Shell className="h-8 w-8 mr-3 text-primary" />
-                        Oráculo de Búzios
-                    </CardTitle>
-                    <CardDescription>
-                        Concentre-se, faça sua pergunta ao sagrado e receba a orientação dos Orixás.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                    {!readingStarted ? (
-                        <>
-                            <div className="space-y-2">
-                                <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
-                                <Textarea
-                                    id="query"
-                                    value={query}
-                                    onChange={(e) => setQuery(e.target.value)}
-                                    placeholder="Peço aos Orixás um conselho sobre meu caminho profissional..."
-                                    rows={4}
-                                    className="resize-none"
-                                />
-                            </div>
-                            <div className="text-center text-sm font-semibold text-muted-foreground">
-                                {creditsLoading ? (
-                                    <Skeleton className="h-5 w-40 mx-auto" />
-                                ) : (
-                                    t('creditsAvailable', { count: creditsBalance })
-                                )}
-                            </div>
-                        </>
-                    ) : (
-                         <div className="text-center">
+        {!readingStarted && !result ? (
+            <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
+                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+                    <CardHeader>
+                        <CardTitle className="text-3xl font-serif flex items-center">
+                            <Shell className="h-8 w-8 mr-3 text-primary" />
+                            Oráculo de Búzios
+                        </CardTitle>
+                        <CardDescription>
+                            Concentre-se, faça sua pergunta ao sagrado e receba a orientação dos Orixás.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div className="space-y-2">
+                            <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
+                            <Textarea
+                                id="query"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder="Peço aos Orixás um conselho sobre meu caminho profissional..."
+                                rows={4}
+                                className="resize-none"
+                            />
+                        </div>
+                        <div className="text-center text-sm font-semibold text-muted-foreground">
+                            {creditsLoading ? (
+                                <Skeleton className="h-5 w-40 mx-auto" />
+                            ) : (
+                                t('creditsAvailable', { count: creditsBalance })
+                            )}
+                        </div>
+                    </CardContent>
+                    <CardFooter>
+                        <Button 
+                            onClick={handleStartReading}
+                            className="w-full text-lg py-6" 
+                            disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits || readingStarted}
+                        >
+                            {isLoading || isCasting ? (
+                                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            ) : (
+                                <Dices className="mr-2 h-5 w-5" />
+                            )}
+                            {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Consultar o Oráculo (-${READING_COST} créditos)`)}
+                        </Button>
+                    </CardFooter>
+                </Card>
+            </div>
+        ) : (
+            <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
+                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+                     <CardContent className="p-6">
+                        <div className="text-center mb-6">
                            <p className="text-muted-foreground font-semibold">Sua questão:</p>
                            <p className="text-lg italic text-primary">"{query}"</p>
+                        </div>
+                        
+                        <div className="relative w-full h-[300px] flex items-center justify-center">
+                          <div 
+                             className="absolute inset-0 bg-cover bg-center rounded-full opacity-30"
+                             style={{backgroundImage: "url('/img/peneira.png')"}}
+                             data-ai-hint="straw basket texture"
+                          ></div>
+                          <AnimatePresence>
+                            {isCasting && buzios.map((buzio) => (
+                             <motion.div
+                                  key={buzio.id}
+                                  className="absolute"
+                                  initial={{ x: 0, y: 0, rotate: 0, opacity: 0 }}
+                                  animate={{ 
+                                      x: buzio.position.x, 
+                                      y: buzio.position.y,
+                                      rotate: buzio.position.rotate,
+                                      opacity: 1
+                                  }}
+                                  transition={{
+                                      type: 'spring',
+                                      stiffness: 50,
+                                      damping: 10,
+                                      delay: Math.random() * 0.5,
+                                  }}
+                              >
+                                  <Image
+                                      src={buzio.isOpen ? "/img/buzio-aberto.png" : "/img/buzio-fechado.png"}
+                                      alt={buzio.isOpen ? "Búzio Aberto" : "Búzio Fechado"}
+                                      width={40}
+                                      height={40}
+                                      className="drop-shadow-lg"
+                                  />
+                              </motion.div>
+                           ))}
+                         </AnimatePresence>
+                         {isLoading && (
+                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 rounded-full">
+                                <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                                <p className="text-primary-foreground font-semibold mt-2">Interpretando o Axé...</p>
+                            </div>
+                         )}
                        </div>
-                    )}
-                     <div className="relative w-full h-[300px] flex items-center justify-center">
-                        <div 
-                           className="absolute inset-0 bg-cover bg-center rounded-full opacity-30"
-                           style={{backgroundImage: "url('/img/peneira.png')"}}
-                           data-ai-hint="straw basket texture"
-                        ></div>
-                        <AnimatePresence>
-                        {buzios.map((buzio) => (
-                           <motion.div
-                                key={buzio.id}
-                                className="absolute"
-                                initial={{ x: 0, y: 0, rotate: 0 }}
-                                animate={{ 
-                                    x: buzio.position.x, 
-                                    y: buzio.position.y,
-                                    rotate: buzio.position.rotate,
-                                }}
-                                transition={{
-                                    type: 'spring',
-                                    stiffness: 50,
-                                    damping: 10,
-                                    delay: Math.random() * 0.5,
-                                }}
-                            >
-                                <Image
-                                    src={buzio.isOpen ? "/img/buzio-aberto.png" : "/img/buzio-fechado.png"}
-                                    alt={buzio.isOpen ? "Búzio Aberto" : "Búzio Fechado"}
-                                    width={40}
-                                    height={40}
-                                    className="drop-shadow-lg"
-                                />
-                            </motion.div>
-                         ))}
-                        </AnimatePresence>
-                     </div>
-                </CardContent>
-                <CardFooter>
-                    <Button 
-                        onClick={handleStartReading}
-                        className="w-full text-lg py-6" 
-                        disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits || readingStarted}
-                    >
-                        {isLoading || isCasting ? (
-                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        ) : (
-                            <Dices className="mr-2 h-5 w-5" />
-                        )}
-                        {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Consultar o Oráculo (-${READING_COST} créditos)`)}
-                    </Button>
-                </CardFooter>
-            </Card>
-        </div>
+                    </CardContent>
+                </Card>
+            </div>
+        )}
 
-        {!isLoading && !result && !readingStarted && (
+        {!readingStarted && !result && (
             <div className="mt-12 flex justify-center">
                 <Image 
                     src="/img/buzios.gif" 
