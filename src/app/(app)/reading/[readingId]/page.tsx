@@ -10,7 +10,7 @@ import { getReadingById, type ReadingData } from '@/services/readingService';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy } from 'lucide-react';
+import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy, Download, AlertTriangle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { format } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
@@ -18,14 +18,19 @@ import { AdSlot } from '@/components/AdSlot';
 import { OghamIcon } from '@/components/MysticIcons';
 import { generateAudio, type GenerateAudioInput } from '@/ai/flows/generate-audio-flow';
 import type { Hexagram } from '@/services/iChingService';
+import { useToast } from '@/hooks/use-toast';
+import { deductCredit } from '@/services/creditService';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 type ReadingWithId = ReadingData & { id: string };
+const AUDIO_GENERATION_COST = 1;
 
 export default function ViewReadingPage() {
   const params = useParams();
   const readingId = params.readingId as string;
-  const { currentUser } = useAuth();
+  const { currentUser, refreshCredits, userCredits } = useAuth();
   const { t, locale } = useLanguage();
+  const { toast } = useToast();
 
   const [reading, setReading] = useState<ReadingWithId | null>(null);
   const [loading, setLoading] = useState(true);
@@ -62,52 +67,69 @@ export default function ViewReadingPage() {
   }, [currentUser, readingId, t, locale]);
   
   const handleGenerateAudio = async () => {
-    if (!reading) return;
+    if (!reading || !currentUser) return;
+
+    if ((userCredits?.balance ?? 0) < AUDIO_GENERATION_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: `Você precisa de pelo menos ${AUDIO_GENERATION_COST} crédito para gerar o áudio.`,
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
+
     setIsGeneratingAudio(true);
     setAudioUrl(null);
     setAudioError(null);
 
-    let textToNarrate = '';
-
-    switch (reading.type) {
-        case 'tarot':
-        case 'cigano':
-            textToNarrate = reading.interpretationText;
-            break;
-        case 'dream':
-            textToNarrate = reading.interpretationSegments.filter(s => s.type === 'text').map(s => s.content).join('\n\n');
-            break;
-        case 'ogham':
-            textToNarrate = reading.interpretationText;
-            break;
-        case 'yidams':
-            textToNarrate = [
-                reading.introduction,
-                reading.storyAndElement,
-                reading.connectionToQuery,
-                reading.adviceAndMudra
-            ].join('\n\n');
-            break;
-        case 'mesa_real':
-            textToNarrate = reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
-            break;
-        case 'i-ching':
-            textToNarrate = [
-                reading.interpretation,
-                reading.advice,
-                reading.changingLinesInterpretation || '',
-                reading.meditationVerse || ''
-            ].join('\n\n');
-            break;
-    }
-    
-    if (!textToNarrate.trim()) {
-        setAudioError("Não há texto para narrar.");
-        setIsGeneratingAudio(false);
-        return;
-    }
-    
     try {
+        const deductionResult = await deductCredit(currentUser.uid, AUDIO_GENERATION_COST);
+        if (!deductionResult.success) {
+            throw new Error(deductionResult.message || "Falha ao deduzir crédito.");
+        }
+        await refreshCredits();
+
+        let textToNarrate = '';
+
+        switch (reading.type) {
+            case 'tarot':
+            case 'cigano':
+                textToNarrate = reading.interpretationText;
+                break;
+            case 'dream':
+                textToNarrate = reading.interpretationSegments.filter(s => s.type === 'text').map(s => s.content).join('\n\n');
+                break;
+            case 'ogham':
+                textToNarrate = reading.interpretationText;
+                break;
+            case 'yidams':
+                textToNarrate = [
+                    reading.introduction,
+                    reading.storyAndElement,
+                    reading.connectionToQuery,
+                    reading.adviceAndMudra
+                ].join('\n\n');
+                break;
+            case 'mesa_real':
+                textToNarrate = reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
+                break;
+            case 'i-ching':
+                textToNarrate = [
+                    reading.interpretation,
+                    reading.advice,
+                    reading.changingLinesInterpretation || '',
+                    reading.meditationVerse || ''
+                ].join('\n\n');
+                break;
+        }
+        
+        if (!textToNarrate.trim()) {
+            setAudioError("Não há texto para narrar.");
+            setIsGeneratingAudio(false);
+            return;
+        }
+        
         const input: GenerateAudioInput = { textToNarrate };
         const result = await generateAudio(input);
         if(result.audioDataUri){
@@ -115,9 +137,10 @@ export default function ViewReadingPage() {
         } else {
             throw new Error("A narração não foi gerada corretamente.");
         }
-    } catch (err) {
+    } catch (err: any) {
         console.error("Error generating audio:", err);
-        setAudioError("Falha ao gerar o áudio. Tente novamente.");
+        setAudioError(err.message || "Falha ao gerar o áudio. Tente novamente.");
+        toast({ title: "Erro na Geração de Áudio", description: err.message, variant: "destructive"});
     } finally {
         setIsGeneratingAudio(false);
     }
@@ -221,20 +244,35 @@ export default function ViewReadingPage() {
           </CardHeader>
           <CardContent className="space-y-8">
 
-            <div className="space-y-4">
-                <Button onClick={handleGenerateAudio} disabled={isGeneratingAudio} className="w-full sm:w-auto">
-                    {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlayCircle className="mr-2 h-4 w-4" />}
-                    {isGeneratingAudio ? "Gerando narração..." : "Ouvir Leitura"}
-                </Button>
-                {audioUrl && (
-                    <div className="mt-4">
-                        <audio controls src={audioUrl} className="w-full">
-                            Your browser does not support the audio element.
-                        </audio>
-                    </div>
-                )}
-                {audioError && <p className="text-destructive text-sm mt-2">{audioError}</p>}
-            </div>
+            {reading.type === 'mesa_real' && (
+               <div className="space-y-4 p-4 border border-primary/20 rounded-lg bg-card/50">
+                    <Button onClick={handleGenerateAudio} disabled={isGeneratingAudio} className="w-full sm:w-auto">
+                        {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlayCircle className="mr-2 h-4 w-4" />}
+                        {isGeneratingAudio ? "Gerando narração..." : `Ouvir Leitura (-${AUDIO_GENERATION_COST} crédito)`}
+                    </Button>
+                    {audioUrl && (
+                        <div className="mt-4 space-y-3">
+                             <Alert>
+                                <AlertTriangle className="h-4 w-4" />
+                                <AlertTitle>Atenção</AlertTitle>
+                                <AlertDescription>
+                                    O áudio gerado é temporário. Salve-o em seu computador (clicando nos três pontos do player e em "Fazer o download") pois ele será perdido se a página for atualizada.
+                                </AlertDescription>
+                            </Alert>
+                            <audio controls src={audioUrl} className="w-full">
+                                Seu navegador não suporta o elemento de áudio.
+                            </audio>
+                             <Button asChild variant="link" size="sm">
+                                <a href={audioUrl} download={`leitura_mesa_real_${reading.id}.wav`}>
+                                    <Download className="mr-2 h-4 w-4"/>
+                                    Download do Áudio
+                                </a>
+                            </Button>
+                        </div>
+                    )}
+                    {audioError && <p className="text-destructive text-sm mt-2">{audioError}</p>}
+                </div>
+            )}
 
 
             {(reading.type === 'tarot' || reading.type === 'cigano') && (
