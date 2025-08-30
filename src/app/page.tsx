@@ -79,8 +79,8 @@ export default function HomePage() {
       icon: <Wand2 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
       descriptionParts: [
-        { text: "Carregue ", isHighlighted: false },
-        { text: "sua Tiragem de Tarô", isHighlighted: true },
+        { text: "Carregue a ", isHighlighted: false },
+        { text: "foto de sua Tiragem de Tarô", isHighlighted: true },
         { text: " para obter a interpretação mística da ", isHighlighted: false },
         { text: "Mestra Coruja.", isHighlighted: true },
       ],
