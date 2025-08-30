@@ -455,12 +455,12 @@ export default function YidamsPage() {
 
       <div className="flex justify-center mt-12">
         <Image
-          src="/img/buda.gif"
-          alt="Animação de Buda meditando"
+          src="/img/7.gif"
+          alt="Animação mística"
           width={663}
           height={663}
           unoptimized={true}
-          data-ai-hint="buddha meditation animation"
+          data-ai-hint="mystical animation"
         />
       </div>
     </div>
