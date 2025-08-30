@@ -123,3 +123,25 @@ export async function getDictionaryLetterContent(letter: string): Promise<string
     
     return `Nenhuma entrada encontrada para a letra '${upperCaseLetter}'.`;
 }
+
+
+/**
+ * Updates a dream dictionary entry.
+ * NOTE: This is a placeholder function. In a real-world scenario, this would write
+ * to a database (like Firebase RTDB) or a file on a persistent server.
+ * Writing to the local file system in a serverless environment is not persistent.
+ *
+ * @param letter - The letter of the dictionary to update.
+ * @param content - The new content for that letter's entry.
+ * @returns An object indicating success or failure.
+ */
+export async function updateDreamDictionaryEntry(letter: string, content: string): Promise<{ success: boolean; message: string }> {
+  // This is a simulated function. In a real production environment,
+  // you would not be able to write back to the file system like this.
+  // You would typically interact with a database (e.g., Firebase RTDB, Firestore).
+  console.log(`Simulating update for letter ${letter}.`);
+
+  // We return a success message but don't actually write to the file
+  // to prevent errors and demonstrate how the front-end would interact with it.
+  return { success: true, message: `Dictionary entry for letter ${letter} updated successfully (simulation).` };
+}

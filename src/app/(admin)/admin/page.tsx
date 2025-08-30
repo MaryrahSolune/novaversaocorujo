@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { getAllUserProfiles, deleteUserRtdbData, type UserProfileData } from '@/services/userService';
 import { adminAddCredits, getUserCredits, type UserCreditsData } from '@/services/creditService';
 import { getRewardCycle, setRewardForDay, type DailyReward } from '@/services/rewardService';
-import { getDictionaryLetterData, updateDreamDictionaryEntry } from '@/services/dreamDictionaryService';
+import { getDictionaryLetterContent, updateDreamDictionaryEntry } from '@/services/dictionaryService';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -95,7 +95,7 @@ export default function AdminDashboardPage() {
   const fetchDictionaryEntry = useCallback(async (letter: string) => {
     setIsLoadingDictionary(true);
     try {
-      const content = await getDictionaryLetterData(letter);
+      const content = await getDictionaryLetterContent(letter);
       setDictionaryContent(content);
     } catch (error) {
       toast({ title: t('errorGenericTitle'), description: t('dictionaryFetchError'), variant: 'destructive' });
