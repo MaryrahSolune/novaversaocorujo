@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2, BookCopy } from 'lucide-react';
+import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2, BookCopy, Shell } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/AppHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -105,6 +105,11 @@ export default function HomePage() {
       icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "oghamOracleTitle",
       descriptionKey: "oghamOracleDescription"
+    },
+     {
+      icon: <Shell className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      titleKey: "buziosOracle",
+      descriptionKey: "buziosMenuDescription"
     },
     {
       icon: <Flower className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
