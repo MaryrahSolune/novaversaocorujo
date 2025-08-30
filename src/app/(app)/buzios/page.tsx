@@ -1,7 +1,7 @@
 // src/app/(app)/buzios/page.tsx
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -256,7 +256,7 @@ export default function BuziosPage() {
                             ) : (
                                 <Dices className="mr-2 h-5 w-5" />
                             )}
-                            {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Consultar o Oráculo (-${READING_COST} créditos)`)}
+                            {isLoading ? 'Interpretando o Axé...' : (isCasting ? 'Jogando os búzios...' : `Jogar Búzios (-${READING_COST} créditos)`)}
                         </Button>
                     </CardFooter>
                 </Card>
@@ -270,12 +270,11 @@ export default function BuziosPage() {
                            <p className="text-lg italic text-primary">"{query}"</p>
                         </div>
                         
-                        <div className="relative w-full h-[300px] flex items-center justify-center">
-                          <div 
-                             className="absolute inset-0 bg-cover bg-center rounded-full opacity-30"
-                             style={{backgroundImage: "url('/img/peneira.png')"}}
-                             data-ai-hint="straw basket texture"
-                          ></div>
+                        <div 
+                            className="relative w-full h-[300px] flex items-center justify-center bg-center bg-cover rounded-full"
+                            style={{backgroundImage: "url('/img/cesta-de-palha.png')"}}
+                            data-ai-hint="straw basket texture"
+                        >
                           <AnimatePresence>
                             {isCasting && buzios.map((buzio) => (
                              <motion.div
