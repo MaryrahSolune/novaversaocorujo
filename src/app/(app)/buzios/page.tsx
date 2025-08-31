@@ -330,9 +330,9 @@ export default function BuziosPage() {
 
        <div className="mt-12 flex justify-center">
         <Image
-            src="/img/maos coraçao.gif"
-            alt="Animação de mãos formando um coração"
-            data-ai-hint="hands forming heart animation"
+            src="/img/GLASH 7.gif"
+            alt="Animação mística decorativa"
+            data-ai-hint="mystical animation"
             width={500}
             height={500}
             unoptimized
