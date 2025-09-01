@@ -344,11 +344,6 @@ export default function DashboardPage() {
 
         {/* Right Column for Credits and Rewards */}
         <div className="lg:col-span-2 space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <AdSlot id="ad-dashboard-top-1" className="h-full min-h-[220px]" />
-                <AdSlot id="ad-dashboard-top-2" className="h-full min-h-[220px]" />
-            </div>
-            
             {/* Reward Calendar */}
             <div className="rounded-lg animated-aurora-background">
                 <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
@@ -452,6 +447,13 @@ export default function DashboardPage() {
           </div>
         </div>
       
+      <div className="my-8 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <AdSlot id="ad-dashboard-bottom-1" className="h-full min-h-[220px]" />
+            <AdSlot id="ad-dashboard-bottom-2" className="h-full min-h-[220px]" />
+        </div>
+      </div>
+
       <div className="mt-16 mb-8 text-center">
         <Button variant="outline" onClick={handleLogout} size="lg">
           <LogOut className="mr-2 h-5 w-5" />
