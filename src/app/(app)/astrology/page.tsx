@@ -32,6 +32,7 @@ import {
   NeptuneIcon,
   PlutoIcon
 } from '@/components/MysticIcons';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export interface BirthChartData {
   name: string;
@@ -386,7 +387,7 @@ export default function AstrologyPage() {
           futurePrediction: "Seu futuro o verá em uma posição de liderança, mediando um grande acordo ou liderando uma causa que trará mais justiça e equilíbrio ao mundo. Você será um pioneiro em sua área, iniciando um projeto ou uma ideia que mudará as regras do jogo. Sua maior realização virá de uma grande parceria, seja ela profissional ou pessoal."
         },
       '9': {
-          summary: "Intenso, magnético e profundamente intuitivo. Seu Sol em Escorpião lhe dá uma paixão pela verdade, sua Lua em Peixes amplifica sua sensibilidade espiritual, e seu Ascendente em Touro o ancora com uma aparência calma e estável. Sua mente é filosófica (Mercúrio em Sagitário), seu amor é responsável (Vênus em Capricórnio) e sua ação é inovadora (Marte em Aquário).",
+          summary: "Intenso, magnético e profundamente intuitivo. Seu Sol em Escorpião lhe dá uma paixão pela verdade, sua Lua em Peixes amplifica sua sensibilidade espiritual, e seu Ascendente em Touro o ancora com uma aparência calma e estável. Sua mente é filosófica (Mercúrio em Sagitário), seu amor é responsável (Vênus em Capricórlo), e sua ação é inovadora (Marte em Aquário).",
           talents: [
               "Você não vive na superfície. Possui uma incrível capacidade de mergulhar fundo nas emoções e nos mistérios da vida, emergindo transformado e ajudando outros a fazer o mesmo. Sua combinação de Escorpião e Peixes lhe confere uma intuição quase mediúnica. Você sente a dor e a alegria dos outros como se fossem suas, o que lhe dá um grande poder de cura. Por trás de sua aparência calma de Touro, existe uma força inabalável."
           ],
@@ -577,6 +578,15 @@ export default function AstrologyPage() {
                     <Label htmlFor="birthLocation">Cidade/Estado de Nascimento</Label>
                     <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: SÃO PAULO / SP" disabled={isSaving} />
                     </div>
+                    <div className="md:col-span-2">
+                         <Alert variant="destructive">
+                            <Info className="h-4 w-4" />
+                            <AlertTitle>Aviso Importante</AlertTitle>
+                            <AlertDescription>
+                                As interpretações fornecidas são para fins de entretenimento e demonstração, baseadas em um sistema simplificado. Um mapa astral profissional requer cálculos precisos e a análise de um astrólogo qualificado.
+                            </AlertDescription>
+                        </Alert>
+                    </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
                     {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
@@ -688,6 +698,13 @@ export default function AstrologyPage() {
                     </CardContent>
                   </Card>
                 </div>
+                 <Alert variant="destructive">
+                    <Info className="h-4 w-4" />
+                    <AlertTitle>Aviso Importante</AlertTitle>
+                    <AlertDescription>
+                        As interpretações fornecidas são para fins de entretenimento e demonstração, baseadas em um sistema simplificado. Um mapa astral profissional requer cálculos precisos e a análise de um astrólogo qualificado.
+                    </AlertDescription>
+                </Alert>
               </div>
 
               <div className="lg:col-span-2 space-y-6">
