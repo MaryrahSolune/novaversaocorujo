@@ -212,7 +212,7 @@ export default function BuziosPage() {
                 width={750}
                 height={750}
                 unoptimized
-                className="rounded-lg mx-auto w-full max-w-lg"
+                className="rounded-lg mx-auto w-full max-w-3xl"
             />
         </div>
          <div className="max-w-2xl mx-auto mt-8">
