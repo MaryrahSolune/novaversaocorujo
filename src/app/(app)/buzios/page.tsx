@@ -136,7 +136,7 @@ export default function BuziosPage() {
 
   if (result || error) {
     return (
-      <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-2xl space-y-8">
+      <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl space-y-8">
         <div className="animated-aurora-background rounded-xl">
           <Card className="shadow-2xl bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10 p-6">
             <CardHeader className="text-center p-0 mb-6">
@@ -215,7 +215,7 @@ export default function BuziosPage() {
                 className="rounded-lg mx-auto w-full max-w-3xl"
             />
         </div>
-         <div className="max-w-2xl mx-auto mt-8">
+         <div className="max-w-4xl mx-auto mt-8">
             <AdSlot id="ad-buzios-bottom" />
         </div>
       </div>
@@ -224,7 +224,7 @@ export default function BuziosPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-      <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
+      <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
         <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
           <AnimatePresence mode="wait">
             {!readingStarted ? (
