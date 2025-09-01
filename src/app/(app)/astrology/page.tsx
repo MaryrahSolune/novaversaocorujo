@@ -578,15 +578,6 @@ export default function AstrologyPage() {
                     <Label htmlFor="birthLocation">Cidade/Estado de Nascimento</Label>
                     <Input id="birthLocation" name="birthLocation" value={birthChart.birthLocation} onChange={handleInputChange} placeholder="Ex: SÃO PAULO / SP" disabled={isSaving} />
                     </div>
-                    <div className="md:col-span-2">
-                         <Alert variant="destructive">
-                            <Info className="h-4 w-4" />
-                            <AlertTitle>Aviso Importante</AlertTitle>
-                            <AlertDescription>
-                                As interpretações fornecidas são para fins de entretenimento e demonstração, baseadas em um sistema simplificado. Um mapa astral profissional requer cálculos precisos e a análise de um astrólogo qualificado.
-                            </AlertDescription>
-                        </Alert>
-                    </div>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2">
                     {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
@@ -698,13 +689,6 @@ export default function AstrologyPage() {
                     </CardContent>
                   </Card>
                 </div>
-                 <Alert variant="destructive">
-                    <Info className="h-4 w-4" />
-                    <AlertTitle>Aviso Importante</AlertTitle>
-                    <AlertDescription>
-                        As interpretações fornecidas são para fins de entretenimento e demonstração, baseadas em um sistema simplificado. Um mapa astral profissional requer cálculos precisos e a análise de um astrólogo qualificado.
-                    </AlertDescription>
-                </Alert>
               </div>
 
               <div className="lg:col-span-2 space-y-6">
