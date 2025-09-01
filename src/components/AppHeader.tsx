@@ -120,8 +120,8 @@ export default function AppHeader() {
           </span>
         </Link>
         
-        {/* Desktop Menu */}
-        {isClient && showAppMenu && (
+        {/* Desktop Menu - REMOVED for a cleaner look as requested */}
+        {/* {isClient && showAppMenu && (
           <nav className="hidden md:flex items-center gap-4 lg:gap-6">
             {navLinks.map((link) => (
               <Link
@@ -136,7 +136,7 @@ export default function AppHeader() {
               </Link>
             ))}
           </nav>
-        )}
+        )} */}
 
         <div className="flex-grow"></div>
 
