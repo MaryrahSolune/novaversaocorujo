@@ -487,7 +487,7 @@ export default function AstrologyPage() {
     if (!birthChart.name || !birthChart.birthDate || !birthChart.birthTime || !birthChart.birthLocation) {
         toast({
             title: t('errorGenericTitle'),
-            description: "Por favor, preencha todos os campos do mapa astral.",
+            description: "Por favor, preencha todos os campos do seu astral.",
             variant: 'destructive',
         });
         return;
@@ -498,7 +498,7 @@ export default function AstrologyPage() {
       await updateUserProfile(userProfile.uid, { birthChart });
       await refreshUserProfile();
       toast({
-        title: "Mapa Astral Salvo",
+        title: "Astral Salvo",
         description: "Suas informações foram guardadas com sucesso.",
       });
       setIsEditing(false);
@@ -506,7 +506,7 @@ export default function AstrologyPage() {
       console.error('Failed to save birth chart:', error);
       toast({
         title: t('errorGenericTitle'),
-        description: error.message || "Não foi possível salvar seu mapa astral.",
+        description: error.message || "Não foi possível salvar seu astral.",
         variant: 'destructive',
       });
     } finally {
@@ -583,7 +583,7 @@ export default function AstrologyPage() {
                     {userProfile?.birthChart && <Button variant="ghost" onClick={() => setIsEditing(false)} disabled={isSaving}>Cancelar</Button>}
                     <Button type="submit" disabled={isSaving}>
                         {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                        Salvar Mapa Astral
+                        Ver Astral
                     </Button>
                 </CardFooter>
                 </form>
