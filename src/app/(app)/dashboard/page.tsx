@@ -221,7 +221,7 @@ export default function DashboardPage() {
                   <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-xl font-serif">{t(link.titleKey as TranslationKey)}</CardTitle>
-                       {typeof Icon === 'function' ? <Icon className="h-6 w-6 text-primary" /> : Icon}
+                       <Icon className="h-6 w-6 text-primary" />
                     </CardHeader>
                     <CardContent className="flex-grow">
                       <p className="text-muted-foreground mb-4 font-medium">{t(link.descriptionKey as TranslationKey)}</p>
