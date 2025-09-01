@@ -214,14 +214,14 @@ export default function DashboardPage() {
       </div>
 
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {oracleLinks.map(link => {
+        {oracleLinks.map((link) => {
             const Icon = link.icon;
             return (
                 <Link href={link.href} key={link.href} className="block rounded-lg animated-aurora-background group">
                   <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-xl font-serif">{t(link.titleKey as TranslationKey)}</CardTitle>
-                       <Icon className="h-6 w-6 text-primary" />
+                       {React.cloneElement(link.icon as React.ReactElement, { className: "h-6 w-6 text-primary transition-transform duration-300 group-hover:rotate-12" })}
                     </CardHeader>
                     <CardContent className="flex-grow">
                       <p className="text-muted-foreground mb-4 font-medium">{t(link.descriptionKey as TranslationKey)}</p>
