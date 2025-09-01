@@ -46,6 +46,17 @@ const DigitalTimer = ({ time }: { time: { hours: string; minutes: string; second
   </div>
 );
 
+const oracleLinks = [
+    { href: '/new-reading', icon: PlusCircle, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
+    { href: '/mesa-real', icon: Grid3x3, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
+    { href: '/dream-interpretation', icon: BrainCircuit, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
+    { href: '/i-ching', icon: BookCopy, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
+    { href: '/ogham', icon: OghamIcon, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
+    { href: '/yidams', icon: Flower, titleKey: 'yidamsPathTitle', descriptionKey: 'yidamsPathDescription' },
+    { href: '/buzios', icon: Shell, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
+    { href: '/astrology', icon: Sparkles, titleKey: 'astrology', descriptionKey: 'astrologyMenuDescription' },
+]
+
 
 export default function DashboardPage() {
   const { currentUser, refreshCredits, logout, userProfile, refreshUserProfile } = useAuth();
@@ -202,149 +213,28 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* Left Column for Actions */}
-        <div className="lg:col-span-1 space-y-6">
-            <Link href="/new-reading" className="block rounded-lg animated-aurora-background group">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('newReadingCardTitle')}</CardTitle>
-                  <PlusCircle className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">{t('newReadingCardDescription')}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <span className="cursor-pointer">{t('startNewReadingButton')}</span>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </Link>
-            
-            <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('mesaRealTitle')}</CardTitle>
-                  <Grid3x3 className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">{t('mesaRealDescription')}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/mesa-real"><span>{t('mesaRealTitle')}</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
+       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {oracleLinks.map(link => {
+            const Icon = link.icon;
+            return (
+                <Link href={link.href} key={link.href} className="block rounded-lg animated-aurora-background group">
+                  <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                      <CardTitle className="text-xl font-serif">{t(link.titleKey as TranslationKey)}</CardTitle>
+                       {typeof Icon === 'function' ? <Icon className="h-6 w-6 text-primary" /> : Icon}
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <p className="text-muted-foreground mb-4 font-medium">{t(link.descriptionKey as TranslationKey)}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+            )
+        })}
+       </div>
 
-            <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('dreamInterpretation')}</CardTitle>
-                  <BrainCircuit className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">{t('dreamInterpretationCardDescription')}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/dream-interpretation"><span>{t('interpretDreamButton')}</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-            
-             <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('iChingOracle')}</CardTitle>
-                  <BookCopy className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">Consulte o antigo oráculo chinês para obter sabedoria e orientação.</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/i-ching"><span>Consultar I Ching</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
 
-            <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('oghamOracle')}</CardTitle>
-                  <OghamIcon className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">{t('oghamOracleDescription')}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/ogham"><span>{t('lerOghamButton')}</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-
-            <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('yidamsPathTitle')}</CardTitle>
-                  <Flower className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">{t('yidamsPathDescription')}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/yidams"><span>{t('discoverYourYidamButton')}</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-            
-            <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('buziosOracle')}</CardTitle>
-                  <Shell className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">{t('buziosMenuDescription')}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/buzios"><span>{t('consultarBuzios')}</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-
-             <div className="rounded-lg animated-aurora-background">
-              <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xl font-serif">{t('astrology')}</CardTitle>
-                  <Sparkles className="h-6 w-6 text-primary" />
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground mb-4 font-medium">Cadastre seu mapa astral e receba previsões diárias.</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link href="/astrology"><span>{t('astrology')}</span></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-        </div>
-
-        {/* Right Column for Credits and Rewards */}
-        <div className="lg:col-span-2 space-y-6">
-            {/* Reward Calendar */}
+        {/* Daily Rewards Section */}
+        <div className="mb-8">
             <div className="rounded-lg animated-aurora-background">
                 <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
                     <CardHeader>
@@ -353,12 +243,12 @@ export default function DashboardPage() {
                     </CardHeader>
                     <CardContent>
                         {loadingRewards ? (
-                            <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
+                            <div className="grid grid-cols-5 md:grid-cols-10 gap-2">
                                 {Array.from({length: 30}).map((_, i) => <Skeleton key={i} className="h-20 w-full rounded-md" />)}
                             </div>
                         ) : (
                             <div className="space-y-4">
-                                <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
+                                <div className="grid grid-cols-5 md:grid-cols-10 gap-2">
                                 {rewardCycle.map((reward, index) => {
                                     const dayIndex = index;
                                     const isClaimed = currentStreak > dayIndex;
@@ -425,9 +315,7 @@ export default function DashboardPage() {
                     </CardFooter>
                 </Card>
             </div>
-
         </div>
-      </div>
 
        <div className="mt-12 text-center">
           <h2 className="text-2xl font-bold font-serif mb-4">{t('discoverYourPathTitle')}</h2>
