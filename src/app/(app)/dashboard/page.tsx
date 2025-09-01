@@ -217,16 +217,19 @@ export default function DashboardPage() {
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {oracleLinks.map((link) => {
             return (
-                <Link href={link.href} key={link.href} className="block rounded-lg animated-aurora-background group">
-                  <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-xl font-serif">{t(link.titleKey as TranslationKey)}</CardTitle>
-                       {React.cloneElement(link.icon as React.ReactElement, { className: "h-6 w-6 text-primary transition-transform duration-300 group-hover:rotate-12" })}
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <p className="text-muted-foreground mb-4 font-medium">{t(link.descriptionKey as TranslationKey)}</p>
-                    </CardContent>
-                  </Card>
+                <Link href={link.href} key={link.href} className="block group [perspective:1000px]">
+                    <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)]">
+                        <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse_slow"></div>
+                        <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20">
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                              <CardTitle className="text-xl font-serif">{t(link.titleKey as TranslationKey)}</CardTitle>
+                              {React.cloneElement(link.icon as React.ReactElement, { className: "h-6 w-6 text-primary transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" })}
+                          </CardHeader>
+                          <CardContent className="flex-grow">
+                              <p className="text-muted-foreground mb-4 font-medium">{t(link.descriptionKey as TranslationKey)}</p>
+                          </CardContent>
+                        </Card>
+                    </div>
                 </Link>
             )
         })}
