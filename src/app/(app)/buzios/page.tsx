@@ -209,10 +209,10 @@ export default function BuziosPage() {
                 src="/img/cachu.gif"
                 alt="Animação mística de cachoeira"
                 data-ai-hint="mystical waterfall animation"
-                width={750}
-                height={750}
+                width={1275}
+                height={1275}
                 unoptimized
-                className="rounded-lg mx-auto w-full max-w-3xl"
+                className="rounded-lg mx-auto w-full max-w-4xl"
             />
         </div>
          <div className="max-w-4xl mx-auto mt-8">
