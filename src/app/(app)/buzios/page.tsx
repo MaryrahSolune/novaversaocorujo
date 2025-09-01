@@ -204,6 +204,17 @@ export default function BuziosPage() {
             </CardFooter>
           </Card>
         </div>
+        <div className="mt-12 flex justify-center">
+            <Image
+                src="/img/cachu.gif"
+                alt="Animação mística de cachoeira"
+                data-ai-hint="mystical waterfall animation"
+                width={750}
+                height={750}
+                unoptimized
+                className="rounded-lg mx-auto w-full max-w-lg"
+            />
+        </div>
          <div className="max-w-2xl mx-auto mt-8">
             <AdSlot id="ad-buzios-bottom" />
         </div>
