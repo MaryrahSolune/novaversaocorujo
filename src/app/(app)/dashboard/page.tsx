@@ -2,6 +2,7 @@
 // src/app/(app)/dashboard/page.tsx
 'use client';
 
+import * as React from 'react';
 import { useEffect, useState, useCallback, type ComponentType, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -47,14 +48,14 @@ const DigitalTimer = ({ time }: { time: { hours: string; minutes: string; second
 );
 
 const oracleLinks = [
-    { href: '/new-reading', icon: PlusCircle, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
-    { href: '/mesa-real', icon: Grid3x3, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
-    { href: '/dream-interpretation', icon: BrainCircuit, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
-    { href: '/i-ching', icon: BookCopy, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
-    { href: '/ogham', icon: OghamIcon, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
-    { href: '/yidams', icon: Flower, titleKey: 'yidamsPathTitle', descriptionKey: 'yidamsPathDescription' },
-    { href: '/buzios', icon: Shell, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
-    { href: '/astrology', icon: Sparkles, titleKey: 'astrology', descriptionKey: 'astrologyMenuDescription' },
+    { href: '/new-reading', icon: <PlusCircle />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
+    { href: '/mesa-real', icon: <Grid3x3 />, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
+    { href: '/dream-interpretation', icon: <BrainCircuit />, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
+    { href: '/i-ching', icon: <BookCopy />, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
+    { href: '/ogham', icon: <OghamIcon />, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
+    { href: '/yidams', icon: <Flower />, titleKey: 'yidamsPathTitle', descriptionKey: 'yidamsPathDescription' },
+    { href: '/buzios', icon: <Shell />, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
+    { href: '/astrology', icon: <Sparkles />, titleKey: 'astrology', descriptionKey: 'astrologyMenuDescription' },
 ]
 
 
@@ -215,7 +216,6 @@ export default function DashboardPage() {
 
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {oracleLinks.map((link) => {
-            const Icon = link.icon;
             return (
                 <Link href={link.href} key={link.href} className="block rounded-lg animated-aurora-background group">
                   <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col group-hover:bg-card/90">
