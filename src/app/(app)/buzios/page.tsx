@@ -1,3 +1,4 @@
+
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -8,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretBuziosReading, type InterpretBuziosReadingOutput } from '@/ai/flows/interpret-buzios-reading';
-import { Loader2, Wand2, Sparkles, RefreshCw, CreditCard, Shell, Dices } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, RefreshCw, CreditCard, Shell, Dices, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -224,6 +225,11 @@ export default function BuziosPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+       <Button asChild variant="outline" size="sm" className="mb-6">
+        <Link href="/dashboard">
+            <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
+        </Link>
+      </Button>
       <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
         <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
           <AnimatePresence mode="wait">

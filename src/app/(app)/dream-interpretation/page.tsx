@@ -1,4 +1,5 @@
 
+// src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
 
@@ -173,6 +174,11 @@ export default function DreamInterpretationPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+      <Button asChild variant="outline" size="sm" className="mb-6">
+        <Link href="/dashboard">
+            <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
+        </Link>
+      </Button>
 
       <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
         <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
