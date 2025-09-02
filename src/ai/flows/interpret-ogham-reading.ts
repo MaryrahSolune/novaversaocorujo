@@ -40,6 +40,12 @@ export type InterpretOghamReadingOutput = z.infer<
   typeof InterpretOghamReadingOutputSchema
 >;
 
+export async function interpretOghamReading(
+  input: InterpretOghamReadingInput
+): Promise<InterpretOghamReadingOutput> {
+  return interpretOghamReadingFlow(input);
+}
+
 const interpretOghamPrompt = ai.definePrompt({
   name: 'interpretOghamPrompt',
   input: { schema: z.object({ 
