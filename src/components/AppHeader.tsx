@@ -102,13 +102,15 @@ export default function AppHeader() {
   if (currentUser) {
     logoLink = isAdmin ? "/admin" : "/dashboard";
   }
-  if (pathname.startsWith('/login') || pathname.startsWith('/signup')) {
+  
+  const onAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
+  if (onAuthPage) {
     logoLink = "/";
   }
 
  
-  const showAuthLinks = !currentUser && (pathname === '/' || pathname.startsWith('/login') || pathname.startsWith('/signup'));
-  const showAppMenu = currentUser && !isAdmin && !pathname.startsWith('/login') && !pathname.startsWith('/signup') && pathname !== '/';
+  const showAuthLinks = !currentUser;
+  const showAppMenu = currentUser && !isAdmin && !onAuthPage;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -120,24 +122,6 @@ export default function AppHeader() {
           </span>
         </Link>
         
-        {/* Desktop Menu - REMOVED for a cleaner look as requested */}
-        {/* {isClient && showAppMenu && (
-          <nav className="hidden md:flex items-center gap-4 lg:gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "transition-colors hover:text-primary/90",
-                  pathname === link.href ? "text-primary font-semibold" : "text-muted-foreground"
-                )}
-              >
-                {t(link.labelKey)}
-              </Link>
-            ))}
-          </nav>
-        )} */}
-
         <div className="flex-grow"></div>
 
 
@@ -188,7 +172,7 @@ export default function AppHeader() {
           )}
 
           {isClient && authLoading && <Loader2 className="h-6 w-6 animate-spin text-primary"/>}
-          {isClient && !authLoading && currentUser && !pathname.startsWith('/login') && !pathname.startsWith('/signup') && (
+          {isClient && !authLoading && currentUser && (
             <>
               {isAdmin && (
                   <Button asChild variant="outline" size="sm">
