@@ -48,14 +48,23 @@ const DigitalTimer = ({ time }: { time: { hours: string; minutes: string; second
 );
 
 const oracleLinks = [
-    { href: '/new-reading', icon: <PlusCircle />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
-    { href: '/mesa-real', icon: <Grid3x3 />, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
-    { href: '/dream-interpretation', icon: <BrainCircuit />, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
-    { href: '/i-ching', icon: <BookCopy />, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
-    { href: '/ogham', icon: <OghamIcon />, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
-    { href: '/yidams', icon: <Flower />, titleKey: 'yidamsPathTitle', descriptionKey: 'yidamsPathDescription' },
-    { href: '/buzios', icon: <Shell />, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
-    { href: '/astrology', icon: <Sparkles />, titleKey: 'astrology', descriptionKey: 'astrologyMenuDescription' },
+  { href: '/new-reading', icon: <VenetianMask />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
+  { href: '/mesa-real', icon: <Grid3x3 />, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
+  { href: '/dream-interpretation', icon: <BrainCircuit />, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
+  { href: '/i-ching', icon: <BookCopy />, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
+  { href: '/ogham', icon: <OghamIcon />, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
+  {
+    icon: <Flower />,
+    href: '/yidams',
+    titleKey: "yidamsPathTitle",
+    descriptionParts: [
+      { text: "Escolha uma Carta ", isHighlighted: false },
+      { text: "para descobrir a ", isHighlighted: true, color: "text-orange-400" },
+      { text: "Divindade de sua jornada.", isHighlighted: false },
+    ],
+  },
+  { href: '/buzios', icon: <Shell />, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
+  { href: '/astrology', icon: <Sparkles />, titleKey: 'astrology', descriptionKey: 'astrologyMenuDescription' },
 ]
 
 
@@ -215,22 +224,41 @@ export default function DashboardPage() {
       </div>
 
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {oracleLinks.map((link) => (
-          <Link href={link.href} key={link.href} className="block group [perspective:1000px]">
-            <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)]">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse_slow"></div>
-              <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20 text-center">
-                <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2">
-                  <CardTitle className="text-xl font-serif text-primary">{t(link.titleKey as TranslationKey)}</CardTitle>
-                   {React.cloneElement(link.icon as React.ReactElement, { className: "h-8 w-8 text-accent transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" })}
-                </CardHeader>
-                <CardContent className="flex-grow">
-                    <p className="text-foreground/90 mb-4 font-medium">{t(link.descriptionKey as TranslationKey)}</p>
-                </CardContent>
-              </Card>
+        {oracleLinks.map((link) => {
+           const Icon = link.icon;
+           return (
+            <div key={link.href} className="group [perspective:1000px]">
+             <Link href={link.href} className="block w-full h-full">
+                <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse_slow"></div>
+                <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20 text-center">
+                    <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2">
+                      <CardTitle className="text-xl font-serif text-primary">{t(link.titleKey as TranslationKey)}</CardTitle>
+                       {React.cloneElement(link.icon as React.ReactElement, { className: "h-8 w-8 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" })}
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <p className="text-foreground/90 mb-4 font-medium">
+                           {link.descriptionKey ? t(link.descriptionKey as TranslationKey) : (
+                                <>
+                                {link.descriptionParts?.map((part, partIndex) => 
+                                    part.isHighlighted ? (
+                                    <span key={partIndex} className={cn("font-signature text-2xl", part.color || "text-accent")}>
+                                        {part.text}
+                                    </span>
+                                    ) : (
+                                    <span key={partIndex}>{part.text}</span>
+                                    )
+                                )}
+                                </>
+                            )}
+                        </p>
+                    </CardContent>
+                </Card>
+                </div>
+              </Link>
             </div>
-          </Link>
-        ))}
+           )
+        })}
        </div>
 
 
