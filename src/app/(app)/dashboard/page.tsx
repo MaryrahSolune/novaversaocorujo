@@ -59,8 +59,9 @@ const oracleLinks = [
     titleKey: "yidamsPathTitle",
     descriptionParts: [
       { text: "Escolha uma Carta ", isHighlighted: false },
-      { text: "para descobrir a ", isHighlighted: true, color: "text-orange-400" },
-      { text: "Divindade de sua jornada.", isHighlighted: false },
+      { text: "para descobrir a ", isHighlighted: false },
+      { text: "Divindade ", isHighlighted: true, color: "text-orange-400" },
+      { text: "de sua jornada.", isHighlighted: false },
     ],
   },
   { href: '/buzios', icon: <Shell />, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
@@ -237,7 +238,7 @@ export default function DashboardPage() {
                        {React.cloneElement(link.icon as React.ReactElement, { className: "h-8 w-8 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" })}
                     </CardHeader>
                     <CardContent className="flex-grow">
-                        <p className="text-foreground/90 mb-4 font-medium">
+                        <p className="text-lg font-semibold text-foreground/90 mb-4">
                            {link.descriptionKey ? t(link.descriptionKey as TranslationKey) : (
                                 <>
                                 {link.descriptionParts?.map((part, partIndex) => 
