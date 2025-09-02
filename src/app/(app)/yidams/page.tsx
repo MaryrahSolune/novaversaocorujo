@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { generateYidam, type InterpretYidamOutput } from '@/ai/flows/generate-yidams-flow';
 import { yidams, type YidamData } from '@/lib/yidams-data';
-import { Loader2, Sparkles, Hand, BrainCircuit, Flower, Book, Mic2, Pyramid, BookHeart, Wand2, Star, RefreshCw, CreditCard } from 'lucide-react';
+import { Loader2, Sparkles, Hand, BrainCircuit, Flower, Book, Mic2, Pyramid, BookHeart, Wand2, Star, RefreshCw, CreditCard, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -397,11 +397,16 @@ export default function YidamsPage() {
               </div>
 
             </CardContent>
-             <CardFooter>
-                  <Button onClick={handleReset} variant="outline" className="w-full">
-                      Fazer outra consulta
-                  </Button>
-              </CardFooter>
+            <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4">
+                <Button onClick={handleReset} variant="outline" size="lg">
+                    Fazer outra consulta
+                </Button>
+                 <Button asChild size="lg">
+                    <Link href="/dashboard">
+                        <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                    </Link>
+                </Button>
+            </CardFooter>
           </Card>
         </div>
       )}

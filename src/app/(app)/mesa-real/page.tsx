@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -410,11 +410,18 @@ export default function MesaRealPage() {
 
       {(isLoading || interpretationResult) && (
         <>
-            <div className="text-center mt-8">
-                <Button onClick={handleReset} variant="outline" size="lg">Fazer Nova Consulta</Button>
-                <div className="max-w-2xl mx-auto mt-8">
-                    <AdSlot id="ad-mesa-real-bottom" />
-                </div>
+            <div className="text-center mt-8 space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4">
+                <Button onClick={handleReset} variant="outline" size="lg">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
+                <Button asChild size="lg">
+                    <Link href="/dashboard">
+                        <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                    </Link>
+                </Button>
+            </div>
+            <div className="max-w-2xl mx-auto mt-8">
+                <AdSlot id="ad-mesa-real-bottom" />
             </div>
             <div className="mt-12 flex justify-center">
                  <Image

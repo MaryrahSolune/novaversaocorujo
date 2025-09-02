@@ -1,3 +1,4 @@
+
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretIChingReading, type InterpretIChingReadingOutput } from '@/ai/flows/interpret-i-ching-reading';
 import { I_CHING_HEXAGRAMS, getHexagramByLines, type Hexagram, type ChangingLine } from '@/services/iChingService';
-import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw } from 'lucide-react';
+import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -382,10 +383,15 @@ export default function IChingPage() {
                                   </div>
                               )}
                               
-                              <div className="text-center pt-6">
+                              <div className="text-center pt-6 space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4">
                                   <Button onClick={handleReset} variant="outline" size="lg">
                                       <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
                                   </Button>
+                                   <Button asChild size="lg">
+                                        <Link href="/dashboard">
+                                            <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                                        </Link>
+                                    </Button>
                               </div>
                           </CardContent>
                       </motion.div>

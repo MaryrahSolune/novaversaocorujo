@@ -219,9 +219,14 @@ export default function NewReadingPage() {
                     </CardContent>
                 </Card>
              )}
-             <div className="text-center">
+            <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4">
                 <Button onClick={resetForm} variant="outline" size="lg">
                     <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
+                <Button asChild size="lg">
+                    <Link href="/dashboard">
+                        <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                    </Link>
                 </Button>
             </div>
         </div>

@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { interpretDream, type InterpretDreamOutput } from '@/ai/flows/interpret-dream-flow';
-import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw, CreditCard } from 'lucide-react';
+import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw, CreditCard, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -312,11 +312,16 @@ export default function DreamInterpretationPage() {
                       </Card>
                   </div>
               )}
-               <div className="text-center max-w-2xl mx-auto">
-                <Button onClick={handleReset} variant="outline" size="lg">
-                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
-                </Button>
-            </div>
+               <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4 max-w-2xl mx-auto">
+                    <Button onClick={handleReset} variant="outline" size="lg">
+                        <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                    </Button>
+                    <Button asChild size="lg">
+                        <Link href="/dashboard">
+                            <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                        </Link>
+                    </Button>
+                </div>
           </div>
       )}
 
