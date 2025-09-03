@@ -104,12 +104,14 @@ export default function AppHeader() {
   }
   
   const onAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
+  const onHomePage = pathname === '/';
+
   if (onAuthPage) {
     logoLink = "/";
   }
 
  
-  const showAuthLinks = !currentUser;
+  const showAuthLinks = !currentUser && onHomePage;
   const showAppMenu = currentUser && !isAdmin && !onAuthPage;
 
   return (
