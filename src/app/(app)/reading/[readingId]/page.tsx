@@ -54,12 +54,13 @@ const getTextToNarrate = (reading: ReadingWithId | null): string => {
           `Consulta sobre: ${reading.query}.`,
           `Divindade revelada: ${reading.deityName}.`,
           reading.introduction,
+          (reading as any).legendOfAwakening, // Add the new field here
           reading.storyAndElement,
           reading.connectionToQuery,
           reading.adviceAndMudra,
           `Mantra: ${reading.mantra}. ${reading.mantraPronunciation}.`,
           `Conselho da Mandala: ${reading.mandalaCouncil}`
-        ].join('\n\n');
+        ].filter(Boolean).join('\n\n'); // filter(Boolean) removes empty strings
         break;
       case 'mesa_real':
         textToNarrate = `Consulta sobre: ${reading.query}. Interpretações da Mesa Real: ` + reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
@@ -462,6 +463,7 @@ export default function ViewReadingPage() {
                 
                  <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                     {reading.introduction && <p>{reading.introduction}</p>}
+                    {(reading as any).legendOfAwakening && <p>{(reading as any).legendOfAwakening}</p>}
                     {reading.storyAndElement && <p>{reading.storyAndElement}</p>}
                     {reading.connectionToQuery && <p>{reading.connectionToQuery}</p>}
                     {reading.adviceAndMudra && <p>{reading.adviceAndMudra}</p>}
@@ -482,8 +484,8 @@ export default function ViewReadingPage() {
                           src={reading.mandalaImageUri}
                           alt="Mandala de cura gerada para a leitura"
                           data-ai-hint="healing energy mandala"
-                          width={512}
-                          height={512}
+                          width={1024}
+                          height={1024}
                           className="w-full h-auto object-contain relative z-10 bg-black/10"
                           />
                       </div>

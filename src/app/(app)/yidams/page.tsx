@@ -1,3 +1,4 @@
+
 // src/app/(app)/yidams/page.tsx
 'use client';
 
@@ -140,6 +141,7 @@ export default function YidamsPage() {
             yidamImageUri: yidamResult.imageUri || undefined, // handle null case
             mandalaCouncil: yidamResult.mandalaCouncil,
             mandalaImageUri: yidamResult.mandalaImageUri,
+            legendOfAwakening: (yidamResult as any).legendOfAwakening, // Add new field
         };
         await saveReading(currentUser.uid, readingToSave);
       }
@@ -314,7 +316,8 @@ export default function YidamsPage() {
             </CardFooter>
           </Card>
         </div>
-         <div className="max-w-4xl mx-auto mt-12 w-full">
+        
+        <div className="max-w-4xl mx-auto mt-12 w-full">
             <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
                 <AccordionItem value="item-1" className="border-b-0">
                     <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
@@ -354,6 +357,7 @@ export default function YidamsPage() {
                 </AccordionItem>
             </Accordion>
         </div>
+
         <div className="mt-12 flex justify-center">
             <Image
                 src="/img/lotus.gif"
@@ -365,6 +369,9 @@ export default function YidamsPage() {
                 className="rounded-lg"
             />
         </div>
+        <div className="max-w-4xl mx-auto mt-8">
+          <AdSlot id="ad-yidams-bottom" />
+      </div>
         </>
       )}
 
@@ -411,6 +418,7 @@ export default function YidamsPage() {
                     
                      <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                         {result.introduction && <p>{result.introduction}</p>}
+                        {(result as any).legendOfAwakening && <p>{(result as any).legendOfAwakening}</p>}
                         {result.storyAndElement && <p>{result.storyAndElement}</p>}
                         {result.connectionToQuery && <p>{result.connectionToQuery}</p>}
                         {result.adviceAndMudra && <p>{result.adviceAndMudra}</p>}
@@ -426,14 +434,14 @@ export default function YidamsPage() {
                                 "{result.mandalaCouncil}"
                                 </blockquote>
                             )}
-                            <div className="flex justify-center animated-aurora-background rounded-lg overflow-hidden shadow-lg p-2">
+                             <div className="flex justify-center">
                                 <Image
                                 src={result.mandalaImageUri}
                                 alt="Mandala de cura gerada para a leitura"
                                 data-ai-hint="healing energy mandala"
                                 width={1024}
                                 height={1024}
-                                className="w-full max-w-full h-auto object-contain relative z-10"
+                                className="w-full max-w-full h-auto object-contain"
                                 />
                             </div>
                         </div>
@@ -479,11 +487,11 @@ export default function YidamsPage() {
                 data-ai-hint="buddha animation meditation"
                 />
             </div>
+             <div className="max-w-2xl mx-auto mt-8">
+                <AdSlot id="ad-yidams-result-bottom" />
+            </div>
         </div>
       )}
-       <div className="max-w-2xl mx-auto mt-8">
-          <AdSlot id="ad-yidams-bottom" />
-      </div>
     </div>
   );
 }

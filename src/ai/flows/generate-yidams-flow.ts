@@ -27,6 +27,7 @@ export type InterpretYidamOutput = z.infer<typeof InterpretYidamOutputSchema>;
 const InterpretYidamOutputSchema = z.object({
   deityName: z.string().describe('The name of the generated Yidam deity.'),
   introduction: z.string().describe("A poetic introduction to the Yidam and its essence."),
+  legendOfAwakening: z.string().describe("A short story or legend about the Yidam, told in a wise, narrative style to deepen the interpretation."),
   storyAndElement: z.string().describe("The story, mythology, or associated element of the Yidam."),
   connectionToQuery: z.string().describe("How the Yidam's qualities relate to the user's query."),
   adviceAndMudra: z.string().describe("A final piece of advice including a descriptive mudra."),
@@ -52,6 +53,7 @@ const generateYidamPrompt = ai.definePrompt({
   }) },
   output: { schema: z.object({
     introduction: z.string().describe("Um parágrafo poético de introdução à divindade, sua essência e o que ela representa de forma geral."),
+    legendOfAwakening: z.string().describe("Um parágrafo adicional contando uma pequena lenda, história ou ensinamento profundo sobre o Yidam, em um tom narrativo e sábio, para aprofundar a conexão do consulente."),
     storyAndElement: z.string().describe("Um parágrafo sobre a história, a mitologia ou o elemento associado a este Yidam (fogo, água, terra, ar, éter). Explique como essa história ou elemento molda sua energia."),
     connectionToQuery: z.string().describe("Um parágrafo que conecta diretamente as qualidades do Yidam à questão específica do consulente, explicando como sua energia pode ajudar a transmutar o problema em sabedoria."),
     adviceAndMudra: z.string().describe("Um parágrafo final com um conselho prático e a descrição de um mudra (gesto sagrado com as mãos) para meditação e conexão, incluindo seu nome. A descrição do mudra deve ser clara e detalhada, explicando a posição dos dedos e das mãos."),
@@ -68,19 +70,20 @@ A essência e o significado deste caminho são: **{{yidamMeaning}}**.
 A questão do buscador é: **{{{query}}}**.
 
 **Sua nobre tarefa é:**
-Com sua visão clara, contemple a essência do Yidam e a pergunta do buscador. Revele o caminho para este ser em exatamente quatro parágrafos de texto, seguidos pela informação do mantra, um conselho final para a mandala e um prompt criativo para a imagem da mandala.
+Com sua visão clara, contemple a essência do Yidam e a pergunta do buscador. Revele o caminho para este ser de forma profunda e poética.
 
 **Estrutura da sua resposta (gere o conteúdo nesta ordem):**
 1.  **Introdução (Parágrafo 1):** Apresente a divindade de forma poética. Descreva sua essência, o que ela representa em um nível universal.
-2.  **História e Elemento (Parágrafo 2):** Fale sobre a história, a mitologia ou o elemento (Fogo, Água, Terra, Ar, Éter) associado a este Yidam. Como essa origem ou elemento influencia sua energia e seus ensinamentos?
-3.  **Conexão com a Consulta (Parágrafo 3):** Conecte diretamente as qualidades do Yidam **{{yidamName}}** com a questão do consulente ({{{query}}}). Explique como a sabedoria desta divindade pode iluminar o caminho do buscador e ajudá-lo a transmutar seus desafios em sabedoria.
-4.  **Conselho e Mudra (Parágrafo 4):** Ofereça um conselho prático final e descreva um mudra (gesto sagrado com as mãos) que o buscador pode usar para meditar e se conectar com a energia do Yidam. **Inclua o nome do mudra no texto.** A descrição deve ser clara, detalhada e fácil de seguir, explicando a posição exata dos dedos e das mãos.
-5.  **Mantra Sagrado:** Forneça as três partes:
+2.  **Lenda do Despertar (Parágrafo 2):** Conte uma breve história ou lenda sobre o Yidam. Fale de um momento em que sua energia foi crucial, ou de um ensinamento que ele transmitiu aos seus seguidores. Este parágrafo deve aprofundar a conexão emocional e espiritual do consulente com a divindade.
+3.  **História e Elemento (Parágrafo 3):** Fale sobre a mitologia mais ampla ou o elemento (Fogo, Água, Terra, Ar, Éter) associado a este Yidam. Como essa origem ou elemento influencia sua energia e seus ensinamentos?
+4.  **Conexão com a Consulta (Parágrafo 4):** Conecte diretamente as qualidades do Yidam **{{yidamName}}** com a questão do consulente ({{{query}}}). Explique como a sabedoria desta divindade pode iluminar o caminho do buscador e ajudá-lo a transmutar seus desafios em sabedoria.
+5.  **Conselho e Mudra (Parágrafo 5):** Ofereça um conselho prático final e descreva um mudra (gesto sagrado com as mãos) que o buscador pode usar para meditar e se conectar com a energia do Yidam. **Inclua o nome do mudra no texto.** A descrição deve ser clara, detalhada e fácil de seguir, explicando a posição exata dos dedos e das mãos.
+6.  **Mantra Sagrado:** Forneça as três partes:
     *   **Mantra:** Um mantra autêntico e poderoso associado a este Yidam.
     *   **Pronúncia:** Um guia fonético simples e prático para a pronúncia correta. (Exemplo: para 'OM HRIH HA HUM PHAT', a pronúncia seria 'Om Hri Ra Hum Phet').
     *   **Tradução Espiritual:** Uma explicação completa e profunda do significado de cada componente do mantra. Em vez de uma tradução literal, explique a função espiritual de cada palavra ou sílaba. Por exemplo, em vez de 'OM = som primordial', explique 'OM: a vibração que unifica mente, corpo e espírito, abrindo o canal para a consciência divina'. A tradução deve ser bonita e inspiradora.
-6.  **Conselho para Mandala:** Crie uma frase de efeito, poética e curta, que sirva como um "Conselho do Caminho" para meditação, resumindo a lição do Yidam e preparando o buscador para a contemplação da mandala de cura.
-7.  **Prompt para Mandala:** Crie um prompt de imagem único, criativo e visionário para gerar a mandala de cura. O prompt deve ser em inglês. **EVITE usar 'olho' ou 'lótus' como elemento central.** Em vez disso, inspire-se nos símbolos, animais de poder, cores e na mitologia do Yidam **{{yidamName}}** para criar um centro dinâmico e original. Exemplo: "Renderização em 8k de uma Mandala Thangka visionária. No centro, uma espada de sabedoria flamejante em espiral. Ao redor, círculos concêntricos com padrões de raios e dragões guardiões. Paleta de cores em azul, dourado e preto."`,
+7.  **Conselho para Mandala:** Crie uma frase de efeito, poética e curta, que sirva como um "Conselho do Caminho" para meditação, resumindo a lição do Yidam e preparando o buscador para a contemplação da mandala de cura.
+8.  **Prompt para Mandala:** Crie um prompt de imagem único, criativo e visionário para gerar a mandala de cura. O prompt deve ser em inglês. **EVITE usar 'olho' ou 'lótus' como elemento central.** Em vez disso, inspire-se nos símbolos, animais de poder, cores e na mitologia do Yidam **{{yidamName}}** para criar um centro dinâmico e original. Exemplo: "Renderização em 8k de uma Mandala Thangka visionária. No centro, uma espada de sabedoria flamejante em espiral. Ao redor, círculos concêntricos com padrões de raios e dragões guardiões. Paleta de cores em azul, dourado e preto."`,
 });
 
 async function sleep(ms: number) {
@@ -112,10 +115,10 @@ const generateYidamFlow = ai.defineFlow(
       } catch (error: any) {
         attempt++;
         if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-          console.error(`Failed to generate Yidam text after ${attempt} attempts.`, error);
+          console.error(`Failed to generate Yidam text after ${'${attempt}'} attempts.`, error);
           throw error;
         }
-        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
+        console.warn(`Attempt ${'${attempt}'} failed with 503. Retrying in ${'${attempt}'}s...`);
         await sleep(attempt * 1000); // Wait 1s, then 2s
       }
     }
@@ -171,6 +174,7 @@ const generateYidamFlow = ai.defineFlow(
     return {
       deityName: chosenYidam.name,
       introduction: textAndMandalaPromptOutput.introduction,
+      legendOfAwakening: textAndMandalaPromptOutput.legendOfAwakening,
       storyAndElement: textAndMandalaPromptOutput.storyAndElement,
       connectionToQuery: textAndMandalaPromptOutput.connectionToQuery,
       adviceAndMudra: textAndMandalaPromptOutput.adviceAndMudra,
