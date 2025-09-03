@@ -104,14 +104,9 @@ export default function AppHeader() {
   }
   
   const onAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
-  const onHomePage = pathname === '/';
-
-  if (onAuthPage) {
-    logoLink = "/";
-  }
-
- 
-  const showAuthLinks = !currentUser && onHomePage;
+  
+  // Logic to show auth links if user is not logged in, regardless of page
+  const showAuthLinks = !currentUser;
   const showAppMenu = currentUser && !isAdmin && !onAuthPage;
 
   return (
