@@ -198,10 +198,15 @@ export default function BuziosPage() {
                 </CardContent>
             )}
             
-            <CardFooter>
-              <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
-                <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
-              </Button>
+            <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4">
+               <Button onClick={handleReset} variant="outline" size="lg">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
+                <Button asChild size="lg">
+                    <Link href="/dashboard">
+                        <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                    </Link>
+                </Button>
             </CardFooter>
           </Card>
         </div>
