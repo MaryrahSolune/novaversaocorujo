@@ -70,17 +70,15 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
                 const content = dictionaryData[firstLetter];
                 
                 if (content) {
-                    // Regex to find the term at the beginning of a line, case-insensitive.
-                    // It looks for the keyword, followed by '—' or ':', and captures the rest of the line.
-                    const entryRegex = new RegExp(`^(${keyword})[\\s—:]+(.*)$`, 'im');
+                    // Regex to find the keyword within a line, typically after "Sonhar com".
+                    // This is more flexible than anchoring to the start of the line.
+                    const entryRegex = new RegExp(`^.*sonhar com ${normalizedKeyword.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}:.*$`, 'im');
                     const entries = content.split('\n');
 
                     for (const entry of entries) {
-                        const match = entry.trim().match(entryRegex);
-                        if (match) {
+                        if (normalizeText(entry).match(entryRegex)) {
                             foundEntries.add(entry.trim());
-                            // Stop after finding the first match for this keyword to avoid ambiguity
-                            return; 
+                            return; // Found, move to next keyword
                         }
                     }
                 }
