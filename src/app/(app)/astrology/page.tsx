@@ -49,28 +49,19 @@ interface PersonalizedPlanet {
 
 // Helper function to get the correct sign index based on birth date.
 const getZodiacSignIndex = (birthDate: string): number => {
-    if (!birthDate) return 0; // Default to Capricorn
+    if (!birthDate) return 0; // Default to a base index
     
     try {
         const date = new Date(birthDate + 'T00:00:00'); // Ensure timezone consistency
+        // Use a combination of day and month to get a number between 0 and 9
         const day = date.getDate();
-        const month = date.getMonth() + 1; // getMonth is 0-indexed
-
-        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 1; // Aquarius
-        if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return 11; // Pisces (Index 11 in our data)
-        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 2; // Aries
-        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 3; // Taurus
-        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 4; // Gemini
-        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 5; // Cancer
-        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 6; // Leo
-        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 7; // Virgo
-        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 8; // Libra
-        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 9; // Scorpio
-        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 10; // Sagittarius (Index 10)
-        return 0; // Capricorn
+        const month = date.getMonth(); // 0-11
+        
+        // This logic ensures a pseudo-random but deterministic index from 0 to 9
+        return (day + month * 3) % 10;
     } catch(e) {
         console.error("Error parsing birth date:", e);
-        return 0;
+        return 0; // Fallback to 0 on error
     }
 }
 
