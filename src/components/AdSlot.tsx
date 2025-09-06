@@ -4,6 +4,15 @@
 import { cn } from '@/lib/utils';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { DollarSign, Info } from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
 
 // This is a placeholder component for an ad slot.
 // In a real application, you would integrate this with an ad network SDK.
@@ -18,15 +27,19 @@ export function AdSlot({
 
   useEffect(() => {
     setIsClient(true);
-    // In a real scenario, you might initialize an ad here.
-    // e.g., (window.adsbygoogle = window.adsbygoogle || []).push({});
+    // In a real scenario, you might initialize an ad here, e.g., using Google AdSense:
+    // try {
+    //   (window.adsbygoogle = window.adsbygoogle || []).push({});
+    // } catch (e) {
+    //   console.error("AdSense error:", e);
+    // }
   }, [id]);
 
   if (!isClient) {
     return (
       <Skeleton
         className={cn(
-          'h-32 w-full',
+          'min-h-[150px] w-full',
           className
         )}
       />
@@ -34,14 +47,18 @@ export function AdSlot({
   }
 
   return (
-    <div
-      className={cn(
-        'flex h-32 items-center justify-center rounded-md border border-dashed bg-muted/50 text-sm text-muted-foreground',
-        className
-      )}
-    >
-      {/* This is where the ad would be displayed. */}
-      <span>Espaço Publicitário</span>
-    </div>
+     <Card className={cn("bg-muted/30 border-dashed border-primary/30", className)}>
+      <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <CardTitle className="text-sm font-medium text-primary">
+          Espaço Publicitário
+        </CardTitle>
+        <DollarSign className="h-4 w-4 text-muted-foreground" />
+      </CardHeader>
+      <CardContent>
+        <div className="text-xs text-muted-foreground">
+          <p>Este é um espaço reservado para anúncios (ex: Google AdSense). Em uma aplicação real, um código fornecido pela rede de anúncios seria inserido aqui para exibir publicidade relevante e gerar receita.</p>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
