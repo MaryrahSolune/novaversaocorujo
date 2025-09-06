@@ -189,7 +189,7 @@ export default function OghamPage() {
   return (
       <div className="container mx-auto p-4 sm:p-6 lg:p-8">
 
-        {!readingStarted && (
+        {!readingStarted && !interpretationResult && (
             <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
             <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
                 <CardHeader>
@@ -258,7 +258,7 @@ export default function OghamPage() {
                                 transformOrigin: 'center center',
                             }}
                             className={cn(
-                                "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out animate-fade-in",
+                                "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group animate-fade-in",
                                 !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
                                 isSelected && "scale-125 shadow-lg shadow-accent/50 z-10 border-2 border-primary"
                             )}
@@ -317,6 +317,14 @@ export default function OghamPage() {
             </div>
         )}
         
+        {isLoading && (
+            <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full max-w-4xl mx-auto">
+                <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+                <p className="font-semibold text-muted-foreground text-center">
+                    {t('oghamConsultingTrees')}
+                </p>
+            </div>
+        )}
 
         {error && (
           <div className="max-w-4xl mx-auto mt-8 animated-aurora-background rounded-lg">
@@ -402,67 +410,71 @@ export default function OghamPage() {
           </div>
         )}
 
-        <div className="max-w-4xl mx-auto mt-12 w-full">
-            <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
-                <AccordionItem value="item-1" className="border-b-0">
-                    <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
-                      <div className='flex items-center text-lg font-serif'>
-                        <BookHeart className="h-6 w-6 mr-3 text-primary" />
-                        Aprenda Sobre o Ogham: O Oráculo das Árvores
-                      </div>
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
-                          
-                          <div className="space-y-2">
-                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Leaf className="mr-2 h-5 w-5"/>Ogham: O Oráculo Sagrado das Árvores Celtas</h3>
-                              <p>Na antiga tradição celta, onde a natureza era sagrada e cada elemento possuía um espírito e um ensinamento, surgiu um sistema oracular ancestral conhecido como Ogham (pronuncia-se “Ô-gam” ou “Ô-ram”). Esse oráculo, profundamente ligado à sabedoria dos druídas, é mais do que um simples meio de adivinhação: é um canal de conexão com as forças da natureza, com os ciclos da Terra e com os ensinamentos espirituais das árvores.</p>
+        {(!isLoading && !interpretationResult) && (
+          <>
+            <div className="max-w-4xl mx-auto mt-12 w-full">
+                <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
+                    <AccordionItem value="item-1" className="border-b-0">
+                        <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
+                          <div className='flex items-center text-lg font-serif'>
+                            <BookHeart className="h-6 w-6 mr-3 text-primary" />
+                            Aprenda Sobre o Ogham: O Oráculo das Árvores
                           </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                              
+                              <div className="space-y-2">
+                                  <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Leaf className="mr-2 h-5 w-5"/>Ogham: O Oráculo Sagrado das Árvores Celtas</h3>
+                                  <p>Na antiga tradição celta, onde a natureza era sagrada e cada elemento possuía um espírito e um ensinamento, surgiu um sistema oracular ancestral conhecido como Ogham (pronuncia-se “Ô-gam” ou “Ô-ram”). Esse oráculo, profundamente ligado à sabedoria dos druídas, é mais do que um simples meio de adivinhação: é um canal de conexão com as forças da natureza, com os ciclos da Terra e com os ensinamentos espirituais das árvores.</p>
+                              </div>
 
-                          <div className="space-y-2">
-                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><TreeDeciduous className="mr-2 h-5 w-5"/>A Origem do Ogham</h3>
-                              <p>O Ogham tem suas raízes nos povos celtas que habitaram as Ilhas Britânicas há milhares de anos. É conhecido como a linguagem das árvores, um alfabeto composto por 20 símbolos (e posteriormente 5 adicionais), cada um representando uma árvore ou planta sagrada. A tradição druídica acreditava que cada árvore continha um espírito e um saber único, e que ao nos conectarmos com elas, poderíamos acessar orientações espirituais, curas e visões do destino.</p>
-                              <p>O sistema Ogham foi registrado pela primeira vez em pedras, gravado com traços retos ao longo de linhas verticais. Era também entalhado em pedaços de madeira – muitas vezes do próprio tipo de árvore que cada símbolo representava – e usado para rituais, proteção, escrita secreta e adivinhação.</p>
+                              <div className="space-y-2">
+                                  <h3 className="text-xl font-bold font-serif text-accent flex items-center"><TreeDeciduous className="mr-2 h-5 w-5"/>A Origem do Ogham</h3>
+                                  <p>O Ogham tem suas raízes nos povos celtas que habitaram as Ilhas Britânicas há milhares de anos. É conhecido como a linguagem das árvores, um alfabeto composto por 20 símbolos (e posteriormente 5 adicionais), cada um representando uma árvore ou planta sagrada. A tradição druídica acreditava que cada árvore continha um espírito e um saber único, e que ao nos conectarmos com elas, poderíamos acessar orientações espirituais, curas e visões do destino.</p>
+                                  <p>O sistema Ogham foi registrado pela primeira vez em pedras, gravado com traços retos ao longo de linhas verticais. Era também entalhado em pedaços de madeira – muitas vezes do próprio tipo de árvore que cada símbolo representava – e usado para rituais, proteção, escrita secreta e adivinhação.</p>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                  <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sparkles className="mr-2 h-5 w-5"/>Como Funciona a Leitura do Ogham</h3>
+                                  <p>Na tiragem oracular, os símbolos Ogham são geralmente representados em bastões de madeira, pedras ou cartas. Durante a leitura, o consulente mentaliza uma pergunta ou situação, e os símbolos são sorteados e interpretados de acordo com seus significados espirituais e as energias das árvores que representam.</p>
+                                  <p>Cada símbolo do Ogham traz consigo uma mensagem arquetípica, uma lição ligada à natureza, ao crescimento pessoal, à transformação e à conexão com o divino. A leitura pode ser feita de várias formas – com uma única peça (resposta direta), três peças (passado, presente e futuro), ou disposições mais complexas, dependendo da profundidade da questão.</p>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                  <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Leaf className="mr-2 h-5 w-5"/>Exemplo de Símbolos e Seus Significados</h3>
+                                  <ul className="list-disc list-inside space-y-1 pl-2">
+                                    <li><strong>Beith (Bétula):</strong> Renascimento, novos começos, pureza.</li>
+                                    <li><strong>Luis (Sorbeteira-brava):</strong> Proteção espiritual, intuição, alerta contra ilusões.</li>
+                                    <li><strong>Fearn (Amieiro):</strong> Resiliência, superação de obstáculos, força interior.</li>
+                                    <li><strong>Saille (Salgueiro):</strong> Emoções profundas, conexão com o feminino, ciclos lunares.</li>
+                                    <li><strong>Duir (Carvalho):</strong> Sabedoria, coragem, portas que se abrem, poder dos ancestrais.</li>
+                                  </ul>
+                                  <p>Cada tiragem é única, pois dialoga diretamente com a energia do momento e com a alma do consulente. O Ogham não traz apenas respostas – ele provoca reflexões profundas, alinhadas com os ritmos da Terra e o sussurro das árvores antigas.</p>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                  <h3 className="text-xl font-bold font-serif text-accent flex items-center"><OghamIcon className="mr-2 h-5 w-5"/>Ogham na Coruja Mística</h3>
+                                  <p>Na Coruja Mística, o Ogham é tratado com o respeito e a reverência que merece. Cada tiragem é feita com intenção, conexão e sabedoria, proporcionando não apenas uma leitura, mas uma verdadeira vivência espiritual com as árvores celtas como guias. Aqui, você poderá descobrir o que a floresta ancestral deseja lhe revelar.</p>
+                                  <p>Seja bem-vinda(o) ao oráculo das árvores. Que os ramos do Ogham o conduzam à clareza, ao equilíbrio e à ancestral sabedoria da natureza.</p>
+                              </div>
                           </div>
-                          
-                          <div className="space-y-2">
-                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sparkles className="mr-2 h-5 w-5"/>Como Funciona a Leitura do Ogham</h3>
-                              <p>Na tiragem oracular, os símbolos Ogham são geralmente representados em bastões de madeira, pedras ou cartas. Durante a leitura, o consulente mentaliza uma pergunta ou situação, e os símbolos são sorteados e interpretados de acordo com seus significados espirituais e as energias das árvores que representam.</p>
-                              <p>Cada símbolo do Ogham traz consigo uma mensagem arquetípica, uma lição ligada à natureza, ao crescimento pessoal, à transformação e à conexão com o divino. A leitura pode ser feita de várias formas – com uma única peça (resposta direta), três peças (passado, presente e futuro), ou disposições mais complexas, dependendo da profundidade da questão.</p>
-                          </div>
-                          
-                          <div className="space-y-2">
-                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Leaf className="mr-2 h-5 w-5"/>Exemplo de Símbolos e Seus Significados</h3>
-                              <ul className="list-disc list-inside space-y-1 pl-2">
-                                <li><strong>Beith (Bétula):</strong> Renascimento, novos começos, pureza.</li>
-                                <li><strong>Luis (Sorbeteira-brava):</strong> Proteção espiritual, intuição, alerta contra ilusões.</li>
-                                <li><strong>Fearn (Amieiro):</strong> Resiliência, superação de obstáculos, força interior.</li>
-                                <li><strong>Saille (Salgueiro):</strong> Emoções profundas, conexão com o feminino, ciclos lunares.</li>
-                                <li><strong>Duir (Carvalho):</strong> Sabedoria, coragem, portas que se abrem, poder dos ancestrais.</li>
-                              </ul>
-                              <p>Cada tiragem é única, pois dialoga diretamente com a energia do momento e com a alma do consulente. O Ogham não traz apenas respostas – ele provoca reflexões profundas, alinhadas com os ritmos da Terra e o sussurro das árvores antigas.</p>
-                          </div>
-                          
-                          <div className="space-y-2">
-                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><OghamIcon className="mr-2 h-5 w-5"/>Ogham na Coruja Mística</h3>
-                              <p>Na Coruja Mística, o Ogham é tratado com o respeito e a reverência que merece. Cada tiragem é feita com intenção, conexão e sabedoria, proporcionando não apenas uma leitura, mas uma verdadeira vivência espiritual com as árvores celtas como guias. Aqui, você poderá descobrir o que a floresta ancestral deseja lhe revelar.</p>
-                              <p>Seja bem-vinda(o) ao oráculo das árvores. Que os ramos do Ogham o conduzam à clareza, ao equilíbrio e à ancestral sabedoria da natureza.</p>
-                          </div>
-                      </div>
-                    </AccordionContent>
-                </AccordionItem>
-            </Accordion>
-        </div>
-
-        <div className="relative mt-8 flex justify-center">
-          <div className="relative z-10 p-2 group w-full max-w-4xl h-auto">
-            <img src="/img/arvore.gif" alt={t('oghamMysticalTreeAlt')} className="rounded-lg w-full h-auto" />
-             {/* Dynamic falling leaves container */}
-            <div className="absolute inset-0 pointer-events-none">
-              <FallingLeaves />
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </div>
-          </div>
-        </div>
+
+            <div className="relative mt-8 flex justify-center">
+              <div className="relative z-10 p-2 group w-full max-w-4xl h-auto">
+                <img src="/img/arvore.gif" alt={t('oghamMysticalTreeAlt')} className="rounded-lg w-full h-auto" />
+                 {/* Dynamic falling leaves container */}
+                <div className="absolute inset-0 pointer-events-none">
+                  <FallingLeaves />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
 
         {(isLoading || interpretationResult) && (
           <div className="max-w-2xl mx-auto mt-8">
