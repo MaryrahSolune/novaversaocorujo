@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2 } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';

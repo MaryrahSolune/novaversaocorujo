@@ -219,7 +219,7 @@ export default function YidamsPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-      <Button asChild variant="outline" size="sm" className="mb-6">
+       <Button asChild variant="outline" size="sm" className="mb-6">
         <Link href="/dashboard">
             <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
         </Link>

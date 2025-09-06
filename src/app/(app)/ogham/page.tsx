@@ -1,3 +1,4 @@
+
 // src/app/(app)/ogham/page.tsx
 'use client';
 
@@ -188,6 +189,11 @@ export default function OghamPage() {
 
   return (
       <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+         <Button asChild variant="outline" size="sm" className="mb-6">
+            <Link href="/dashboard">
+                <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
+            </Link>
+        </Button>
 
         {!readingStarted && !interpretationResult && (
             <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
