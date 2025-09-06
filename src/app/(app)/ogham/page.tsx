@@ -1,4 +1,4 @@
-
+// src/app/(app)/ogham/page.tsx
 'use client';
 
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
@@ -303,7 +303,7 @@ export default function OghamPage() {
                       {isLoading || creditsLoading ? (
                           <>
                               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                              {t('generatingOghamReadingButton')}
+                              <span>{t('oghamConsultingTrees')}</span>
                           </>
                       ) : (
                           <>
