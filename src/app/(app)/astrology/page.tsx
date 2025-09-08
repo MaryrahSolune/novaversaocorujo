@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users, Neptune, Sigma } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
@@ -30,7 +30,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PlutoIcon } from '@/components/MysticIcons';
+import { PlutoIcon, NeptuneIcon } from '@/components/MysticIcons';
 
 
 const READING_COST = 5;
@@ -201,7 +201,7 @@ export default function AstrologyPage() {
 
   const getPlanetIcon = (planetName: string) => {
     const lowerCasePlanet = planetName.toLowerCase();
-    if (lowerCasePlanet.includes('netuno')) return <Neptune className="h-6 w-6 text-blue-400" />;
+    if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className="h-6 w-6 text-blue-400" />;
     if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className="h-6 w-6 text-purple-400" />;
     return <Star className="h-6 w-6 text-muted-foreground" />;
   };
