@@ -40,6 +40,25 @@ import { cn } from '@/lib/utils';
 
 const READING_COST = 5;
 
+// Component to parse and render markdown-like text
+const RichText = ({ text }: { text: string }) => {
+  const parts = text.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+          return <strong key={index} className="font-bold text-primary-foreground/90">{part.slice(2, -2)}</strong>;
+        }
+        if (part.startsWith('*') && part.endsWith('*')) {
+          return <em key={index} className="italic text-accent">{part.slice(1, -1)}</em>;
+        }
+        return part;
+      })}
+    </>
+  );
+};
+
+
 // Componente para o quadro de trânsitos diários
 const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
   const { t } = useLanguage();
@@ -476,15 +495,24 @@ export default function AstrologyPage() {
                       </div>
                     )}
                     
-                    <div className="animated-aurora-background rounded-xl">
+                    <div className="my-8 flex justify-center">
+                        <Image
+                            src="/img/CORE ASTROL.gif"
+                            alt="Coração Cósmico"
+                            data-ai-hint="cosmic heart animation"
+                            width={500}
+                            height={500}
+                            unoptimized
+                        />
+                    </div>
+                     <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
-                            <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                <Star className="h-7 w-7 mr-2 text-primary"/> Aspectos Planetários
+                            <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                <Star className="h-7 w-7 text-primary"/> Aspectos Planetários
                             </CardTitle>
                           </CardHeader>
                           <CardContent className="p-0 space-y-4">
-                              {/* Tríade */}
                               <div className="flex items-start gap-4">
                                   {getPlanetIcon("Sol")}
                                   <div className="flex-1">
@@ -507,7 +535,6 @@ export default function AstrologyPage() {
                                   </div>
                               </div>
                               <Separator className="my-4 bg-primary/20" />
-                              {/* Planetas */}
                               <div className="flex items-start gap-4">
                                   {getPlanetIcon("Mercúrio")}
                                   <div className="flex-1">
@@ -567,16 +594,6 @@ export default function AstrologyPage() {
                           </CardContent>
                        </Card>
                      </div>
-                     <div className="my-8 flex justify-center">
-                        <Image
-                            src="/img/CORE ASTROL.gif"
-                            alt="Coração Cósmico"
-                            data-ai-hint="cosmic heart animation"
-                            width={500}
-                            height={500}
-                            unoptimized
-                        />
-                    </div>
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                </div>
 
@@ -584,22 +601,32 @@ export default function AstrologyPage() {
                   <div className="animated-aurora-background rounded-xl">
                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
-                          <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                              <Diamond className="h-7 w-7 mr-2 text-primary" /> Sua Jornada Pessoal
+                          <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                              <Diamond className="h-7 w-7 text-primary" /> Sua Jornada Pessoal
                           </CardTitle>
                           </CardHeader>
                           <CardContent className="p-0 space-y-6">
                           <div>
-                              <h4 className="text-xl font-semibold font-serif text-primary mb-2">Talentos e Pontos Fortes</h4>
-                              <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
-                              {interpretation.strengths.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
+                              <h4 className="text-2xl font-serif text-primary mb-3">Talentos e Pontos Fortes</h4>
+                              <ul className="space-y-4 text-foreground/80 text-justify">
+                                {interpretation.strengths.map((item, index) => (
+                                  <li key={`talent-${index}`} className="pl-2 border-l-2 border-accent/30">
+                                    <strong className="block font-bold text-lg text-primary-foreground/90">{item.title}</strong>
+                                    <p className="text-base"><RichText text={item.description} /></p>
+                                  </li>
+                                ))}
                               </ul>
                           </div>
                           <Separator className="my-6 bg-accent" />
                           <div>
-                              <h4 className="text-xl font-semibold font-serif text-primary mb-2">Desafios e Lições de Vida</h4>
-                              <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
-                              {interpretation.lifeLessons.map((item, index) => <li key={`lesson-${index}`}>{item}</li>)}
+                              <h4 className="text-2xl font-serif text-primary mb-3">Desafios e Lições de Vida</h4>
+                               <ul className="space-y-4 text-foreground/80 text-justify">
+                                {interpretation.lifeLessons.map((item, index) => (
+                                  <li key={`lesson-${index}`} className="pl-2 border-l-2 border-accent/30">
+                                    <strong className="block font-bold text-lg text-primary-foreground/90">{item.title}</strong>
+                                    <p className="text-base"><RichText text={item.description} /></p>
+                                  </li>
+                                ))}
                               </ul>
                           </div>
                           </CardContent>
@@ -608,8 +635,8 @@ export default function AstrologyPage() {
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                    <BrainCircuit className="h-7 w-7 mr-2 text-primary" /> Conselho Espiritual
+                                <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                    <BrainCircuit className="h-7 w-7 text-primary" /> Conselho Espiritual
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="p-0 text-justify">
@@ -621,8 +648,8 @@ export default function AstrologyPage() {
                     <div className="animated-aurora-background rounded-xl">
                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
-                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                  <Heart className="h-7 w-7 mr-2 text-primary" /> Conselho Amoroso
+                              <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                  <Heart className="h-7 w-7 text-primary" /> Conselho Amoroso
                               </CardTitle>
                           </CardHeader>
                           <CardContent className="p-0 text-justify">
@@ -634,8 +661,8 @@ export default function AstrologyPage() {
                     <div className="animated-aurora-background rounded-xl">
                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
-                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                  <Briefcase className="h-7 w-7 mr-2 text-primary" /> Conselho de Trabalho
+                              <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                  <Briefcase className="h-7 w-7 text-primary" /> Conselho de Trabalho
                               </CardTitle>
                           </CardHeader>
                           <CardContent className="p-0 text-justify">
@@ -647,8 +674,8 @@ export default function AstrologyPage() {
                     <div className="animated-aurora-background rounded-xl">
                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
-                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                  <Wand2 className="h-7 w-7 mr-2 text-primary" /> Previsão para o Futuro
+                              <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                  <Wand2 className="h-7 w-7 text-primary" /> Previsão para o Futuro
                               </CardTitle>
                           </CardHeader>
                           <CardContent className="p-0 text-justify">
@@ -656,8 +683,34 @@ export default function AstrologyPage() {
                           </CardContent>
                       </Card>
                     </div>
-
-                  <div className="w-full">
+                  
+                   <div className="animated-aurora-background rounded-xl">
+                      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                          <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                              <BookOpenText className="h-7 w-7 text-primary" /> As Casas da Sua Vida
+                          </CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-0">
+                              <Accordion type="single" collapsible className="w-full">
+                              {interpretation.houses.map((house) => (
+                                  <AccordionItem value={`item-${house.house}`} key={house.house}>
+                                      <AccordionTrigger className={cn("font-serif text-xl", "hover:no-underline")}>
+                                        <div className='flex items-center gap-3'>
+                                            {getHouseIcon(house.house)}
+                                            <span>Casa {house.house}: {house.sign}</span>
+                                        </div>
+                                      </AccordionTrigger>
+                                      <AccordionContent className="text-justify text-base">
+                                      {house.interpretation}
+                                      </AccordionContent>
+                                  </AccordionItem>
+                              ))}
+                              </Accordion>
+                          </CardContent>
+                      </Card>
+                  </div>
+                   <div className="w-full">
                     {isLoadingImage ? (
                       <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
                         <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
@@ -684,32 +737,6 @@ export default function AstrologyPage() {
                         </p>
                       </div>
                     )}
-                  </div>
-                   <div className="animated-aurora-background rounded-xl">
-                      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                          <CardHeader className="p-0 mb-4">
-                          <CardTitle className="text-2xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                              <BookOpenText className="h-7 w-7 mr-2 text-primary" /> As Casas da Sua Vida
-                          </CardTitle>
-                          </CardHeader>
-                          <CardContent className="p-0">
-                              <Accordion type="single" collapsible className="w-full">
-                              {interpretation.houses.map((house) => (
-                                  <AccordionItem value={`item-${house.house}`} key={house.house}>
-                                      <AccordionTrigger className={cn("font-serif text-lg", "hover:no-underline")}>
-                                        <div className='flex items-center gap-3'>
-                                            {getHouseIcon(house.house)}
-                                            <span>Casa {house.house}: {house.sign}</span>
-                                        </div>
-                                      </AccordionTrigger>
-                                      <AccordionContent className="text-justify text-base">
-                                      {house.interpretation}
-                                      </AccordionContent>
-                                  </AccordionItem>
-                              ))}
-                              </Accordion>
-                          </CardContent>
-                      </Card>
                   </div>
                 </div>
             </div>

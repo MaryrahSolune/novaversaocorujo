@@ -24,6 +24,12 @@ const AstrologicalInterpretationInputSchema = z.object({
 });
 export type AstrologicalInterpretationInput = z.infer<typeof AstrologicalInterpretationInputSchema>;
 
+// New schema for structured list items with titles and descriptions
+const RichListItemSchema = z.object({
+  title: z.string().describe("The bold title of the strength or life lesson (e.g., 'Empatia Compassiva')."),
+  description: z.string().describe("The detailed description of the item, with important keywords or phrases wrapped in **bold** or *italic* markdown for emphasis."),
+});
+
 const AstrologicalInterpretationOutputSchema = z.object({
   sunSign: z.string().describe("The user's calculated Sun sign."),
   sunSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Sun sign."),
@@ -32,8 +38,8 @@ const AstrologicalInterpretationOutputSchema = z.object({
   ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
   ascendantSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Ascendant sign."),
   
-  strengths: z.array(z.string()).describe("A list of 3-4 of the user's key strengths and talents based on their chart, described in a detailed and poetic manner."),
-  lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons, subtly incorporating the influence of slower-moving planets like Uranus and Pluto, described in a detailed and poetic manner."),
+  strengths: z.array(RichListItemSchema).describe("A list of 3-4 of the user's key strengths and talents, each with a title and a detailed, poetic description using markdown for emphasis."),
+  lifeLessons: z.array(RichListItemSchema).describe("A list of 3-4 of the user's main challenges and life lessons, each with a title and a detailed, poetic description using markdown for emphasis."),
   
   spiritualAdvice: z.string().describe("A detailed paragraph of spiritual advice based on the overall chart configuration."),
   loveAdvice: z.string().describe("A detailed paragraph of advice for the user's love life and relationships."),
@@ -98,8 +104,8 @@ const interpretationPrompt = ai.definePrompt({
     *   **Ascendente em {{ascendantSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre como o consulente se apresenta ao mundo e sua primeira impressão.
 
 2.  **Análise de Personalidade (SEJA DETALHISTA):**
-    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa. **Para cada ponto, escreva uma descrição elaborada e poética.**
-    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. **Para cada ponto, escreva uma descrição elaborada e poética.**
+    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa. Para cada ponto, forneça um 'title' em negrito (ex: 'Empatia Compassiva') e uma 'description' poética, usando markdown **bold** e *italic* para destacar palavras-chave e dar ênfase visual.
+    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. Para cada ponto, forneça um 'title' em negrito e uma 'description' elaborada, usando markdown **bold** e *italic* para ênfase.
 
 3.  **Orientações e Previsões (SEJA DETALHISTA):**
     *   **Conselho Espiritual:** Escreva um parágrafo detalhado oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
