@@ -137,74 +137,7 @@ export default function AstrologyPage() {
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
-  useEffect(() => {
-    if (userProfile) {
-      if (userProfile.birthChart) {
-        const fullBirthData = {
-          name: userProfile.birthChart.name || userProfile.displayName || '',
-          birthDate: userProfile.birthChart.birthDate,
-          birthTime: userProfile.birthChart.birthTime,
-          birthLocation: userProfile.birthChart.birthLocation,
-        };
-        setBirthData(fullBirthData);
-        setIsEditing(false);
-        // Only generate interpretation automatically if it hasn't been generated before
-        if (!interpretation && !isLoadingInterpretation) {
-           handleGenerateInterpretation(fullBirthData, false); // Don't charge credits on load
-        }
-      } else {
-        // If there's no birth chart, default to editing mode.
-        setIsEditing(true); 
-         if (userProfile.displayName && !birthData.name) {
-          setBirthData(prev => ({ ...prev, name: userProfile.displayName! }));
-        }
-      }
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userProfile]);
-
-  // Fetch daily transits on component mount
-  useEffect(() => {
-    const fetchTransits = async () => {
-      try {
-        setIsLoadingTransits(true);
-        const transits = await getTodayTransits();
-        setDailyTransits(transits);
-      } catch (error) {
-        console.error("Error fetching daily transits:", error);
-      } finally {
-        setIsLoadingTransits(false);
-      }
-    };
-    fetchTransits();
-  }, []);
-
-  // Fetch daily message when interpretation and transits are available
-  useEffect(() => {
-    const fetchDailyMessage = async () => {
-      if (interpretation?.sunSign && dailyTransits.length > 0 && !dailyMessage) {
-        try {
-          const result = await generateDailyAstrologyReading({
-            sunSign: interpretation.sunSign,
-            transits: dailyTransits,
-          });
-          setDailyMessage(result.dailyMessage);
-        } catch (error) {
-          console.error("Error generating daily message:", error);
-        }
-      }
-    };
-    fetchDailyMessage();
-  }, [interpretation, dailyTransits, dailyMessage]);
-
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setBirthData(prev => ({ ...prev, [name]: value }));
-  };
-
-
-  const handleGenerateInterpretation = async (data: typeof birthData, chargeCredits: boolean = true) => {
+  const handleGenerateInterpretation = useCallback(async (data: AstrologicalInterpretationInput, chargeCredits: boolean = true) => {
     if (!userProfile) return;
 
     if (chargeCredits) {
@@ -234,21 +167,12 @@ export default function AstrologyPage() {
         await refreshCredits();
       }
 
-      // **FIX**: Pass the hardcoded values along with the user's birth data
-      const inputForAI: AstrologicalInterpretationInput = {
-        ...data,
-        sunSign: "Áries",
-        moonSign: "Aquário",
-        ascendantSign: "Câncer",
-      };
-
-      const result = await generateAstrologicalInterpretation(inputForAI);
+      const result = await generateAstrologicalInterpretation(data);
       setInterpretation(result);
       toast({ title: "Análise Astral Gerada!", description: "Seu mapa foi interpretado." });
 
       if (result) {
         try {
-          // Pass the determined signs for the image generation
           const imageResult = await generateAstralBlessing({ sunSign: result.sunSign, moonSign: result.moonSign, ascendantSign: result.ascendantSign });
           setAstralImage(imageResult);
         } catch (imgError) {
@@ -269,6 +193,69 @@ export default function AstrologyPage() {
       setIsLoadingInterpretation(false);
       if(isLoadingImage) setIsLoadingImage(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userProfile, userCredits, t]);
+
+  useEffect(() => {
+    if (userProfile) {
+      if (userProfile.birthChart) {
+        const fullBirthData = {
+          name: userProfile.birthChart.name || userProfile.displayName || '',
+          birthDate: userProfile.birthChart.birthDate,
+          birthTime: userProfile.birthChart.birthTime,
+          birthLocation: userProfile.birthChart.birthLocation,
+        };
+        setBirthData(fullBirthData);
+        setIsEditing(false);
+        if (!interpretation && !isLoadingInterpretation) {
+           handleGenerateInterpretation(fullBirthData, false);
+        }
+      } else {
+        setIsEditing(true); 
+         if (userProfile.displayName && !birthData.name) {
+          setBirthData(prev => ({ ...prev, name: userProfile.displayName! }));
+        }
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userProfile, interpretation, isLoadingInterpretation]);
+
+  useEffect(() => {
+    const fetchTransits = async () => {
+      try {
+        setIsLoadingTransits(true);
+        const transits = await getTodayTransits();
+        setDailyTransits(transits);
+      } catch (error) {
+        console.error("Error fetching daily transits:", error);
+      } finally {
+        setIsLoadingTransits(false);
+      }
+    };
+    fetchTransits();
+  }, []);
+
+  useEffect(() => {
+    const fetchDailyMessage = async () => {
+      if (interpretation?.sunSign && dailyTransits.length > 0 && !dailyMessage) {
+        try {
+          const result = await generateDailyAstrologyReading({
+            sunSign: interpretation.sunSign,
+            transits: dailyTransits,
+          });
+          setDailyMessage(result.dailyMessage);
+        } catch (error) {
+          console.error("Error generating daily message:", error);
+        }
+      }
+    };
+    fetchDailyMessage();
+  }, [interpretation, dailyTransits, dailyMessage]);
+
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setBirthData(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSaveAndGenerate = async (e: React.FormEvent) => {
@@ -295,8 +282,8 @@ export default function AstrologyPage() {
       await updateUserProfile(userProfile.uid, { birthChart: birthChartToSave });
       await refreshUserProfile();
       toast({ title: "Astral Salvo", description: "Suas informações foram guardadas." });
-      setIsEditing(false); // Switch to view mode after saving
-      await handleGenerateInterpretation(birthData); // Generate interpretation after saving
+      setIsEditing(false); 
+      await handleGenerateInterpretation(birthData);
     } catch (error: any) {
       console.error('Failed to save birth chart:', error);
       toast({
@@ -464,7 +451,7 @@ export default function AstrologyPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                <div className="lg:col-span-1 space-y-8">
-                     <div className="animated-aurora-background rounded-xl">
+                    <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
                             <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
@@ -553,7 +540,7 @@ export default function AstrologyPage() {
                           </CardContent>
                        </Card>
                      </div>
-                     <Image
+                      <Image
                           src="/img/CORE ASTROL.gif"
                           alt="Coração Cósmico"
                           data-ai-hint="cosmic heart animation"

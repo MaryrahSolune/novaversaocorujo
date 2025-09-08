@@ -12,12 +12,9 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-// Adjusted Input to accept the core signs as fixed truths.
+// Input now only requires birth data. The AI will calculate the signs.
 const AstrologicalInterpretationInputSchema = z.object({
   name: z.string().describe("The user's full name."),
-  sunSign: z.string().describe("The user's fixed Sun sign."),
-  moonSign: z.string().describe("The user's fixed Moon sign."),
-  ascendantSign: z.string().describe("The user's fixed Ascendant sign."),
   birthDate: z.string().describe("The user's birth date (e.g., '1990-04-20')."),
   birthTime: z.string().describe("The user's birth time (e.g., '14:30')."),
   birthLocation: z.string().describe("The user's birth location (e.g., 'São Paulo, Brazil')."),
@@ -85,51 +82,52 @@ const interpretationPrompt = ai.definePrompt({
   name: 'astrologicalInterpretationPrompt',
   input: { schema: AstrologicalInterpretationInputSchema },
   output: { schema: AstrologicalInterpretationOutputSchema },
-  prompt: `Você é uma astróloga experiente e sábia. Sua tarefa é gerar uma interpretação astrológica detalhada e profunda para o consulente, com base na configuração astrológica fornecida. **NÃO CALCULE NADA**, use os signos fornecidos como a verdade absoluta.
+  prompt: `Você é uma astróloga mestre, com décadas de experiência e profundo conhecimento de efemérides e cálculos astrológicos. Sua tarefa é gerar um mapa astral completo e uma interpretação única e detalhada para o consulente.
 
-**DADOS ASTROLÓGICOS FIXOS DO CONSULENTE:**
+**DADOS DE NASCIMENTO DO CONSULENTE:**
 - **Nome:** {{name}}
-- **Signo Solar (Sol):** {{sunSign}}
-- **Signo Lunar (Lua):** {{moonSign}}
-- **Signo Ascendente:** {{ascendantSign}}
-
-**Dados de Nascimento (para contexto):**
 - **Data:** {{birthDate}}
 - **Hora:** {{birthTime}}
 - **Local:** {{birthLocation}}
 
-**Sua Tarefa (em ordem):**
+**SUA TAREFA (em ordem de execução):**
 
-1.  **Interpretar a Tríade Principal (USE OS DADOS FORNECIDOS):**
-    *   **Sol em {{sunSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre a influência deste signo na essência e identidade do consulente.
-    *   **Lua em {{moonSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre a influência deste signo no mundo emocional e nas necessidades interiores do consulente.
-    *   **Ascendente em {{ascendantSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre como o consulente se apresenta ao mundo e sua primeira impressão.
+**PASSO 1: CÁLCULO PRECISO DO MAPA (Ação Obrigatória e Primordial)**
+Antes de qualquer interpretação, você DEVE calcular as seguintes posições astrológicas com base nos dados de nascimento fornecidos. A precisão aqui é fundamental.
+- **Signo Solar (Sol)**
+- **Signo Lunar (Lua)**
+- **Signo Ascendente**
+- **Posição de Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão por signo.**
 
-2.  **Análise de Personalidade (SEJA DETALHISTA):**
-    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa. Para cada ponto, forneça um 'title' em negrito (ex: 'Empatia Compassiva') e uma 'description' poética e elaborada, usando markdown **bold** e *italic* para destacar palavras-chave e dar ênfase visual.
-    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. Para cada ponto, forneça um 'title' em negrito e uma 'description' elaborada, usando markdown **bold** e *italic* para ênfase.
+**PASSO 2: INTERPRETAÇÃO DETALHADA (Baseada nos seus cálculos do Passo 1)**
+Com o mapa calculado, gere uma interpretação única e personalizada. Cada mapa é uma obra de arte cósmica; trate-o como tal.
 
-3.  **Orientações e Previsões (SEJA DETALHISTA):**
-    *   **Conselho Espiritual:** Escreva um parágrafo detalhado oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
-    *   **Conselho Amoroso:** Com base no mapa, escreva um parágrafo detalhado sobre a vida amorosa, seus padrões e como encontrar harmonia.
-    *   **Conselho de Trabalho:** Com base no mapa, escreva um parágrafo detalhado sobre a vocação, carreira e como encontrar satisfação profissional.
-    *   **Previsão para o Futuro:** Escreva um parágrafo detalhado com uma visão geral sobre as tendências e oportunidades para o futuro próximo.
+1.  **A Tríade Principal (O Coração da Personalidade):**
+    *   **Sol em [Signo Calculado]:** Forneça uma interpretação concisa (1-2 frases) sobre a essência, identidade e propósito do consulente.
+    *   **Lua em [Signo Calculado]:** Descreva em 1-2 frases o mundo emocional, as necessidades e as reações instintivas do consulente.
+    *   **Ascendente em [Signo Calculado]:** Explique em 1-2 frases como o consulente se apresenta ao mundo, sua máscara social e sua primeira impressão.
+
+2.  **Análise de Personalidade (SEJA DETALHISTA E POÉTICO):**
+    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos chave. Para cada um, forneça um 'title' em negrito (ex: 'Intuição Aprimorada') e uma 'description' poética e elaborada, usando markdown **bold** e *italic* para destacar palavras-chave.
+    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais. Para cada um, forneça um 'title' em negrito e uma 'description' elaborada, usando markdown para ênfase.
+
+3.  **Orientações para a Vida (SEJA PRÁTICO E PROFUNDO):**
+    *   **Conselho Espiritual:** Um parágrafo detalhado para a jornada espiritual.
+    *   **Conselho Amoroso:** Um parágrafo detalhado para a vida amorosa.
+    *   **Conselho de Trabalho:** Um parágrafo detalhado para carreira e vocação.
+    *   **Previsão para o Futuro:** Um parágrafo detalhado com tendências e oportunidades para o futuro próximo.
 
 4.  **Interpretação das 12 Casas Astrológicas:**
-    *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente ({{ascendantSign}}) na Casa 1. Por exemplo, se o Ascendente é Câncer, a Casa 1 será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante.
-    *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
-    *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
+    *   **REGRA INVIOLÁVEL:** Comece com o signo Ascendente calculado na Casa 1. Prossiga na ordem zodiacal (se Ascendente é Câncer, Casa 2 é Leão, etc.).
+    *   Gere uma interpretação detalhada para CADA UMA das 12 casas, explicando como a energia do signo calculado para aquela casa influencia a área da vida correspondente.
 
 5.  **Análise de Aspectos Planetários (TODOS OS PLANETAS):**
-    *   Para o cálculo interno, use os dados de nascimento, mas a sua interpretação deve ser consistente com a Tríade Principal já fornecida.
-    *   Determine a posição de Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão para a data de nascimento.
-    *   Gere uma interpretação poética e significativa para a influência de CADA um desses planetas no mapa do consulente.
+    *   Para cada planeta (Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno, Plutão), informe o signo que você calculou e forneça uma interpretação poética e significativa de sua influência no mapa.
 
 6.  **Dica de Ouro para o Inferno Astral (ENCERRAMENTO):**
-    *   Com base no signo solar principal ({{sunSign}}) e nas energias gerais do mapa, escreva um parágrafo final, poético e poderoso, como uma "dica de ouro" sobre como o consulente pode enfrentar seu "Inferno Astral" (o período de 30 dias antes do seu aniversário). O conselho deve ser original, prático e inspirador, servindo como uma chave para transformar esse período de baixa energia em um momento de poder e renovação interior.
+    *   Com base no signo solar principal e nas energias gerais do mapa, escreva um parágrafo final, poético e poderoso, como uma "dica de ouro" sobre como o consulente pode enfrentar seu "Inferno Astral".
 
-Execute a análise completa e detalhada, usando os signos fixos como sua fonte primária de verdade.
-`,
+Execute a análise completa, garantindo que cada palavra seja um reflexo preciso do mapa astral único do consulente.`,
 });
 
 const generateAstrologicalInterpretationFlow = ai.defineFlow(
@@ -146,3 +144,4 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
     return output;
   }
 );
+
