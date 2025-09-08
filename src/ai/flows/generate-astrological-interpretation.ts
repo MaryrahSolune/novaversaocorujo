@@ -77,7 +77,7 @@ const interpretationPrompt = ai.definePrompt({
     *   **Previsão do Futuro:** Escreva um parágrafo com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
 
 5.  **Interpretação das 12 Casas Astrológicas:**
-    *   Para cada uma das 12 casas, **simule um posicionamento de signo plausível** com base no Ascendente que você calculou (ex: se o Ascendente é Câncer, a casa 1 é Câncer, a 2 pode ser Leão, etc., seguindo a ordem do zodíaco).
+    *   Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATORIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
