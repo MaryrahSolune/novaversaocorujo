@@ -363,8 +363,8 @@ export default function AstrologyPage() {
                         <Image
                             src="/img/CORE ASTROL.gif"
                             alt="Coração Cósmico"
-                            width={150}
-                            height={150}
+                            width={300}
+                            height={300}
                             unoptimized
                             className="rounded-lg shadow-xl"
                             data-ai-hint="cosmic heart nebula"
