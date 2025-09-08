@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users } from 'lucide-react';
+import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users, Neptune, Sigma } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
@@ -29,6 +30,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { PlutoIcon } from '@/components/MysticIcons';
+
 
 const READING_COST = 5;
 
@@ -196,6 +199,13 @@ export default function AstrologyPage() {
     return iconMap[houseNumber] || <Star className="h-5 w-5" />;
   }
 
+  const getPlanetIcon = (planetName: string) => {
+    const lowerCasePlanet = planetName.toLowerCase();
+    if (lowerCasePlanet.includes('netuno')) return <Neptune className="h-6 w-6 text-blue-400" />;
+    if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className="h-6 w-6 text-purple-400" />;
+    return <Star className="h-6 w-6 text-muted-foreground" />;
+  };
+
   if (authLoading) {
     return (
         <div className="container mx-auto p-8 flex justify-center">
@@ -349,6 +359,30 @@ export default function AstrologyPage() {
                     </Card>
                     </div>
 
+                    {interpretation.planetaryAspects && interpretation.planetaryAspects.length > 0 && (
+                      <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                <Atom className="h-6 w-6 mr-2" /> Aspectos Planetários
+                              </CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-0 space-y-4">
+                              {interpretation.planetaryAspects.map((aspect, index) => (
+                                <div key={index} className="flex items-start gap-3">
+                                  {getPlanetIcon(aspect.planet)}
+                                  <div>
+                                    <h4 className="font-bold">{aspect.planet} em {aspect.sign}</h4>
+                                    <p className="text-sm text-muted-foreground">{aspect.interpretation}</p>
+                                  </div>
+                                </div>
+                              ))}
+                          </CardContent>
+                        </Card>
+                      </div>
+                    )}
+
+
                     <div className="animated-aurora-background rounded-xl">
                     <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                         <CardHeader className="p-0 mb-4">
@@ -451,6 +485,17 @@ export default function AstrologyPage() {
                   </p>
                 </div>
               )}
+            </div>
+             <div className="mt-12 flex justify-center">
+              <Image
+                  src="/img/core.gif"
+                  alt="Coração Cósmico"
+                  width={300}
+                  height={300}
+                  unoptimized
+                  className="rounded-lg shadow-xl"
+                  data-ai-hint="cosmic heart nebula"
+              />
             </div>
             <AdSlot id="ad-astrology-bottom" />
           </div>
