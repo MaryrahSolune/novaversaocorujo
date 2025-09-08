@@ -147,5 +147,3 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
     return output;
   }
 );
-
-    
