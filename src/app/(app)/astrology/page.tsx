@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -149,10 +148,12 @@ export default function AstrologyPage() {
         };
         setBirthData(fullBirthData);
         setIsEditing(false);
+        // Only generate interpretation automatically if it hasn't been generated before
         if (!interpretation && !isLoadingInterpretation) {
-           handleGenerateInterpretation(fullBirthData, false);
+           handleGenerateInterpretation(fullBirthData, false); // Don't charge credits on load
         }
       } else {
+        // If there's no birth chart, default to editing mode.
         setIsEditing(true); 
          if (userProfile.displayName && !birthData.name) {
           setBirthData(prev => ({ ...prev, name: userProfile.displayName! }));
@@ -294,8 +295,8 @@ export default function AstrologyPage() {
       await updateUserProfile(userProfile.uid, { birthChart: birthChartToSave });
       await refreshUserProfile();
       toast({ title: "Astral Salvo", description: "Suas informações foram guardadas." });
-      setIsEditing(false);
-      await handleGenerateInterpretation(birthData);
+      setIsEditing(false); // Switch to view mode after saving
+      await handleGenerateInterpretation(birthData); // Generate interpretation after saving
     } catch (error: any) {
       console.error('Failed to save birth chart:', error);
       toast({
@@ -463,38 +464,6 @@ export default function AstrologyPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                <div className="lg:col-span-1 space-y-8">
-                    {dailyMessage ? (
-                      <div className="animated-aurora-background rounded-xl">
-                          <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                              <CardHeader className="p-0 mb-4">
-                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                  <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
-                              </CardTitle>
-                              </CardHeader>
-                              <CardContent className="p-0">
-                                  <p className="text-foreground/90 italic text-justify">
-                                  {dailyMessage}
-                                  </p>
-                              </CardContent>
-                          </Card>
-                      </div>
-                    ) : (
-                        <div className="animated-aurora-background rounded-xl">
-                          <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                              <CardHeader className="p-0 mb-4">
-                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                  <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
-                              </CardTitle>
-                              </CardHeader>
-                              <CardContent className="p-0 space-y-2">
-                                  <Skeleton className="h-4 w-full" />
-                                  <Skeleton className="h-4 w-full" />
-                                  <Skeleton className="h-4 w-3/4" />
-                              </CardContent>
-                          </Card>
-                      </div>
-                    )}
-                    
                      <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
@@ -593,6 +562,37 @@ export default function AstrologyPage() {
                           unoptimized
                       />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+                    {dailyMessage ? (
+                      <div className="animated-aurora-background rounded-xl">
+                          <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                              <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
+                                  <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
+                              </CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-0">
+                                  <p className="text-foreground/90 italic text-justify">
+                                  {dailyMessage}
+                                  </p>
+                              </CardContent>
+                          </Card>
+                      </div>
+                    ) : (
+                        <div className="animated-aurora-background rounded-xl">
+                          <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                              <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
+                                  <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
+                              </CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-0 space-y-2">
+                                  <Skeleton className="h-4 w-full" />
+                                  <Skeleton className="h-4 w-full" />
+                                  <Skeleton className="h-4 w-3/4" />
+                              </CardContent>
+                          </Card>
+                      </div>
+                    )}
                </div>
 
                 <div className="lg:col-span-2 space-y-8">
