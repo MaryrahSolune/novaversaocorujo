@@ -95,6 +95,9 @@ Execute a análise completa e detalhada, começando pelo cálculo preciso da tr�
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 const generateAstrologicalInterpretationFlow = ai.defineFlow(
   {
@@ -103,10 +106,28 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
     outputSchema: AstrologicalInterpretationOutputSchema,
   },
   async (input) => {
-    const { output } = await interpretationPrompt(input);
-    if (!output) {
-      throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
+    const maxRetries = 3;
+    let attempt = 0;
+    while (attempt < maxRetries) {
+      try {
+        const { output } = await interpretationPrompt(input);
+        if (!output) {
+          throw new Error("A IA não retornou uma interpretação válida.");
+        }
+        return output;
+      } catch (error: any) {
+        attempt++;
+        const errorMessage = String(error.message || '');
+        // Retry on 500 or 503 errors which indicate server-side issues
+        if (attempt >= maxRetries || (!errorMessage.includes('500') && !errorMessage.includes('503'))) {
+          console.error(`Falha ao gerar interpretação astrológica após ${attempt} tentativas.`, error);
+          throw new Error("A IA não conseguiu gerar uma interpretação astrológica após múltiplas tentativas. Por favor, tente novamente mais tarde.");
+        }
+        console.warn(`Tentativa ${attempt} falhou com erro de servidor. Tentando novamente em ${attempt}s...`);
+        await sleep(attempt * 1000); // Wait 1s, then 2s
+      }
     }
-    return output;
+     // This part should be unreachable if retries are configured correctly, but it's a good practice for type safety
+    throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
   }
 );
