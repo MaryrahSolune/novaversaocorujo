@@ -495,16 +495,6 @@ export default function AstrologyPage() {
                       </div>
                     )}
                     
-                    <div className="my-8 flex justify-center">
-                        <Image
-                            src="/img/CORE ASTROL.gif"
-                            alt="Coração Cósmico"
-                            data-ai-hint="cosmic heart animation"
-                            width={500}
-                            height={500}
-                            unoptimized
-                        />
-                    </div>
                      <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
@@ -594,6 +584,14 @@ export default function AstrologyPage() {
                           </CardContent>
                        </Card>
                      </div>
+                     <Image
+                          src="/img/CORE ASTROL.gif"
+                          alt="Coração Cósmico"
+                          data-ai-hint="cosmic heart animation"
+                          width={500}
+                          height={500}
+                          unoptimized
+                      />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                </div>
 
@@ -710,6 +708,18 @@ export default function AstrologyPage() {
                           </CardContent>
                       </Card>
                   </div>
+                  <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                        <CardHeader className="p-0 mb-4">
+                            <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                <Shield className="h-7 w-7 text-primary" /> Dica de Ouro para Enfrentar o Inferno Astral
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0 text-justify">
+                            <p>{interpretation.astralHellAdvice}</p>
+                        </CardContent>
+                    </Card>
+                   </div>
                    <div className="w-full">
                     {isLoadingImage ? (
                       <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">

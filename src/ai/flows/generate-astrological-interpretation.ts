@@ -69,7 +69,9 @@ const AstrologicalInterpretationOutputSchema = z.object({
     neptuneInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Netuno no mapa do consulente."),
     plutoSign: z.string().describe("O signo em que Plutão estava no nascimento."),
     plutoInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Plutão no mapa do consulente."),
-  }).describe("Uma análise dos aspectos planetários pessoais e sociais (Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão) no mapa do consulente.")
+  }).describe("Uma análise dos aspectos planetários pessoais e sociais (Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão) no mapa do consulente."),
+
+  astralHellAdvice: z.string().describe("A final, powerful, and poetic tip for the user on how to deal with their 'Inferno Astral' (Astrological Hell), the period before their birthday, based on their sun sign and the overall chart energies."),
 });
 export type AstrologicalInterpretationOutput = z.infer<typeof AstrologicalInterpretationOutputSchema>;
 
@@ -104,7 +106,7 @@ const interpretationPrompt = ai.definePrompt({
     *   **Ascendente em {{ascendantSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre como o consulente se apresenta ao mundo e sua primeira impressão.
 
 2.  **Análise de Personalidade (SEJA DETALHISTA):**
-    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa. Para cada ponto, forneça um 'title' em negrito (ex: 'Empatia Compassiva') e uma 'description' poética, usando markdown **bold** e *italic* para destacar palavras-chave e dar ênfase visual.
+    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa. Para cada ponto, forneça um 'title' em negrito (ex: 'Empatia Compassiva') e uma 'description' poética e elaborada, usando markdown **bold** e *italic* para destacar palavras-chave e dar ênfase visual.
     *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. Para cada ponto, forneça um 'title' em negrito e uma 'description' elaborada, usando markdown **bold** e *italic* para ênfase.
 
 3.  **Orientações e Previsões (SEJA DETALHISTA):**
@@ -122,6 +124,9 @@ const interpretationPrompt = ai.definePrompt({
     *   Para o cálculo interno, use os dados de nascimento, mas a sua interpretação deve ser consistente com a Tríade Principal já fornecida.
     *   Determine a posição de Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão para a data de nascimento.
     *   Gere uma interpretação poética e significativa para a influência de CADA um desses planetas no mapa do consulente.
+
+6.  **Dica de Ouro para o Inferno Astral (ENCERRAMENTO):**
+    *   Com base no signo solar principal ({{sunSign}}) e nas energias gerais do mapa, escreva um parágrafo final, poético e poderoso, como uma "dica de ouro" sobre como o consulente pode enfrentar seu "Inferno Astral" (o período de 30 dias antes do seu aniversário). O conselho deve ser original, prático e inspirador, servindo como uma chave para transformar esse período de baixa energia em um momento de poder e renovação interior.
 
 Execute a análise completa e detalhada, usando os signos fixos como sua fonte primária de verdade.
 `,
