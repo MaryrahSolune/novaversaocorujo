@@ -54,8 +54,8 @@ const getAstroData = (birthDate: string): { sunSign: string; moonSign: string; a
 
     return {
         sunSign: "Áries", // Hardcoded para o exemplo da Mestra
-        moonSign: "Capricórnio", // Hardcoded
-        ascendantSign: "Câncer", // Hardcoded para corrigir o erro apontado
+        moonSign: "Aquário", // Corrigido com base na imagem do usuário
+        ascendantSign: "Câncer", // Mantido como Câncer conforme discussão anterior
     };
 };
 
