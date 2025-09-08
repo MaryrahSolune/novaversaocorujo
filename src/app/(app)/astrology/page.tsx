@@ -10,11 +10,13 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users } from 'lucide-react';
+import { Loader2, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
+import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
+import { generateDailyAstrologyReading, type GenerateDailyAstrologyReadingOutput } from '@/ai/flows/generate-daily-astrology-reading';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -30,10 +32,67 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PlutoIcon, NeptuneIcon } from '@/components/MysticIcons';
+import { 
+    SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, PlutoIcon, NeptuneIcon 
+} from '@/components/MysticIcons';
 
 
 const READING_COST = 5;
+
+// Componente para o quadro de trânsitos diários
+const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
+  const { t } = useLanguage();
+
+  const getPlanetIcon = (planetName: string) => {
+    const lowerCasePlanet = planetName.toLowerCase();
+    const iconClass = "h-5 w-5 text-primary";
+    if (lowerCasePlanet.includes('sol')) return <SunIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('lua')) return <MoonIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('mercúrio')) return <MercuryIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('vênus')) return <VenusIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('marte')) return <MarsIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('júpiter')) return <JupiterIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('saturno')) return <SaturnIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('urano')) return <UranusIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className={iconClass} />;
+    if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={iconClass} />;
+    return <Star className={iconClass} />;
+  };
+
+  return (
+    <div className="animated-aurora-background rounded-xl">
+      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
+        <CardHeader className="p-0 mb-4">
+          <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+            Trânsitos de Hoje
+          </CardTitle>
+          <CardDescription>As posições planetárias atuais. Cada signo possui 30 graus, e a posição de um planeta indica o quão avançado ele está em sua jornada por aquele signo.</CardDescription>
+          <Separator className="mt-3 bg-accent" />
+        </CardHeader>
+        <CardContent className="p-0">
+          {isLoading ? (
+            <div className="space-y-3">
+              {[...Array(10)].map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}
+            </div>
+          ) : (
+            <ul className="space-y-3">
+              {transits.map((transit, index) => (
+                <li key={index} className="flex justify-between items-center text-foreground/90 font-medium">
+                  <span className="flex items-center gap-2">
+                    {getPlanetIcon(transit.planet)}
+                    {transit.planet}
+                  </span>
+                  <span className="font-semibold text-right">{transit.position}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
 
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading, userCredits, creditsLoading, refreshCredits } = useAuth();
@@ -54,6 +113,10 @@ export default function AstrologyPage() {
 
   const [astralImage, setAstralImage] = useState<GenerateAstralBlessingOutput | null>(null);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
+  
+  const [dailyTransits, setDailyTransits] = useState<PlanetTransit[]>([]);
+  const [dailyMessage, setDailyMessage] = useState<string | null>(null);
+  const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
   useEffect(() => {
     if (userProfile) {
@@ -79,6 +142,40 @@ export default function AstrologyPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile]);
 
+  // Fetch daily transits on component mount
+  useEffect(() => {
+    const fetchTransits = async () => {
+      try {
+        setIsLoadingTransits(true);
+        const transits = await getTodayTransits();
+        setDailyTransits(transits);
+      } catch (error) {
+        console.error("Error fetching daily transits:", error);
+      } finally {
+        setIsLoadingTransits(false);
+      }
+    };
+    fetchTransits();
+  }, []);
+
+  // Fetch daily message when interpretation and transits are available
+  useEffect(() => {
+    const fetchDailyMessage = async () => {
+      if (interpretation?.sunSign && dailyTransits.length > 0 && !dailyMessage) {
+        try {
+          const result = await generateDailyAstrologyReading({
+            sunSign: interpretation.sunSign,
+            transits: dailyTransits,
+          });
+          setDailyMessage(result.dailyMessage);
+        } catch (error) {
+          console.error("Error generating daily message:", error);
+        }
+      }
+    };
+    fetchDailyMessage();
+  }, [interpretation, dailyTransits, dailyMessage]);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -103,6 +200,7 @@ export default function AstrologyPage() {
 
     setIsLoadingInterpretation(true);
     setInterpretation(null);
+    setDailyMessage(null); // Reset daily message
     setIsLoadingImage(true);
     setAstralImage(null);
 
@@ -289,7 +387,7 @@ export default function AstrologyPage() {
         </div>
         </>
       ) : isLoadingInterpretation ? (
-        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full">
+         <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full">
             <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
             <p className="font-semibold text-muted-foreground text-center">
                 Alinhando as estrelas para você...
@@ -326,6 +424,41 @@ export default function AstrologyPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 {/* Coluna da Essência e Previsão */}
                 <div className="md:col-span-1 space-y-8">
+                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+
+                    {dailyMessage ? (
+                         <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                    <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
+                                </CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-0">
+                                    <p className="text-foreground/90 italic text-justify">
+                                    {dailyMessage}
+                                    </p>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    ) : (
+                         <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                    <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
+                                </CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-0 space-y-2">
+                                   <Skeleton className="h-4 w-full" />
+                                   <Skeleton className="h-4 w-full" />
+                                   <Skeleton className="h-4 w-3/4" />
+                                </CardContent>
+                            </Card>
+                        </div>
+                    )}
+
+
                     <div className="animated-aurora-background rounded-xl">
                     <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
                         <CardHeader className="p-0 mb-4">
@@ -336,79 +469,14 @@ export default function AstrologyPage() {
                         </CardHeader>
                         <CardContent className="p-0">
                         <ul className="space-y-4 text-foreground/90 font-medium">
-                            <li className='flex items-start gap-3'><Sun className='h-5 w-5 text-yellow-400 pt-1'/><div><span className="font-bold">Sol em {interpretation.sunSign}</span><p className="text-sm text-muted-foreground">{interpretation.sunSignInterpretation}</p></div></li>
-                            <li className='flex items-start gap-3'><Moon className='h-5 w-5 text-gray-300 pt-1'/><div><span className="font-bold">Lua em {interpretation.moonSign}</span><p className="text-sm text-muted-foreground">{interpretation.moonSignInterpretation}</p></div></li>
+                            <li className='flex items-start gap-3'><SunIcon className='h-5 w-5 text-yellow-400 pt-1'/><div><span className="font-bold">Sol em {interpretation.sunSign}</span><p className="text-sm text-muted-foreground">{interpretation.sunSignInterpretation}</p></div></li>
+                            <li className='flex items-start gap-3'><MoonIcon className='h-5 w-5 text-gray-300 pt-1'/><div><span className="font-bold">Lua em {interpretation.moonSign}</span><p className="text-sm text-muted-foreground">{interpretation.moonSignInterpretation}</p></div></li>
                             <li className='flex items-start gap-3'><UserCircle2 className='h-5 w-5 text-green-400 pt-1'/><div><span className="font-bold">Ascendente em {interpretation.ascendantSign}</span><p className="text-sm text-muted-foreground">{interpretation.ascendantSignInterpretation}</p></div></li>
                         </ul>
                         </CardContent>
                     </Card>
                     </div>
 
-                    <div className="animated-aurora-background rounded-xl">
-                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                        <CardHeader className="p-0 mb-4">
-                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                            <Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual
-                        </CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0">
-                            <p className="text-foreground/90 italic text-justify">
-                            {interpretation.spiritualAdvice}
-                            </p>
-                        </CardContent>
-                    </Card>
-                    </div>
-                    
-                    <div className="flex justify-center">
-                        <Image
-                            src="/img/CORE ASTROL.gif"
-                            alt="Coração Cósmico"
-                            width={300}
-                            height={300}
-                            unoptimized
-                            className="rounded-lg shadow-xl"
-                            data-ai-hint="cosmic heart nebula"
-                        />
-                    </div>
-
-                    {interpretation.planetaryAspects && interpretation.planetaryAspects.length > 0 && (
-                      <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                          <CardHeader className="p-0 mb-4">
-                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                <Atom className="h-6 w-6 mr-2" /> Aspectos Planetários
-                              </CardTitle>
-                          </CardHeader>
-                          <CardContent className="p-0 space-y-4">
-                              {interpretation.planetaryAspects.map((aspect, index) => (
-                                <div key={index} className="flex items-start gap-3">
-                                  {getPlanetIcon(aspect.planet)}
-                                  <div>
-                                    <h4 className="font-bold">{aspect.planet} em {aspect.sign}</h4>
-                                    <p className="text-sm text-muted-foreground">{aspect.interpretation}</p>
-                                  </div>
-                                </div>
-                              ))}
-                          </CardContent>
-                        </Card>
-                      </div>
-                    )}
-
-
-                    <div className="animated-aurora-background rounded-xl">
-                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                        <CardHeader className="p-0 mb-4">
-                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                            <Star className="h-6 w-6 mr-2" /> Previsão para o Futuro
-                        </CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0">
-                            <p className="text-foreground/90 italic text-justify">
-                            {interpretation.lifeMomentPrediction}
-                            </p>
-                        </CardContent>
-                    </Card>
-                    </div>
                 </div>
 
                 {/* Coluna da Jornada e Casas */}
