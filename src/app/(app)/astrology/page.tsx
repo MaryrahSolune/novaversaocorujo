@@ -528,7 +528,7 @@ export default function AstrologyPage() {
                       </CardContent>
                   </Card>
                  </div>
-                  <div className="flex justify-center">
+                  <div className="flex justify-center my-6">
                     <Image
                         src="/img/core.gif"
                         alt="Coração Cósmico"
