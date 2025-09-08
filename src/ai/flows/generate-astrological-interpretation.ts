@@ -28,6 +28,13 @@ const AstrologicalInterpretationOutputSchema = z.object({
   ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
   ascendantSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Ascendant sign."),
   
+  mercurySign: z.string().describe("O signo em que Mercúrio estava no nascimento."),
+  mercurySignInterpretation: z.string().describe("Uma interpretação de 1-2 frases sobre Mercúrio."),
+  venusSign: z.string().describe("O signo em que Vênus estava no nascimento."),
+  venusSignInterpretation: z.string().describe("Uma interpretação de 1-2 frases sobre Vênus."),
+  marsSign: z.string().describe("O signo em que Marte estava no nascimento."),
+  marsSignInterpretation: z.string().describe("Uma interpretação de 1-2 frases sobre Marte."),
+  
   strengths: z.array(z.string()).describe("A list of 3-4 of the user's key strengths and talents based on their chart."),
   lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons."),
   
@@ -58,7 +65,7 @@ const interpretationPrompt = ai.definePrompt({
   name: 'astrologicalInterpretationPrompt',
   input: { schema: AstrologicalInterpretationInputSchema },
   output: { schema: AstrologicalInterpretationOutputSchema },
-  prompt: `Você é uma astróloga experiente e sábia. Com base nos dados de nascimento fornecidos, sua primeira e mais importante tarefa é **calcular a Tríade Astrológica Principal (Sol, Lua e Ascendente)**. Depois, gere uma interpretação detalhada para o consulente. Seja profunda, mas clara.
+  prompt: `Você é uma astróloga experiente e sábia. Com base nos dados de nascimento fornecidos, sua primeira e mais importante tarefa é **calcular a configuração astrológica principal (Sol, Lua, Ascendente, Mercúrio, Vênus e Marte)**. Depois, gere uma interpretação detalhada para o consulente. Seja profunda, mas clara.
 
 **Dados do Consulente:**
 - **Nome:** {{name}}
@@ -68,22 +75,22 @@ const interpretationPrompt = ai.definePrompt({
 
 **Sua Tarefa (em ordem):**
 
-1.  **CÁLCULO OBRIGATÓRIO DA TRÍADE:**
-    *   Com base nos dados fornecidos, determine o signo Solar, Lunar e Ascendente do consulente. **Este é o passo mais crucial.**
+1.  **CÁLCULO OBRIGATÓRIO DA CONFIGURAÇÃO PRINCIPAL:**
+    *   Com base nos dados fornecidos, determine o signo Solar, Lunar, Ascendente, Mercúrio, Vênus e Marte do consulente. **Este é o passo mais crucial.**
 
-2.  **Interpretar a Tríade Principal:**
-    *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente) sobre sua influência na personalidade.
+2.  **Interpretar a Configuração Principal:**
+    *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente, Mercúrio, Vênus, Marte) sobre sua influência na personalidade.
 
 3.  **Análise de Personalidade:**
-    *   **Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou.
-    *   **Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere.
+    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou.
+    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere.
 
 4.  **Orientações:**
-    *   **Conselho Espiritual:** Escreva um parágrafo oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos três signos principais.
+    *   **Conselho Espiritual:** Escreva um parágrafo oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
     *   **Previsão do Futuro:** Escreva um parágrafo com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
 
 5.  **Interpretação das 12 Casas Astrológicas:**
-    *   Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATORIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
+    *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATORIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
@@ -91,7 +98,7 @@ const interpretationPrompt = ai.definePrompt({
     *   Determine a posição de Netuno e Plutão para a data de nascimento.
     *   Gere uma interpretação poética e significativa para a influência de Netuno e Plutão no mapa do consulente.
 
-Execute a análise completa e detalhada, começando pelo cálculo preciso da tríade.
+Execute a análise completa e detalhada, começando pelo cálculo preciso da configuração astral.
 `,
 });
 

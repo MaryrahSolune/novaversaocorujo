@@ -1,4 +1,3 @@
-
 // src/components/MysticIcons.tsx
 'use client';
 
@@ -74,7 +73,7 @@ export const UranusIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="M12 2v5" />
     <path d="M12 17v5" />
     <path d="M5.22 5.22l3.54 3.54" />
-    <path d="M15.24 15.24l3.54 3.54" />
+    <path d="m15.24 15.24 3.54 3.54" />
     <path d="M2 12h5" />
     <path d="M17 12h5" />
     <path d="m5.22 18.78 3.54-3.54" />
