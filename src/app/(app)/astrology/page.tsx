@@ -255,7 +255,11 @@ export default function AstrologyPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setBirthData(prev => ({ ...prev, [name]: value }));
+    if (name === 'birthLocation') {
+      setBirthData(prev => ({ ...prev, [name]: value.toUpperCase() }));
+    } else {
+      setBirthData(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSaveAndGenerate = async (e: React.FormEvent) => {
