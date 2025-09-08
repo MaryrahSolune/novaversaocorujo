@@ -12,8 +12,12 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
+// Adjusted Input to accept the core signs as fixed truths.
 const AstrologicalInterpretationInputSchema = z.object({
   name: z.string().describe("The user's full name."),
+  sunSign: z.string().describe("The user's fixed Sun sign."),
+  moonSign: z.string().describe("The user's fixed Moon sign."),
+  ascendantSign: z.string().describe("The user's fixed Ascendant sign."),
   birthDate: z.string().describe("The user's birth date (e.g., '1990-04-20')."),
   birthTime: z.string().describe("The user's birth time (e.g., '14:30')."),
   birthLocation: z.string().describe("The user's birth location (e.g., 'São Paulo, Brazil')."),
@@ -52,7 +56,7 @@ const AstrologicalInterpretationOutputSchema = z.object({
     jupiterSign: z.string().describe("O signo em que Júpiter estava no nascimento."),
     jupiterInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Júpiter no mapa do consulente."),
     saturnSign: z.string().describe("O signo em que Saturno estava no nascimento."),
-    saturnInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Saturno no mapa do consulente."),
+    saturnInterpretation: zstring().describe("Uma interpretação poética e profunda da influência de Saturno no mapa do consulente."),
     uranusSign: z.string().describe("O signo em que Urano estava no nascimento."),
     uranusInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Urano no mapa do consulente."),
     neptuneSign: z.string().describe("O signo em que Netuno estava no nascimento."),
@@ -73,42 +77,47 @@ const interpretationPrompt = ai.definePrompt({
   name: 'astrologicalInterpretationPrompt',
   input: { schema: AstrologicalInterpretationInputSchema },
   output: { schema: AstrologicalInterpretationOutputSchema },
-  prompt: `Você é uma astróloga experiente e sábia. Com base nos dados de nascimento fornecidos, sua primeira e mais importante tarefa é **calcular a configuração astrológica completa**. Depois, gere uma interpretação detalhada para o consulente. Seja profunda, mas clara.
+  prompt: `Você é uma astróloga experiente e sábia. Sua tarefa é gerar uma interpretação astrológica detalhada e profunda para o consulente, com base na configuração astrológica fornecida. **NÃO CALCULE NADA**, use os signos fornecidos como a verdade absoluta.
 
-**Dados do Consulente:**
+**DADOS ASTROLÓGICOS FIXOS DO CONSULENTE:**
 - **Nome:** {{name}}
-- **Data de Nascimento:** {{birthDate}}
-- **Hora de Nascimento:** {{birthTime}}
-- **Local de Nascimento:** {{birthLocation}}
+- **Signo Solar (Sol):** {{sunSign}}
+- **Signo Lunar (Lua):** {{moonSign}}
+- **Signo Ascendente:** {{ascendantSign}}
+
+**Dados de Nascimento (para contexto):**
+- **Data:** {{birthDate}}
+- **Hora:** {{birthTime}}
+- **Local:** {{birthLocation}}
 
 **Sua Tarefa (em ordem):**
 
-1.  **CÁLCULO OBRIGATÓRIO DA CONFIGURAÇÃO PRINCIPAL:**
-    *   Com base nos dados fornecidos, determine o signo Solar, Lunar, Ascendente e a posição de todos os planetas (Mercúrio a Plutão). **Este é o passo mais crucial.**
+1.  **Interpretar a Tríade Principal (USE OS DADOS FORNECIDOS):**
+    *   **Sol em {{sunSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre a influência deste signo na essência e identidade do consulente.
+    *   **Lua em {{moonSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre a influência deste signo no mundo emocional e nas necessidades interiores do consulente.
+    *   **Ascendente em {{ascendantSign}}:** Forneça uma interpretação concisa (1-2 frases) sobre como o consulente se apresenta ao mundo e sua primeira impressão.
 
-2.  **Interpretar a Tríade Principal:**
-    *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente) sobre sua influência na personalidade.
-
-3.  **Análise de Personalidade (SEJA DETALHISTA):**
-    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou. **Para cada ponto, escreva uma descrição elaborada e poética.**
+2.  **Análise de Personalidade (SEJA DETALHISTA):**
+    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa. **Para cada ponto, escreva uma descrição elaborada e poética.**
     *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. **Para cada ponto, escreva uma descrição elaborada e poética.**
 
-4.  **Orientações e Previsões (SEJA DETALHISTA):**
+3.  **Orientações e Previsões (SEJA DETALHISTA):**
     *   **Conselho Espiritual:** Escreva um parágrafo detalhado oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
-    *   **Conselho Amoroso:** Com base no mapa, escreva um parágrafo detalhado sobre a vida amorosa do consulente, seus padrões e como encontrar harmonia nos relacionamentos.
-    *   **Conselho de Trabalho:** Com base no mapa, escreva um parágrafo detalhado sobre a vocação, carreira e como o consulente pode encontrar satisfação profissional.
-    *   **Previsão para o Futuro:** Escreva um parágrafo detalhado com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
+    *   **Conselho Amoroso:** Com base no mapa, escreva um parágrafo detalhado sobre a vida amorosa, seus padrões e como encontrar harmonia.
+    *   **Conselho de Trabalho:** Com base no mapa, escreva um parágrafo detalhado sobre a vocação, carreira e como encontrar satisfação profissional.
+    *   **Previsão para o Futuro:** Escreva um parágrafo detalhado com uma visão geral sobre as tendências e oportunidades para o futuro próximo.
 
-5.  **Interpretação das 12 Casas Astrológicas:**
-    *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATÓRIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
+4.  **Interpretação das 12 Casas Astrológicas:**
+    *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente ({{ascendantSign}}) na Casa 1. Por exemplo, se o Ascendente é Câncer, a Casa 1 será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante.
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
-6.  **Análise de Aspectos Planetários (TODOS OS PLANETAS):**
+5.  **Análise de Aspectos Planetários (TODOS OS PLANETAS):**
+    *   Para o cálculo interno, use os dados de nascimento, mas a sua interpretação deve ser consistente com a Tríade Principal já fornecida.
     *   Determine a posição de Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão para a data de nascimento.
     *   Gere uma interpretação poética e significativa para a influência de CADA um desses planetas no mapa do consulente.
 
-Execute a análise completa e detalhada, começando pelo cálculo preciso da configuração astral.
+Execute a análise completa e detalhada, usando os signos fixos como sua fonte primária de verdade.
 `,
 });
 

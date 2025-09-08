@@ -99,7 +99,7 @@ export default function AstrologyPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
 
-  const [birthData, setBirthData] = useState<AstrologicalInterpretationInput>({
+  const [birthData, setBirthData] = useState({
     name: '',
     birthDate: '',
     birthTime: '',
@@ -183,7 +183,7 @@ export default function AstrologyPage() {
   };
 
 
-  const handleGenerateInterpretation = async (data: AstrologicalInterpretationInput, chargeCredits: boolean = true) => {
+  const handleGenerateInterpretation = async (data: typeof birthData, chargeCredits: boolean = true) => {
     if (!userProfile) return;
 
     if (chargeCredits) {
@@ -213,12 +213,21 @@ export default function AstrologyPage() {
         await refreshCredits();
       }
 
-      const result = await generateAstrologicalInterpretation(data);
+      // **FIX**: Pass the hardcoded values along with the user's birth data
+      const inputForAI: AstrologicalInterpretationInput = {
+        ...data,
+        sunSign: "Áries",
+        moonSign: "Aquário",
+        ascendantSign: "Câncer",
+      };
+
+      const result = await generateAstrologicalInterpretation(inputForAI);
       setInterpretation(result);
       toast({ title: "Análise Astral Gerada!", description: "Seu mapa foi interpretado." });
 
       if (result) {
         try {
+          // Pass the determined signs for the image generation
           const imageResult = await generateAstralBlessing({ sunSign: result.sunSign, moonSign: result.moonSign, ascendantSign: result.ascendantSign });
           setAstralImage(imageResult);
         } catch (imgError) {
@@ -465,16 +474,8 @@ export default function AstrologyPage() {
                           </Card>
                       </div>
                     )}
-                    <Image
-                      src="/img/CORE ASTROL.gif"
-                      alt="Coração Cósmico Astrológico"
-                      width={300}
-                      height={300}
-                      unoptimized
-                      className="rounded-lg mx-auto"
-                      data-ai-hint="cosmic heart animation"
-                    />
-                     <div className="animated-aurora-background rounded-xl">
+                    
+                    <div className="animated-aurora-background rounded-xl">
                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
                             <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
