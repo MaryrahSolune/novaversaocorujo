@@ -434,12 +434,12 @@ export default function AstrologyPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                <div className="lg:col-span-1 space-y-8">
-                 <div className="animated-aurora-background rounded-xl">
+                  <div className="animated-aurora-background rounded-xl">
                     <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                          <CardHeader className="p-0 mb-4">
-                            <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                        <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
                             <Star className="h-6 w-6 mr-2" /> Aspectos Planetários
-                            </CardTitle>
+                        </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0 space-y-4">
                             {/* Tríade */}
@@ -524,40 +524,41 @@ export default function AstrologyPage() {
                             </div>
                         </CardContent>
                     </Card>
-                </div>
+                  </div>
 
-                <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
-                {dailyMessage ? (
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                            <CardHeader className="p-0 mb-4">
-                            <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
-                            </CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0">
-                                <p className="text-foreground/90 italic text-justify">
-                                {dailyMessage}
-                                </p>
-                            </CardContent>
-                        </Card>
-                    </div>
-                ) : (
+                  <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+
+                  {dailyMessage ? (
                       <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                            <CardHeader className="p-0 mb-4">
-                            <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
-                            </CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0 space-y-2">
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-3/4" />
-                            </CardContent>
-                        </Card>
-                    </div>
-                )}
+                          <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                              <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                  <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
+                              </CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-0">
+                                  <p className="text-foreground/90 italic text-justify">
+                                  {dailyMessage}
+                                  </p>
+                              </CardContent>
+                          </Card>
+                      </div>
+                  ) : (
+                        <div className="animated-aurora-background rounded-xl">
+                          <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                              <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                  <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
+                              </CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-0 space-y-2">
+                                  <Skeleton className="h-4 w-full" />
+                                  <Skeleton className="h-4 w-full" />
+                                  <Skeleton className="h-4 w-3/4" />
+                              </CardContent>
+                          </Card>
+                      </div>
+                  )}
                </div>
 
                 <div className="lg:col-span-2 space-y-8">
@@ -599,6 +600,45 @@ export default function AstrologyPage() {
                     </Card>
                   </div>
                   
+                  <div className="animated-aurora-background rounded-xl">
+                      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                  <Heart className="h-6 w-6 mr-2" /> Conselho Amoroso
+                              </CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-0 text-justify">
+                              <p>{interpretation.loveAdvice}</p>
+                          </CardContent>
+                      </Card>
+                  </div>
+                  
+                  <div className="animated-aurora-background rounded-xl">
+                      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                  <Briefcase className="h-6 w-6 mr-2" /> Conselho de Trabalho
+                              </CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-0 text-justify">
+                              <p>{interpretation.workAdvice}</p>
+                          </CardContent>
+                      </Card>
+                  </div>
+
+                  <div className="animated-aurora-background rounded-xl">
+                      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                              <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                  <Wand2 className="h-6 w-6 mr-2" /> Previsão para o Futuro
+                              </CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-0 text-justify">
+                              <p>{interpretation.futurePrediction}</p>
+                          </CardContent>
+                      </Card>
+                  </div>
+
                   <div className="w-full">
                     {isLoadingImage ? (
                       <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">

@@ -32,7 +32,9 @@ const AstrologicalInterpretationOutputSchema = z.object({
   lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons, subtly incorporating the influence of slower-moving planets like Uranus and Pluto, described in a detailed and poetic manner."),
   
   spiritualAdvice: z.string().describe("A detailed paragraph of spiritual advice based on the overall chart configuration."),
-  lifeMomentPrediction: z.string().describe("A paragraph providing a prediction or guidance for the user's current life moment."),
+  loveAdvice: z.string().describe("A detailed paragraph of advice for the user's love life and relationships."),
+  workAdvice: z.string().describe("A detailed paragraph of advice for the user's career, vocation, and professional life."),
+  futurePrediction: z.string().describe("A paragraph providing a prediction or general guidance for the user's near future."),
 
   houses: z.array(z.object({
     house: z.number().min(1).max(12),
@@ -57,7 +59,7 @@ const AstrologicalInterpretationOutputSchema = z.object({
     neptuneInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Netuno no mapa do consulente."),
     plutoSign: z.string().describe("O signo em que Plutão estava no nascimento."),
     plutoInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Plutão no mapa do consulente."),
-  }).describe("Uma análise dos aspectos planetários pessoais e sociais (Mercúrio, Vênus, Marte, Júpiter, Saturno) no mapa do consulente.")
+  }).describe("Uma análise dos aspectos planetários pessoais e sociais (Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão) no mapa do consulente.")
 });
 export type AstrologicalInterpretationOutput = z.infer<typeof AstrologicalInterpretationOutputSchema>;
 
@@ -82,7 +84,7 @@ const interpretationPrompt = ai.definePrompt({
 **Sua Tarefa (em ordem):**
 
 1.  **CÁLCULO OBRIGATÓRIO DA CONFIGURAÇÃO PRINCIPAL:**
-    *   Com base nos dados fornecidos, determine o signo Solar, Lunar e Ascendente do consulente. **Este é o passo mais crucial.**
+    *   Com base nos dados fornecidos, determine o signo Solar, Lunar, Ascendente e a posição de todos os planetas (Mercúrio a Plutão). **Este é o passo mais crucial.**
 
 2.  **Interpretar a Tríade Principal:**
     *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente) sobre sua influência na personalidade.
@@ -91,12 +93,14 @@ const interpretationPrompt = ai.definePrompt({
     *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou. **Para cada ponto, escreva uma descrição elaborada e poética.**
     *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. **Para cada ponto, escreva uma descrição elaborada e poética.**
 
-4.  **Orientações (SEJA DETALHISTA):**
+4.  **Orientações e Previsões (SEJA DETALHISTA):**
     *   **Conselho Espiritual:** Escreva um parágrafo detalhado oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
-    *   **Previsão do Futuro:** Escreva um parágrafo detalhado com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
+    *   **Conselho Amoroso:** Com base no mapa, escreva um parágrafo detalhado sobre a vida amorosa do consulente, seus padrões e como encontrar harmonia nos relacionamentos.
+    *   **Conselho de Trabalho:** Com base no mapa, escreva um parágrafo detalhado sobre a vocação, carreira e como o consulente pode encontrar satisfação profissional.
+    *   **Previsão para o Futuro:** Escreva um parágrafo detalhado com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
 
 5.  **Interpretação das 12 Casas Astrológicas:**
-    *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATORIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
+    *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATÓRIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
@@ -108,10 +112,6 @@ Execute a análise completa e detalhada, começando pelo cálculo preciso da con
 `,
 });
 
-async function sleep(ms: number) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
 const generateAstrologicalInterpretationFlow = ai.defineFlow(
   {
     name: 'generateAstrologicalInterpretationFlow',
@@ -119,28 +119,10 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
     outputSchema: AstrologicalInterpretationOutputSchema,
   },
   async (input) => {
-    const maxRetries = 3;
-    let attempt = 0;
-    while (attempt < maxRetries) {
-      try {
-        const { output } = await interpretationPrompt(input);
-        if (!output) {
-          throw new Error("A IA não retornou uma interpretação válida.");
-        }
-        return output;
-      } catch (error: any) {
-        attempt++;
-        const errorMessage = String(error.message || '');
-        // Retry on 500 or 503 errors which indicate server-side issues
-        if (attempt >= maxRetries || (!errorMessage.includes('500') && !errorMessage.includes('503'))) {
-          console.error(`Falha ao gerar interpretação astrológica após ${attempt} tentativas.`, error);
-          throw new Error("A IA não conseguiu gerar uma interpretação astrológica após múltiplas tentativas. Por favor, tente novamente mais tarde.");
-        }
-        console.warn(`Tentativa ${attempt} falhou com erro de servidor. Tentando novamente em ${attempt}s...`);
-        await sleep(attempt * 1000); // Wait 1s, then 2s
-      }
+    const { output } = await interpretationPrompt(input);
+    if (!output) {
+      throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
     }
-     // This part should be unreachable if retries are configured correctly, but it's a good practice for type safety
-    throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
+    return output;
   }
 );
