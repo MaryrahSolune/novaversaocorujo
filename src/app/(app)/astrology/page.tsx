@@ -33,7 +33,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { 
-    SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, PlutoIcon, NeptuneIcon 
+    SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon 
 } from '@/components/MysticIcons';
 
 
@@ -532,6 +532,27 @@ export default function AstrologyPage() {
                                     <div className="flex-1">
                                     <h4 className="font-bold text-lg">Saturno em {interpretation.planetaryAspects.saturnSign}</h4>
                                     <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.saturnInterpretation}</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-4">
+                                    {getPlanetIcon("Urano")}
+                                    <div className="flex-1">
+                                    <h4 className="font-bold text-lg">Urano em {interpretation.planetaryAspects.uranusSign}</h4>
+                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.uranusInterpretation}</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-4">
+                                    {getPlanetIcon("Netuno")}
+                                    <div className="flex-1">
+                                    <h4 className="font-bold text-lg">Netuno em {interpretation.planetaryAspects.neptuneSign}</h4>
+                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.neptuneInterpretation}</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-4">
+                                    {getPlanetIcon("Plutão")}
+                                    <div className="flex-1">
+                                    <h4 className="font-bold text-lg">Plutão em {interpretation.planetaryAspects.plutoSign}</h4>
+                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.plutoInterpretation}</p>
                                     </div>
                                 </div>
                             </CardContent>

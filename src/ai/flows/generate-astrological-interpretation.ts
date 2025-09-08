@@ -51,6 +51,12 @@ const AstrologicalInterpretationOutputSchema = z.object({
     jupiterInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Júpiter no mapa do consulente."),
     saturnSign: z.string().describe("O signo em que Saturno estava no nascimento."),
     saturnInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Saturno no mapa do consulente."),
+    uranusSign: z.string().describe("O signo em que Urano estava no nascimento."),
+    uranusInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Urano no mapa do consulente."),
+    neptuneSign: z.string().describe("O signo em que Netuno estava no nascimento."),
+    neptuneInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Netuno no mapa do consulente."),
+    plutoSign: z.string().describe("O signo em que Plutão estava no nascimento."),
+    plutoInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Plutão no mapa do consulente."),
   }).describe("Uma análise dos aspectos planetários pessoais e sociais (Mercúrio, Vênus, Marte, Júpiter, Saturno) no mapa do consulente.")
 });
 export type AstrologicalInterpretationOutput = z.infer<typeof AstrologicalInterpretationOutputSchema>;
@@ -94,8 +100,8 @@ const interpretationPrompt = ai.definePrompt({
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
-6.  **Análise de Aspectos Planetários (Mercúrio, Vênus, Marte, Júpiter, Saturno):**
-    *   Determine a posição de Mercúrio, Vênus, Marte, Júpiter e Saturno para a data de nascimento.
+6.  **Análise de Aspectos Planetários (TODOS OS PLANETAS):**
+    *   Determine a posição de Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão para a data de nascimento.
     *   Gere uma interpretação poética e significativa para a influência de CADA um desses planetas no mapa do consulente.
 
 Execute a análise completa e detalhada, começando pelo cálculo preciso da configuração astral.
