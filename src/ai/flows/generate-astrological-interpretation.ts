@@ -104,7 +104,7 @@ Com o mapa calculado, gere uma interpretação única e personalizada. Cada mapa
 
 1.  **A Tríade Principal (O Coração da Personalidade):**
     *   **Sol em [Signo Calculado]:** Forneça uma interpretação concisa (1-2 frases) sobre a essência, identidade e propósito do consulente.
-    *   **Lua em [Signo Calculado]:** Descreva em 1-2 frases o mundo emocional, as necessidades e as reações instintivas do consulente.
+    *   **Lua em [Signo Calculado]::** Descreva em 1-2 frases o mundo emocional, as necessidades e as reações instintivas do consulente.
     *   **Ascendente em [Signo Calculado]:** Explique em 1-2 frases como o consulente se apresenta ao mundo, sua máscara social e sua primeira impressão.
 
 2.  **Análise de Personalidade (SEJA DETALHISTA E POÉTICO):**
@@ -125,7 +125,10 @@ Com o mapa calculado, gere uma interpretação única e personalizada. Cada mapa
     *   Para cada planeta (Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno, Plutão), informe o signo que você calculou e forneça uma interpretação poética e significativa de sua influência no mapa.
 
 6.  **Dica de Ouro para o Inferno Astral (ENCERRAMENTO):**
-    *   Com base no signo solar principal e nas energias gerais do mapa, escreva um parágrafo final, poético e poderoso, como uma "dica de ouro" sobre como o consulente pode enfrentar seu "Inferno Astral".
+    *   Seu conselho final deve ser uma orientação específica sobre o "Inferno Astral", o período de 30 dias antes do aniversário do consulente. Este período é regido pelo signo imediatamente anterior ao signo solar calculado.
+    *   **Identifique o Signo Anterior:** Determine qual é o signo que vem antes do signo solar do consulente.
+    *   **Interprete a Dinâmica:** Crie um conselho poético e prático, explicando como a energia do signo anterior (o Inferno Astral) desafia e prepara o signo solar do consulente para seu novo ciclo.
+    *   **Exemplo:** Se o consulente é de Áries, seu Inferno Astral é em Peixes. O conselho seria sobre como a energia introspectiva e sonhadora de Peixes convida o impulsivo Áries a se recolher, meditar e lidar com o inconsciente antes de seu renascimento solar.
 
 Execute a análise completa, garantindo que cada palavra seja um reflexo preciso do mapa astral único do consulente.`,
 });
@@ -145,3 +148,4 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
   }
 );
 
+    
