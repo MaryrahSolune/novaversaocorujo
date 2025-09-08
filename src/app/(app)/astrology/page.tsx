@@ -31,7 +31,8 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
+} from "@/components/ui/accordion";
+import { AstrologyLoader } from '@/components/AstrologyLoader';
 
 const READING_COST = 5;
 
@@ -285,12 +286,7 @@ export default function AstrologyPage() {
         </div>
         </>
       ) : isLoadingInterpretation ? (
-        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full">
-            <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-            <p className="font-semibold text-muted-foreground text-center">
-              Os astros estão se alinhando para você...<br/>Gerando sua interpretação pessoal.
-            </p>
-        </div>
+        <AstrologyLoader />
       ) : interpretation && (
         <>
           <div className="space-y-8">
