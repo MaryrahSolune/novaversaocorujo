@@ -35,6 +35,7 @@ import {
 import { 
     SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon 
 } from '@/components/MysticIcons';
+import { cn } from '@/lib/utils';
 
 
 const READING_COST = 5;
@@ -566,6 +567,16 @@ export default function AstrologyPage() {
                           </CardContent>
                        </Card>
                      </div>
+                     <div className="my-8 flex justify-center">
+                        <Image
+                            src="/img/CORE ASTROL.gif"
+                            alt="Coração Cósmico"
+                            data-ai-hint="cosmic heart animation"
+                            width={500}
+                            height={500}
+                            unoptimized
+                        />
+                    </div>
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                </div>
 
@@ -677,7 +688,7 @@ export default function AstrologyPage() {
                    <div className="animated-aurora-background rounded-xl">
                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
-                          <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
+                          <CardTitle className="text-2xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
                               <BookOpenText className="h-7 w-7 mr-2 text-primary" /> As Casas da Sua Vida
                           </CardTitle>
                           </CardHeader>
@@ -685,7 +696,7 @@ export default function AstrologyPage() {
                               <Accordion type="single" collapsible className="w-full">
                               {interpretation.houses.map((house) => (
                                   <AccordionItem value={`item-${house.house}`} key={house.house}>
-                                      <AccordionTrigger className="font-serif text-lg">
+                                      <AccordionTrigger className={cn("font-serif text-lg", "hover:no-underline")}>
                                         <div className='flex items-center gap-3'>
                                             {getHouseIcon(house.house)}
                                             <span>Casa {house.house}: {house.sign}</span>
