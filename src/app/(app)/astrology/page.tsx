@@ -434,188 +434,133 @@ export default function AstrologyPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                <div className="lg:col-span-1 space-y-8">
-                  <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
-                  {dailyMessage ? (
-                         <div className="animated-aurora-background rounded-xl">
-                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                                <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                    <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
-                                </CardTitle>
-                                </CardHeader>
-                                <CardContent className="p-0">
-                                    <p className="text-foreground/90 italic text-justify">
-                                    {dailyMessage}
-                                    </p>
-                                </CardContent>
-                            </Card>
-                        </div>
-                    ) : (
-                         <div className="animated-aurora-background rounded-xl">
-                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                                <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                    <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
-                                </CardTitle>
-                                </CardHeader>
-                                <CardContent className="p-0 space-y-2">
-                                   <Skeleton className="h-4 w-full" />
-                                   <Skeleton className="h-4 w-full" />
-                                   <Skeleton className="h-4 w-3/4" />
-                                </CardContent>
-                            </Card>
-                        </div>
-                    )}
-               </div>
+                 <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                            <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                            <Star className="h-6 w-6 mr-2" /> Aspectos Planetários
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0 space-y-4">
+                            {/* Tríade */}
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Sol")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Sol em {interpretation.sunSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.sunSignInterpretation}</p>
+                                </div>
+                            </div>
+                              <div className="flex items-start gap-4">
+                                {getPlanetIcon("Lua")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Lua em {interpretation.moonSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.moonSignInterpretation}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Ascendente")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Ascendente em {interpretation.ascendantSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.ascendantSignInterpretation}</p>
+                                </div>
+                            </div>
+                            <Separator className="my-4 bg-primary/20" />
+                            {/* Planetas */}
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Mercúrio")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Mercúrio em {interpretation.planetaryAspects.mercurySign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.mercuryInterpretation}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Vênus")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Vênus em {interpretation.planetaryAspects.venusSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.venusInterpretation}</p>
+                                </div>
+                            </div>
+                              <div className="flex items-start gap-4">
+                                {getPlanetIcon("Marte")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Marte em {interpretation.planetaryAspects.marsSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.marsInterpretation}</p>
+                                </div>
+                            </div>
+                              <div className="flex items-start gap-4">
+                                {getPlanetIcon("Júpiter")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Júpiter em {interpretation.planetaryAspects.jupiterSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.jupiterInterpretation}</p>
+                                </div>
+                            </div>
+                              <div className="flex items-start gap-4">
+                                {getPlanetIcon("Saturno")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Saturno em {interpretation.planetaryAspects.saturnSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.saturnInterpretation}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Urano")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Urano em {interpretation.planetaryAspects.uranusSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.uranusInterpretation}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Netuno")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Netuno em {interpretation.planetaryAspects.neptuneSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.neptuneInterpretation}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4">
+                                {getPlanetIcon("Plutão")}
+                                <div className="flex-1">
+                                <h4 className="font-bold text-lg">Plutão em {interpretation.planetaryAspects.plutoSign}</h4>
+                                <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.plutoInterpretation}</p>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
 
-                <div className="lg:col-span-2 space-y-8">
+                <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+                {dailyMessage ? (
                     <div className="animated-aurora-background rounded-xl">
-                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                             <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                <Star className="h-6 w-6 mr-2" /> Aspectos Planetários
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0 space-y-4">
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Sol")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Sol em {interpretation.sunSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.sunSignInterpretation}</p>
-                                    </div>
-                                </div>
-                                 <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Lua")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Lua em {interpretation.moonSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.moonSignInterpretation}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Ascendente")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Ascendente em {interpretation.ascendantSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.ascendantSignInterpretation}</p>
-                                    </div>
-                                </div>
-                                <Separator className="my-4 bg-primary/20" />
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Mercúrio")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Mercúrio em {interpretation.planetaryAspects.mercurySign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.mercuryInterpretation}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Vênus")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Vênus em {interpretation.planetaryAspects.venusSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.venusInterpretation}</p>
-                                    </div>
-                                </div>
-                                 <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Marte")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Marte em {interpretation.planetaryAspects.marsSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.marsInterpretation}</p>
-                                    </div>
-                                </div>
-                                 <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Júpiter")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Júpiter em {interpretation.planetaryAspects.jupiterSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.jupiterInterpretation}</p>
-                                    </div>
-                                </div>
-                                 <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Saturno")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Saturno em {interpretation.planetaryAspects.saturnSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.saturnInterpretation}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Urano")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Urano em {interpretation.planetaryAspects.uranusSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.uranusInterpretation}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Netuno")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Netuno em {interpretation.planetaryAspects.neptuneSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.neptuneInterpretation}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    {getPlanetIcon("Plutão")}
-                                    <div className="flex-1">
-                                    <h4 className="font-bold text-lg">Plutão em {interpretation.planetaryAspects.plutoSign}</h4>
-                                    <p className="text-sm text-muted-foreground text-justify">{interpretation.planetaryAspects.plutoInterpretation}</p>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    </div>
-
-                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-4">
                             <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                                <BookOpenText className="h-6 w-6 mr-2" /> As Casas da Sua Vida
+                                <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
                             </CardTitle>
                             </CardHeader>
                             <CardContent className="p-0">
-                                <Accordion type="single" collapsible className="w-full">
-                                {interpretation.houses.map((house) => (
-                                    <AccordionItem value={`item-${house.house}`} key={house.house}>
-                                        <AccordionTrigger>
-                                        <div className='flex items-center gap-3'>
-                                            {getHouseIcon(house.house)}
-                                            <span className="font-semibold">Casa {house.house}: {house.sign}</span>
-                                        </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent className="text-justify text-base">
-                                        {house.interpretation}
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                ))}
-                                </Accordion>
+                                <p className="text-foreground/90 italic text-justify">
+                                {dailyMessage}
+                                </p>
                             </CardContent>
                         </Card>
                     </div>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-               <div className="lg:col-span-1 space-y-6">
-                 <div className="animated-aurora-background rounded-xl">
-                  <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                      <CardHeader className="p-0 mb-4">
-                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                          <BrainCircuit className="h-6 w-6 mr-2" /> Conselho Espiritual
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="p-0 text-justify">
-                        <p>{interpretation.spiritualAdvice}</p>
-                      </CardContent>
-                  </Card>
-                 </div>
-                  <div className="flex justify-center my-6">
-                    <Image
-                        src="/img/CORE ASTROL.gif"
-                        alt="Coração Cósmico"
-                        width={300}
-                        height={300}
-                        unoptimized
-                        className="rounded-lg shadow-xl"
-                        data-ai-hint="cosmic heart nebula"
-                    />
-                  </div>
+                ) : (
+                      <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-4">
+                            <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                                <Wand2 className="h-6 w-6 mr-2" /> Mensagem do Dia
+                            </CardTitle>
+                            </CardHeader>
+                            <CardContent className="p-0 space-y-2">
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-3/4" />
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
                </div>
 
-                <div className="lg:col-span-1 space-y-6">
+                <div className="lg:col-span-2 space-y-8">
                   <div className="animated-aurora-background rounded-xl">
                       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                           <CardHeader className="p-0 mb-4">
@@ -640,7 +585,21 @@ export default function AstrologyPage() {
                           </CardContent>
                       </Card>
                   </div>
-                   <div className="w-full">
+
+                  <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                        <CardHeader className="p-0 mb-4">
+                          <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                            <BrainCircuit className="h-6 w-6 mr-2" /> Conselho Espiritual
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0 text-justify">
+                          <p>{interpretation.spiritualAdvice}</p>
+                        </CardContent>
+                    </Card>
+                  </div>
+                  
+                  <div className="w-full">
                     {isLoadingImage ? (
                       <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
                         <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
@@ -670,6 +629,34 @@ export default function AstrologyPage() {
                   </div>
                 </div>
             </div>
+
+            <div className="animated-aurora-background rounded-xl mt-8">
+                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                    <CardHeader className="p-0 mb-4">
+                    <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                        <BookOpenText className="h-6 w-6 mr-2" /> As Casas da Sua Vida
+                    </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                        <Accordion type="single" collapsible className="w-full">
+                        {interpretation.houses.map((house) => (
+                            <AccordionItem value={`item-${house.house}`} key={house.house}>
+                                <AccordionTrigger>
+                                <div className='flex items-center gap-3'>
+                                    {getHouseIcon(house.house)}
+                                    <span className="font-semibold">Casa {house.house}: {house.sign}</span>
+                                </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="text-justify text-base">
+                                {house.interpretation}
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))}
+                        </Accordion>
+                    </CardContent>
+                </Card>
+            </div>
+
           </div>
           
           <div className="mt-8 space-y-4">

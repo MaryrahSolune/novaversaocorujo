@@ -28,10 +28,10 @@ const AstrologicalInterpretationOutputSchema = z.object({
   ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
   ascendantSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Ascendant sign."),
   
-  strengths: z.array(z.string()).describe("A list of 3-4 of the user's key strengths and talents based on their chart."),
-  lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons, subtly incorporating the influence of slower-moving planets like Uranus and Pluto."),
+  strengths: z.array(z.string()).describe("A list of 3-4 of the user's key strengths and talents based on their chart, described in a detailed and poetic manner."),
+  lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons, subtly incorporating the influence of slower-moving planets like Uranus and Pluto, described in a detailed and poetic manner."),
   
-  spiritualAdvice: z.string().describe("A paragraph of spiritual advice based on the overall chart configuration."),
+  spiritualAdvice: z.string().describe("A detailed paragraph of spiritual advice based on the overall chart configuration."),
   lifeMomentPrediction: z.string().describe("A paragraph providing a prediction or guidance for the user's current life moment."),
 
   houses: z.array(z.object({
@@ -87,13 +87,13 @@ const interpretationPrompt = ai.definePrompt({
 2.  **Interpretar a Tríade Principal:**
     *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente) sobre sua influência na personalidade.
 
-3.  **Análise de Personalidade:**
-    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou.
-    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar.
+3.  **Análise de Personalidade (SEJA DETALHISTA):**
+    *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou. **Para cada ponto, escreva uma descrição elaborada e poética.**
+    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar. **Para cada ponto, escreva uma descrição elaborada e poética.**
 
-4.  **Orientações:**
-    *   **Conselho Espiritual:** Escreva um parágrafo oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
-    *   **Previsão do Futuro:** Escreva um parágrafo com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
+4.  **Orientações (SEJA DETALHISTA):**
+    *   **Conselho Espiritual:** Escreva um parágrafo detalhado oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
+    *   **Previsão do Futuro:** Escreva um parágrafo detalhado com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
 
 5.  **Interpretação das 12 Casas Astrológicas:**
     *   **REGRA INVIOLÁVEL:** Para cada uma das 12 casas, você DEVE seguir a ordem zodiacal exata, começando com o signo do Ascendente na Casa 1. Por exemplo, se o Ascendente calculado for Câncer, a Casa 1 OBRIGATORIAMENTE será Câncer, a Casa 2 será Leão, a Casa 3 será Virgem, e assim por diante, sem exceções.
