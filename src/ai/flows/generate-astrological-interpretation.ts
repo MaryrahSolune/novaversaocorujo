@@ -48,10 +48,10 @@ const AstrologicalInterpretationOutputSchema = z.object({
   })).describe("An array of interpretations for all 12 astrological houses."),
   
   planetaryAspects: z.array(z.object({
-    planet: z.string().describe("O nome do planeta (ex: Netuno, Plutão)."),
+    planet: z.string().describe("O nome do planeta (ex: Júpiter, Saturno, Urano, Netuno, Plutão)."),
     sign: z.string().describe("O signo em que o planeta está."),
     interpretation: z.string().describe("Uma interpretação poética e profunda da influência deste planeta no mapa do consulente.")
-  })).describe("Uma análise de 2 aspectos planetários chave (Netuno e Plutão) no mapa do consulente.")
+  })).describe("Uma análise dos aspectos planetários chave (Júpiter, Saturno, Urano, Netuno e Plutão) no mapa do consulente.")
 });
 export type AstrologicalInterpretationOutput = z.infer<typeof AstrologicalInterpretationOutputSchema>;
 
@@ -94,9 +94,9 @@ const interpretationPrompt = ai.definePrompt({
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
-6.  **Análise de Aspectos Planetários (Netuno e Plutão):**
-    *   Determine a posição de Netuno e Plutão para a data de nascimento.
-    *   Gere uma interpretação poética e significativa para a influência de Netuno e Plutão no mapa do consulente.
+6.  **Análise de Aspectos Planetários (Júpiter, Saturno, Urano, Netuno e Plutão):**
+    *   Determine a posição de Júpiter, Saturno, Urano, Netuno e Plutão para a data de nascimento.
+    *   Gere uma interpretação poética e significativa para a influência de CADA um desses planetas no mapa do consulente.
 
 Execute a análise completa e detalhada, começando pelo cálculo preciso da configuração astral.
 `,
