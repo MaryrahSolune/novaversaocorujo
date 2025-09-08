@@ -56,7 +56,7 @@ const AstrologicalInterpretationOutputSchema = z.object({
     jupiterSign: z.string().describe("O signo em que Júpiter estava no nascimento."),
     jupiterInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Júpiter no mapa do consulente."),
     saturnSign: z.string().describe("O signo em que Saturno estava no nascimento."),
-    saturnInterpretation: zstring().describe("Uma interpretação poética e profunda da influência de Saturno no mapa do consulente."),
+    saturnInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Saturno no mapa do consulente."),
     uranusSign: z.string().describe("O signo em que Urano estava no nascimento."),
     uranusInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Urano no mapa do consulente."),
     neptuneSign: z.string().describe("O signo em que Netuno estava no nascimento."),
