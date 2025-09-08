@@ -28,15 +28,8 @@ const AstrologicalInterpretationOutputSchema = z.object({
   ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
   ascendantSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Ascendant sign."),
   
-  mercurySign: z.string().describe("O signo em que Mercúrio estava no nascimento."),
-  mercurySignInterpretation: z.string().describe("Uma interpretação de 1-2 frases sobre Mercúrio."),
-  venusSign: z.string().describe("O signo em que Vênus estava no nascimento."),
-  venusSignInterpretation: z.string().describe("Uma interpretação de 1-2 frases sobre Vênus."),
-  marsSign: z.string().describe("O signo em que Marte estava no nascimento."),
-  marsSignInterpretation: z.string().describe("Uma interpretação de 1-2 frases sobre Marte."),
-  
   strengths: z.array(z.string()).describe("A list of 3-4 of the user's key strengths and talents based on their chart."),
-  lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons."),
+  lifeLessons: z.array(z.string()).describe("A list of 3-4 of the user's main challenges and life lessons, subtly incorporating the influence of slower-moving planets like Uranus and Pluto."),
   
   spiritualAdvice: z.string().describe("A paragraph of spiritual advice based on the overall chart configuration."),
   lifeMomentPrediction: z.string().describe("A paragraph providing a prediction or guidance for the user's current life moment."),
@@ -47,11 +40,18 @@ const AstrologicalInterpretationOutputSchema = z.object({
     interpretation: z.string().describe("A detailed paragraph interpreting the sign in that specific house.")
   })).describe("An array of interpretations for all 12 astrological houses."),
   
-  planetaryAspects: z.array(z.object({
-    planet: z.string().describe("O nome do planeta (ex: Júpiter, Saturno, Urano, Netuno, Plutão)."),
-    sign: z.string().describe("O signo em que o planeta está."),
-    interpretation: z.string().describe("Uma interpretação poética e profunda da influência deste planeta no mapa do consulente.")
-  })).describe("Uma análise dos aspectos planetários chave (Júpiter, Saturno, Urano, Netuno e Plutão) no mapa do consulente.")
+  planetaryAspects: z.object({
+    mercurySign: z.string().describe("O signo em que Mercúrio estava no nascimento."),
+    mercuryInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Mercúrio no mapa do consulente."),
+    venusSign: z.string().describe("O signo em que Vênus estava no nascimento."),
+    venusInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Vênus no mapa do consulente."),
+    marsSign: z.string().describe("O signo em que Marte estava no nascimento."),
+    marsInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Marte no mapa do consulente."),
+    jupiterSign: z.string().describe("O signo em que Júpiter estava no nascimento."),
+    jupiterInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Júpiter no mapa do consulente."),
+    saturnSign: z.string().describe("O signo em que Saturno estava no nascimento."),
+    saturnInterpretation: z.string().describe("Uma interpretação poética e profunda da influência de Saturno no mapa do consulente."),
+  }).describe("Uma análise dos aspectos planetários pessoais e sociais (Mercúrio, Vênus, Marte, Júpiter, Saturno) no mapa do consulente.")
 });
 export type AstrologicalInterpretationOutput = z.infer<typeof AstrologicalInterpretationOutputSchema>;
 
@@ -65,7 +65,7 @@ const interpretationPrompt = ai.definePrompt({
   name: 'astrologicalInterpretationPrompt',
   input: { schema: AstrologicalInterpretationInputSchema },
   output: { schema: AstrologicalInterpretationOutputSchema },
-  prompt: `Você é uma astróloga experiente e sábia. Com base nos dados de nascimento fornecidos, sua primeira e mais importante tarefa é **calcular a configuração astrológica principal (Sol, Lua, Ascendente, Mercúrio, Vênus e Marte)**. Depois, gere uma interpretação detalhada para o consulente. Seja profunda, mas clara.
+  prompt: `Você é uma astróloga experiente e sábia. Com base nos dados de nascimento fornecidos, sua primeira e mais importante tarefa é **calcular a configuração astrológica completa**. Depois, gere uma interpretação detalhada para o consulente. Seja profunda, mas clara.
 
 **Dados do Consulente:**
 - **Nome:** {{name}}
@@ -76,14 +76,14 @@ const interpretationPrompt = ai.definePrompt({
 **Sua Tarefa (em ordem):**
 
 1.  **CÁLCULO OBRIGATÓRIO DA CONFIGURAÇÃO PRINCIPAL:**
-    *   Com base nos dados fornecidos, determine o signo Solar, Lunar, Ascendente, Mercúrio, Vênus e Marte do consulente. **Este é o passo mais crucial.**
+    *   Com base nos dados fornecidos, determine o signo Solar, Lunar e Ascendente do consulente. **Este é o passo mais crucial.**
 
-2.  **Interpretar a Configuração Principal:**
-    *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente, Mercúrio, Vênus, Marte) sobre sua influência na personalidade.
+2.  **Interpretar a Tríade Principal:**
+    *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente) sobre sua influência na personalidade.
 
 3.  **Análise de Personalidade:**
     *   **Talentos e Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou.
-    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere.
+    *   **Desafios e Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere. Incorpore sutilmente as influências de planetas geracionais (Urano, Netuno, Plutão) aqui, como desafios coletivos que o indivíduo precisa integrar.
 
 4.  **Orientações:**
     *   **Conselho Espiritual:** Escreva um parágrafo oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos signos principais.
@@ -94,8 +94,8 @@ const interpretationPrompt = ai.definePrompt({
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
-6.  **Análise de Aspectos Planetários (Júpiter, Saturno, Urano, Netuno e Plutão):**
-    *   Determine a posição de Júpiter, Saturno, Urano, Netuno e Plutão para a data de nascimento.
+6.  **Análise de Aspectos Planetários (Mercúrio, Vênus, Marte, Júpiter, Saturno):**
+    *   Determine a posição de Mercúrio, Vênus, Marte, Júpiter e Saturno para a data de nascimento.
     *   Gere uma interpretação poética e significativa para a influência de CADA um desses planetas no mapa do consulente.
 
 Execute a análise completa e detalhada, começando pelo cálculo preciso da configuração astral.
