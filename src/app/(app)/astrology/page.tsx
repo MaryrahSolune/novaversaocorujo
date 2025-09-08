@@ -526,17 +526,15 @@ export default function AstrologyPage() {
                     </Card>
                   </div>
 
-                  <div className="my-8 flex justify-center">
-                    <Image
+                  <Image
                       src="/img/CORE ASTROL.gif"
                       alt="Coração Cósmico Astrológico"
-                      width={150}
-                      height={150}
+                      width={300}
+                      height={300}
                       unoptimized
-                      className="rounded-lg"
+                      className="rounded-lg mx-auto"
                       data-ai-hint="cosmic heart animation"
-                    />
-                  </div>
+                  />
                   
                   <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
 
@@ -679,36 +677,34 @@ export default function AstrologyPage() {
                       </div>
                     )}
                   </div>
+                  <div className="animated-aurora-background rounded-xl">
+                      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                          <CardHeader className="p-0 mb-4">
+                          <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                              <BookOpenText className="h-6 w-6 mr-2" /> As Casas da Sua Vida
+                          </CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-0">
+                              <Accordion type="single" collapsible className="w-full">
+                              {interpretation.houses.map((house) => (
+                                  <AccordionItem value={`item-${house.house}`} key={house.house}>
+                                      <AccordionTrigger>
+                                      <div className='flex items-center gap-3'>
+                                          {getHouseIcon(house.house)}
+                                          <span className="font-semibold">Casa {house.house}: {house.sign}</span>
+                                      </div>
+                                      </AccordionTrigger>
+                                      <AccordionContent className="text-justify text-base">
+                                      {house.interpretation}
+                                      </AccordionContent>
+                                  </AccordionItem>
+                              ))}
+                              </Accordion>
+                          </CardContent>
+                      </Card>
+                  </div>
                 </div>
             </div>
-
-            <div className="animated-aurora-background rounded-xl mt-8">
-                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4">
-                    <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                        <BookOpenText className="h-6 w-6 mr-2" /> As Casas da Sua Vida
-                    </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                        <Accordion type="single" collapsible className="w-full">
-                        {interpretation.houses.map((house) => (
-                            <AccordionItem value={`item-${house.house}`} key={house.house}>
-                                <AccordionTrigger>
-                                <div className='flex items-center gap-3'>
-                                    {getHouseIcon(house.house)}
-                                    <span className="font-semibold">Casa {house.house}: {house.sign}</span>
-                                </div>
-                                </AccordionTrigger>
-                                <AccordionContent className="text-justify text-base">
-                                {house.interpretation}
-                                </AccordionContent>
-                            </AccordionItem>
-                        ))}
-                        </Accordion>
-                    </CardContent>
-                </Card>
-            </div>
-
           </div>
           
           <div className="mt-8 space-y-4">
