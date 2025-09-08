@@ -358,6 +358,18 @@ export default function AstrologyPage() {
                         </CardContent>
                     </Card>
                     </div>
+                    
+                    <div className="flex justify-center">
+                        <Image
+                            src="/img/CORE ASTROL.gif"
+                            alt="Coração Cósmico"
+                            width={150}
+                            height={150}
+                            unoptimized
+                            className="rounded-lg shadow-xl"
+                            data-ai-hint="cosmic heart nebula"
+                        />
+                    </div>
 
                     {interpretation.planetaryAspects && interpretation.planetaryAspects.length > 0 && (
                       <div className="animated-aurora-background rounded-xl">
