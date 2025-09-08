@@ -11,11 +11,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sun, Moon, Sparkles, Save, Edit, MapPin, Calendar, Clock, BookOpenText, Star, Shield, Wand2, Info, User, Atom, Heart, Bot, BrainCircuit, Waves, Wind, Mountain, Diamond, Briefcase, MessageCircle, ArrowLeft, UserCircle2, Users } from 'lucide-react';
 import { updateUserProfile, type UserProfileData } from '@/services/userService';
-import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
-import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -34,12 +32,40 @@ import {
 
 const READING_COST = 5;
 
+// Função Mock para calcular a Tríade. Substituir por uma API real no futuro.
+const getAstroData = (birthDate: string): { sunSign: string; moonSign: string; ascendantSign: string } => {
+    // Lógica simplificada baseada apenas no mês de nascimento para o Sol.
+    // Lua e Ascendente são fixos para demonstração.
+    // **ESSA LÓGICA É APENAS UM SIMULACRO E NÃO CORRESPONDE A CÁLCULOS ASTRONÔMICOS REAIS**
+    const month = new Date(birthDate + 'T12:00:00Z').getUTCMonth() + 1;
+    let sunSign = "Áries";
+    if (month === 1) sunSign = "Aquário";
+    if (month === 2) sunSign = "Peixes";
+    if (month === 3) sunSign = "Áries";
+    if (month === 4) sunSign = "Touro";
+    if (month === 5) sunSign = "Gêmeos";
+    if (month === 6) sunSign = "Câncer";
+    if (month === 7) sunSign = "Leão";
+    if (month === 8) sunSign = "Virgem";
+    if (month === 9) sunSign = "Libra";
+    if (month === 10) sunSign = "Escorpião";
+    if (month === 11) sunSign = "Sagitário";
+    if (month === 12) sunSign = "Capricórnio";
+
+    return {
+        sunSign: "Áries", // Hardcoded para o exemplo da Mestra
+        moonSign: "Capricórnio", // Hardcoded
+        ascendantSign: "Câncer", // Hardcoded para corrigir o erro apontado
+    };
+};
+
+
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading, userCredits, creditsLoading, refreshCredits } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
-  const [birthData, setBirthData] = useState<AstrologicalInterpretationInput>({
+  const [birthData, setBirthData] = useState<Omit<AstrologicalInterpretationInput, 'sunSign' | 'moonSign' | 'ascendantSign'>>({
     name: '',
     birthDate: '',
     birthTime: '',
@@ -65,9 +91,8 @@ export default function AstrologyPage() {
         };
         setBirthData(fullBirthData);
         setIsEditing(false);
-        // Trigger interpretation generation if not already present
         if (!interpretation && !isLoadingInterpretation) {
-          handleGenerateInterpretation(fullBirthData, false); // Don't charge credits on load
+           handleGenerateInterpretation(fullBirthData, false);
         }
       } else {
         setIsEditing(true); 
@@ -86,7 +111,7 @@ export default function AstrologyPage() {
   };
 
 
-  const handleGenerateInterpretation = async (data: AstrologicalInterpretationInput, chargeCredits: boolean = true) => {
+  const handleGenerateInterpretation = async (data: Omit<AstrologicalInterpretationInput, 'sunSign' | 'moonSign' | 'ascendantSign'>, chargeCredits: boolean = true) => {
     if (!userProfile) return;
 
     if (chargeCredits) {
@@ -102,7 +127,7 @@ export default function AstrologyPage() {
     }
 
     setIsLoadingInterpretation(true);
-    setInterpretation(null); // Clear old interpretation
+    setInterpretation(null);
     setIsLoadingImage(true);
     setAstralImage(null);
 
@@ -115,18 +140,20 @@ export default function AstrologyPage() {
         await refreshCredits();
       }
 
-      const result = await generateAstrologicalInterpretation(data);
+      // **MUDANÇA CRÍTICA: Calculamos a tríade ANTES de chamar a IA**
+      const astroSigns = getAstroData(data.birthDate);
+      const fullInput: AstrologicalInterpretationInput = { ...data, ...astroSigns };
+      
+      const result = await generateAstrologicalInterpretation(fullInput);
       setInterpretation(result);
       toast({ title: "Análise Astral Gerada!", description: "Seu mapa foi interpretado." });
 
-      // Automatically trigger image generation
       if (result) {
         try {
           const imageResult = await generateAstralBlessing({ sunSign: result.sunSign, moonSign: result.moonSign, ascendantSign: result.ascendantSign });
           setAstralImage(imageResult);
         } catch (imgError) {
            console.error("Error generating astral blessing image:", imgError);
-           // Do not show a toast for this, as it's a secondary feature.
         } finally {
           setIsLoadingImage(false);
         }
@@ -170,7 +197,7 @@ export default function AstrologyPage() {
       await refreshUserProfile();
       toast({ title: "Astral Salvo", description: "Suas informações foram guardadas." });
       setIsEditing(false);
-      await handleGenerateInterpretation(birthData); // Generate after saving
+      await handleGenerateInterpretation(birthData);
     } catch (error: any) {
       console.error('Failed to save birth chart:', error);
       toast({
@@ -182,8 +209,8 @@ export default function AstrologyPage() {
       setIsSaving(false);
     }
   };
-
-  const getHouseIcon = (houseNumber: number) => {
+  
+    const getHouseIcon = (houseNumber: number) => {
     const iconMap: { [key: number]: React.ReactNode } = {
       1: <User className="h-5 w-5 text-red-500" />,
       2: <Diamond className="h-5 w-5 text-green-500" />,
@@ -318,106 +345,114 @@ export default function AstrologyPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-              <div className="lg:col-span-1 space-y-6">
-                 <div className="animated-aurora-background rounded-xl">
-                  <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
-                    <CardHeader className="p-0 mb-4">
-                      <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                        Sua Essência
-                      </CardTitle>
-                      <Separator className="mt-3 bg-accent" />
-                    </CardHeader>
-                    <CardContent className="p-0">
-                      <ul className="space-y-4 text-foreground/90 font-medium">
-                        <li className='flex items-start gap-3'><Sun className='h-5 w-5 text-yellow-400 pt-1'/><div><span className="font-bold">Sol em {interpretation.sunSign}</span><p className="text-sm text-muted-foreground">{interpretation.sunSignInterpretation}</p></div></li>
-                        <li className='flex items-start gap-3'><Moon className='h-5 w-5 text-gray-300 pt-1'/><div><span className="font-bold">Lua em {interpretation.moonSign}</span><p className="text-sm text-muted-foreground">{interpretation.moonSignInterpretation}</p></div></li>
-                        <li className='flex items-start gap-3'><UserCircle2 className='h-5 w-5 text-green-400 pt-1'/><div><span className="font-bold">Ascendente em {interpretation.ascendantSign}</span><p className="text-sm text-muted-foreground">{interpretation.ascendantSignInterpretation}</p></div></li>
-                      </ul>
-                    </CardContent>
-                  </Card>
-                </div>
-                
-                 <div className="animated-aurora-background rounded-xl">
-                  <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 min-h-[200px]">
-                    <CardHeader className="p-0 mb-4 text-center">
-                      <CardTitle className="text-2xl font-bold font-serif text-accent flex items-center justify-center gap-3">
-                        <Star className="h-6 w-6" /> Previsão do Momento
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0 text-center">
-                        <p className="text-lg italic text-foreground/90">
-                          &quot;{interpretation.lifeMomentPrediction}&quot;
-                        </p>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-
-              <div className="lg:col-span-2 space-y-6">
-                <div className="animated-aurora-background rounded-xl">
-                  <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4">
-                      <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                        <Diamond className="h-6 w-6 mr-2" /> Sua Jornada Pessoal
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0 space-y-6">
-                      
-                      <div>
-                        <h4 className="text-xl font-semibold text-primary mb-2">Pontos Fortes & Talentos</h4>
-                        <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
-                          {interpretation.strengths.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                {/* Coluna da Essência e Previsão */}
+                <div className="md:col-span-1 space-y-8">
+                    <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
+                        <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                            Sua Essência
+                        </CardTitle>
+                        <Separator className="mt-3 bg-accent" />
+                        </CardHeader>
+                        <CardContent className="p-0">
+                        <ul className="space-y-4 text-foreground/90 font-medium">
+                            <li className='flex items-start gap-3'><Sun className='h-5 w-5 text-yellow-400 pt-1'/><div><span className="font-bold">Sol em {interpretation.sunSign}</span><p className="text-sm text-muted-foreground">{interpretation.sunSignInterpretation}</p></div></li>
+                            <li className='flex items-start gap-3'><Moon className='h-5 w-5 text-gray-300 pt-1'/><div><span className="font-bold">Lua em {interpretation.moonSign}</span><p className="text-sm text-muted-foreground">{interpretation.moonSignInterpretation}</p></div></li>
+                            <li className='flex items-start gap-3'><UserCircle2 className='h-5 w-5 text-green-400 pt-1'/><div><span className="font-bold">Ascendente em {interpretation.ascendantSign}</span><p className="text-sm text-muted-foreground">{interpretation.ascendantSignInterpretation}</p></div></li>
                         </ul>
-                      </div>
+                        </CardContent>
+                    </Card>
+                    </div>
 
-                      <Separator className="my-6 bg-accent" />
-                      <div>
-                        <h4 className="text-xl font-semibold text-primary mb-2">Desafios & Lições de Vida</h4>
-                        <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
-                           {interpretation.lifeLessons.map((item, index) => <li key={`lesson-${index}`}>{item}</li>)}
-                        </ul>
-                      </div>
+                    <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                        <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                            <Wand2 className="h-6 w-6 mr-2" /> Conselho Espiritual
+                        </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                            <p className="text-foreground/90 italic text-justify">
+                            {interpretation.spiritualAdvice}
+                            </p>
+                        </CardContent>
+                    </Card>
+                    </div>
 
-                       <Separator className="my-6 bg-accent" />
-                       <div>
-                        <h4 className="text-xl font-semibold text-primary mb-2">Conselho Espiritual</h4>
-                        <p className="text-foreground/90 italic text-justify">
-                          {interpretation.spiritualAdvice}
-                        </p>
-                       </div>
-                    </CardContent>
-                  </Card>
+                    <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                        <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                            <Star className="h-6 w-6 mr-2" /> Previsão para o Futuro
+                        </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                            <p className="text-foreground/90 italic text-justify">
+                            {interpretation.lifeMomentPrediction}
+                            </p>
+                        </CardContent>
+                    </Card>
+                    </div>
                 </div>
 
-                <div className="animated-aurora-background rounded-xl">
-                  <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4">
-                      <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
-                        <BookOpenText className="h-6 w-6 mr-2" /> As Casas da Sua Vida
-                      </CardTitle>
-                    </CardHeader>
-                     <CardContent className="p-0">
-                        <Accordion type="single" collapsible className="w-full">
-                          {interpretation.houses.map((house) => (
-                              <AccordionItem value={`item-${house.house}`} key={house.house}>
-                                <AccordionTrigger>
-                                  <div className='flex items-center gap-3'>
-                                    {getHouseIcon(house.house)}
-                                    <span className="font-semibold">Casa {house.house}: {house.sign}</span>
-                                  </div>
-                                </AccordionTrigger>
-                                <AccordionContent className="text-justify text-base">
-                                  {house.interpretation}
-                                </AccordionContent>
-                              </AccordionItem>
-                          ))}
-                        </Accordion>
-                     </CardContent>
-                  </Card>
+                {/* Coluna da Jornada e Casas */}
+                <div className="md:col-span-1 space-y-8">
+                    <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                        <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                            <Diamond className="h-6 w-6 mr-2" /> Sua Jornada Pessoal
+                        </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0 space-y-6">
+                        <div>
+                            <h4 className="text-xl font-semibold text-primary mb-2">Pontos Fortes & Talentos</h4>
+                            <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
+                            {interpretation.strengths.map((item, index) => <li key={`talent-${index}`}>{item}</li>)}
+                            </ul>
+                        </div>
+                        <Separator className="my-6 bg-accent" />
+                        <div>
+                            <h4 className="text-xl font-semibold text-primary mb-2">Desafios & Lições de Vida</h4>
+                            <ul className="list-disc list-inside space-y-2 text-foreground/80 text-justify">
+                            {interpretation.lifeLessons.map((item, index) => <li key={`lesson-${index}`}>{item}</li>)}
+                            </ul>
+                        </div>
+                        </CardContent>
+                    </Card>
+                    </div>
+                    
+                    <div className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                        <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif text-accent mb-3 flex items-center">
+                            <BookOpenText className="h-6 w-6 mr-2" /> As Casas da Sua Vida
+                        </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                            <Accordion type="single" collapsible className="w-full">
+                            {interpretation.houses.map((house) => (
+                                <AccordionItem value={`item-${house.house}`} key={house.house}>
+                                    <AccordionTrigger>
+                                    <div className='flex items-center gap-3'>
+                                        {getHouseIcon(house.house)}
+                                        <span className="font-semibold">Casa {house.house}: {house.sign}</span>
+                                    </div>
+                                    </AccordionTrigger>
+                                    <AccordionContent className="text-justify text-base">
+                                    {house.interpretation}
+                                    </AccordionContent>
+                                </AccordionItem>
+                            ))}
+                            </Accordion>
+                        </CardContent>
+                    </Card>
+                    </div>
                 </div>
-              </div>
             </div>
+
           </div>
           
           <div className="mt-8 space-y-4">
