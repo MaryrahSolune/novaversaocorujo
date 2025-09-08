@@ -32,40 +32,12 @@ import {
 
 const READING_COST = 5;
 
-// Função Mock para calcular a Tríade. Substituir por uma API real no futuro.
-const getAstroData = (birthDate: string): { sunSign: string; moonSign: string; ascendantSign: string } => {
-    // Lógica simplificada baseada apenas no mês de nascimento para o Sol.
-    // Lua e Ascendente são fixos para demonstração.
-    // **ESSA LÓGICA É APENAS UM SIMULACRO E NÃO CORRESPONDE A CÁLCULOS ASTRONÔMICOS REAIS**
-    const month = new Date(birthDate + 'T12:00:00Z').getUTCMonth() + 1;
-    let sunSign = "Áries";
-    if (month === 1) sunSign = "Aquário";
-    if (month === 2) sunSign = "Peixes";
-    if (month === 3) sunSign = "Áries";
-    if (month === 4) sunSign = "Touro";
-    if (month === 5) sunSign = "Gêmeos";
-    if (month === 6) sunSign = "Câncer";
-    if (month === 7) sunSign = "Leão";
-    if (month === 8) sunSign = "Virgem";
-    if (month === 9) sunSign = "Libra";
-    if (month === 10) sunSign = "Escorpião";
-    if (month === 11) sunSign = "Sagitário";
-    if (month === 12) sunSign = "Capricórnio";
-
-    return {
-        sunSign: "Áries", // Hardcoded para o exemplo da Mestra
-        moonSign: "Aquário", // Corrigido com base na imagem do usuário
-        ascendantSign: "Câncer", // Mantido como Câncer conforme discussão anterior
-    };
-};
-
-
 export default function AstrologyPage() {
   const { userProfile, refreshUserProfile, loading: authLoading, userCredits, creditsLoading, refreshCredits } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
-  const [birthData, setBirthData] = useState<Omit<AstrologicalInterpretationInput, 'sunSign' | 'moonSign' | 'ascendantSign'>>({
+  const [birthData, setBirthData] = useState<AstrologicalInterpretationInput>({
     name: '',
     birthDate: '',
     birthTime: '',
@@ -111,7 +83,7 @@ export default function AstrologyPage() {
   };
 
 
-  const handleGenerateInterpretation = async (data: Omit<AstrologicalInterpretationInput, 'sunSign' | 'moonSign' | 'ascendantSign'>, chargeCredits: boolean = true) => {
+  const handleGenerateInterpretation = async (data: AstrologicalInterpretationInput, chargeCredits: boolean = true) => {
     if (!userProfile) return;
 
     if (chargeCredits) {
@@ -140,11 +112,7 @@ export default function AstrologyPage() {
         await refreshCredits();
       }
 
-      // **MUDANÇA CRÍTICA: Calculamos a tríade ANTES de chamar a IA**
-      const astroSigns = getAstroData(data.birthDate);
-      const fullInput: AstrologicalInterpretationInput = { ...data, ...astroSigns };
-      
-      const result = await generateAstrologicalInterpretation(fullInput);
+      const result = await generateAstrologicalInterpretation(data);
       setInterpretation(result);
       toast({ title: "Análise Astral Gerada!", description: "Seu mapa foi interpretado." });
 

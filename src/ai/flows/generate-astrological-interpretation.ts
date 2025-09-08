@@ -17,19 +17,15 @@ const AstrologicalInterpretationInputSchema = z.object({
   birthDate: z.string().describe("The user's birth date (e.g., '1990-04-20')."),
   birthTime: z.string().describe("The user's birth time (e.g., '14:30')."),
   birthLocation: z.string().describe("The user's birth location (e.g., 'São Paulo, Brazil')."),
-  // A Tríade agora é recebida como entrada para garantir a precisão
-  sunSign: z.string().describe("The user's calculated Sun sign."),
-  moonSign: z.string().describe("The user's calculated Moon sign."),
-  ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
 });
 export type AstrologicalInterpretationInput = z.infer<typeof AstrologicalInterpretationInputSchema>;
 
 const AstrologicalInterpretationOutputSchema = z.object({
-  sunSign: z.string().describe("The user's Sun sign."),
+  sunSign: z.string().describe("The user's calculated Sun sign."),
   sunSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Sun sign."),
-  moonSign: z.string().describe("The user's Moon sign."),
+  moonSign: z.string().describe("The user's calculated Moon sign."),
   moonSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Moon sign."),
-  ascendantSign: z.string().describe("The user's Ascendant sign."),
+  ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
   ascendantSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Ascendant sign."),
   
   strengths: z.array(z.string()).describe("A list of 3-4 of the user's key strengths and talents based on their chart."),
@@ -56,37 +52,36 @@ const interpretationPrompt = ai.definePrompt({
   name: 'astrologicalInterpretationPrompt',
   input: { schema: AstrologicalInterpretationInputSchema },
   output: { schema: AstrologicalInterpretationOutputSchema },
-  prompt: `Você é uma astróloga experiente e sábia. Com base no mapa astral JÁ CALCULADO fornecido, gere uma interpretação detalhada para o consulente. Seja profundo, mas claro.
+  prompt: `Você é uma astróloga experiente e sábia. Com base nos dados de nascimento fornecidos, sua primeira e mais importante tarefa é **calcular a Tríade Astrológica Principal (Sol, Lua e Ascendente)**. Depois, gere uma interpretação detalhada para o consulente. Seja profunda, mas clara.
 
-**Dados do Consulente e Mapa Calculado:**
+**Dados do Consulente:**
 - **Nome:** {{name}}
-- **Signo Solar:** {{sunSign}}
-- **Signo Lunar:** {{moonSign}}
-- **Signo Ascendente:** {{ascendantSign}}
-- **Dados de Nascimento (para contexto):**
-  - Data: {{birthDate}}
-  - Hora: {{birthTime}}
-  - Local: {{birthLocation}}
+- **Data de Nascimento:** {{birthDate}}
+- **Hora de Nascimento:** {{birthTime}}
+- **Local de Nascimento:** {{birthLocation}}
 
-**Sua Tarefa:**
+**Sua Tarefa (em ordem):**
 
-1.  **Interpretar a Tríade Principal:**
-    *   Com base nos signos fornecidos (Sol, Lua, Ascendente), forneça uma interpretação concisa (1-2 frases) para cada um sobre sua influência na personalidade. **NÃO CALCULE OS SIGNOS, APENAS INTERPRETE-OS.**
+1.  **CÁLCULO OBRIGATÓRIO DA TRÍADE:**
+    *   Com base nos dados fornecidos, determine o signo Solar, Lunar e Ascendente do consulente. **Este é o passo mais crucial.**
 
-2.  **Análise de Personalidade:**
-    *   **Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa (Sol em {{sunSign}}, Lua em {{moonSign}}, Ascendente em {{ascendantSign}}).
+2.  **Interpretar a Tríade Principal:**
+    *   Forneça uma interpretação concisa (1-2 frases) para cada um dos signos calculados (Sol, Lua, Ascendente) sobre sua influência na personalidade.
+
+3.  **Análise de Personalidade:**
+    *   **Pontos Fortes:** Liste de 3 a 4 talentos e pontos fortes chave, com base na configuração geral do mapa que você calculou.
     *   **Lições de Vida:** Liste de 3 a 4 desafios principais e lições de vida que o mapa sugere.
 
-3.  **Orientações:**
+4.  **Orientações:**
     *   **Conselho Espiritual:** Escreva um parágrafo oferecendo um conselho para a jornada espiritual do consulente, integrando as energias dos três signos principais.
     *   **Previsão do Futuro:** Escreva um parágrafo com uma visão geral sobre as tendências e oportunidades para o futuro próximo do consulente.
 
-4.  **Interpretação das 12 Casas Astrológicas:**
-    *   Para cada uma das 12 casas, **simule um posicionamento de signo plausível** com base na tríade principal (ex: se o Ascendente é Câncer, a casa 1 é Câncer, a 2 pode ser Leão, etc., seguindo a ordem do zodíaco).
+5.  **Interpretação das 12 Casas Astrológicas:**
+    *   Para cada uma das 12 casas, **simule um posicionamento de signo plausível** com base no Ascendente que você calculou (ex: se o Ascendente é Câncer, a casa 1 é Câncer, a 2 pode ser Leão, etc., seguindo a ordem do zodíaco).
     *   Gere uma interpretação detalhada para CADA UMA das 12 casas simuladas.
     *   Para cada casa, mencione o signo que a rege e escreva um parágrafo explicando como a energia desse signo influencia a área da vida correspondente (Casa 1: Personalidade, Casa 2: Finanças, etc.).
 
-Execute a análise completa e detalhada.
+Execute a análise completa e detalhada, começando pelo cálculo preciso da tríade.
 `,
 });
 
@@ -98,7 +93,6 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
     outputSchema: AstrologicalInterpretationOutputSchema,
   },
   async (input) => {
-    // A IA agora recebe os signos corretos e apenas os interpreta.
     const { output } = await interpretationPrompt(input);
     if (!output) {
       throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
