@@ -526,6 +526,18 @@ export default function AstrologyPage() {
                     </Card>
                   </div>
 
+                  <div className="my-8 flex justify-center">
+                    <Image
+                      src="/img/CORE ASTROL.gif"
+                      alt="Coração Cósmico Astrológico"
+                      width={150}
+                      height={150}
+                      unoptimized
+                      className="rounded-lg"
+                      data-ai-hint="cosmic heart animation"
+                    />
+                  </div>
+                  
                   <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
 
                   {dailyMessage ? (
@@ -707,3 +719,4 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
