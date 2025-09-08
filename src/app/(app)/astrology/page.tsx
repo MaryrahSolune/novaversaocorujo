@@ -530,7 +530,7 @@ export default function AstrologyPage() {
                  </div>
                   <div className="flex justify-center my-6">
                     <Image
-                        src="/img/core.gif"
+                        src="/img/CORE ASTROL.gif"
                         alt="Coração Cósmico"
                         width={300}
                         height={300}
