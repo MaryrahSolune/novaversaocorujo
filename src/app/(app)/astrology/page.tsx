@@ -115,10 +115,10 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     </div>
                 ) : (
                     <>
-                        <p className="text-foreground/90 italic text-justify">
+                        <p className="text-foreground/90 italic text-justify text-base">
                             {elementData?.interpretation}
                         </p>
-                        <blockquote className="border-l-4 border-accent pl-4 text-sm font-semibold text-foreground">
+                        <blockquote className="border-l-4 border-accent pl-4 text-base font-semibold text-foreground">
                            {elementData?.advice}
                         </blockquote>
                     </>
@@ -329,28 +329,28 @@ export default function AstrologyPage() {
                     </AccordionTrigger>
                     <AccordionContent>
                       <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
-                          <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5"/>Como funciona a divisão dos decanatos:</h3>
-                          <p>1º decanato: do 0º ao 10º grau (ou primeiros 10 dias do signo) 2º decanato: do 11º ao 20º grau (ou dias intermediários) 3º decanato: do 21º ao 30º grau (ou últimos 10 dias) Cada um desses decanatos tem um planeta regente, que adiciona características específicas à personalidade da pessoa.</p>
-                          <p>Afinal, cada planeta acentua determinadas características da nossa personalidade. Entenda aqui os significados de cada planeta no Mapa Astral.</p>
-                          <p>Por isso, duas pessoas taurinas podem ser diferentes entre si.</p>
-                          <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-2"><Sparkles className="mr-2 h-5 w-5"/>O que define o planeta regente de cada decanato?</h3>
-                          <p>A lógica vem de um sistema tradicional chamado triplicidade, que agrupa os signos conforme os quatro elementos: Fogo, Terra, Ar e Água.</p>
-                          <p>Textos antigos da Índia trazem esse sistema, que o astrólogo britânico Alan Leo, um dos responsáveis por popularizar o horóscopo moderno, introduziu na Astrologia Ocidental no século XX.</p>
-                          <p>A aplicação funciona assim:</p>
-                          <ul className="list-disc list-inside pl-2 space-y-1">
-                            <li>Cada signo tem um planeta regente principal</li>
-                            <li>O 1º decanato sempre é regido por esse planeta — ou seja, carrega a essência pura do signo</li>
-                            <li>O 2º e o 3º decanatos são regidos pelos planetas dos outros dois signos do mesmo elemento</li>
-                          </ul>
-                          <p className="font-bold">Exemplo prático:</p>
-                          <p>Por exemplo, os decanato do signo de Touro, que é um signo de Terra, ficam assim:</p>
-                           <ul className="list-disc list-inside pl-2 space-y-1">
-                            <li><strong>Touro (1º decanato):</strong> regido por Vênus (planeta regente de Touro)</li>
-                            <li><strong>Touro (2º decanato):</strong> regido por Mercúrio (regente de Virgem, também signo de Terra)</li>
-                            <li><strong>Touro (3º decanato):</strong> regido por Saturno (regente de Capricórnio, outro signo de Terra)</li>
-                          </ul>
-                          <p>Por isso, quem nasce no início de Touro tende a expressar com mais força a essência do signo: estabilidade, prazer, sensualidade, presença.</p>
-                          <p>Já quem nasce no 2º ou 3º decanato pode apresentar traços virginianos (mente analítica) ou capricornianos (disciplina e foco).</p>
+                        <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5"/>Como funciona a divisão dos decanatos:</h3>
+                        <p>1º decanato: do 0º ao 10º grau (ou primeiros 10 dias do signo) 2º decanato: do 11º ao 20º grau (ou dias intermediários) 3º decanato: do 21º ao 30º grau (ou últimos 10 dias) Cada um desses decanatos tem um planeta regente, que adiciona características específicas à personalidade da pessoa.</p>
+                        <p>Afinal, cada planeta acentua determinadas características da nossa personalidade. Entenda aqui os significados de cada planeta no Mapa Astral.</p>
+                        <p>Por isso, duas pessoas taurinas podem ser diferentes entre si.</p>
+                        <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-2"><Sparkles className="mr-2 h-5 w-5"/>O que define o planeta regente de cada decanato?</h3>
+                        <p>A lógica vem de um sistema tradicional chamado triplicidade, que agrupa os signos conforme os quatro elementos: Fogo, Terra, Ar e Água.</p>
+                        <p>Textos antigos da Índia trazem esse sistema, que o astrólogo britânico Alan Leo, um dos responsáveis por popularizar o horóscopo moderno, introduziu na Astrologia Ocidental no século XX.</p>
+                        <p>A aplicação funciona assim:</p>
+                        <ul className="list-disc list-inside pl-2 space-y-1">
+                          <li>Cada signo tem um planeta regente principal</li>
+                          <li>O 1º decanato sempre é regido por esse planeta — ou seja, carrega a essência pura do signo</li>
+                          <li>O 2º e o 3º decanatos são regidos pelos planetas dos outros dois signos do mesmo elemento</li>
+                        </ul>
+                        <p className="font-bold">Exemplo prático:</p>
+                        <p>Por exemplo, os decanato do signo de Touro, que é um signo de Terra, ficam assim:</p>
+                         <ul className="list-disc list-inside pl-2 space-y-1">
+                          <li><strong>Touro (1º decanato):</strong> regido por Vênus (planeta regente de Touro)</li>
+                          <li><strong>Touro (2º decanato):</strong> regido por Mercúrio (regente de Virgem, também signo de Terra)</li>
+                          <li><strong>Touro (3º decanato):</strong> regido por Saturno (regente de Capricórnio, outro signo de Terra)</li>
+                        </ul>
+                        <p>Por isso, quem nasce no início de Touro tende a expressar com mais força a essência do signo: estabilidade, prazer, sensualidade, presença.</p>
+                        <p>Já quem nasce no 2º ou 3º decanato pode apresentar traços virginianos (mente analítica) ou capricornianos (disciplina e foco).</p>
                            <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
                            <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
                            <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
