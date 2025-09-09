@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -9,11 +10,12 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
-import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstralHellAndParadiseSigns } from '@/services/astrologyService';
+import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
 import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
 import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
 import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
+import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -115,10 +117,10 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     </div>
                 ) : elementData && (
                     <>
-                        <p className="text-base text-foreground/90 font-serif text-justify">
+                        <p className="text-base font-serif text-justify">
                             {elementData.interpretation}
                         </p>
-                        <blockquote className="text-base border-l-4 border-accent pl-4 font-semibold text-foreground font-serif text-justify">
+                        <blockquote className="text-base border-l-4 border-accent pl-4 font-semibold font-serif text-justify">
                            {elementData.advice}
                         </blockquote>
                         <div className="pt-4">
@@ -151,6 +153,8 @@ export default function AstrologyPage() {
   const [astralCyclesResult, setAstralCyclesResult] = useState<AstralHellAndParadiseOutput | null>(null);
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
   const [elementResult, setElementResult] = useState<ElementInterpretationOutput | null>(null);
+  const [astralImage, setAstralImage] = useState<GenerateAstralBlessingOutput | null>(null);
+  const [isLoadingImage, setIsLoadingImage] = useState(false);
 
 
   const [isLoading, setIsLoading] = useState(false);
@@ -202,11 +206,13 @@ export default function AstrologyPage() {
 
     setIsLoading(true);
     setIsLoadingElement(true);
+    setIsLoadingImage(true);
     setError(null);
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
     setElementResult(null);
+    setAstralImage(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
@@ -221,18 +227,21 @@ export default function AstrologyPage() {
         await refreshCredits();
 
         // Dispara todas as gerações em paralelo
-        const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes] = await Promise.all([
+        const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes, blessingRes] = await Promise.all([
              generateDecanateInterpretation({ birthDate }),
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
-             generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element })
+             generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element }),
+             generateAstralBlessing({ sunSign: zodiacInfo.sign, ascendantSign: zodiacInfo.ruler }), // Usando o regente como ascendente simbólico
         ]);
 
         setDecanateResult(decanateRes);
         setDailyMessage(dailyMsgRes.dailyMessage);
         setAstralCyclesResult(astralCyclesRes);
         setElementResult(elementRes);
+        setAstralImage(blessingRes);
         setIsLoadingElement(false);
+        setIsLoadingImage(false);
 
 
         toast({ title: "Análise Gerada!", description: "A sabedoria dos astros foi revelada." });
@@ -245,6 +254,7 @@ export default function AstrologyPage() {
     } finally {
       setIsLoading(false);
       setIsLoadingElement(false);
+      setIsLoadingImage(false);
     }
   }, [birthDate, currentUser, creditsLoading, hasSufficientCredits, dailyTransits, toast, refreshCredits, t]);
 
@@ -254,6 +264,7 @@ export default function AstrologyPage() {
     setAstralCyclesResult(null);
     setDailyMessage(null);
     setElementResult(null);
+    setAstralImage(null);
     setError(null);
     setIsLoading(false);
   };
@@ -402,19 +413,29 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
-                    <Image
-                        src="/img/CORE ASTROL.gif"
-                        alt="Coração Cósmico"
-                        data-ai-hint="cosmic heart animation"
-                        width={500}
-                        height={500}
-                        unoptimized
-                    />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                     <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
+                    {isLoadingImage ? (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                        </div>
+                        ) : astralImage?.imageUri ? (
+                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                            <Image
+                            src={astralImage.imageUri}
+                            alt={`Bênção astral para ${decanateResult.sign}`}
+                            data-ai-hint="astral blessing zodiac energy"
+                            width={1024}
+                            height={1024}
+                            className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            />
+                        </div>
+                    ) : null}
+
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-6 text-center">
