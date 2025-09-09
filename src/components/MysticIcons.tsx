@@ -112,3 +112,111 @@ export const OghamIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="M12 20L8 20" />
   </svg>
 );
+
+// Zodiac Icons
+export const AriesIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M12 5V2" />
+        <path d="M5 12H2" />
+        <path d="M19 12h3" />
+        <path d="M12 19v3" />
+        <path d="M18.36 18.36l-2.12-2.12" />
+        <path d="M5.64 5.64l2.12 2.12" />
+        <path d="M12 5a7 7 0 1 0 0 14" />
+    </svg>
+);
+export const TaurusIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M12 5V2" />
+        <path d="M5 12H2" />
+        <path d="M19 12h3" />
+        <path d="M12 19v3" />
+        <path d="M18.36 18.36l-2.12-2.12" />
+        <path d="M5.64 5.64l2.12 2.12" />
+        <path d="M12 12m-7 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0" />
+        <path d="M12 5c-4 0-4 4-4 4" />
+        <path d="M16 5c0 0-0 4-4 4" />
+    </svg>
+);
+export const GeminiIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M6 3v18" />
+        <path d="M18 3v18" />
+        <path d="M3 6h18" />
+        <path d="M3 18h18" />
+    </svg>
+);
+export const CancerIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M6 12a6 6 0 1 0 12 0" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="M7 6l-2-2" />
+        <path d="M17 6l2-2" />
+        <path d="M7 18l-2 2" />
+        <path d="M17 18l2 2" />
+    </svg>
+);
+export const LeoIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M12 5V2" />
+        <path d="M5 12H2" />
+        <path d="M19 12h3" />
+        <path d="M12 19v3" />
+        <path d="M18.36 18.36l-2.12-2.12" />
+        <path d="M5.64 5.64l2.12 2.12" />
+        <path d="M12 12m-7 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0" />
+        <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+    </svg>
+);
+export const VirgoIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M6 3v18" />
+        <path d="M12 3v18" />
+        <path d="M18 3v18" />
+        <path d="M6 12h12" />
+    </svg>
+);
+export const LibraIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M3 12h18" />
+        <path d="M6 7l6-4 6 4" />
+        <path d="M6 17l6 4 6-4" />
+    </svg>
+);
+export const ScorpioIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M6 3v18" />
+        <path d="M12 3v18" />
+        <path d="M18 3v18" />
+        <path d="M6 12h12" />
+        <path d="M18 12l-6 6-6-6" />
+    </svg>
+);
+export const SagittariusIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M5 19l14-14" />
+        <path d="M19 5v14H5" />
+    </svg>
+);
+export const CapricornIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M6 3v18" />
+        <path d="M18 3v18" />
+        <path d="M6 10h12" />
+        <path d="M6 15h12" />
+    </svg>
+);
+export const AquariusIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M3 12h18" />
+        <path d="M3 6h18" />
+        <path d="M3 18h18" />
+    </svg>
+);
+export const PiscesIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <path d="M6 9l6 6 6-6" />
+        <path d="M6 15l6-6 6 6" />
+    </svg>
+);

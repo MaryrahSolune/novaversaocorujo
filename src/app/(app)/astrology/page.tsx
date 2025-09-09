@@ -20,7 +20,7 @@ import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
 import { 
-    SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon 
+    SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon, AriesIcon, TaurusIcon, GeminiIcon, CancerIcon, LeoIcon, VirgoIcon, LibraIcon, ScorpioIcon, SagittariusIcon, CapricornIcon, AquariusIcon, PiscesIcon
 } from '@/components/MysticIcons';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -37,12 +37,9 @@ import {
 
 const READING_COST = 2;
 
-// Componente para o quadro de trânsitos diários
-const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
-  const getPlanetIcon = (planetName: string) => {
+const getPlanetIcon = (planetName: string) => {
     const lowerCasePlanet = planetName.toLowerCase();
-    const iconClass = "h-5 w-5";
-    
+    const iconClass = "h-6 w-6";
     if (lowerCasePlanet.includes('sol')) return <SunIcon className={`${iconClass} text-yellow-400`} />;
     if (lowerCasePlanet.includes('lua')) return <MoonIcon className={`${iconClass} text-gray-300`} />;
     if (lowerCasePlanet.includes('mercúrio')) return <MercuryIcon className={`${iconClass} text-gray-400`} />;
@@ -54,8 +51,29 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
     if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className={`${iconClass} text-blue-400`} />;
     if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={`${iconClass} text-purple-400`} />;
     return <Star className={`${iconClass} text-primary`} />;
-  };
+};
 
+const getZodiacIcon = (signName: string) => {
+    const lowerCaseSign = signName.toLowerCase();
+    const iconClass = "h-6 w-6 text-primary";
+    if (lowerCaseSign.includes('áries')) return <AriesIcon className={iconClass} />;
+    if (lowerCaseSign.includes('touro')) return <TaurusIcon className={iconClass} />;
+    if (lowerCaseSign.includes('gêmeos')) return <GeminiIcon className={iconClass} />;
+    if (lowerCaseSign.includes('câncer')) return <CancerIcon className={iconClass} />;
+    if (lowerCaseSign.includes('leão')) return <LeoIcon className={iconClass} />;
+    if (lowerCaseSign.includes('virgem')) return <VirgoIcon className={iconClass} />;
+    if (lowerCaseSign.includes('libra')) return <LibraIcon className={iconClass} />;
+    if (lowerCaseSign.includes('escorpião')) return <ScorpioIcon className={iconClass} />;
+    if (lowerCaseSign.includes('sagitário')) return <SagittariusIcon className={iconClass} />;
+    if (lowerCaseSign.includes('capricórnio')) return <CapricornIcon className={iconClass} />;
+    if (lowerCaseSign.includes('aquário')) return <AquariusIcon className={iconClass} />;
+    if (lowerCaseSign.includes('peixes')) return <PiscesIcon className={iconClass} />;
+    return <Star className={iconClass} />;
+};
+
+
+// Componente para o quadro de trânsitos diários
+const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
   return (
     <div className="animated-aurora-background rounded-xl">
       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
@@ -440,7 +458,9 @@ export default function AstrologyPage() {
                                 <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
                                     <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
                                 </CardTitle>
-                                <CardDescription>Para o seu signo: {decanateResult.sign}</CardDescription>
+                                <CardDescription className="flex items-center gap-2">
+                                    Para o seu signo: {decanateResult.sign} {getZodiacIcon(decanateResult.sign)}
+                                </CardDescription>
                                 </CardHeader>
                                 <CardContent className="p-0">
                                     <p className="text-foreground/90 italic text-justify">
@@ -467,7 +487,9 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-6 text-center">
                                 <CardTitle className="text-3xl font-serif text-primary">Análise do seu Decanato</CardTitle>
-                                <CardDescription className="text-lg font-semibold">{decanateResult.sign} - {decanateResult.decanate}º Decanato (Regente: {decanateResult.ruler})</CardDescription>
+                                <CardDescription className="text-lg font-semibold flex items-center justify-center gap-2">
+                                   {getZodiacIcon(decanateResult.sign)} {decanateResult.sign} - {decanateResult.decanate}º Decanato (Regente: {decanateResult.ruler} {getPlanetIcon(decanateResult.ruler)})
+                                </CardDescription>
                             </CardHeader>
                             <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                                 <p>{decanateResult.interpretation}</p>
@@ -480,7 +502,9 @@ export default function AstrologyPage() {
                         <div className="animated-aurora-background rounded-xl">
                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
-                                <CardTitle className="text-3xl font-serif text-destructive">Seu Inferno Astral ({astralCyclesResult.astralHell.sign})</CardTitle>
+                                <CardTitle className="text-3xl font-serif text-destructive flex items-center justify-center gap-2">
+                                    Seu Inferno Astral ({astralCyclesResult.astralHell.sign} {getZodiacIcon(astralCyclesResult.astralHell.sign)})
+                                </CardTitle>
                                 <CardDescription className="text-lg font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
                                 </CardHeader>
                                 <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
@@ -491,7 +515,9 @@ export default function AstrologyPage() {
                         <div className="animated-aurora-background rounded-xl">
                             <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
-                                <CardTitle className="text-3xl font-serif text-green-400">Seu Paraíso Astral ({astralCyclesResult.astralParadise.sign})</CardTitle>
+                                <CardTitle className="text-3xl font-serif text-green-400 flex items-center justify-center gap-2">
+                                    Seu Paraíso Astral ({astralCyclesResult.astralParadise.sign} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})
+                                </CardTitle>
                                 <CardDescription className="text-lg font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
                                 </CardHeader>
                                 <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
