@@ -103,9 +103,9 @@ export async function getTodayTransits(): Promise<PlanetTransit[]> {
  * @param birthDate The birth date in "YYYY-MM-DD" format.
  * @returns An object with the sign, decanate, ruler, and element, or null if the date is invalid.
  */
-export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sign: string; decanate: number; ruler: string; element: string } | null> {
+export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sign: string; decanate: number; ruler: string; element: string }> {
   const [year, month, day] = birthDate.split('-').map(Number);
-  if (!year || !month || !day) return null;
+  if (!year || !month || !day) throw new Error("Invalid birth date format.");
 
   let sign = '';
   let decanate = 0;
@@ -185,7 +185,7 @@ export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sig
     else if (day <= 10) { decanate = 2; ruler = 'Lua'; }
     else { decanate = 3; ruler = 'Plutão'; }
   } else {
-    return null; // Invalid date
+    throw new Error("Could not determine sign for the given date.");
   }
 
   // Fallback decanate calculation based on day of the month within the sign period
@@ -248,14 +248,14 @@ export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sig
  * @param sunSign The user's Sun sign.
  * @returns An object with the hellSign and paradiseSign.
  */
-export async function getAstralHellAndParadiseSigns(sunSign: string): Promise<{ hellSign: string; paradiseSign: string } | null> {
+export async function getAstralHellAndParadiseSigns(sunSign: string): Promise<{ hellSign: string; paradiseSign: string }> {
   const zodiacOrder = [
     'Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem',
     'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes'
   ];
 
   const signIndex = zodiacOrder.indexOf(sunSign);
-  if (signIndex === -1) return null;
+  if (signIndex === -1) throw new Error("Invalid sun sign provided.");
 
   // Astral Hell is the sign immediately preceding the user's sign.
   const hellIndex = (signIndex - 1 + zodiacOrder.length) % zodiacOrder.length;
