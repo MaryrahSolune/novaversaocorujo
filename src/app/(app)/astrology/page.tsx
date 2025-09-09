@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
@@ -27,6 +27,12 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 
 const READING_COST = 2;
@@ -84,6 +90,36 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
+const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
+  return (
+    <div className="pt-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-accent">
+            <Gift className="h-4 w-4" />
+            <span>Presente do Oráculo</span>
+        </div>
+        <p className="mt-1 font-serif text-base italic text-justify text-muted-foreground">
+            {text}
+        </p>
+        {answer && (
+            <div className="mt-4">
+                <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="outline" size="sm">
+                                <MessageSquare className="mr-2 h-4 w-4" /> Ver Resposta
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>{answer}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
+            </div>
+        )}
+    </div>
+  );
+};
+
 
 const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpretationOutput | null, isLoading: boolean }) => {
     const getElementIcon = (elementName: string | null) => {
@@ -123,15 +159,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                         <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent">
                            {elementData.advice}
                         </blockquote>
-                        <div className="pt-4">
-                            <div className="flex items-center gap-2 text-sm font-semibold text-accent">
-                                <Gift className="h-4 w-4" />
-                                <span>Presente do Oráculo</span>
-                            </div>
-                            <p className="mt-1 font-serif text-base italic text-justify text-muted-foreground">
-                                {elementData.surprise}
-                            </p>
-                        </div>
+                       <EnigmaCard text={elementData.surprise.text} answer={elementData.surprise.answer} />
                     </>
                 )}
             </CardContent>
@@ -296,7 +324,7 @@ export default function AstrologyPage() {
             <CardContent>
               <p className="text-destructive-foreground">{error}</p>
                  <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
-                    <RefreshCw className="mr-2 h-4 w-4" /> Tentar Novamente
+                    <RefreshCw className="mr-2 h-5 w-5" /> Tentar Novamente
                 </Button>
             </CardContent>
           </Card>
