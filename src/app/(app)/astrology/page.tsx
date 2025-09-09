@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -270,7 +269,6 @@ export default function AstrologyPage() {
         <>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                 <div className="lg:col-span-1 space-y-8">
-                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                     {dailyMessage && (
                          <div className="animated-aurora-background rounded-xl">
                             <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
@@ -288,6 +286,7 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
+                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
