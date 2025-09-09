@@ -91,7 +91,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
         <CardContent className="p-0">
           {isLoading ? (
             <div className="space-y-3">
-              {[...Array(9)].map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}
+              {[...Array(10)].map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}
             </div>
           ) : (
             <ul className="space-y-3">
@@ -336,7 +336,7 @@ export default function AstrologyPage() {
   };
 
   const displayedTransits = useMemo(() => {
-    return dailyTransits.filter(transit => !transit.planet.toLowerCase().includes('lua'));
+    return dailyTransits;
   }, [dailyTransits]);
 
 
