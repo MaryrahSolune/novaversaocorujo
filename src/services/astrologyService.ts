@@ -99,149 +99,93 @@ export async function getTodayTransits(): Promise<PlanetTransit[]> {
 
 
 /**
- * Determines the Zodiac sign and decanate based on a birth date.
+ * Determines the Zodiac sign and decanate based on a birth date, using a more precise day-based logic.
  * @param birthDate The birth date in "YYYY-MM-DD" format.
- * @returns An object with the sign, decanate, ruler, and element, or null if the date is invalid.
+ * @returns An object with the sign, decanate, ruler, and element, or throws an error if the date is invalid.
  */
 export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sign: string; decanate: number; ruler: string; element: string }> {
-  const [year, month, day] = birthDate.split('-').map(Number);
-  if (!year || !month || !day) throw new Error("Invalid birth date format.");
+  const [yearStr, monthStr, dayStr] = birthDate.split('-');
+  const year = parseInt(yearStr, 10);
+  const month = parseInt(monthStr, 10);
+  const day = parseInt(dayStr, 10);
+  
+  if (isNaN(year) || isNaN(month) || isNaN(day)) {
+    throw new Error("Data de nascimento inválida. Use o formato AAAA-MM-DD.");
+  }
 
   let sign = '';
+  let element = '';
   let decanate = 0;
   let ruler = '';
-  let element = '';
+  let signStartDate: [number, number]; // [month, day]
 
   if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) {
-    sign = 'Áries';
-    element = 'Fogo';
-    if (day <= 30) { decanate = 1; ruler = 'Marte'; }
-    else if (day <= 10) { decanate = 2; ruler = 'Sol'; }
-    else { decanate = 3; ruler = 'Júpiter'; }
+    sign = 'Áries'; element = 'Fogo'; signStartDate = [3, 21];
   } else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) {
-    sign = 'Touro';
-    element = 'Terra';
-    if (day <= 30) { decanate = 1; ruler = 'Vênus'; }
-    else if (day <= 10) { decanate = 2; ruler = 'Mercúrio'; }
-    else { decanate = 3; ruler = 'Saturno'; }
+    sign = 'Touro'; element = 'Terra'; signStartDate = [4, 20];
   } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
-    sign = 'Gêmeos';
-    element = 'Ar';
-    if (day <= 31) { decanate = 1; ruler = 'Mercúrio'; }
-    else if (day <= 10) { decanate = 2; ruler = 'Vênus'; }
-    else { decanate = 3; ruler = 'Urano'; }
+    sign = 'Gêmeos'; element = 'Ar'; signStartDate = [5, 21];
   } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
-    sign = 'Câncer';
-    element = 'Água';
-    if (day <= 30) { decanate = 1; ruler = 'Lua'; }
-    else if (day <= 11) { decanate = 2; ruler = 'Plutão'; }
-    else { decanate = 3; ruler = 'Netuno'; }
+    sign = 'Câncer'; element = 'Água'; signStartDate = [6, 21];
   } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
-    sign = 'Leão';
-    element = 'Fogo';
-    if (day <= 31) { decanate = 1; ruler = 'Sol'; }
-    else if (day <= 12) { decanate = 2; ruler = 'Júpiter'; }
-    else { decanate = 3; ruler = 'Marte'; }
+    sign = 'Leão'; element = 'Fogo'; signStartDate = [7, 23];
   } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
-    sign = 'Virgem';
-    element = 'Terra';
-    if (day <= 31) { decanate = 1; ruler = 'Mercúrio'; }
-    else if (day <= 12) { decanate = 2; ruler = 'Saturno'; }
-    else { decanate = 3; ruler = 'Vênus'; }
+    sign = 'Virgem'; element = 'Terra'; signStartDate = [8, 23];
   } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
-    sign = 'Libra';
-    element = 'Ar';
-    if (day <= 30) { decanate = 1; ruler = 'Vênus'; }
-    else if (day <= 12) { decanate = 2; ruler = 'Urano'; }
-    else { decanate = 3; ruler = 'Mercúrio'; }
+    sign = 'Libra'; element = 'Ar'; signStartDate = [9, 23];
   } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
-    sign = 'Escorpião';
-    element = 'Água';
-    if (day <= 31) { decanate = 1; ruler = 'Plutão'; }
-    else if (day <= 11) { decanate = 2; ruler = 'Netuno'; }
-    else { decanate = 3; ruler = 'Lua'; }
+    sign = 'Escorpião'; element = 'Água'; signStartDate = [10, 23];
   } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
-    sign = 'Sagitário';
-    element = 'Fogo';
-    if (day <= 30) { decanate = 1; ruler = 'Júpiter'; }
-    else if (day <= 11) { decanate = 2; ruler = 'Marte'; }
-    else { decanate = 3; ruler = 'Sol'; }
+    sign = 'Sagitário'; element = 'Fogo'; signStartDate = [11, 22];
   } else if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) {
-    sign = 'Capricórnio';
-    element = 'Terra';
-    if (day <= 31) { decanate = 1; ruler = 'Saturno'; }
-    else if (day <= 9) { decanate = 2; ruler = 'Vênus'; }
-    else { decanate = 3; ruler = 'Mercúrio'; }
+    sign = 'Capricórnio'; element = 'Terra'; signStartDate = [12, 22];
   } else if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) {
-    sign = 'Aquário';
-    element = 'Ar';
-    if (day <= 30) { decanate = 1; ruler = 'Urano'; }
-    else if (day <= 8) { decanate = 2; ruler = 'Mercúrio'; }
-    else { decanate = 3; ruler = 'Vênus'; }
+    sign = 'Aquário'; element = 'Ar'; signStartDate = [1, 20];
   } else if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) {
-    sign = 'Peixes';
-    element = 'Água';
-    if (day <= 29) { decanate = 1; ruler = 'Netuno'; }
-    else if (day <= 10) { decanate = 2; ruler = 'Lua'; }
-    else { decanate = 3; ruler = 'Plutão'; }
+    sign = 'Peixes'; element = 'Água'; signStartDate = [2, 19];
   } else {
-    throw new Error("Could not determine sign for the given date.");
+    throw new Error("Não foi possível determinar o signo para a data fornecida.");
   }
-
-  // Fallback decanate calculation based on day of the month within the sign period
-  const dateRanges = {
-    'Áries': { start: [3, 21], end: [4, 19] },
-    'Touro': { start: [4, 20], end: [5, 20] },
-    'Gêmeos': { start: [5, 21], end: [6, 20] },
-    'Câncer': { start: [6, 21], end: [7, 22] },
-    'Leão': { start: [7, 23], end: [8, 22] },
-    'Virgem': { start: [8, 23], end: [9, 22] },
-    'Libra': { start: [9, 23], end: [10, 22] },
-    'Escorpião': { start: [10, 23], end: [11, 21] },
-    'Sagitário': { start: [11, 22], end: [12, 21] },
-    'Capricórnio': { start: [12, 22], end: [1, 19] },
-    'Aquário': { start: [1, 20], end: [2, 18] },
-    'Peixes': { start: [2, 19], end: [3, 20] },
-  };
-
-  const currentSignRange = dateRanges[sign as keyof typeof dateRanges];
-  if (currentSignRange) {
-    const startDay = currentSignRange.start[1];
-    if (month === currentSignRange.start[0]) {
-      if (day >= startDay && day < startDay + 10) {
-        decanate = 1;
-      } else {
-        decanate = 2;
-      }
-    } else { // month === currentSignRange.end[0]
-      const daysIntoSign = (new Date(year, month - 1, day).getTime() - new Date(year, currentSignRange.start[0] - 1, currentSignRange.start[1]).getTime()) / (1000 * 3600 * 24);
-      if (daysIntoSign < 10) {
-        decanate = 1;
-      } else if (daysIntoSign < 20) {
-        decanate = 2;
-      } else {
-        decanate = 3;
-      }
+  
+  // Calculate the day of the sign (approximate degree)
+  // This is a simplified approach. A precise calculation would require ephemeris tables.
+  const birthDateObj = new Date(year, month - 1, day);
+  let signStartYear = year;
+  if(month < signStartDate[0] || (month === signStartDate[0] && day < signStartDate[1])) {
+    signStartYear = year - 1;
+    // Special case for Capricorn which spans two years
+    if(sign === 'Capricórnio') {
+       signStartDate = [12, 22]; // Ensure it uses the previous year's start
     }
-
-    // Assign rulers based on the corrected decanate
-    if (sign === 'Áries') { ruler = ['Marte', 'Sol', 'Júpiter'][decanate - 1]; }
-    if (sign === 'Touro') { ruler = ['Vênus', 'Mercúrio', 'Saturno'][decanate - 1]; }
-    if (sign === 'Gêmeos') { ruler = ['Mercúrio', 'Vênus', 'Urano'][decanate - 1]; }
-    if (sign === 'Câncer') { ruler = ['Lua', 'Plutão', 'Netuno'][decanate - 1]; }
-    if (sign === 'Leão') { ruler = ['Sol', 'Júpiter', 'Marte'][decanate - 1]; }
-    if (sign === 'Virgem') { ruler = ['Mercúrio', 'Saturno', 'Vênus'][decanate - 1]; }
-    if (sign === 'Libra') { ruler = ['Vênus', 'Urano', 'Mercúrio'][decanate - 1]; }
-    if (sign === 'Escorpião') { ruler = ['Plutão', 'Netuno', 'Lua'][decanate - 1]; }
-    if (sign === 'Sagitário') { ruler = ['Júpiter', 'Marte', 'Sol'][decanate - 1]; }
-    if (sign === 'Capricórnio') { ruler = ['Saturno', 'Vênus', 'Mercúrio'][decanate - 1]; }
-    if (sign === 'Aquário') { ruler = ['Urano', 'Mercúrio', 'Vênus'][decanate - 1]; }
-    if (sign === 'Peixes') { ruler = ['Netuno', 'Lua', 'Plutão'][decanate - 1]; }
-
   }
+  const signStartDateObj = new Date(signStartYear, signStartDate[0] - 1, signStartDate[1]);
+  const daysIntoSign = Math.floor((birthDateObj.getTime() - signStartDateObj.getTime()) / (1000 * 3600 * 24));
+
+  if (daysIntoSign < 10) {
+    decanate = 1;
+  } else if (daysIntoSign < 20) {
+    decanate = 2;
+  } else {
+    decanate = 3;
+  }
+
+  // Assign rulers based on the sign's element and decanate
+  if (sign === 'Áries') { ruler = ['Marte', 'Sol', 'Júpiter'][decanate - 1]; }
+  if (sign === 'Touro') { ruler = ['Vênus', 'Mercúrio', 'Saturno'][decanate - 1]; }
+  if (sign === 'Gêmeos') { ruler = ['Mercúrio', 'Vênus', 'Urano'][decanate - 1]; }
+  if (sign === 'Câncer') { ruler = ['Lua', 'Plutão', 'Netuno'][decanate - 1]; }
+  if (sign === 'Leão') { ruler = ['Sol', 'Júpiter', 'Marte'][decanate - 1]; }
+  if (sign === 'Virgem') { ruler = ['Mercúrio', 'Saturno', 'Vênus'][decanate - 1]; }
+  if (sign === 'Libra') { ruler = ['Vênus', 'Urano', 'Mercúrio'][decanate - 1]; }
+  if (sign === 'Escorpião') { ruler = ['Plutão', 'Netuno', 'Lua'][decanate - 1]; }
+  if (sign === 'Sagitário') { ruler = ['Júpiter', 'Marte', 'Sol'][decanate - 1]; }
+  if (sign === 'Capricórnio') { ruler = ['Saturno', 'Vênus', 'Mercúrio'][decanate - 1]; }
+  if (sign === 'Aquário') { ruler = ['Urano', 'Mercúrio', 'Vênus'][decanate - 1]; }
+  if (sign === 'Peixes') { ruler = ['Netuno', 'Lua', 'Plutão'][decanate - 1]; }
 
   return { sign, decanate, ruler, element };
 }
+
 
 /**
  * Determines the Astral Hell and Astral Paradise signs for a given Sun sign.
