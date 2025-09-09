@@ -35,7 +35,6 @@ import {
     SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon 
 } from '@/components/MysticIcons';
 import { cn } from '@/lib/utils';
-import Astrology3D from '@/components/Astrology3D';
 
 
 const READING_COST = 5;
@@ -363,11 +362,7 @@ export default function AstrologyPage() {
         </p>
       </header>
 	  
-	  {interpretation && (
-		<div className="my-8">
-			<Astrology3D />
-		</div>
-	  )}
+	  
 
       {isEditing ? (
         <>
