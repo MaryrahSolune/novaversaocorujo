@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -225,7 +226,7 @@ export default function AstrologyPage() {
       try {
         setIsLoadingTransits(true);
         const transits = await getTodayTransits();
-        setDailyTransits(transits);
+        setDailyTransits(transits.filter(t => !t.planet.toLowerCase().includes('lua')));
       } catch (error) {
         console.error("Error fetching daily transits:", error);
       } finally {
@@ -336,7 +337,7 @@ export default function AstrologyPage() {
   };
 
   const displayedTransits = useMemo(() => {
-    return dailyTransits;
+    return dailyTransits.filter(t => !t.planet.toLowerCase().includes('lua'));
   }, [dailyTransits]);
 
 
