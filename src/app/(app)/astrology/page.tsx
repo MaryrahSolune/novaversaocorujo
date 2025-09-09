@@ -14,6 +14,7 @@ import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstr
 import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
 import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
+import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -83,7 +84,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
 };
 
 
-const ElementCard = ({ element }: { element: string | null }) => {
+const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpretationOutput | null, isLoading: boolean }) => {
     const getElementIcon = (elementName: string | null) => {
         if (!elementName) return <Star className="h-6 w-6 text-primary"/>;
         const lowerCaseElement = elementName.toLowerCase();
@@ -94,29 +95,34 @@ const ElementCard = ({ element }: { element: string | null }) => {
         return <Star className="h-6 w-6 text-primary"/>;
     };
 
-    const getElementDescription = (elementName: string | null) => {
-        if (!elementName) return "Seu elemento fundamental.";
-        const lowerCaseElement = elementName.toLowerCase();
-        if (lowerCaseElement.includes('fogo')) return "O Fogo rege a ação, a paixão e a autoexpressão. Sua energia é vibrante, criativa e corajosa.";
-        if (lowerCaseElement.includes('terra')) return "A Terra rege a estabilidade, a praticidade e o mundo material. Sua energia é sólida, segura e realizadora.";
-        if (lowerCaseElement.includes('ar')) return "O Ar rege a mente, a comunicação e os relacionamentos. Sua energia é intelectual, sociável e adaptável.";
-        if (lowerCaseElement.includes('água')) return "A Água rege as emoções, a intuição e a espiritualidade. Sua energia é profunda, sensível e compassiva.";
-        return "Seu elemento fundamental.";
-    }
-
     return (
       <div className="animated-aurora-background rounded-xl">
         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
             <CardHeader className="p-0 mb-4">
                 <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                    {getElementIcon(element)}
-                    <span className="ml-2">Seu Elemento: {element}</span>
+                    {getElementIcon(elementData?.element || null)}
+                    <span className="ml-2">Seu Elemento: {isLoading ? <Skeleton className="h-6 w-24 inline-block" /> : elementData?.element}</span>
                 </CardTitle>
             </CardHeader>
-            <CardContent className="p-0">
-                <p className="text-foreground/90 italic text-justify">
-                    {getElementDescription(element)}
-                </p>
+            <CardContent className="p-0 space-y-4">
+                {isLoading ? (
+                    <div className="space-y-2">
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-3/4" />
+                        <Skeleton className="h-4 w-full mt-4" />
+                         <Skeleton className="h-4 w-2/3" />
+                    </div>
+                ) : (
+                    <>
+                        <p className="text-foreground/90 italic text-justify">
+                            {elementData?.interpretation}
+                        </p>
+                        <blockquote className="border-l-4 border-accent pl-4 text-sm font-semibold text-accent-foreground/80">
+                           {elementData?.advice}
+                        </blockquote>
+                    </>
+                )}
             </CardContent>
         </Card>
       </div>
@@ -135,8 +141,11 @@ export default function AstrologyPage() {
   const [decanateResult, setDecanateResult] = useState<DecanateInterpretationOutput | null>(null);
   const [astralCyclesResult, setAstralCyclesResult] = useState<AstralHellAndParadiseOutput | null>(null);
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
+  const [elementResult, setElementResult] = useState<ElementInterpretationOutput | null>(null);
+
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingElement, setIsLoadingElement] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
 
@@ -183,10 +192,12 @@ export default function AstrologyPage() {
     }
 
     setIsLoading(true);
+    setIsLoadingElement(true);
     setError(null);
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
+    setElementResult(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
@@ -200,15 +211,20 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const [decanateRes, dailyMsgRes, astralCyclesRes] = await Promise.all([
+        // Dispara todas as gerações em paralelo
+        const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes] = await Promise.all([
              generateDecanateInterpretation({ birthDate }),
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
+             generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element })
         ]);
 
         setDecanateResult(decanateRes);
         setDailyMessage(dailyMsgRes.dailyMessage);
         setAstralCyclesResult(astralCyclesRes);
+        setElementResult(elementRes);
+        setIsLoadingElement(false);
+
 
         toast({ title: "Análise Gerada!", description: "A sabedoria dos astros foi revelada." });
 
@@ -219,6 +235,7 @@ export default function AstrologyPage() {
       toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
     } finally {
       setIsLoading(false);
+      setIsLoadingElement(false);
     }
   }, [birthDate, currentUser, creditsLoading, hasSufficientCredits, dailyTransits, toast, refreshCredits, t]);
 
@@ -227,6 +244,7 @@ export default function AstrologyPage() {
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
+    setElementResult(null);
     setError(null);
     setIsLoading(false);
   };
@@ -310,42 +328,34 @@ export default function AstrologyPage() {
                         </div>
                     </AccordionTrigger>
                     <AccordionContent>
-                        <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
-                            
-                            <div className="space-y-2">
-                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5"/>Como funciona a divisão dos decanatos?</h3>
-                                <p>Cada signo do Zodíaco tem 30 graus e é dividido em três partes de 10 graus, chamadas de decanatos. Essa divisão ajuda a mostrar diferenças mais sutis entre as pessoas do mesmo signo.</p>
-                                <ul className="list-disc list-inside pl-2 space-y-1">
-                                  <li><strong>1º decanato:</strong> do 0º ao 10º grau (ou primeiros 10 dias do signo)</li>
-                                  <li><strong>2º decanato:</strong> do 11º ao 20º grau (ou dias intermediários)</li>
-                                  <li><strong>3º decanato:</strong> do 21º ao 30º grau (ou últimos 10 dias)</li>
-                                </ul>
-                                <p>Cada um desses decanatos tem um planeta regente, que adiciona características específicas à personalidade da pessoa. Afinal, cada planeta acentua determinadas características da nossa personalidade.</p>
-                            </div>
-
-                            <div className="space-y-2">
-                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sparkles className="mr-2 h-5 w-5"/>O que define o planeta regente de cada decanato?</h3>
-                                <p>A lógica vem de um sistema tradicional chamado triplicidade, que agrupa os signos conforme os quatro elementos: Fogo, Terra, Ar e Água. Textos antigos da Índia trazem esse sistema, que o astrólogo britânico Alan Leo, um dos responsáveis por popularizar o horóscopo moderno, introduziu na Astrologia Ocidental no século XX.</p>
-                                <p>A aplicação funciona assim: O 1º decanato sempre é regido pelo planeta regente do próprio signo (ou seja, carrega a essência pura do signo), enquanto o 2º e o 3º decanatos são regidos pelos planetas dos outros dois signos do mesmo elemento.</p>
-                                <p><strong>Exemplo prático:</strong> Para o signo de Touro (Terra):</p>
-                                 <ul className="list-disc list-inside pl-2 space-y-1">
-                                  <li><strong>1º decanato:</strong> regido por Vênus (planeta regente de Touro).</li>
-                                  <li><strong>2º decanato:</strong> regido por Mercúrio (regente de Virgem, também signo de Terra).</li>
-                                  <li><strong>3º decanato:</strong> regido por Saturno (regente de Capricórnio, outro signo de Terra).</li>
-                                </ul>
-                                <p>Por isso, quem nasce no início de Touro tende a expressar com mais força a essência do signo: estabilidade e prazer. Já quem nasce no 2º ou 3º decanato pode apresentar traços virginianos (mente analítica) ou capricornianos (disciplina).</p>
-                            </div>
-                            
-                            <div className="space-y-2">
-                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
-                                <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
-                            </div>
-
-                             <div className="space-y-2">
-                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
-                                <p>É o seu período de maior sorte, que ocorre quando o Sol transita pelo quinto signo a partir do seu (contando o seu como o primeiro). É uma fase de grande energia, criatividade, sorte no amor e prazer, ideal para iniciar projetos e socializar.</p>
-                            </div>
-                        </div>
+                      <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                          <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5"/>Como funciona a divisão dos decanatos:</h3>
+                          <p>1º decanato: do 0º ao 10º grau (ou primeiros 10 dias do signo) 2º decanato: do 11º ao 20º grau (ou dias intermediários) 3º decanato: do 21º ao 30º grau (ou últimos 10 dias) Cada um desses decanatos tem um planeta regente, que adiciona características específicas à personalidade da pessoa.</p>
+                          <p>Afinal, cada planeta acentua determinadas características da nossa personalidade. Entenda aqui os significados de cada planeta no Mapa Astral.</p>
+                          <p>Por isso, duas pessoas taurinas podem ser diferentes entre si.</p>
+                          <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-2"><Sparkles className="mr-2 h-5 w-5"/>O que define o planeta regente de cada decanato?</h3>
+                          <p>A lógica vem de um sistema tradicional chamado triplicidade, que agrupa os signos conforme os quatro elementos: Fogo, Terra, Ar e Água.</p>
+                          <p>Textos antigos da Índia trazem esse sistema, que o astrólogo britânico Alan Leo, um dos responsáveis por popularizar o horóscopo moderno, introduziu na Astrologia Ocidental no século XX.</p>
+                          <p>A aplicação funciona assim:</p>
+                          <ul className="list-disc list-inside pl-2 space-y-1">
+                            <li>Cada signo tem um planeta regente principal</li>
+                            <li>O 1º decanato sempre é regido por esse planeta — ou seja, carrega a essência pura do signo</li>
+                            <li>O 2º e o 3º decanatos são regidos pelos planetas dos outros dois signos do mesmo elemento</li>
+                          </ul>
+                          <p className="font-bold">Exemplo prático:</p>
+                          <p>Por exemplo, os decanato do signo de Touro, que é um signo de Terra, ficam assim:</p>
+                           <ul className="list-disc list-inside pl-2 space-y-1">
+                            <li><strong>Touro (1º decanato):</strong> regido por Vênus (planeta regente de Touro)</li>
+                            <li><strong>Touro (2º decanato):</strong> regido por Mercúrio (regente de Virgem, também signo de Terra)</li>
+                            <li><strong>Touro (3º decanato):</strong> regido por Saturno (regente de Capricórnio, outro signo de Terra)</li>
+                          </ul>
+                          <p>Por isso, quem nasce no início de Touro tende a expressar com mais força a essência do signo: estabilidade, prazer, sensualidade, presença.</p>
+                          <p>Já quem nasce no 2º ou 3º decanato pode apresentar traços virginianos (mente analítica) ou capricornianos (disciplina e foco).</p>
+                           <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
+                           <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
+                           <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
+                           <p>É o seu período de maior sorte, que ocorre quando o Sol transita pelo quinto signo a partir do seu (contando o seu como o primeiro). É uma fase de grande energia, criatividade, sorte no amor e prazer, ideal para iniciar projetos e socializar.</p>
+                      </div>
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
@@ -391,7 +401,7 @@ export default function AstrologyPage() {
                         unoptimized
                     />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
-                    <ElementCard element={decanateResult.element} />
+                    <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
