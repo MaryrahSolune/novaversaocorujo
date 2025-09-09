@@ -3,6 +3,7 @@
 // src/app/(app)/astrology/page.tsx
 'use client';
 
+import * as React from 'react';
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
