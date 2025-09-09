@@ -73,7 +73,7 @@ const generateDecanateFlow = ai.defineFlow(
   },
   async (input) => {
     // 1. Determine the decanate from the birth date.
-    const decanateInfo = getZodiacSignAndDecanate(input.birthDate);
+    const decanateInfo = await getZodiacSignAndDecanate(input.birthDate);
     if (!decanateInfo) {
       throw new Error("Could not determine the zodiac sign and decanate for the provided date.");
     }
