@@ -156,7 +156,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                         <p className="font-serif text-base text-justify">
                             {elementData.interpretation}
                         </p>
-                        <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent">
+                        <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent break-words">
                            {elementData.advice}
                         </blockquote>
                        <EnigmaCard text={elementData.surprise.text} answer={elementData.surprise.answer} />
