@@ -83,7 +83,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
             Trânsitos de Hoje
           </CardTitle>
           <CardDescription>As posições planetárias atuais.</CardDescription>
-          <Separator className="mt-3 bg-accent" />
+          <Separator className="mt-4 bg-accent" />
         </CardHeader>
         <CardContent className="p-0">
           {isLoading ? (
@@ -128,7 +128,7 @@ const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
                                 <MessageSquare className="mr-2 h-4 w-4" /> Ver Resposta
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent align="center">
+                        <TooltipContent align="center" className="w-auto max-w-sm">
                             <p>{answer}</p>
                         </TooltipContent>
                     </Tooltip>
@@ -171,6 +171,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     {getElementIcon(elementData?.element || null)}
                     <span className="ml-2">Seu Elemento: {isLoading ? <Skeleton className="h-6 w-24 inline-block" /> : elementData?.element}</span>
                 </CardTitle>
+                <Separator className="mt-4 bg-accent" />
             </CardHeader>
             <CardContent className="p-0 space-y-4">
                 {isLoading ? (
@@ -480,6 +481,7 @@ export default function AstrologyPage() {
                                 <CardDescription className="flex items-center gap-2">
                                     Para o seu signo: {decanateResult.sign} {getZodiacIcon(decanateResult.sign)}
                                 </CardDescription>
+                                 <Separator className="mt-4 bg-accent" />
                                 </CardHeader>
                                 <CardContent className="p-0">
                                     <p className="text-foreground/90 italic text-justify">
@@ -509,6 +511,7 @@ export default function AstrologyPage() {
                                 <CardDescription className="text-lg font-semibold flex items-center justify-center gap-2">
                                    {getZodiacIcon(decanateResult.sign)} {decanateResult.sign} - {decanateResult.decanate}º Decanato (Regente: {decanateResult.ruler} {getPlanetIcon(decanateResult.ruler)})
                                 </CardDescription>
+                                <Separator className="mt-4 bg-accent" />
                             </CardHeader>
                             <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                                 <p>{decanateResult.interpretation}</p>
@@ -525,6 +528,7 @@ export default function AstrologyPage() {
                                     Seu Inferno Astral ({astralCyclesResult.astralHell.sign} {getZodiacIcon(astralCyclesResult.astralHell.sign)})
                                 </CardTitle>
                                 <CardDescription className="text-lg font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
+                                <Separator className="mt-4 bg-accent" />
                                 </CardHeader>
                                 <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
                                     <p>{astralCyclesResult.astralHell.interpretation}</p>
@@ -538,6 +542,7 @@ export default function AstrologyPage() {
                                     Seu Paraíso Astral ({astralCyclesResult.astralParadise.sign} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})
                                 </CardTitle>
                                 <CardDescription className="text-lg font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
+                                <Separator className="mt-4 bg-accent" />
                                 </CardHeader>
                                 <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
                                     <p>{astralCyclesResult.astralParadise.interpretation}</p>
