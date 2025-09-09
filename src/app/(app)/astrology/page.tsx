@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -13,6 +14,7 @@ import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstr
 import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
 import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
+import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -32,19 +34,19 @@ const READING_COST = 2;
 const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
   const getPlanetIcon = (planetName: string) => {
     const lowerCasePlanet = planetName.toLowerCase();
-    const baseClass = "h-5 w-5";
+    const iconClass = "h-5 w-5";
     
-    if (lowerCasePlanet.includes('sol')) return <SunIcon className={`${baseClass} text-yellow-400`} />;
-    if (lowerCasePlanet.includes('lua')) return <MoonIcon className={`${baseClass} text-gray-300`} />;
-    if (lowerCasePlanet.includes('mercúrio')) return <MercuryIcon className={`${baseClass} text-gray-400`} />;
-    if (lowerCasePlanet.includes('vênus')) return <VenusIcon className={`${baseClass} text-pink-400`} />;
-    if (lowerCasePlanet.includes('marte')) return <MarsIcon className={`${baseClass} text-red-500`} />;
-    if (lowerCasePlanet.includes('júpiter')) return <JupiterIcon className={`${baseClass} text-orange-400`} />;
-    if (lowerCasePlanet.includes('saturno')) return <SaturnIcon className={`${baseClass} text-amber-600`} />;
-    if (lowerCasePlanet.includes('urano')) return <UranusIcon className={`${baseClass} text-cyan-400`} />;
-    if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className={`${baseClass} text-blue-400`} />;
-    if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={`${baseClass} text-purple-400`} />;
-    return <Star className={`${baseClass} text-primary`} />;
+    if (lowerCasePlanet.includes('sol')) return <SunIcon className={`${iconClass} text-yellow-400`} />;
+    if (lowerCasePlanet.includes('lua')) return <MoonIcon className={`${iconClass} text-gray-300`} />;
+    if (lowerCasePlanet.includes('mercúrio')) return <MercuryIcon className={`${iconClass} text-gray-400`} />;
+    if (lowerCasePlanet.includes('vênus')) return <VenusIcon className={`${iconClass} text-pink-400`} />;
+    if (lowerCasePlanet.includes('marte')) return <MarsIcon className={`${iconClass} text-red-500`} />;
+    if (lowerCasePlanet.includes('júpiter')) return <JupiterIcon className={`${iconClass} text-orange-400`} />;
+    if (lowerCasePlanet.includes('saturno')) return <SaturnIcon className={`${iconClass} text-amber-600`} />;
+    if (lowerCasePlanet.includes('urano')) return <UranusIcon className={`${iconClass} text-cyan-400`} />;
+    if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className={`${iconClass} text-blue-400`} />;
+    if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={`${iconClass} text-purple-400`} />;
+    return <Star className={`${iconClass} text-primary`} />;
   };
 
   return (
@@ -81,38 +83,53 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
-const ElementCard = ({ element }: { element: string | null }) => {
-    const { t } = useLanguage();
+const ElementCard = ({ interpretation, isLoading }: { interpretation: ElementInterpretationOutput | null, isLoading: boolean }) => {
+  const getElementIcon = (elementName: string | null) => {
+    if (!elementName) return <Sparkles className="h-7 w-7 text-primary" />;
 
-    if (!element) return null;
-
-    const elementData = {
-        'Fogo': { icon: <Flame className="h-7 w-7 text-red-500" />, description: 'Energia, paixão, iniciativa e criatividade. A força que impulsiona e ilumina o caminho.' },
-        'Terra': { icon: <Mountain className="h-7 w-7 text-green-700" />, description: 'Estabilidade, praticidade, segurança e sensualidade. A força que constrói e nutre a vida.' },
-        'Ar': { icon: <Wind className="h-7 w-7 text-sky-400" />, description: 'Intelecto, comunicação, relacionamentos e ideias. A força que conecta e espalha o conhecimento.' },
-        'Água': { icon: <Droplets className="h-7 w-7 text-blue-500" />, description: 'Emoções, intuição, sensibilidade e cura. A força que flui e purifica a alma.' },
+    const iconMap: Record<string, React.ReactNode> = {
+      'Fogo': <Flame className="h-7 w-7 text-red-500" />,
+      'Terra': <Mountain className="h-7 w-7 text-green-700" />,
+      'Ar': <Wind className="h-7 w-7 text-sky-400" />,
+      'Água': <Droplets className="h-7 w-7 text-blue-500" />,
     };
+    return iconMap[elementName] || <Sparkles className="h-7 w-7 text-primary" />;
+  };
 
-    const data = elementData[element as keyof typeof elementData];
-
-    if (!data) return null;
-
-    return (
-        <div className="animated-aurora-background rounded-xl">
-            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                <CardHeader className="p-0 mb-4">
-                    <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                        {data.icon} Seu Elemento: {element}
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                    <p className="text-foreground/90 italic text-justify">
-                        {data.description}
-                    </p>
-                </CardContent>
-            </Card>
-        </div>
-    );
+  return (
+    <div className="animated-aurora-background rounded-xl">
+      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+        {isLoading ? (
+           <CardContent className="p-0 space-y-4">
+              <div className="flex items-center gap-3">
+                  <Skeleton className="h-8 w-8 rounded-full" />
+                  <Skeleton className="h-7 w-40" />
+              </div>
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-3/4" />
+           </CardContent>
+        ) : interpretation ? (
+          <>
+            <CardHeader className="p-0 mb-4">
+              <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                {getElementIcon(interpretation.interpretation.split(':')[0].replace('Seu Elemento: ', ''))} Seu Elemento
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0 space-y-4">
+              <p className="text-foreground/90 italic text-justify">
+                  {interpretation.interpretation}
+              </p>
+              <Separator className="my-4 bg-primary/20" />
+               <blockquote className="border-l-2 border-accent pl-3 text-sm font-semibold">
+                {interpretation.advice}
+              </blockquote>
+            </CardContent>
+          </>
+        ) : null}
+      </Card>
+    </div>
+  );
 };
 
 
@@ -128,9 +145,11 @@ export default function AstrologyPage() {
   const [decanateResult, setDecanateResult] = useState<DecanateInterpretationOutput | null>(null);
   const [astralCyclesResult, setAstralCyclesResult] = useState<AstralHellAndParadiseOutput | null>(null);
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
+  const [elementInterpretation, setElementInterpretation] = useState<ElementInterpretationOutput | null>(null);
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [userElement, setUserElement] = useState<string | null>(null);
+  
 
   const creditsBalance = userCredits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
@@ -179,14 +198,13 @@ export default function AstrologyPage() {
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
-    setUserElement(null);
+    setElementInterpretation(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
         if (!zodiacInfo) {
             throw new Error("Não foi possível determinar o signo para a data fornecida.");
         }
-        setUserElement(zodiacInfo.element);
 
         const deductionResult = await deductCredit(currentUser.uid, READING_COST);
         if (!deductionResult.success) {
@@ -194,15 +212,17 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const [decanateRes, dailyMsgRes, astralCyclesRes] = await Promise.all([
+        const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes] = await Promise.all([
              generateDecanateInterpretation({ birthDate }),
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
+             generateElementInterpretation({ sunSign: zodiacInfo.sign, element: zodiacInfo.element })
         ]);
 
         setDecanateResult(decanateRes);
         setDailyMessage(dailyMsgRes.dailyMessage);
         setAstralCyclesResult(astralCyclesRes);
+        setElementInterpretation(elementRes);
 
         toast({ title: "Análise Gerada!", description: "A sabedoria dos astros foi revelada." });
 
@@ -223,7 +243,7 @@ export default function AstrologyPage() {
     setDailyMessage(null);
     setError(null);
     setIsLoading(false);
-    setUserElement(null);
+    setElementInterpretation(null);
   };
   
   return (
@@ -384,7 +404,7 @@ export default function AstrologyPage() {
                         unoptimized
                     />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
-                    <ElementCard element={userElement} />
+                    <ElementCard interpretation={elementInterpretation} isLoading={isLoading} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
