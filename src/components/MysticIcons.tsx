@@ -26,59 +26,53 @@ export const MoonIcon = (props: SVGProps<SVGSVGElement>) => (
 
 export const MercuryIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M12 6V2" />
-    <path d="M12 16v-4" />
-    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
-    <path d="M8 16h8" />
+    <circle cx="12" cy="9" r="4" />
+    <path d="M12 13v8" />
+    <path d="M9 21h6" />
+    <path d="M8 5a4 4 0 1 1 8 0" />
   </svg>
 );
 
 export const VenusIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="12" cy="9" r="4" />
-    <path d="M12 13v9" />
+    <circle cx="12" cy="9" r="5" />
+    <path d="M12 14v8" />
     <path d="M9 19h6" />
   </svg>
 );
 
 export const MarsIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="11" cy="11" r="5.5" />
-    <path d="m15 5 5 5" />
-    <path d="m20 5-5 5" />
-    <path d="M20 5h-5v5" />
+    <circle cx="10" cy="14" r="6" />
+    <path d="m15 4 5 5" />
+    <path d="M20 4h-6v6" />
   </svg>
 );
 
 export const JupiterIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M20 5h-7" />
-    <path d="M16 5v14" />
-    <path d="M4 12h7" />
-    <path d="M7 12c0-3.5 6-3.5 6 0" />
-    <path d="M7 12c0 3.5 6 3.5 6 0" />
+    <path d="M4 12h16" />
+    <path d="M7 5v14" />
+    <path d="M12 5c0 4 4 4 4 8s-4 4-4 8" />
   </svg>
 );
 
 export const SaturnIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />
-    <path d="M18 14a6 6 0 0 1-12 0" />
-    <path d="M6 14h12" />
+    <path d="M7 14a6 6 0 0 0 10 0" />
+    <path d="M7 14h10" />
+    <path d="M12 14v- упоминается-8" />
+    <path d="M12 6h2" />
   </svg>
 );
 
 export const UranusIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="12" cy="12" r="5" />
-    <path d="M12 2v5" />
-    <path d="M12 17v5" />
-    <path d="M5.22 5.22l3.54 3.54" />
-    <path d="m15.24 15.24 3.54 3.54" />
-    <path d="M2 12h5" />
-    <path d="M17 12h5" />
-    <path d="m5.22 18.78 3.54-3.54" />
-    <path d="m15.24 8.76 3.54-3.54" />
+    <path d="M12 2v8" />
+    <path d="M5.2 7H18.8" />
+    <path d="M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
+    <path d="M12 14v8" />
+    <path d="M9 22h6" />
   </svg>
 );
 
@@ -87,18 +81,16 @@ export const NeptuneIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="M12 21V3" />
     <path d="M16 8H8" />
     <path d="M8 16h8" />
-    <path d="M10 21a2 2 0 1 0 4 0 2 2 0 0 0-4 0" />
-    <path d="M16 3c-2.33 2.33-2.33 6.17 0 8.5" />
-    <path d="M8 3c2.33 2.33 2.33 6.17 0 8.5" />
+    <path d="M14.5 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z" />
   </svg>
 );
 
 export const PlutoIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="12" cy="12" r="5.5" />
-    <path d="M12 17.5V22" />
-    <path d="M9 22h6" />
-    <path d="M12 6.5C9.5 6.5 7 4 7 4" />
+    <circle cx="12" cy="11" r="5" />
+    <path d="M12 16v6" />
+    <path d="M9 19h6" />
+    <path d="M16 4a4 4 0 0 0-8 0" />
   </svg>
 );
 
