@@ -4,15 +4,16 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
-import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
+import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstralHellAndParadiseSigns } from '@/services/astrologyService';
 import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
+import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -61,7 +62,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
             </div>
           ) : (
             <ul className="space-y-3">
-              {transits.filter(t => !t.planet.toLowerCase().includes('lua')).map((transit, index) => (
+              {transits.map((transit, index) => (
                 <li key={index} className="flex justify-between items-center text-foreground/90 font-medium">
                   <span className="flex items-center gap-2">
                     {getPlanetIcon(transit.planet)}
@@ -89,6 +90,7 @@ export default function AstrologyPage() {
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
   const [decanateResult, setDecanateResult] = useState<DecanateInterpretationOutput | null>(null);
+  const [astralCyclesResult, setAstralCyclesResult] = useState<AstralHellAndParadiseOutput | null>(null);
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -138,10 +140,11 @@ export default function AstrologyPage() {
     setIsLoading(true);
     setError(null);
     setDecanateResult(null);
+    setAstralCyclesResult(null);
     setDailyMessage(null);
 
     try {
-        const zodiacInfo = getZodiacSignAndDecanate(birthDate);
+        const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
         if (!zodiacInfo) {
             throw new Error("Não foi possível determinar o signo para a data fornecida.");
         }
@@ -152,29 +155,32 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const [decanateRes, dailyMsgRes] = await Promise.all([
+        const [decanateRes, dailyMsgRes, astralCyclesRes] = await Promise.all([
              generateDecanateInterpretation({ birthDate }),
-             generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits })
+             generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
+             generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
         ]);
 
         setDecanateResult(decanateRes);
         setDailyMessage(dailyMsgRes.dailyMessage);
+        setAstralCyclesResult(astralCyclesRes);
 
-        toast({ title: "Análise Gerada!", description: "A sabedoria dos decanatos foi revelada." });
+        toast({ title: "Análise Gerada!", description: "A sabedoria dos astros foi revelada." });
 
     } catch (err: any) {
-      console.error("Error generating decanate interpretation:", err);
+      console.error("Error generating astrological interpretations:", err);
       const errorMessage = err.message || "Não foi possível gerar sua análise astrológica.";
       setError(errorMessage);
       toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
-  }, [birthDate, currentUser, creditsLoading, hasSufficientCredits, dailyTransits, toast, refreshCredits]);
+  }, [birthDate, currentUser, creditsLoading, hasSufficientCredits, dailyTransits, toast, refreshCredits, t]);
 
   const handleReset = () => {
     setBirthDate('');
     setDecanateResult(null);
+    setAstralCyclesResult(null);
     setDailyMessage(null);
     setError(null);
     setIsLoading(false);
@@ -194,7 +200,7 @@ export default function AstrologyPage() {
           Oráculo dos Decanatos
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Descubra as nuances do seu signo solar através da sabedoria dos decanatos.
+          Descubra as nuances do seu signo solar e seus ciclos anuais de poder.
         </p>
       </header>
 
@@ -207,7 +213,7 @@ export default function AstrologyPage() {
             <CardContent>
               <p className="text-destructive-foreground">{error}</p>
                  <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
-                    <RefreshCw className="mr-2 h-5 w-5" /> Tentar Novamente
+                    <RefreshCw className="mr-2 h-4 w-4" /> Tentar Novamente
                 </Button>
             </CardContent>
           </Card>
@@ -284,7 +290,7 @@ export default function AstrologyPage() {
                     )}
                 </div>
 
-                <div className="lg:col-span-2">
+                <div className="lg:col-span-2 space-y-8">
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-6 text-center">
@@ -294,15 +300,43 @@ export default function AstrologyPage() {
                             <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                                 <p>{decanateResult.interpretation}</p>
                             </CardContent>
-                             <CardFooter className="pt-6">
-                                <Button onClick={handleReset} variant="outline" className="w-full">
-                                    <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
-                                </Button>
-                            </CardFooter>
                         </Card>
                     </div>
+
+                     {astralCyclesResult && (
+                       <>
+                        <div className="animated-aurora-background rounded-xl">
+                           <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                <CardHeader className="p-0 mb-6 text-center">
+                                <CardTitle className="text-3xl font-serif text-destructive">Seu Inferno Astral ({astralCyclesResult.astralHell.sign})</CardTitle>
+                                <CardDescription className="text-lg font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                                    <p>{astralCyclesResult.astralHell.interpretation}</p>
+                                </CardContent>
+                            </Card>
+                        </div>
+                        <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                <CardHeader className="p-0 mb-6 text-center">
+                                <CardTitle className="text-3xl font-serif text-green-400">Seu Paraíso Astral ({astralCyclesResult.astralParadise.sign})</CardTitle>
+                                <CardDescription className="text-lg font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                                    <p>{astralCyclesResult.astralParadise.interpretation}</p>
+                                </CardContent>
+                            </Card>
+                        </div>
+                       </>
+                     )}
+
                 </div>
             </div>
+             <CardFooter className="pt-6">
+                <Button onClick={handleReset} variant="outline" className="w-full">
+                    <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
+                </Button>
+            </CardFooter>
             <div className="mt-8 space-y-4">
                 <AdSlot id="ad-astrology-bottom" />
             </div>
@@ -323,4 +357,3 @@ export default function AstrologyPage() {
     </div>
   );
 }
-

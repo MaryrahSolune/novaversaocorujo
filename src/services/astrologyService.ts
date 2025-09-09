@@ -103,7 +103,7 @@ export async function getTodayTransits(): Promise<PlanetTransit[]> {
  * @param birthDate The birth date in "YYYY-MM-DD" format.
  * @returns An object with the sign, decanate, ruler, and element, or null if the date is invalid.
  */
-export function getZodiacSignAndDecanate(birthDate: string): { sign: string; decanate: number; ruler: string; element: string } | null {
+export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sign: string; decanate: number; ruler: string; element: string } | null> {
   const [year, month, day] = birthDate.split('-').map(Number);
   if (!year || !month || !day) return null;
 
@@ -243,3 +243,28 @@ export function getZodiacSignAndDecanate(birthDate: string): { sign: string; dec
   return { sign, decanate, ruler, element };
 }
 
+/**
+ * Determines the Astral Hell and Astral Paradise signs for a given Sun sign.
+ * @param sunSign The user's Sun sign.
+ * @returns An object with the hellSign and paradiseSign.
+ */
+export async function getAstralHellAndParadiseSigns(sunSign: string): Promise<{ hellSign: string; paradiseSign: string } | null> {
+  const zodiacOrder = [
+    'Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem',
+    'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes'
+  ];
+
+  const signIndex = zodiacOrder.indexOf(sunSign);
+  if (signIndex === -1) return null;
+
+  // Astral Hell is the sign immediately preceding the user's sign.
+  const hellIndex = (signIndex - 1 + zodiacOrder.length) % zodiacOrder.length;
+  
+  // Astral Paradise is the fifth sign after the user's sign (4 signs away).
+  const paradiseIndex = (signIndex + 4) % zodiacOrder.length;
+
+  return {
+    hellSign: zodiacOrder[hellIndex],
+    paradiseSign: zodiacOrder[paradiseIndex],
+  };
+}
