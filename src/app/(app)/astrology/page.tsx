@@ -82,6 +82,47 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
+
+const ElementCard = ({ element }: { element: string | null }) => {
+    const getElementIcon = (elementName: string | null) => {
+        if (!elementName) return <Star className="h-6 w-6 text-primary"/>;
+        const lowerCaseElement = elementName.toLowerCase();
+        if (lowerCaseElement.includes('fogo')) return <Flame className="h-6 w-6 text-red-500" />;
+        if (lowerCaseElement.includes('terra')) return <Mountain className="h-6 w-6 text-green-600" />;
+        if (lowerCaseElement.includes('ar')) return <Wind className="h-6 w-6 text-sky-400" />;
+        if (lowerCaseElement.includes('água')) return <Droplets className="h-6 w-6 text-blue-500" />;
+        return <Star className="h-6 w-6 text-primary"/>;
+    };
+
+    const getElementDescription = (elementName: string | null) => {
+        if (!elementName) return "Seu elemento fundamental.";
+        const lowerCaseElement = elementName.toLowerCase();
+        if (lowerCaseElement.includes('fogo')) return "O Fogo rege a ação, a paixão e a autoexpressão. Sua energia é vibrante, criativa e corajosa.";
+        if (lowerCaseElement.includes('terra')) return "A Terra rege a estabilidade, a praticidade e o mundo material. Sua energia é sólida, segura e realizadora.";
+        if (lowerCaseElement.includes('ar')) return "O Ar rege a mente, a comunicação e os relacionamentos. Sua energia é intelectual, sociável e adaptável.";
+        if (lowerCaseElement.includes('água')) return "A Água rege as emoções, a intuição e a espiritualidade. Sua energia é profunda, sensível e compassiva.";
+        return "Seu elemento fundamental.";
+    }
+
+    return (
+      <div className="animated-aurora-background rounded-xl">
+        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+            <CardHeader className="p-0 mb-4">
+                <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
+                    {getElementIcon(element)}
+                    <span className="ml-2">Seu Elemento: {element}</span>
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+                <p className="text-foreground/90 italic text-justify">
+                    {getElementDescription(element)}
+                </p>
+            </CardContent>
+        </Card>
+      </div>
+    )
+}
+
 export default function AstrologyPage() {
   const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   const { t } = useLanguage();
@@ -348,6 +389,7 @@ export default function AstrologyPage() {
                         unoptimized
                     />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+                    <ElementCard element={decanateResult.element} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
