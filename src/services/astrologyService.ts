@@ -98,7 +98,8 @@ export async function getTodayTransits(): Promise<PlanetTransit[]> {
 
 
 /**
- * Determines the Zodiac sign and decanate based on a birth date, using a more precise day-based logic.
+ * Determines the Zodiac sign, decanate, and ruling planet based on a birth date,
+ * using the precise table provided by the user.
  * @param birthDate The birth date in "YYYY-MM-DD" format.
  * @returns An object with the sign, decanate, ruler, and element, or throws an error if the date is invalid.
  */
@@ -117,79 +118,81 @@ export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sig
   let decanate = 0;
   let ruler = '';
   
-  // ARIES (21/03 - 20/04)
   if ((month === 3 && day >= 21) || (month === 4 && day <= 20)) {
     sign = 'Áries';
-    if (day <= 31) { decanate = 1; element = 'Fogo'; ruler = 'Marte'; }
-    else if (day <= 10) { decanate = 2; element = 'Ar'; ruler = 'Sol'; }
-    else { decanate = 3; element = 'Terra'; ruler = 'Júpiter'; }
-  // TOURO (21/04 - 20/05)
+    element = 'Fogo';
+    if (day <= 31) { decanate = 1; ruler = 'Marte'; }
+    if (month === 4 && day >= 1 && day <= 10) { decanate = 2; ruler = 'Sol'; }
+    if (month === 4 && day >= 11 && day <= 20) { decanate = 3; ruler = 'Júpiter'; }
   } else if ((month === 4 && day >= 21) || (month === 5 && day <= 20)) {
     sign = 'Touro';
-    if (day <= 30) { decanate = 1; element = 'Terra'; ruler = 'Vênus'; }
-    else if (day <= 10) { decanate = 2; element = 'Terra'; ruler = 'Mercúrio'; }
-    else { decanate = 3; element = 'Água'; ruler = 'Saturno'; }
-  // GÊMEOS (21/05 - 20/06)
+    element = 'Terra';
+    if (day <= 30) { decanate = 1; ruler = 'Vênus'; }
+    if (month === 5 && day >= 1 && day <= 10) { decanate = 2; ruler = 'Mercúrio'; }
+    if (month === 5 && day >= 11 && day <= 20) { decanate = 3; ruler = 'Saturno'; }
   } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
     sign = 'Gêmeos';
-    if (day <= 31) { decanate = 1; element = 'Ar'; ruler = 'Mercúrio'; }
-    else if (day <= 10) { decanate = 2; element = 'Ar'; ruler = 'Vênus'; }
-    else { decanate = 3; element = 'Fogo'; ruler = 'Urano'; }
-  // CÂNCER (21/06 - 22/07)
-  } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
+    element = 'Ar';
+    if (day <= 30) { decanate = 1; ruler = 'Mercúrio'; }
+    if (month === 5 && day === 31 || month === 6 && day <= 9) { decanate = 2; ruler = 'Vênus'; }
+    if (month === 6 && day >= 10 && day <= 20) { decanate = 3; ruler = 'Urano'; }
+  } else if ((month === 6 && day >= 21) || (month === 7 && day <= 21)) { // Adjusted end date for Cancer
     sign = 'Câncer';
-    if (day <= 30) { decanate = 1; element = 'Água'; ruler = 'Lua'; }
-    else if (day <= 11) { decanate = 2; element = 'Água'; ruler = 'Plutão'; }
-    else { decanate = 3; element = 'Terra'; ruler = 'Netuno'; }
-  // LEÃO (23/07 - 22/08)
-  } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
+    element = 'Água';
+    if (day <= 30) { decanate = 1; ruler = 'Lua'; }
+    if (month === 7 && day >= 1 && day <= 10) { decanate = 2; ruler = 'Plutão'; }
+    if (month === 7 && day >= 11 && day <= 21) { decanate = 3; ruler = 'Netuno'; }
+  } else if ((month === 7 && day >= 22) || (month === 8 && day <= 22)) { // Adjusted start date for Leo
     sign = 'Leão';
-    if (day <= 31) { decanate = 1; element = 'Fogo'; ruler = 'Sol'; }
-    else if (day <= 12) { decanate = 2; element = 'Ar'; ruler = 'Júpiter'; }
-    else { decanate = 3; element = 'Terra'; ruler = 'Marte'; }
-  // VIRGEM (23/08 - 22/09)
+    element = 'Fogo';
+    if (day <= 31) { decanate = 1; ruler = 'Sol'; }
+    if (month === 8 && day >= 1 && day <= 11) { decanate = 2; ruler = 'Júpiter'; }
+    if (month === 8 && day >= 12 && day <= 22) { decanate = 3; ruler = 'Marte'; }
   } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
     sign = 'Virgem';
-    if (day <= 31) { decanate = 1; element = 'Terra'; ruler = 'Mercúrio'; }
-    else if (day <= 12) { decanate = 2; element = 'Terra'; ruler = 'Saturno'; }
-    else { decanate = 3; element = 'Água'; ruler = 'Vênus'; }
-  // LIBRA (23/09 - 22/10)
+    element = 'Terra';
+    if (day <= 31) { decanate = 1; ruler = 'Mercúrio'; }
+    if (month === 9 && day >= 2 && day <= 11) { decanate = 2; ruler = 'Saturno'; }
+    if (month === 9 && day >= 12 && day <= 22) { decanate = 3; ruler = 'Vênus'; }
   } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
     sign = 'Libra';
-    if (day <= 30) { decanate = 1; element = 'Ar'; ruler = 'Vênus'; }
-    else if (day <= 12) { decanate = 2; element = 'Ar'; ruler = 'Urano'; }
-    else { decanate = 3; element = 'Fogo'; ruler = 'Mercúrio'; }
-  // ESCORPIÃO (23/10 - 21/11)
+    element = 'Ar';
+    if (day <= 30) { decanate = 1; ruler = 'Vênus'; }
+    if (month === 10 && day >= 2 && day <= 11) { decanate = 2; ruler = 'Urano'; }
+    if (month === 10 && day >= 12 && day <= 22) { decanate = 3; ruler = 'Mercúrio'; }
   } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
     sign = 'Escorpião';
-    if (day <= 31) { decanate = 1; element = 'Água'; ruler = 'Plutão'; }
-    else if (day <= 11) { decanate = 2; element = 'Água'; ruler = 'Netuno'; }
-    else { decanate = 3; element = 'Terra'; ruler = 'Lua'; }
-  // SAGITÁRIO (22/11 - 21/12)
+    element = 'Água';
+    if (day <= 31) { decanate = 1; ruler = 'Plutão'; }
+    if (month === 11 && day >= 2 && day <= 11) { decanate = 2; ruler = 'Netuno'; }
+    if (month === 11 && day >= 12 && day <= 21) { decanate = 3; ruler = 'Lua'; }
   } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
     sign = 'Sagitário';
-    if (day <= 30) { decanate = 1; element = 'Fogo'; ruler = 'Júpiter'; }
-    else if (day <= 11) { decanate = 2; element = 'Ar'; ruler = 'Marte'; }
-    else { decanate = 3; element = 'Terra'; ruler = 'Sol'; }
-  // CAPRICÓRNIO (22/12 - 20/01)
+    element = 'Fogo';
+    if (day <= 30) { decanate = 1; ruler = 'Júpiter'; }
+    if (month === 12 && day >= 2 && day <= 11) { decanate = 2; ruler = 'Marte'; }
+    if (month === 12 && day >= 12 && day <= 21) { decanate = 3; ruler = 'Sol'; }
   } else if ((month === 12 && day >= 22) || (month === 1 && day <= 20)) {
     sign = 'Capricórnio';
-    if (day <= 31) { decanate = 1; element = 'Terra'; ruler = 'Saturno'; }
-    else if (day <= 10) { decanate = 2; element = 'Terra'; ruler = 'Vênus'; }
-    else { decanate = 3; element = 'Água'; ruler = 'Mercúrio'; }
-  // AQUÁRIO (21/01 - 19/02)
-  } else if ((month === 1 && day >= 21) || (month === 2 && day <= 19)) {
+    element = 'Terra';
+    if (day <= 31) { decanate = 1; ruler = 'Saturno'; }
+    if (month === 1 && day >= 1 && day <= 10) { decanate = 2; ruler = 'Vênus'; }
+    if (month === 1 && day >= 11 && day <= 20) { decanate = 3; ruler = 'Mercúrio'; }
+  } else if ((month === 1 && day >= 21) || (month === 2 && day <= 18)) {
     sign = 'Aquário';
-    if (day <= 31) { decanate = 1; element = 'Ar'; ruler = 'Urano'; }
-    else if (day <= 9) { decanate = 2; element = 'Ar'; ruler = 'Mercúrio'; }
-    else { decanate = 3; element = 'Fogo'; ruler = 'Vênus'; }
-  // PEIXES (20/02 - 20/03)
-  } else if ((month === 2 && day >= 20) || (month === 3 && day <= 20)) {
+    element = 'Ar';
+    if (day <= 29) { decanate = 1; ruler = 'Urano'; }
+    if (month === 1 && day >= 30 || month === 2 && day <= 8) { decanate = 2; ruler = 'Mercúrio'; }
+    if (month === 2 && day >= 9 && day <= 18) { decanate = 3; ruler = 'Vênus'; }
+  } else if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) {
     sign = 'Peixes';
-    if (day <= 29) { decanate = 1; element = 'Água'; ruler = 'Netuno'; }
-    else if (day <= 10) { decanate = 2; element = 'Água'; ruler = 'Lua'; }
-    else { decanate = 3; element = 'Terra'; ruler = 'Plutão'; }
-  } else {
+    element = 'Água';
+    if (day <= 28) { decanate = 1; ruler = 'Netuno'; } // Consider leap years
+    if (month === 3 && day >= 1 && day <= 10) { decanate = 2; ruler = 'Lua'; }
+    if (month === 3 && day >= 11 && day <= 20) { decanate = 3; ruler = 'Plutão'; }
+  }
+
+  if (!sign) {
     throw new Error("Não foi possível determinar o signo para a data fornecida.");
   }
 
