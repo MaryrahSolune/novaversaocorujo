@@ -61,7 +61,7 @@ export const SaturnIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <path d="M7 14a6 6 0 0 0 10 0" />
     <path d="M7 14h10" />
-    <path d="M12 14v- упоминается-8" />
+    <path d="M12 14v-8" />
     <path d="M12 6h2" />
   </svg>
 );
@@ -130,8 +130,8 @@ export const GeminiIcon = (props: SVGProps<SVGSVGElement>) => (
 
 export const CancerIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" {...props}>
-        <path d="M25 40 a 20 20 0 1 0 0 20 H 75" />
-        <path d="M75 60 a 20 20 0 1 1 0 -20 H 25" />
+        <path d="M25 40 a 20 20 0 1 0 0 20" />
+        <path d="M75 60 a 20 20 0 1 1 0 -20" />
     </svg>
 );
 
@@ -145,7 +145,7 @@ export const VirgoIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" {...props}>
         <path d="M20 80 V 20 H 40 V 80" />
         <path d="M40 80 V 20 H 60 V 80" />
-        <path d="M60 80 V 20 H 80 V 50 C 80 75, 60 75, 60 50 V 80" />
+        <path d="M60 80 V 20 H 80 V 50 C 80 75, 60 75, 60 50 L 75 80" />
     </svg>
 );
 
@@ -169,6 +169,7 @@ export const SagittariusIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" {...props}>
         <path d="M25 75 L 75 25" />
         <path d="M50 25 H 75 V 50" />
+        <path d="M45 55 L 70 30" />
     </svg>
 );
 
