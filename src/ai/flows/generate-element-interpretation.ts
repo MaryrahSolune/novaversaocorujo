@@ -35,10 +35,10 @@ const elementInterpretationPrompt = ai.definePrompt({
   name: 'elementInterpretationPrompt',
   input: { schema: GenerateElementInterpretationInputSchema },
   output: { schema: z.object({
-    interpretation: z.string().describe("Uma análise filosófica e poética sobre o elemento, explicando suas características, luz e sombra, e como ele se manifesta no signo específico do consulente."),
-    advice: z.string().describe("Um conselho prático e sábio, inspirado em Sócrates, sobre como o consulente pode equilibrar a energia do seu elemento no dia a dia, mencionando como o elemento oposto pode ajudar nesse equilíbrio.")
+    interpretation: z.string().describe("Uma análise filosófica e poética sobre o elemento, explicando suas características, luz e sombra, e como ele se manifesta no signo específico do consulente. Seja conciso e direto, em um único parágrafo."),
+    advice: z.string().describe("Um conselho prático e sábio, inspirado em Sócrates, sobre como o consulente pode equilibrar a energia do seu elemento no dia a dia, mencionando como o elemento oposto pode ajudar nesse equilíbrio. Seja conciso, em um único parágrafo.")
   }) },
-  prompt: `Você é um filósofo-astrólogo, um sábio que, como Sócrates, admira a busca pelo equilíbrio e autoconhecimento. Sua tarefa é criar uma análise profunda e um conselho prático para um consulente, baseando-se em seu elemento astrológico. Evite clichês e linguagem vulgar. Inspire-se na busca pela virtude e harmonia.
+  prompt: `Você é um filósofo-astrólogo, um sábio que, como Sócrates, admira a busca pelo equilíbrio e autoconhecimento. Sua tarefa é criar uma análise profunda e um conselho prático para um consulente, baseando-se em seu elemento astrológico. Evite clichês e linguagem vulgar. Inspire-se na busca pela virtude e harmonia. Seja conciso.
 
 **Dados do Consulente:**
 - **Signo:** {{sign}}
@@ -47,18 +47,17 @@ const elementInterpretationPrompt = ai.definePrompt({
 **Instruções:**
 
 1.  **Análise do Elemento (A Interpretação):**
-    *   Comece com uma saudação filosófica ao elemento (ex: "Contemplemos o Fogo, a centelha divina da ação...").
-    *   Descreva a essência do elemento **{{element}}**: suas qualidades principais (luz) e seus excessos (sombra). Por exemplo, a luz do Fogo é a coragem, a sombra é a impulsividade; a luz da Terra é a estabilidade, a sombra é a inércia; a luz do Ar é a razão, a sombra é a dispersão; a luz da Água é a empatia, a sombra é o sentimentalismo excessivo.
-    *   Explique como essa essência se manifesta especificamente através do signo de **{{sign}}**. (ex: "Em você de **{{sign}}**, esse Fogo se torna a coragem de liderar..."). Seja profundo e evite generalidades.
+    *   Em um único parágrafo conciso, descreva a essência do elemento **{{element}}**: suas qualidades principais (luz) e seus excessos (sombra).
+    *   Explique como essa essência se manifesta especificamente através do signo de **{{sign}}**. (ex: "Em você de **{{sign}}**, esse Fogo se torna a coragem de liderar...").
 
 2.  **Conselho para o Equilíbrio (O Conselho):**
-    *   Ofereça um conselho claro e sábio sobre como o consulente pode equilibrar seu elemento.
+    *   Em um único parágrafo conciso, ofereça um conselho claro e sábio sobre como o consulente pode equilibrar seu elemento.
     *   **Crucialmente, mencione como o elemento OPOSTO pode ajudar.**
-        *   Se o elemento for **Fogo** ou **Ar** (yang, expansivo), o conselho deve invocar as qualidades da **Terra** ou **Água** (yin, receptivo) para trazer calma, profundidade e introspecção. (Ex: "Para que sua chama não se consuma, busque a serenidade da Água. Antes de agir, mergulhe em suas emoções...").
-        *   Se o elemento for **Terra** ou **Água** (yin, receptivo), o conselho deve invocar as qualidades do **Fogo** ou **Ar** (yang, expansivo) para trazer ação, clareza e extroversão. (Ex: "Para que suas águas não se tornem um pântano, busque a clareza do Ar. Racionalize seus sentimentos, comunique-os...").
-    *   Dê exemplos práticos e filosóficos. Incentive a auto-observação e o autoconhecimento.
+        *   Se for **Fogo** ou **Ar** (yang), invoque qualidades da **Terra** ou **Água** (yin) para trazer calma e introspecção.
+        *   Se for **Terra** ou **Água** (yin), invoque qualidades do **Fogo** ou **Ar** (yang) para trazer ação e clareza.
+    *   Incentive a auto-observação.
 
-Use uma linguagem rica e simbólica, conectando o consulente à força primordial de seu elemento de uma maneira equilibrada e sábia.
+Use uma linguagem rica e simbólica, mas direta e resumida.
 `,
 });
 
