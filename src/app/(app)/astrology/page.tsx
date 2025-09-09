@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstralHellAndParadiseSigns } from '@/services/astrologyService';
@@ -110,16 +110,26 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                         <Skeleton className="h-4 w-full" />
                         <Skeleton className="h-4 w-3/4" />
                         <Skeleton className="h-4 w-full mt-4" />
-                         <Skeleton className="h-4 w-2/3" />
+                        <Skeleton className="h-4 w-2/3" />
+                        <Skeleton className="h-4 w-full mt-4" />
                     </div>
-                ) : (
+                ) : elementData && (
                     <>
-                        <p className="text-foreground/90 italic text-base text-justify">
-                            {elementData?.interpretation}
+                        <p className="text-base text-foreground/90 italic text-justify">
+                            {elementData.interpretation}
                         </p>
-                        <blockquote className="border-l-4 border-accent pl-4 text-base font-semibold text-foreground">
-                           {elementData?.advice}
+                        <blockquote className="text-base border-l-4 border-accent pl-4 font-semibold text-foreground">
+                           {elementData.advice}
                         </blockquote>
+                        <div className="pt-4">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-accent">
+                                <Gift className="h-4 w-4" />
+                                <span>Presente do Oráculo</span>
+                            </div>
+                            <p className="text-base text-muted-foreground italic mt-1">
+                                {elementData.surprise}
+                            </p>
+                        </div>
                     </>
                 )}
             </CardContent>
@@ -330,24 +340,16 @@ export default function AstrologyPage() {
                   <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />Como descobrir o elemento do seu decanato:</h3>
                     <p>Para descobrir o elemento do seu decanato, consulte as datas específicas do seu signo no Zodíaco para identificar o decanato em que nasceu, e então verifique o elemento que rege cada decanato do seu signo para identificar o elemento. Os decanatos são subdivisões de 10 graus em cada signo, com o primeiro decanato sendo de 0-10 graus, o segundo de 11-20 graus e o terceiro de 21-30 graus.</p>
-                    <h4 className="font-bold">Passo 1: Identificar o seu signo e as datas de nascimento</h4>
-                    <ul className="list-disc list-inside pl-2 space-y-1">
-                      <li><b>Fogo:</b> Áries, Leão, Sagitário</li>
-                      <li><b>Terra:</b> Touro, Virgem, Capricórnio</li>
-                      <li><b>Ar:</b> Gêmeos, Libra, Aquário</li>
-                      <li><b>Água:</b> Câncer, Escorpião, Peixes</li>
-                    </ul>
-                    <h4 className="font-bold">Passo 2: Determine o seu decanato</h4>
-                    <p>Cada signo é dividido em três decanatos:</p>
+                    <h4 className="font-bold">Passo 1: Identificar o seu signo e data de nascimento</h4>
+                    <p>Conheça o seu signo solar. Por exemplo, se você nasceu entre 21 de março e 20 de abril, o seu signo solar é Áries. Consulte as datas dos decanatos, pois as datas exatas para cada decanato variam.</p>
+                    <h4 className="font-bold">Passo 2: Encontrar o elemento do seu decanato</h4>
                      <ul className="list-disc list-inside pl-2 space-y-1">
-                        <li><b>1º Decanato:</b> 0º a 10º grau do signo.</li>
-                        <li><b>2º Decanato:</b> 11º a 20º grau do signo.</li>
-                        <li><b>3º Decanato:</b> 21º a 30º grau do signo.</li>
+                        <li><b>Verifique o elemento do seu signo solar:</b> Fogo (Áries, Leão, Sagitário), Terra (Touro, Virgem, Capricórnio), Ar (Gêmeos, Libra, Aquário), Água (Câncer, Escorpião, Peixes).</li>
+                        <li><b>Identifique o planeta regente do seu decanato:</b> O 1º decanato é regido pelo planeta do próprio signo. O 2º e o 3º são regidos pelos planetas dos outros dois signos do mesmo elemento.</li>
+                        <li><b>Descubra o elemento do planeta regente:</b> Com o planeta do seu decanato em mãos, encontre o elemento associado a ele.</li>
                     </ul>
-                    <h4 className="font-bold">Passo 3: Consulte o elemento que rege seu decanato</h4>
-                    <p>Após identificar o seu decanato (por exemplo, 1º decanato de Touro), você pode consultar a tabela de decanatos e seus elementos associados para encontrar o elemento do seu decanato.</p>
                     <p className="font-bold">Exemplo prático:</p>
-                    <p>Uma pessoa nascida nos primeiros dias do signo deTouro (por exemplo, 21 a 30 de abril) está no primeiro decanato de Touro. O primeiro decanato de Touro é regido pelo próprio signo deTouro, que é um signo de Terra. Portanto, o elemento do primeiro decanato de Touro é Terra.</p>
+                    <p>Uma pessoa nascida nos primeiros dias do signo de Touro (ex: 21 a 30 de abril) está no primeiro decanato de Touro. O primeiro decanato de Touro é regido por Vênus, que é o planeta de Touro (Terra). Portanto, o elemento do decanato é Terra.</p>
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
                     <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
