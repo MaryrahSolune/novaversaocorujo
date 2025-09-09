@@ -30,8 +30,6 @@ const RichListItemSchema = z.object({
 const AstrologicalInterpretationOutputSchema = z.object({
   sunSign: z.string().describe("The user's calculated Sun sign."),
   sunSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Sun sign."),
-  moonSign: z.string().describe("The user's calculated Moon sign."),
-  moonSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Moon sign."),
   ascendantSign: z.string().describe("The user's calculated Ascendant sign."),
   ascendantSignInterpretation: z.string().describe("A 1-2 sentence interpretation of the user's Ascendant sign."),
   
@@ -95,7 +93,6 @@ const interpretationPrompt = ai.definePrompt({
 **PASSO 1: CÁLCULO PRECISO DO MAPA (Ação Obrigatória e Primordial)**
 Antes de qualquer interpretação, você DEVE calcular as seguintes posições astrológicas com base nos dados de nascimento fornecidos. A precisão aqui é fundamental.
 - **Signo Solar (Sol)**
-- **Signo Lunar (Lua)**
 - **Signo Ascendente**
 - **Posição de Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão por signo.**
 
@@ -104,7 +101,6 @@ Com o mapa calculado, gere uma interpretação única e personalizada. Cada mapa
 
 1.  **A Tríade Principal (O Coração da Personalidade):**
     *   **Sol em [Signo Calculado]:** Forneça uma interpretação concisa (1-2 frases) sobre a essência, identidade e propósito do consulente.
-    *   **Lua em [Signo Calculado]::** Descreva em 1-2 frases o mundo emocional, as necessidades e as reações instintivas do consulente.
     *   **Ascendente em [Signo Calculado]:** Explique em 1-2 frases como o consulente se apresenta ao mundo, sua máscara social e sua primeira impressão.
 
 2.  **Análise de Personalidade (SEJA DETALHISTA E POÉTICO):**
@@ -133,6 +129,10 @@ Com o mapa calculado, gere uma interpretação única e personalizada. Cada mapa
 Execute a análise completa, garantindo que cada palavra seja um reflexo preciso do mapa astral único do consulente.`,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 const generateAstrologicalInterpretationFlow = ai.defineFlow(
   {
     name: 'generateAstrologicalInterpretationFlow',
@@ -140,10 +140,25 @@ const generateAstrologicalInterpretationFlow = ai.defineFlow(
     outputSchema: AstrologicalInterpretationOutputSchema,
   },
   async (input) => {
-    const { output } = await interpretationPrompt(input);
-    if (!output) {
-      throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
+    const maxRetries = 3;
+    let attempt = 0;
+    while (attempt < maxRetries) {
+      try {
+        const { output } = await interpretationPrompt(input);
+        if (!output) {
+          throw new Error("A IA não conseguiu gerar uma interpretação astrológica.");
+        }
+        return output;
+      } catch(error: any) {
+        attempt++;
+        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate astrological interpretation after ${attempt} attempts.`, error);
+          throw error;
+        }
+        console.warn(`Attempt ${attempt} for astrological interpretation failed with 503. Retrying in ${attempt}s...`);
+        await sleep(attempt * 1000);
+      }
     }
-    return output;
+    throw new Error("A IA não conseguiu gerar uma interpretação astrológica após múltiplas tentativas.");
   }
 );

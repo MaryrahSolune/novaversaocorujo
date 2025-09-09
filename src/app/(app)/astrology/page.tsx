@@ -174,7 +174,7 @@ export default function AstrologyPage() {
 
       if (result) {
         try {
-          const imageResult = await generateAstralBlessing({ sunSign: result.sunSign, moonSign: result.moonSign, ascendantSign: result.ascendantSign });
+          const imageResult = await generateAstralBlessing({ sunSign: result.sunSign, ascendantSign: result.ascendantSign });
           setAstralImage(imageResult);
         } catch (imgError) {
            console.error("Error generating astral blessing image:", imgError);
@@ -469,13 +469,6 @@ export default function AstrologyPage() {
                                   <div className="flex-1">
                                   <h4 className="font-bold text-lg">Sol em {interpretation.sunSign}</h4>
                                   <p className="text-sm text-muted-foreground text-justify">{interpretation.sunSignInterpretation}</p>
-                                  </div>
-                              </div>
-                                <div className="flex items-start gap-4">
-                                  {getPlanetIcon("Lua")}
-                                  <div className="flex-1">
-                                  <h4 className="font-bold text-lg">Lua em {interpretation.moonSign}</h4>
-                                  <p className="text-sm text-muted-foreground text-justify">{interpretation.moonSignInterpretation}</p>
                                   </div>
                               </div>
                               <div className="flex items-start gap-4">
