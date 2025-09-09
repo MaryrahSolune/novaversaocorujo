@@ -1,5 +1,4 @@
 
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -129,7 +128,7 @@ const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
                                 <MessageSquare className="mr-2 h-4 w-4" /> Ver Resposta
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>
+                        <TooltipContent align="center">
                             <p>{answer}</p>
                         </TooltipContent>
                     </Tooltip>
