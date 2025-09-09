@@ -1,4 +1,3 @@
-
 // src/services/astrologyService.ts
 'use server';
 
@@ -118,129 +117,81 @@ export async function getZodiacSignAndDecanate(birthDate: string): Promise<{ sig
   let decanate = 0;
   let ruler = '';
   
+  // ARIES (21/03 - 20/04)
   if ((month === 3 && day >= 21) || (month === 4 && day <= 20)) {
     sign = 'Áries';
-    if (day <= 31) decanate = 1; // Mar 21-31
-    else if (day <= 10) decanate = 2; // Abr 1-10
-    else decanate = 3; // Abr 11-20
-    ruler = ['Marte', 'Sol', 'Júpiter'][decanate-1];
-    element = 'Fogo';
+    if (day <= 31) { decanate = 1; element = 'Fogo'; ruler = 'Marte'; }
+    else if (day <= 10) { decanate = 2; element = 'Ar'; ruler = 'Sol'; }
+    else { decanate = 3; element = 'Terra'; ruler = 'Júpiter'; }
+  // TOURO (21/04 - 20/05)
   } else if ((month === 4 && day >= 21) || (month === 5 && day <= 20)) {
     sign = 'Touro';
-    if (day <= 30) decanate = 1; // Abr 21-30
-    else if (day <= 10) decanate = 2; // Mai 1-10
-    else decanate = 3; // Mai 11-20
-    ruler = ['Vênus', 'Mercúrio', 'Saturno'][decanate-1];
-    element = 'Terra';
+    if (day <= 30) { decanate = 1; element = 'Terra'; ruler = 'Vênus'; }
+    else if (day <= 10) { decanate = 2; element = 'Terra'; ruler = 'Mercúrio'; }
+    else { decanate = 3; element = 'Água'; ruler = 'Saturno'; }
+  // GÊMEOS (21/05 - 20/06)
   } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
     sign = 'Gêmeos';
-    if (day <= 31) decanate = 1; // Mai 21-31
-    else if (day <= 10) decanate = 2; // Jun 1-10
-    else decanate = 3; // Jun 11-20
-    ruler = ['Mercúrio', 'Vênus', 'Urano'][decanate-1];
-    element = 'Ar';
+    if (day <= 31) { decanate = 1; element = 'Ar'; ruler = 'Mercúrio'; }
+    else if (day <= 10) { decanate = 2; element = 'Ar'; ruler = 'Vênus'; }
+    else { decanate = 3; element = 'Fogo'; ruler = 'Urano'; }
+  // CÂNCER (21/06 - 22/07)
   } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
     sign = 'Câncer';
-    if (day <= 30) decanate = 1; // Jun 21-30
-    else if (day <= 11) decanate = 2; // Jul 1-11
-    else decanate = 3; // Jul 12-22
-    ruler = ['Lua', 'Plutão', 'Netuno'][decanate-1];
-    element = 'Água';
+    if (day <= 30) { decanate = 1; element = 'Água'; ruler = 'Lua'; }
+    else if (day <= 11) { decanate = 2; element = 'Água'; ruler = 'Plutão'; }
+    else { decanate = 3; element = 'Terra'; ruler = 'Netuno'; }
+  // LEÃO (23/07 - 22/08)
   } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
     sign = 'Leão';
-    if (day <= 31) decanate = 1; // Jul 23-31
-    else if (day <= 12) decanate = 2; // Ago 1-12
-    else decanate = 3; // Ago 13-22
-    ruler = ['Sol', 'Júpiter', 'Marte'][decanate-1];
-    element = 'Fogo';
+    if (day <= 31) { decanate = 1; element = 'Fogo'; ruler = 'Sol'; }
+    else if (day <= 12) { decanate = 2; element = 'Ar'; ruler = 'Júpiter'; }
+    else { decanate = 3; element = 'Terra'; ruler = 'Marte'; }
+  // VIRGEM (23/08 - 22/09)
   } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
     sign = 'Virgem';
-    if (day <= 31) decanate = 1; // Ago 23-31
-    else if (day <= 12) decanate = 2; // Set 1-12
-    else decanate = 3; // Set 13-22
-    ruler = ['Mercúrio', 'Saturno', 'Vênus'][decanate-1];
-    element = 'Terra';
+    if (day <= 31) { decanate = 1; element = 'Terra'; ruler = 'Mercúrio'; }
+    else if (day <= 12) { decanate = 2; element = 'Terra'; ruler = 'Saturno'; }
+    else { decanate = 3; element = 'Água'; ruler = 'Vênus'; }
+  // LIBRA (23/09 - 22/10)
   } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
     sign = 'Libra';
-    if (day <= 30) decanate = 1; // Set 23-30
-    else if (day <= 12) decanate = 2; // Out 1-12
-    else decanate = 3; // Out 13-22
-    ruler = ['Vênus', 'Urano', 'Mercúrio'][decanate-1];
-    element = 'Ar';
+    if (day <= 30) { decanate = 1; element = 'Ar'; ruler = 'Vênus'; }
+    else if (day <= 12) { decanate = 2; element = 'Ar'; ruler = 'Urano'; }
+    else { decanate = 3; element = 'Fogo'; ruler = 'Mercúrio'; }
+  // ESCORPIÃO (23/10 - 21/11)
   } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
     sign = 'Escorpião';
-    if (day <= 31) decanate = 1; // Out 23-31
-    else if (day <= 11) decanate = 2; // Nov 1-11
-    else decanate = 3; // Nov 12-21
-    ruler = ['Plutão', 'Netuno', 'Lua'][decanate-1];
-    element = 'Água';
+    if (day <= 31) { decanate = 1; element = 'Água'; ruler = 'Plutão'; }
+    else if (day <= 11) { decanate = 2; element = 'Água'; ruler = 'Netuno'; }
+    else { decanate = 3; element = 'Terra'; ruler = 'Lua'; }
+  // SAGITÁRIO (22/11 - 21/12)
   } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
     sign = 'Sagitário';
-    if (day <= 30) decanate = 1; // Nov 22-30
-    else if (day <= 11) decanate = 2; // Dez 1-11
-    else decanate = 3; // Dez 12-21
-    ruler = ['Júpiter', 'Marte', 'Sol'][decanate-1];
-    element = 'Fogo';
+    if (day <= 30) { decanate = 1; element = 'Fogo'; ruler = 'Júpiter'; }
+    else if (day <= 11) { decanate = 2; element = 'Ar'; ruler = 'Marte'; }
+    else { decanate = 3; element = 'Terra'; ruler = 'Sol'; }
+  // CAPRICÓRNIO (22/12 - 20/01)
   } else if ((month === 12 && day >= 22) || (month === 1 && day <= 20)) {
     sign = 'Capricórnio';
-    if (day <= 31) decanate = 1; // Dez 22-31
-    else if (day <= 10) decanate = 2; // Jan 1-10
-    else decanate = 3; // Jan 11-20
-    ruler = ['Saturno', 'Vênus', 'Mercúrio'][decanate-1];
-    element = 'Terra';
+    if (day <= 31) { decanate = 1; element = 'Terra'; ruler = 'Saturno'; }
+    else if (day <= 10) { decanate = 2; element = 'Terra'; ruler = 'Vênus'; }
+    else { decanate = 3; element = 'Água'; ruler = 'Mercúrio'; }
+  // AQUÁRIO (21/01 - 19/02)
   } else if ((month === 1 && day >= 21) || (month === 2 && day <= 19)) {
     sign = 'Aquário';
-    if (day <= 31) decanate = 1; // Jan 21-31
-    else if (day <= 9) decanate = 2; // Fev 1-9
-    else decanate = 3; // Fev 10-19
-    ruler = ['Urano', 'Mercúrio', 'Vênus'][decanate-1];
-    element = 'Ar';
+    if (day <= 31) { decanate = 1; element = 'Ar'; ruler = 'Urano'; }
+    else if (day <= 9) { decanate = 2; element = 'Ar'; ruler = 'Mercúrio'; }
+    else { decanate = 3; element = 'Fogo'; ruler = 'Vênus'; }
+  // PEIXES (20/02 - 20/03)
   } else if ((month === 2 && day >= 20) || (month === 3 && day <= 20)) {
     sign = 'Peixes';
-    if (day <= 29) decanate = 1; // Fev 20-29
-    else if (day <= 10) decanate = 2; // Mar 1-10
-    else decanate = 3; // Mar 11-20
-    ruler = ['Netuno', 'Lua', 'Plutão'][decanate-1];
-    element = 'Água';
+    if (day <= 29) { decanate = 1; element = 'Água'; ruler = 'Netuno'; }
+    else if (day <= 10) { decanate = 2; element = 'Água'; ruler = 'Lua'; }
+    else { decanate = 3; element = 'Terra'; ruler = 'Plutão'; }
   } else {
     throw new Error("Não foi possível determinar o signo para a data fornecida.");
   }
-
-  // A lógica para o elemento do decanato precisa ser mais complexa
-  // e baseada na triplicidade do regente.
-  // Por simplicidade aqui, vamos manter a regra da mestra que pode variar.
-  // Exemplo da mestra: 2o decanato de Áries (regente Sol) seria Ar. Isso é uma regra específica.
-  // Vamos aplicar a regra padrão de triplicidades por agora, que é mais consistente.
-  // O regente do 2o decanato de Áries é o Sol (Leão), que é um signo de Fogo.
-  // A mestra pode estar usando um sistema diferente que precisa ser codificado aqui.
-
-  // Por enquanto, retornaremos o elemento principal do signo.
-  // A IA fará a interpretação da combinação do signo com o regente do decanato.
-  // A lógica exata de qual elemento o *decanato* tem (diferente do signo)
-  // pode variar entre escolas astrológicas.
-  // A metodologia enviada pelo usuário parece ser uma dessas escolas.
-  // Ex: 2o decanato de Aries => Ar. 1o => Fogo, 3o => Terra.
-  if (sign === 'Áries') {
-      if (decanate === 1) element = 'Fogo';
-      else if (decanate === 2) element = 'Ar'; // Como orientado pela mestra
-      else element = 'Terra'; // Suposição baseada no exemplo
-  }
-  // Esta lógica precisaria ser expandida para todos os signos para ser completa.
-  // Por agora, o mais seguro é retornar o elemento do signo e deixar a IA lidar com a nuance do regente.
-  
-  if (sign === 'Áries') {element = 'Fogo';}
-  if (sign === 'Touro') {element = 'Terra';}
-  if (sign === 'Gêmeos') {element = 'Ar';}
-  if (sign === 'Câncer') {element = 'Água';}
-  if (sign === 'Leão') {element = 'Fogo';}
-  if (sign === 'Virgem') {element = 'Terra';}
-  if (sign === 'Libra') {element = 'Ar';}
-  if (sign === 'Escorpião') {element = 'Água';}
-  if (sign === 'Sagitário') {element = 'Fogo';}
-  if (sign === 'Capricórnio') {element = 'Terra';}
-  if (sign === 'Aquário') {element = 'Ar';}
-  if (sign === 'Peixes') {element = 'Água';}
-
 
   return { sign, decanate, ruler, element };
 }
