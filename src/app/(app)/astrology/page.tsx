@@ -14,7 +14,6 @@ import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstr
 import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
 import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
-import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -83,56 +82,6 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
-const ElementCard = ({ interpretation, isLoading }: { interpretation: ElementInterpretationOutput | null, isLoading: boolean }) => {
-  const getElementIcon = (elementName: string | null) => {
-    if (!elementName) return <Sparkles className="h-7 w-7 text-primary" />;
-
-    const iconMap: Record<string, React.ReactNode> = {
-      'Fogo': <Flame className="h-7 w-7 text-red-500" />,
-      'Terra': <Mountain className="h-7 w-7 text-green-700" />,
-      'Ar': <Wind className="h-7 w-7 text-sky-400" />,
-      'Água': <Droplets className="h-7 w-7 text-blue-500" />,
-    };
-    return iconMap[elementName] || <Sparkles className="h-7 w-7 text-primary" />;
-  };
-
-  return (
-    <div className="animated-aurora-background rounded-xl">
-      <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-        {isLoading ? (
-           <CardContent className="p-0 space-y-4">
-              <div className="flex items-center gap-3">
-                  <Skeleton className="h-8 w-8 rounded-full" />
-                  <Skeleton className="h-7 w-40" />
-              </div>
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-3/4" />
-           </CardContent>
-        ) : interpretation ? (
-          <>
-            <CardHeader className="p-0 mb-4">
-              <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
-                {getElementIcon(interpretation.interpretation.split(':')[0].replace('Seu Elemento: ', ''))} Seu Elemento
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-0 space-y-4">
-              <p className="text-foreground/90 italic text-justify">
-                  {interpretation.interpretation}
-              </p>
-              <Separator className="my-4 bg-primary/20" />
-               <blockquote className="border-l-2 border-accent pl-3 text-sm font-semibold">
-                {interpretation.advice}
-              </blockquote>
-            </CardContent>
-          </>
-        ) : null}
-      </Card>
-    </div>
-  );
-};
-
-
 export default function AstrologyPage() {
   const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   const { t } = useLanguage();
@@ -145,7 +94,6 @@ export default function AstrologyPage() {
   const [decanateResult, setDecanateResult] = useState<DecanateInterpretationOutput | null>(null);
   const [astralCyclesResult, setAstralCyclesResult] = useState<AstralHellAndParadiseOutput | null>(null);
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
-  const [elementInterpretation, setElementInterpretation] = useState<ElementInterpretationOutput | null>(null);
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -198,7 +146,6 @@ export default function AstrologyPage() {
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
-    setElementInterpretation(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
@@ -212,17 +159,15 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes] = await Promise.all([
+        const [decanateRes, dailyMsgRes, astralCyclesRes] = await Promise.all([
              generateDecanateInterpretation({ birthDate }),
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
-             generateElementInterpretation({ sunSign: zodiacInfo.sign, element: zodiacInfo.element })
         ]);
 
         setDecanateResult(decanateRes);
         setDailyMessage(dailyMsgRes.dailyMessage);
         setAstralCyclesResult(astralCyclesRes);
-        setElementInterpretation(elementRes);
 
         toast({ title: "Análise Gerada!", description: "A sabedoria dos astros foi revelada." });
 
@@ -243,7 +188,6 @@ export default function AstrologyPage() {
     setDailyMessage(null);
     setError(null);
     setIsLoading(false);
-    setElementInterpretation(null);
   };
   
   return (
@@ -404,7 +348,6 @@ export default function AstrologyPage() {
                         unoptimized
                     />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
-                    <ElementCard interpretation={elementInterpretation} isLoading={isLoading} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
@@ -412,7 +355,7 @@ export default function AstrologyPage() {
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-6 text-center">
                                 <CardTitle className="text-3xl font-serif text-primary">Análise do seu Decanato</CardTitle>
-                                <CardDescription className="text-lg font-semibold">{decanateResult.sign} - {decanateResult.decanate}° Decanato (Regente: {decanateResult.ruler})</CardDescription>
+                                <CardDescription className="text-lg font-semibold">{decanateResult.sign} - {decanateResult.decanate}º Decanato (Regente: {decanateResult.ruler})</CardDescription>
                             </CardHeader>
                             <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                                 <p>{decanateResult.interpretation}</p>
