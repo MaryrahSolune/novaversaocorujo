@@ -375,7 +375,6 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
-                    <ElementCard element={userElement} />
                     <Image
                         src="/img/CORE ASTROL.gif"
                         alt="Coração Cósmico"
@@ -385,6 +384,7 @@ export default function AstrologyPage() {
                         unoptimized
                     />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+                    <ElementCard element={userElement} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
