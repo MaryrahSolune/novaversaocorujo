@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
@@ -412,6 +412,25 @@ export default function AstrologyPage() {
       
       {decanateResult && !isLoading && (
         <>
+           <div className="text-center mb-8">
+              <div className="flex justify-center items-center gap-4">
+                <h2 className="text-3xl font-serif text-foreground">
+                  Análise Astral para {currentUser?.displayName}
+                </h2>
+                <Button variant="outline" size="icon" onClick={() => handleReset()}>
+                  <Edit className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />{' '}
+                  {birthDate
+                    ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
+                    : 'N/A'}
+                </div>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                 <div className="lg:col-span-1 space-y-8">
                     {dailyMessage && (
