@@ -143,41 +143,27 @@ const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
 const getElementIcon = (elementName: string | null) => {
     if (!elementName) return <Star className="h-6 w-6 text-primary"/>;
     const lowerCaseElement = elementName.toLowerCase();
-    if (lowerCaseElement.includes('fogo')) return <Flame className="h-6 w-6 text-red-500" />;
-    if (lowerCaseElement.includes('terra')) return <Mountain className="h-6 w-6 text-green-600" />;
-    if (lowerCaseElement.includes('ar')) return <Wind className="h-6 w-6 text-sky-400" />;
-    if (lowerCaseElement.includes('água')) return <Droplets className="h-6 w-6 text-blue-500" />;
+    if (lowerCaseElement.includes('fogo')) return <Flame className="h-5 w-5 text-red-500" />;
+    if (lowerCaseElement.includes('terra')) return <Mountain className="h-5 w-5 text-green-600" />;
+    if (lowerCaseElement.includes('ar')) return <Wind className="h-5 w-5 text-sky-400" />;
+    if (lowerCaseElement.includes('água')) return <Droplets className="h-5 w-5 text-blue-500" />;
     return <Star className="h-6 w-6 text-primary"/>;
 };
 
-// New Component to render text with element icons inline
-const RichTextWithIcons = ({ text }: { text: string }) => {
-  const iconMap: Record<string, React.ReactNode> = {
-    'fogo': <Flame className="inline-block h-4 w-4 mx-1 text-red-500" />,
-    'terra': <Mountain className="inline-block h-4 w-4 mx-1 text-green-600" />,
-    'ar': <Wind className="inline-block h-4 w-4 mx-1 text-sky-400" />,
-    'água': <Droplets className="inline-block h-4 w-4 mx-1 text-blue-500" />
-  };
-
-  // Regex to find element keywords, case-insensitive
-  const regex = new RegExp(`(fogo|terra|ar|água)`, 'gi');
-  const parts = text.split(regex);
-
-  return (
-    <>
-      {parts.map((part, index) => {
-        const lowerCasePart = part.toLowerCase();
-        if (iconMap[lowerCasePart]) {
-          return <React.Fragment key={index}>{part}{iconMap[lowerCasePart]}</React.Fragment>;
-        }
-        return <React.Fragment key={index}>{part}</React.Fragment>;
-      })}
-    </>
-  );
-};
-
+const getOppositeElement = (elementName: string | null) => {
+    if (!elementName) return null;
+    const lowerCaseElement = elementName.toLowerCase();
+    if (lowerCaseElement.includes('fogo')) return 'água';
+    if (lowerCaseElement.includes('terra')) return 'ar';
+    if (lowerCaseElement.includes('ar')) return 'terra';
+    if (lowerCaseElement.includes('água')) return 'fogo';
+    return null;
+}
 
 const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpretationOutput | null, isLoading: boolean }) => {
+    
+    const oppositeElement = getOppositeElement(elementData?.element || null);
+
     return (
       <div className="animated-aurora-background rounded-xl">
         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
@@ -199,12 +185,18 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     </div>
                 ) : elementData && (
                     <>
-                        <p className="font-serif text-base text-justify">
-                           <RichTextWithIcons text={elementData.interpretation} />
-                        </p>
-                        <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent break-words">
-                           <RichTextWithIcons text={elementData.advice} />
-                        </blockquote>
+                        <div className="flex items-start gap-3">
+                            <span className="mt-1">{getElementIcon(elementData.element)}</span>
+                            <p className="font-serif text-base text-justify flex-1">
+                                {elementData.interpretation}
+                            </p>
+                        </div>
+                        <div className="flex items-start gap-3">
+                           <span className="mt-1">{getElementIcon(oppositeElement)}</span>
+                           <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent flex-1">
+                              {elementData.advice}
+                           </blockquote>
+                        </div>
                        <EnigmaCard text={elementData.surprise.text} answer={elementData.surprise.answer} />
                     </>
                 )}
