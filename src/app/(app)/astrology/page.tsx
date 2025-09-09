@@ -403,6 +403,14 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
+                    <Image
+                        src="/img/CORE ASTROL.gif"
+                        alt="Coração Cósmico"
+                        data-ai-hint="cosmic heart animation"
+                        width={500}
+                        height={500}
+                        unoptimized
+                    />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                     <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
