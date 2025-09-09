@@ -115,10 +115,10 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     </div>
                 ) : elementData && (
                     <>
-                        <p className="text-base text-foreground/90 italic text-justify">
+                        <p className="text-base text-foreground/90 font-serif text-justify">
                             {elementData.interpretation}
                         </p>
-                        <blockquote className="text-base border-l-4 border-accent pl-4 font-semibold text-foreground">
+                        <blockquote className="text-base border-l-4 border-accent pl-4 font-semibold text-foreground font-serif text-justify">
                            {elementData.advice}
                         </blockquote>
                         <div className="pt-4">
@@ -126,7 +126,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                                 <Gift className="h-4 w-4" />
                                 <span>Presente do Oráculo</span>
                             </div>
-                            <p className="text-base text-muted-foreground italic mt-1">
+                            <p className="text-base text-muted-foreground font-serif italic mt-1 text-justify">
                                 {elementData.surprise}
                             </p>
                         </div>
