@@ -30,18 +30,19 @@ const READING_COST = 2;
 const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
   const getPlanetIcon = (planetName: string) => {
     const lowerCasePlanet = planetName.toLowerCase();
-    const iconClass = "h-5 w-5 text-primary";
-    if (lowerCasePlanet.includes('sol')) return <SunIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('lua')) return <MoonIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('mercúrio')) return <MercuryIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('vênus')) return <VenusIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('marte')) return <MarsIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('júpiter')) return <JupiterIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('saturno')) return <SaturnIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('urano')) return <UranusIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className={iconClass} />;
-    if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={iconClass} />;
-    return <Star className={iconClass} />;
+    const baseClass = "h-5 w-5";
+    
+    if (lowerCasePlanet.includes('sol')) return <SunIcon className={`${baseClass} text-yellow-400`} />;
+    if (lowerCasePlanet.includes('lua')) return <MoonIcon className={`${baseClass} text-gray-300`} />;
+    if (lowerCasePlanet.includes('mercúrio')) return <MercuryIcon className={`${baseClass} text-gray-400`} />;
+    if (lowerCasePlanet.includes('vênus')) return <VenusIcon className={`${baseClass} text-pink-400`} />;
+    if (lowerCasePlanet.includes('marte')) return <MarsIcon className={`${baseClass} text-red-500`} />;
+    if (lowerCasePlanet.includes('júpiter')) return <JupiterIcon className={`${baseClass} text-orange-400`} />;
+    if (lowerCasePlanet.includes('saturno')) return <SaturnIcon className={`${baseClass} text-amber-600`} />;
+    if (lowerCasePlanet.includes('urano')) return <UranusIcon className={`${baseClass} text-cyan-400`} />;
+    if (lowerCasePlanet.includes('netuno')) return <NeptuneIcon className={`${baseClass} text-blue-400`} />;
+    if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={`${baseClass} text-purple-400`} />;
+    return <Star className={`${baseClass} text-primary`} />;
   };
 
   return (
