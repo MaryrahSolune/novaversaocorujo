@@ -96,3 +96,150 @@ export async function getTodayTransits(): Promise<PlanetTransit[]> {
   // Retorna os dados mockados para o dia calculado
   return MOCK_TRANSIT_SETS[index];
 }
+
+
+/**
+ * Determines the Zodiac sign and decanate based on a birth date.
+ * @param birthDate The birth date in "YYYY-MM-DD" format.
+ * @returns An object with the sign, decanate, ruler, and element, or null if the date is invalid.
+ */
+export function getZodiacSignAndDecanate(birthDate: string): { sign: string; decanate: number; ruler: string; element: string } | null {
+  const [year, month, day] = birthDate.split('-').map(Number);
+  if (!year || !month || !day) return null;
+
+  let sign = '';
+  let decanate = 0;
+  let ruler = '';
+  let element = '';
+
+  if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) {
+    sign = 'Áries';
+    element = 'Fogo';
+    if (day <= 30) { decanate = 1; ruler = 'Marte'; }
+    else if (day <= 10) { decanate = 2; ruler = 'Sol'; }
+    else { decanate = 3; ruler = 'Júpiter'; }
+  } else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) {
+    sign = 'Touro';
+    element = 'Terra';
+    if (day <= 30) { decanate = 1; ruler = 'Vênus'; }
+    else if (day <= 10) { decanate = 2; ruler = 'Mercúrio'; }
+    else { decanate = 3; ruler = 'Saturno'; }
+  } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
+    sign = 'Gêmeos';
+    element = 'Ar';
+    if (day <= 31) { decanate = 1; ruler = 'Mercúrio'; }
+    else if (day <= 10) { decanate = 2; ruler = 'Vênus'; }
+    else { decanate = 3; ruler = 'Urano'; }
+  } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
+    sign = 'Câncer';
+    element = 'Água';
+    if (day <= 30) { decanate = 1; ruler = 'Lua'; }
+    else if (day <= 11) { decanate = 2; ruler = 'Plutão'; }
+    else { decanate = 3; ruler = 'Netuno'; }
+  } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
+    sign = 'Leão';
+    element = 'Fogo';
+    if (day <= 31) { decanate = 1; ruler = 'Sol'; }
+    else if (day <= 12) { decanate = 2; ruler = 'Júpiter'; }
+    else { decanate = 3; ruler = 'Marte'; }
+  } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
+    sign = 'Virgem';
+    element = 'Terra';
+    if (day <= 31) { decanate = 1; ruler = 'Mercúrio'; }
+    else if (day <= 12) { decanate = 2; ruler = 'Saturno'; }
+    else { decanate = 3; ruler = 'Vênus'; }
+  } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
+    sign = 'Libra';
+    element = 'Ar';
+    if (day <= 30) { decanate = 1; ruler = 'Vênus'; }
+    else if (day <= 12) { decanate = 2; ruler = 'Urano'; }
+    else { decanate = 3; ruler = 'Mercúrio'; }
+  } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
+    sign = 'Escorpião';
+    element = 'Água';
+    if (day <= 31) { decanate = 1; ruler = 'Plutão'; }
+    else if (day <= 11) { decanate = 2; ruler = 'Netuno'; }
+    else { decanate = 3; ruler = 'Lua'; }
+  } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
+    sign = 'Sagitário';
+    element = 'Fogo';
+    if (day <= 30) { decanate = 1; ruler = 'Júpiter'; }
+    else if (day <= 11) { decanate = 2; ruler = 'Marte'; }
+    else { decanate = 3; ruler = 'Sol'; }
+  } else if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) {
+    sign = 'Capricórnio';
+    element = 'Terra';
+    if (day <= 31) { decanate = 1; ruler = 'Saturno'; }
+    else if (day <= 9) { decanate = 2; ruler = 'Vênus'; }
+    else { decanate = 3; ruler = 'Mercúrio'; }
+  } else if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) {
+    sign = 'Aquário';
+    element = 'Ar';
+    if (day <= 30) { decanate = 1; ruler = 'Urano'; }
+    else if (day <= 8) { decanate = 2; ruler = 'Mercúrio'; }
+    else { decanate = 3; ruler = 'Vênus'; }
+  } else if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) {
+    sign = 'Peixes';
+    element = 'Água';
+    if (day <= 29) { decanate = 1; ruler = 'Netuno'; }
+    else if (day <= 10) { decanate = 2; ruler = 'Lua'; }
+    else { decanate = 3; ruler = 'Plutão'; }
+  } else {
+    return null; // Invalid date
+  }
+
+  // Fallback decanate calculation based on day of the month within the sign period
+  const dateRanges = {
+    'Áries': { start: [3, 21], end: [4, 19] },
+    'Touro': { start: [4, 20], end: [5, 20] },
+    'Gêmeos': { start: [5, 21], end: [6, 20] },
+    'Câncer': { start: [6, 21], end: [7, 22] },
+    'Leão': { start: [7, 23], end: [8, 22] },
+    'Virgem': { start: [8, 23], end: [9, 22] },
+    'Libra': { start: [9, 23], end: [10, 22] },
+    'Escorpião': { start: [10, 23], end: [11, 21] },
+    'Sagitário': { start: [11, 22], end: [12, 21] },
+    'Capricórnio': { start: [12, 22], end: [1, 19] },
+    'Aquário': { start: [1, 20], end: [2, 18] },
+    'Peixes': { start: [2, 19], end: [3, 20] },
+  };
+
+  const currentSignRange = dateRanges[sign as keyof typeof dateRanges];
+  if (currentSignRange) {
+    const startDay = currentSignRange.start[1];
+    if (month === currentSignRange.start[0]) {
+      if (day >= startDay && day < startDay + 10) {
+        decanate = 1;
+      } else {
+        decanate = 2;
+      }
+    } else { // month === currentSignRange.end[0]
+      const daysIntoSign = (new Date(year, month - 1, day).getTime() - new Date(year, currentSignRange.start[0] - 1, currentSignRange.start[1]).getTime()) / (1000 * 3600 * 24);
+      if (daysIntoSign < 10) {
+        decanate = 1;
+      } else if (daysIntoSign < 20) {
+        decanate = 2;
+      } else {
+        decanate = 3;
+      }
+    }
+
+    // Assign rulers based on the corrected decanate
+    if (sign === 'Áries') { ruler = ['Marte', 'Sol', 'Júpiter'][decanate - 1]; }
+    if (sign === 'Touro') { ruler = ['Vênus', 'Mercúrio', 'Saturno'][decanate - 1]; }
+    if (sign === 'Gêmeos') { ruler = ['Mercúrio', 'Vênus', 'Urano'][decanate - 1]; }
+    if (sign === 'Câncer') { ruler = ['Lua', 'Plutão', 'Netuno'][decanate - 1]; }
+    if (sign === 'Leão') { ruler = ['Sol', 'Júpiter', 'Marte'][decanate - 1]; }
+    if (sign === 'Virgem') { ruler = ['Mercúrio', 'Saturno', 'Vênus'][decanate - 1]; }
+    if (sign === 'Libra') { ruler = ['Vênus', 'Urano', 'Mercúrio'][decanate - 1]; }
+    if (sign === 'Escorpião') { ruler = ['Plutão', 'Netuno', 'Lua'][decanate - 1]; }
+    if (sign === 'Sagitário') { ruler = ['Júpiter', 'Marte', 'Sol'][decanate - 1]; }
+    if (sign === 'Capricórnio') { ruler = ['Saturno', 'Vênus', 'Mercúrio'][decanate - 1]; }
+    if (sign === 'Aquário') { ruler = ['Urano', 'Mercúrio', 'Vênus'][decanate - 1]; }
+    if (sign === 'Peixes') { ruler = ['Netuno', 'Lua', 'Plutão'][decanate - 1]; }
+
+  }
+
+  return { sign, decanate, ruler, element };
+}
+

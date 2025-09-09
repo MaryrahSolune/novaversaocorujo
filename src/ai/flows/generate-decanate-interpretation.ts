@@ -1,0 +1,96 @@
+
+'use server';
+
+/**
+ * @fileOverview Flow for generating a personalized astrological interpretation based on the user's decanate.
+ *
+ * - generateDecanateInterpretation - A function that initiates the interpretation.
+ * - GenerateDecanateInterpretationInput - The input type for the function.
+ * - DecanateInterpretationOutput - The return type for the function.
+ */
+
+import { ai } from '@/ai/genkit';
+import { z } from 'zod';
+import { getZodiacSignAndDecanate } from '@/services/astrologyService';
+
+const GenerateDecanateInterpretationInputSchema = z.object({
+  birthDate: z.string().describe("The user's birth date in YYYY-MM-DD format."),
+});
+export type GenerateDecanateInterpretationInput = z.infer<typeof GenerateDecanateInterpretationInputSchema>;
+
+
+const DecanateInterpretationOutputSchema = z.object({
+  sign: z.string().describe("The user's zodiac sign."),
+  decanate: z.number().describe("The decanate number (1, 2, or 3)."),
+  ruler: z.string().describe("The ruling planet of the decanate."),
+  interpretation: z.string().describe("A detailed and personalized interpretation of the user's personality based on their sign and decanate ruler, including their unique traits, strengths, and challenges."),
+});
+export type DecanateInterpretationOutput = z.infer<typeof DecanateInterpretationOutputSchema>;
+
+
+export async function generateDecanateInterpretation(input: GenerateDecanateInterpretationInput): Promise<DecanateInterpretationOutput> {
+  return generateDecanateFlow(input);
+}
+
+
+// Internal schema for the prompt, which includes the calculated decanate info.
+const DecanatePromptInputSchema = z.object({
+    sign: z.string(),
+    decanate: z.number(),
+    ruler: z.string(),
+    element: z.string(),
+});
+
+const decanateInterpretationPrompt = ai.definePrompt({
+  name: 'decanateInterpretationPrompt',
+  input: { schema: DecanatePromptInputSchema },
+  output: { schema: z.object({
+    interpretation: z.string().describe("Uma análise detalhada da personalidade do consulente, com pelo menos 3 parágrafos, explicando como o planeta regente do decanato influencia as características do seu signo solar. A análise deve ser poética, profunda e útil, abordando os pontos fortes e os desafios dessa combinação única.")
+  }) },
+  prompt: `Você é uma astróloga sábia e poeta. Sua tarefa é criar uma análise astrológica personalizada baseada no decanato do consulente.
+
+**Dados do Consulente:**
+- **Signo Solar:** {{sign}} (Elemento: {{element}})
+- **Decanato:** {{decanate}}º
+- **Planeta Regente do Decanato:** {{ruler}}
+
+**Instruções:**
+
+1.  **Introdução:** Comece explicando brevemente o que é um decanato e como o planeta regente, **{{ruler}}**, adiciona uma camada única de personalidade às características do signo de **{{sign}}**.
+2.  **Análise da Personalidade (Parágrafo 1):** Descreva como a energia de **{{ruler}}** se mistura com a energia de **{{sign}}**. Por exemplo, se for Áries (regido por Marte) no 2º decanato (regido pelo Sol), explique como o brilho e a criatividade do Sol (Leão) se manifestam através da energia impulsiva e corajosa de Áries. Fale sobre os talentos e pontos fortes que essa combinação cria.
+3.  **Desafios e Lições (Parágrafo 2):** Detalhe os desafios ou pontos de atenção dessa combinação. Usando o mesmo exemplo, a combinação Marte-Sol pode levar a uma necessidade excessiva de ser o centro das atenções ou a uma certa arrogância. Dê conselhos sobre como equilibrar essas energias.
+4.  **Expressão no Mundo (Parágrafo 3):** Conclua explicando como essa pessoa tende a se expressar no mundo — no trabalho, nos relacionamentos e em seus projetos pessoais. Dê uma orientação final sobre como abraçar plenamente essa combinação única de energias para viver uma vida mais autêntica e realizada.
+
+Use uma linguagem poética e inspiradora, mas mantenha a análise clara e prática.
+`,
+});
+
+const generateDecanateFlow = ai.defineFlow(
+  {
+    name: 'generateDecanateFlow',
+    inputSchema: GenerateDecanateInterpretationInputSchema,
+    outputSchema: DecanateInterpretationOutputSchema,
+  },
+  async (input) => {
+    // 1. Determine the decanate from the birth date.
+    const decanateInfo = getZodiacSignAndDecanate(input.birthDate);
+    if (!decanateInfo) {
+      throw new Error("Could not determine the zodiac sign and decanate for the provided date.");
+    }
+    
+    // 2. Generate the interpretation using the decanate info.
+    const { output } = await decanateInterpretationPrompt(decanateInfo);
+
+    if (!output) {
+      throw new Error("The AI failed to generate a decanate interpretation.");
+    }
+
+    // 3. Return the combined result.
+    return {
+      sign: decanateInfo.sign,
+      decanate: decanateInfo.decanate,
+      ruler: decanateInfo.ruler,
+      interpretation: output.interpretation,
+    };
+  }
+);

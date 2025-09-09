@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -6,20 +7,24 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
-import { getTodayTransits, type PlanetTransit } from '@/services/astrologyService';
-import { generateDailyAstrologyReading, type GenerateDailyAstrologyReadingOutput } from '@/ai/flows/generate-daily-astrology-reading';
+import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
+import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
+import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
 import { 
     SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon 
 } from '@/components/MysticIcons';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { deductCredit } from '@/services/creditService';
+
+const READING_COST = 2;
 
 // Componente para o quadro de trânsitos diários
 const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[], isLoading: boolean }) => {
@@ -56,7 +61,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
             </div>
           ) : (
             <ul className="space-y-3">
-              {transits.map((transit, index) => (
+              {transits.filter(t => !t.planet.toLowerCase().includes('lua')).map((transit, index) => (
                 <li key={index} className="flex justify-between items-center text-foreground/90 font-medium">
                   <span className="flex items-center gap-2">
                     {getPlanetIcon(transit.planet)}
@@ -73,23 +78,24 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
-const sunSigns = [
-    'Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem',
-    'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes'
-];
 
 export default function AstrologyPage() {
-  const { loading: authLoading } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
+  const [birthDate, setBirthDate] = useState<string>('');
   const [dailyTransits, setDailyTransits] = useState<PlanetTransit[]>([]);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
-  const [selectedSunSign, setSelectedSunSign] = useState<string>('');
+  const [decanateResult, setDecanateResult] = useState<DecanateInterpretationOutput | null>(null);
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
-  const [isLoadingMessage, setIsLoadingMessage] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
+  const creditsBalance = userCredits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
+  
   useEffect(() => {
     const fetchTransits = async () => {
       try {
@@ -105,42 +111,74 @@ export default function AstrologyPage() {
     fetchTransits();
   }, []);
   
-  const handleGenerateMessage = useCallback(async () => {
-    if (!selectedSunSign || dailyTransits.length === 0) {
+  const handleGenerateReading = useCallback(async () => {
+    if (!birthDate) {
       toast({
-        title: "Seleção Necessária",
-        description: "Por favor, selecione seu signo solar para receber a mensagem do dia.",
+        title: "Data Necessária",
+        description: "Por favor, insira sua data de nascimento.",
         variant: "destructive"
       });
       return;
     }
-    setIsLoadingMessage(true);
-    setDailyMessage(null);
-    try {
-      const result = await generateDailyAstrologyReading({
-        sunSign: selectedSunSign,
-        transits: dailyTransits,
-      });
-      setDailyMessage(result.dailyMessage);
-    } catch (error) {
-      console.error("Error generating daily message:", error);
-      toast({
-        title: "Erro ao Gerar Mensagem",
-        description: "Não foi possível buscar sua mensagem do dia. Tente novamente mais tarde.",
-        variant: "destructive"
-      });
-    } finally {
-      setIsLoadingMessage(false);
+    if (!currentUser) {
+        toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
+        return;
     }
-  }, [selectedSunSign, dailyTransits, toast]);
+     if (creditsLoading) return;
+    if (!hasSufficientCredits) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
 
-  if (authLoading) {
-    return (
-        <div className="container mx-auto p-8 flex justify-center">
-            <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        </div>
-    );
-  }
+    setIsLoading(true);
+    setError(null);
+    setDecanateResult(null);
+    setDailyMessage(null);
+
+    try {
+        const zodiacInfo = getZodiacSignAndDecanate(birthDate);
+        if (!zodiacInfo) {
+            throw new Error("Não foi possível determinar o signo para a data fornecida.");
+        }
+
+        const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+        if (!deductionResult.success) {
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+        }
+        await refreshCredits();
+
+        const [decanateRes, dailyMsgRes] = await Promise.all([
+             generateDecanateInterpretation({ birthDate }),
+             generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits })
+        ]);
+
+        setDecanateResult(decanateRes);
+        setDailyMessage(dailyMsgRes.dailyMessage);
+
+        toast({ title: "Análise Gerada!", description: "A sabedoria dos decanatos foi revelada." });
+
+    } catch (err: any) {
+      console.error("Error generating decanate interpretation:", err);
+      const errorMessage = err.message || "Não foi possível gerar sua análise astrológica.";
+      setError(errorMessage);
+      toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
+    } finally {
+      setIsLoading(false);
+    }
+  }, [birthDate, currentUser, creditsLoading, hasSufficientCredits, dailyTransits, toast, refreshCredits]);
+
+  const handleReset = () => {
+    setBirthDate('');
+    setDecanateResult(null);
+    setDailyMessage(null);
+    setError(null);
+    setIsLoading(false);
+  };
   
   return (
     <div className="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8 space-y-8">
@@ -153,80 +191,124 @@ export default function AstrologyPage() {
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary flex items-center justify-center gap-3">
           <Sparkles className="h-10 w-10" />
-          Oráculo dos Trânsitos Diários
+          Oráculo dos Decanatos
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Acompanhe as energias do dia e receba uma mensagem dos astros para o seu signo solar.
+          Descubra as nuances do seu signo solar através da sabedoria dos decanatos.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        <div className="lg:col-span-1">
-          <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+      {error && (
+         <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
+          <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-md shadow-lg border-destructive">
+            <CardHeader>
+              <CardTitle className="text-destructive-foreground font-serif">{t('errorOccurredCardTitle')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-destructive-foreground">{error}</p>
+                 <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Tentar Novamente
+                </Button>
+            </CardContent>
+          </Card>
         </div>
+      )}
 
-        <div className="lg:col-span-2 space-y-8">
-            <div className="animated-aurora-background rounded-xl">
-                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4">
-                        <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
-                            <Wand2 className="h-7 w-7 text-primary" /> Mensagem do Dia
-                        </CardTitle>
-                        <CardDescription>Selecione seu signo solar para receber uma orientação diária.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="p-0 space-y-4">
-                        <div>
-                            <Label htmlFor="sun-sign-select">Seu Signo Solar</Label>
-                             <Select value={selectedSunSign} onValueChange={setSelectedSunSign}>
-                                <SelectTrigger id="sun-sign-select" className="w-full mt-2">
-                                <SelectValue placeholder="Selecione seu signo..." />
-                                </SelectTrigger>
-                                <SelectContent>
-                                {sunSigns.map((sign) => (
-                                    <SelectItem key={sign} value={sign}>{sign}</SelectItem>
-                                ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <Button onClick={handleGenerateMessage} disabled={isLoadingMessage || !selectedSunSign} className="w-full">
-                            {isLoadingMessage && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Gerar Mensagem
-                        </Button>
-                    </CardContent>
-                </Card>
-            </div>
-            
-            {isLoadingMessage ? (
-                 <div className="animated-aurora-background rounded-xl">
-                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 min-h-[150px]">
-                        <CardContent className="p-0 space-y-2 flex flex-col items-center justify-center h-full">
-                           <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                           <p className="font-semibold text-muted-foreground mt-2">Canalizando a mensagem dos astros...</p>
-                        </CardContent>
-                    </Card>
-                </div>
-            ) : dailyMessage && (
-                <div className="animated-aurora-background rounded-xl">
-                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                        <CardHeader className="p-0 mb-4">
-                            <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
-                                Para {selectedSunSign}:
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0">
-                            <p className="text-foreground/90 italic text-justify text-lg">
-                            {dailyMessage}
-                            </p>
-                        </CardContent>
-                    </Card>
-                </div>
-            )}
+      {!decanateResult && !isLoading && (
+        <div className="max-w-xl mx-auto animated-aurora-background rounded-xl">
+            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                <CardHeader className="p-0 mb-4 text-center">
+                    <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center justify-center gap-3">
+                        <Calendar className="h-7 w-7 text-primary" /> Revelar meu Caminho
+                    </CardTitle>
+                    <CardDescription>Insira sua data de nascimento para a análise.</CardDescription>
+                </CardHeader>
+                <CardContent className="p-0 space-y-4">
+                    <div>
+                        <Label htmlFor="birth-date">Sua Data de Nascimento</Label>
+                        <Input
+                            id="birth-date"
+                            type="date"
+                            value={birthDate}
+                            onChange={(e) => setBirthDate(e.target.value)}
+                            className="w-full mt-2"
+                            disabled={isLoading}
+                         />
+                    </div>
+                     <div className="text-center text-sm font-semibold text-muted-foreground">
+                      {creditsLoading ? (
+                          <Skeleton className="h-5 w-40 mx-auto" />
+                      ) : (
+                         `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
+                      )}
+                    </div>
+                    <Button onClick={handleGenerateReading} disabled={isLoading || creditsLoading || !birthDate || !hasSufficientCredits} className="w-full">
+                        {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        Gerar Análise do Decanato
+                    </Button>
+                </CardContent>
+            </Card>
         </div>
-      </div>
+      )}
+
+      {isLoading && (
+         <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full">
+            <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+            <p className="font-semibold text-muted-foreground text-center">
+                Alinhando as estrelas para você...
+            </p>
+        </div>
+      )}
       
-      <div className="mt-8 space-y-4">
-        <AdSlot id="ad-astrology-bottom" />
-      </div>
+      {decanateResult && !isLoading && (
+        <>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <div className="lg:col-span-1 space-y-8">
+                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+                    {dailyMessage && (
+                         <div className="animated-aurora-background rounded-xl">
+                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                <CardHeader className="p-0 mb-4">
+                                <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
+                                    <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
+                                </CardTitle>
+                                <CardDescription>Para o seu signo: {decanateResult.sign}</CardDescription>
+                                </CardHeader>
+                                <CardContent className="p-0">
+                                    <p className="text-foreground/90 italic text-justify">
+                                    {dailyMessage}
+                                    </p>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    )}
+                </div>
+
+                <div className="lg:col-span-2">
+                    <div className="animated-aurora-background rounded-xl">
+                        <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                            <CardHeader className="p-0 mb-6 text-center">
+                                <CardTitle className="text-3xl font-serif text-primary">Análise do seu Decanato</CardTitle>
+                                <CardDescription className="text-lg font-semibold">{decanateResult.sign} - {decanateResult.decanate}° Decanato (Regente: {decanateResult.ruler})</CardDescription>
+                            </CardHeader>
+                            <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
+                                <p>{decanateResult.interpretation}</p>
+                            </CardContent>
+                             <CardFooter className="pt-6">
+                                <Button onClick={handleReset} variant="outline" className="w-full">
+                                    <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    </div>
+                </div>
+            </div>
+            <div className="mt-8 space-y-4">
+                <AdSlot id="ad-astrology-bottom" />
+            </div>
+        </>
+      )}
+      
        <div className="flex justify-center mt-8">
             <Image 
                 src="/img/delicate.gif"
@@ -241,3 +323,4 @@ export default function AstrologyPage() {
     </div>
   );
 }
+
