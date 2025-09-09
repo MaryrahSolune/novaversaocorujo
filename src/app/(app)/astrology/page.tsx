@@ -711,38 +711,39 @@ export default function AstrologyPage() {
                         </CardContent>
                     </Card>
                    </div>
-                   <div className="w-full">
-                    {isLoadingImage ? (
-                      <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                        <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                        <p className="font-semibold text-muted-foreground">
-                          Canalizando sua bênção astral...
-                        </p>
-                      </div>
-                    ) : astralImage?.imageUri ? (
-                      <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
-                        <Image
-                          src={astralImage.imageUri}
-                          alt={`Bênção astral para ${birthData.name}`}
-                          data-ai-hint="astral blessing zodiac energy"
-                          width={1024}
-                          height={1024}
-                          className="w-full h-auto object-contain relative z-10 bg-black/10"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                        <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
-                        <p className="font-semibold text-muted-foreground text-center">
-                          Sua bênção astral aparecerá aqui.
-                        </p>
-                      </div>
-                    )}
-                  </div>
                 </div>
             </div>
           </div>
           
+           <div className="mt-8">
+            {isLoadingImage ? (
+              <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                <p className="font-semibold text-muted-foreground">
+                  Canalizando sua bênção astral...
+                </p>
+              </div>
+            ) : astralImage?.imageUri ? (
+              <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                <Image
+                  src={astralImage.imageUri}
+                  alt={`Bênção astral para ${birthData.name}`}
+                  data-ai-hint="astral blessing zodiac energy"
+                  width={1024}
+                  height={1024}
+                  className="w-full h-auto object-contain relative z-10 bg-black/10"
+                />
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                <Sparkles className="h-10 w-10 text-primary/50 mb-4" />
+                <p className="font-semibold text-muted-foreground text-center">
+                  Sua bênção astral aparecerá aqui.
+                </p>
+              </div>
+            )}
+          </div>
+
           <div className="mt-8 space-y-4">
             <AdSlot id="ad-astrology-bottom" />
           </div>
