@@ -63,23 +63,24 @@ const generateAstralBlessingFlow = ai.defineFlow(
     outputSchema: GenerateAstralBlessingOutputSchema,
   },
   async (input) => {
-    // 1. Generate the creative image prompt based on the astrological data.
-    let promptData;
     const maxRetries = 3;
-    let attempt = 0;
-     while (attempt < maxRetries) {
+
+    // 1. Generate the creative image prompt based on the astrological data, with retry logic.
+    let promptData;
+    let promptAttempt = 0;
+    while (promptAttempt < maxRetries) {
         try {
             const { output } = await astralImagePrompt(input);
             promptData = output;
             break; // Success, exit loop
         } catch (error: any) {
-            attempt++;
-            if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-                console.error(`Failed to generate astral prompt after ${attempt} attempts.`, error);
+            promptAttempt++;
+            if (promptAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+                console.error(`Failed to generate astral prompt after ${promptAttempt} attempts.`, error);
                 throw error;
             }
-            console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
-            await sleep(attempt * 1000); // Wait 1s, then 2s
+            console.warn(`Attempt ${promptAttempt} for astral prompt failed with 503. Retrying in ${promptAttempt}s...`);
+            await sleep(promptAttempt * 1000); // Wait 1s, then 2s
         }
     }
     
@@ -87,22 +88,40 @@ const generateAstralBlessingFlow = ai.defineFlow(
         throw new Error("Failed to generate a creative prompt for the astral image.");
     }
     
-    // 2. Generate the image using the dynamically created prompt.
-    const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: promptData.imagePrompt,
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-        ],
-      },
-    });
+    // 2. Generate the image using the dynamically created prompt, with retry logic.
+    let media;
+    let imageAttempt = 0;
+     while (imageAttempt < maxRetries) {
+        try {
+            const result = await ai.generate({
+              model: 'googleai/gemini-2.0-flash-preview-image-generation',
+              prompt: promptData.imagePrompt,
+              config: {
+                responseModalities: ['TEXT', 'IMAGE'],
+                safetySettings: [
+                  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+                  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+                ],
+              },
+            });
+            media = result.media;
+            break; // Success, exit loop
+        } catch (error: any) {
+            imageAttempt++;
+            if (imageAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+                console.error(`Failed to generate astral image after ${imageAttempt} attempts.`, error);
+                // Don't re-throw the error, allow the flow to return without an image.
+                media = null;
+                break;
+            }
+            console.warn(`Attempt ${imageAttempt} for astral image failed with 503. Retrying in ${imageAttempt}s...`);
+            await sleep(imageAttempt * 1000);
+        }
+    }
 
-    // 3. Return the image URI.
+    // 3. Return the image URI (it can be null if generation failed after retries).
     return {
       imageUri: media?.url,
     };
