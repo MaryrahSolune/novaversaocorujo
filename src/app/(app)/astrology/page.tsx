@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -415,7 +414,7 @@ export default function AstrologyPage() {
            <div className="text-center mb-8">
               <div className="flex justify-center items-center gap-4">
                 <h2 className="text-3xl font-serif text-foreground">
-                  Análise Astral para {currentUser?.displayName}
+                  Análise Astral
                 </h2>
                 <Button variant="outline" size="icon" onClick={() => handleReset()}>
                   <Edit className="h-4 w-4" />
