@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
