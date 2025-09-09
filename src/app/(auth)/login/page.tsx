@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -183,7 +182,7 @@ export default function LoginPage() {
           </p>
         </CardFooter>
       </Card>
-      <Image src="/img/mulher fumaça.gif" alt="Mystic Smoke Woman GIF" width={300} height={300} unoptimized className="mx-auto mt-8" />
+      <Image src="/img/mulher fumaça.gif" alt="Mystic Smoke Woman GIF" width={420} height={420} unoptimized className="mx-auto mt-8" />
     </>
   );
 }
