@@ -1,0 +1,20 @@
+diff --git a/node_modules/handlebars/lib/index.js b/node_modules/handlebars/lib/index.js
+index 8935a81..b635b4c 100644
+--- a/node_modules/handlebars/lib/index.js
++++ b/node_modules/handlebars/lib/index.js
+@@ -1,4 +1,4 @@
+-require('./utils').log('error', 'This is a pre-release version of Handlebars - use at your own risk!');
++// require('./utils').log('error', 'This is a pre-release version of Handlebars - use at your own risk!');
+ 
+ import { create } from './handlebars/base';
+ import { SafeString } from './handlebars/safe-string';
+diff --git a/node_modules/handlebars/lib/index.js b/node_modules/handlebars/lib/index.js
+index 8935a81..b635b4c 100644
+--- a/node_modules/handlebars/lib/index.js
++++ b/node_modules/handlebars/lib/index.js
+@@ -1,4 +1,4 @@
+-require('./utils').log('error', 'This is a pre-release version of Handlebars - use at your own risk!');
++// require('./utils').log('error', 'This is a pre-release version of Handlebars - use at your own risk!');
+ 
+ import { create } from './handlebars/base';
+ import { SafeString } from './handlebars/safe-string';
