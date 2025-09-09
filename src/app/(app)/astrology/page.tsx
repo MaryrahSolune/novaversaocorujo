@@ -226,7 +226,7 @@ export default function AstrologyPage() {
       try {
         setIsLoadingTransits(true);
         const transits = await getTodayTransits();
-        setDailyTransits(transits.filter(t => !t.planet.toLowerCase().includes('lua')));
+        setDailyTransits(transits);
       } catch (error) {
         console.error("Error fetching daily transits:", error);
       } finally {
@@ -256,7 +256,7 @@ export default function AstrologyPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    if (name === 'birthLocation') {
+    if (name === 'birthLocation' || name === 'name') {
       setBirthData(prev => ({ ...prev, [name]: value.toUpperCase() }));
     } else {
       setBirthData(prev => ({ ...prev, [name]: value }));
@@ -335,11 +335,6 @@ export default function AstrologyPage() {
     if (lowerCasePlanet.includes('plutão')) return <PlutoIcon className={`${iconClass} text-purple-400`} />;
     return <Star className={`${iconClass} text-muted-foreground`} />;
   };
-
-  const displayedTransits = useMemo(() => {
-    return dailyTransits.filter(t => !t.planet.toLowerCase().includes('lua'));
-  }, [dailyTransits]);
-
 
   if (authLoading) {
     return (
@@ -552,7 +547,7 @@ export default function AstrologyPage() {
                           height={500}
                           unoptimized
                       />
-                    <TodayTransitsCard transits={displayedTransits} isLoading={isLoadingTransits} />
+                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                     {dailyMessage ? (
                       <div className="animated-aurora-background rounded-xl">
                           <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
