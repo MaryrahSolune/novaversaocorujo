@@ -1,8 +1,8 @@
-
 // src/components/MysticIcons.tsx
 'use client';
 
 import type { SVGProps } from 'react';
+import { Flame, Mountain, Wind, Droplets } from 'lucide-react';
 
 export const SunIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
