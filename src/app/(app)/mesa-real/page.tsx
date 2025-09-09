@@ -33,6 +33,7 @@ import {
 import Link from 'next/link';
 import { deductCredit } from '@/services/creditService';
 import { Skeleton } from '@/components/ui/skeleton';
+import { generateMesaRealInterpretation } from '@/ai/flows/generate-mesareal-interpretation';
 
 // Função para embaralhar o baralho (Fisher-Yates)
 function shuffleDeck(): number[] {
@@ -49,6 +50,14 @@ export interface MesaRealInterpretation {
   house: CiganoCard;
   card: CiganoCard;
   interpretation: string;
+}
+
+// Updated output type to include the new image
+export interface MesaRealOutput {
+  interpretation: string;
+  mandalaImageUri?: string;
+  imageUri?: string; // New field for the artistic image
+  interpretations: MesaRealInterpretation[];
 }
 
 const READING_COST = 3;
@@ -90,7 +99,7 @@ async function getMesaRealInterpretations(shuffledCardIds: number[]): Promise<Me
 
 export default function MesaRealPage() {
   const [query, setQuery] = useState<string>('');
-  const [interpretationResult, setInterpretationResult] = useState<MesaRealInterpretation[] | null>(null);
+  const [interpretationResult, setInterpretationResult] = useState<MesaRealOutput | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [readingStarted, setReadingStarted] = useState(false);
@@ -193,14 +202,22 @@ export default function MesaRealPage() {
         }
         await refreshCredits();
 
-        const results = await getMesaRealInterpretations(shuffledCardIds);
-        setInterpretationResult(results);
+        // Generate AI interpretation (which now includes image prompts)
+        const aiResult = await generateMesaRealInterpretation({ cardSpreadImage: '' }); // We don't use the image, but the flow requires it.
+        const localInterpretations = await getMesaRealInterpretations(shuffledCardIds);
+
+        const finalResult: MesaRealOutput = {
+            ...aiResult,
+            interpretations: localInterpretations,
+        };
+
+        setInterpretationResult(finalResult);
         
         const readingToSave: Omit<MesaRealReadingData, 'interpretationTimestamp'> = {
             type: 'mesa_real',
             query: query,
             shuffledCardIds: shuffledCardIds,
-            interpretations: results,
+            interpretations: localInterpretations,
         };
         await saveReading(currentUser.uid, readingToSave);
         
@@ -380,7 +397,7 @@ export default function MesaRealPage() {
 
 
       {error && (
-        <div className="max-w-2xl mx-auto mt-8 animated-aurora-background rounded-lg">
+        <div className="max-w-4xl mx-auto mt-8 animated-aurora-background rounded-lg">
           <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-md shadow-lg border-destructive">
             <CardHeader><CardTitle className="text-destructive-foreground font-serif">{t('errorOccurredCardTitle')}</CardTitle></CardHeader>
             <CardContent><p className="text-destructive-foreground">{error}</p></CardContent>
@@ -390,26 +407,41 @@ export default function MesaRealPage() {
 
       {interpretationResult && !isLoading && (
         <div className="space-y-6 mt-8">
-            <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
-                <Card className="shadow-2xl bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10">
-                    <CardHeader>
-                        <CardTitle className="text-2xl font-serif flex items-center">
-                            <VenetianMask className="h-7 w-7 mr-3 text-accent" />
-                            Sua Leitura da Mesa Real
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        {interpretationResult.map(item => (
-                            <div key={item.position} className="border-b border-border/50 pb-3 last:border-b-0">
-                                <h3 className="font-bold text-primary">
-                                    {`Casa ${item.position} (${item.house.name}) + ${item.card.name}`}
-                                </h3>
-                                <p className="text-foreground/90">{item.interpretation}</p>
-                            </div>
-                        ))}
-                    </CardContent>
-                </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="lg:col-span-1">
+              <Card className="shadow-2xl bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10 h-full">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-serif flex items-center">
+                    <VenetianMask className="h-7 w-7 mr-3 text-accent" />
+                    Sua Leitura da Mesa Real
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 max-h-[80vh] overflow-y-auto">
+                  {interpretationResult.interpretations.map(item => (
+                    <div key={item.position} className="border-b border-border/50 pb-3 last:border-b-0">
+                      <h3 className="font-bold text-primary">
+                        {`Casa ${item.position} (${item.house.name}) + ${item.card.name}`}
+                      </h3>
+                      <p className="text-foreground/90">{item.interpretation}</p>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
             </div>
+            <div className="lg:col-span-1">
+              {interpretationResult.imageUri && (
+                <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg sticky top-28">
+                   <Image
+                      src={interpretationResult.imageUri}
+                      alt="Imagem artística refletindo a tiragem"
+                      width={1024}
+                      height={1024}
+                      className="w-full h-auto object-contain relative z-10 bg-black/10"
+                    />
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
 

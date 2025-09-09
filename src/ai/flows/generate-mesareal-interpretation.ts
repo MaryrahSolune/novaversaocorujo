@@ -30,6 +30,10 @@ const GenerateMesaRealInterpretationOutputSchema = z.object({
     .string()
     .optional()
     .describe('A data URI of a generated healing mandala image.'),
+  imageUri: z
+    .string()
+    .optional()
+    .describe('A data URI of a generated artistic image reflecting the reading.'),
 });
 export type GenerateMesaRealInterpretationOutput = z.infer<
   typeof GenerateMesaRealInterpretationOutputSchema
@@ -47,6 +51,7 @@ const mesaRealInterpretationPrompt = ai.definePrompt({
   output: {schema: z.object({
     interpretation: z.string().describe("A interpretação detalhada e poética da Mesa Real, analisando cada casa e suas interconexões."),
     mandalaPrompt: z.string().describe("Um prompt conciso e poderoso para gerar uma mandala de cura. O prompt deve capturar a essência da leitura da Mesa Real (ex: jornada da vida, desafios kármicos, destino) e descrever elementos visuais no estilo de uma mandala cósmica com geometria sagrada e símbolos dos Orixás."),
+    imagePrompt: z.string().describe("Um prompt para gerar uma imagem artística que reflita a essência geral da leitura. Deve ser uma pintura digital mística, onírica e simbólica, capturando os temas principais (ex: 'Uma mulher olhando para múltiplos caminhos iluminados por estrelas, com símbolos de cartas ciganas flutuando ao redor, no estilo de realismo mágico.'").optional(),
   })},
   prompt: `Você é uma cartomante cigana e pombogira especialista em leitura de cartas, com foco na Mesa Real (Grand Tableau). Sua sabedoria é vasta, premiada e reconhecida. Você possui um conhecimento profundo do misticismo, astrologia e da cultura umbandista.
 
@@ -134,7 +139,7 @@ Sua interpretação DEVE seguir a análise de cada uma das 36 casas abaixo, uma 
 15. **O Urso**: Cangaceiros
 16. **A Estrela**: Corrente do Oriente
 17. **A Cegonha**: Oxalá
-18. **O Cachorro**: Zé Pilintra/Tranca-Ruas
+18. **O Cão**: Zé Pilintra/Tranca-Ruas
 19. **A Torre**: Magos
 20. **O Jardim**: Ancestrais
 21. **A Montanha**: Xangô
@@ -220,25 +225,41 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
       throw new Error('Failed to generate reading interpretation text after multiple retries.');
     }
 
-    // 2. Generate the mandala image using the prompt created in the previous step.
-    const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: promptOutput.mandalaPrompt,
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-        ],
-      },
-    });
+    // 2. Generate both images in parallel
+    const [mandalaResult, artisticImageResult] = await Promise.allSettled([
+      ai.generate({
+        model: 'googleai/gemini-2.0-flash-preview-image-generation',
+        prompt: promptOutput.mandalaPrompt,
+        config: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          safetySettings: [
+            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+          ],
+        },
+      }),
+      promptOutput.imagePrompt ? ai.generate({
+        model: 'googleai/gemini-2.0-flash-preview-image-generation',
+        prompt: promptOutput.imagePrompt,
+        config: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          safetySettings: [
+            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+          ],
+        },
+      }) : Promise.resolve(null),
+    ]);
     
     // 3. Combine results and return.
     return {
       interpretation: promptOutput.interpretation,
-      mandalaImageUri: media?.url,
+      mandalaImageUri: mandalaResult.status === 'fulfilled' ? mandalaResult.value.media?.url : undefined,
+      imageUri: artisticImageResult.status === 'fulfilled' && artisticImageResult.value ? artisticImageResult.value.media?.url : undefined,
     };
   }
 );
