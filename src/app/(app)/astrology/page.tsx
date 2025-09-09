@@ -117,10 +117,10 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     </div>
                 ) : elementData && (
                     <>
-                        <p className="text-base font-serif text-justify">
+                        <p className="font-serif text-base text-justify">
                             {elementData.interpretation}
                         </p>
-                        <blockquote className="text-base border-l-4 border-accent pl-4 font-semibold font-serif text-justify">
+                        <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent">
                            {elementData.advice}
                         </blockquote>
                         <div className="pt-4">
@@ -128,7 +128,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                                 <Gift className="h-4 w-4" />
                                 <span>Presente do Oráculo</span>
                             </div>
-                            <p className="text-base text-muted-foreground font-serif italic mt-1 text-justify">
+                            <p className="mt-1 font-serif text-base italic text-justify text-muted-foreground">
                                 {elementData.surprise}
                             </p>
                         </div>
@@ -349,18 +349,8 @@ export default function AstrologyPage() {
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
-                    <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />Como descobrir o elemento do seu decanato:</h3>
-                    <p>Para descobrir o elemento do seu decanato, consulte as datas específicas do seu signo no Zodíaco para identificar o decanato em que nasceu, e então verifique o elemento que rege cada decanato do seu signo para identificar o elemento. Os decanatos são subdivisões de 10 graus em cada signo, com o primeiro decanato sendo de 0-10 graus, o segundo de 11-20 graus e o terceiro de 21-30 graus.</p>
-                    <h4 className="font-bold">Passo 1: Identificar o seu signo e data de nascimento</h4>
-                    <p>Conheça o seu signo solar. Por exemplo, se você nasceu entre 21 de março e 20 de abril, o seu signo solar é Áries. Consulte as datas dos decanatos, pois as datas exatas para cada decanato variam.</p>
-                    <h4 className="font-bold">Passo 2: Encontrar o elemento do seu decanato</h4>
-                     <ul className="list-disc list-inside pl-2 space-y-1">
-                        <li><b>Verifique o elemento do seu signo solar:</b> Fogo (Áries, Leão, Sagitário), Terra (Touro, Virgem, Capricórnio), Ar (Gêmeos, Libra, Aquário), Água (Câncer, Escorpião, Peixes).</li>
-                        <li><b>Identifique o planeta regente do seu decanato:</b> O 1º decanato é regido pelo planeta do próprio signo. O 2º e o 3º são regidos pelos planetas dos outros dois signos do mesmo elemento.</li>
-                        <li><b>Descubra o elemento do planeta regente:</b> Com o planeta do seu decanato em mãos, encontre o elemento associado a ele.</li>
-                    </ul>
-                    <p className="font-bold">Exemplo prático:</p>
-                    <p>Uma pessoa nascida nos primeiros dias do signo de Touro (ex: 21 a 30 de abril) está no primeiro decanato de Touro. O primeiro decanato de Touro é regido por Vênus, que é o planeta de Touro (Terra). Portanto, o elemento do decanato é Terra.</p>
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />O que é um Decanato?</h3>
+                    <p>Cada um dos 12 signos do zodíaco ocupa um arco de 30 graus no céu. Os decanatos são subdivisões de 10 graus dentro de cada signo, criando três "fatias" de personalidade. Cada decanato é regido por um planeta diferente, adicionando uma camada única de energia e características ao seu signo solar. Esta análise revela a influência específica do seu decanato.</p>
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
                     <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
@@ -418,24 +408,6 @@ export default function AstrologyPage() {
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
-                    {isLoadingImage ? (
-                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
-                        </div>
-                        ) : astralImage?.imageUri ? (
-                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
-                            <Image
-                            src={astralImage.imageUri}
-                            alt={`Bênção astral para ${decanateResult.sign}`}
-                            data-ai-hint="astral blessing zodiac energy"
-                            width={1024}
-                            height={1024}
-                            className="w-full h-auto object-contain relative z-10 bg-black/10"
-                            />
-                        </div>
-                    ) : null}
-
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-6 text-center">
@@ -474,6 +446,23 @@ export default function AstrologyPage() {
                         </div>
                        </>
                      )}
+                     {isLoadingImage ? (
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                        </div>
+                        ) : astralImage?.imageUri ? (
+                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                            <Image
+                            src={astralImage.imageUri}
+                            alt={`Bênção astral para ${decanateResult.sign}`}
+                            data-ai-hint="astral blessing zodiac energy"
+                            width={1024}
+                            height={1024}
+                            className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            />
+                        </div>
+                    ) : null}
 
                 </div>
             </div>
