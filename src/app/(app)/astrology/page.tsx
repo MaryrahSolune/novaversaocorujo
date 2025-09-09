@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -115,7 +114,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                     </div>
                 ) : (
                     <>
-                        <p className="text-foreground/90 italic text-justify text-base">
+                        <p className="text-foreground/90 italic text-base text-justify">
                             {elementData?.interpretation}
                         </p>
                         <blockquote className="border-l-4 border-accent pl-4 text-base font-semibold text-foreground">
@@ -319,46 +318,55 @@ export default function AstrologyPage() {
                     </CardContent>
                 </Card>
             </div>
-             <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
-                <AccordionItem value="item-1" className="border-b-0">
-                    <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
-                        <div className='flex items-center text-lg font-serif'>
-                        <BookOpenText className="h-6 w-6 mr-3 text-primary" />
-                        Entenda a Análise: O Segredo dos Decanatos e Ciclos Astrais
-                        </div>
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
-                        <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5"/>Como funciona a divisão dos decanatos:</h3>
-                        <p>1º decanato: do 0º ao 10º grau (ou primeiros 10 dias do signo) 2º decanato: do 11º ao 20º grau (ou dias intermediários) 3º decanato: do 21º ao 30º grau (ou últimos 10 dias) Cada um desses decanatos tem um planeta regente, que adiciona características específicas à personalidade da pessoa.</p>
-                        <p>Afinal, cada planeta acentua determinadas características da nossa personalidade. Entenda aqui os significados de cada planeta no Mapa Astral.</p>
-                        <p>Por isso, duas pessoas taurinas podem ser diferentes entre si.</p>
-                        <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-2"><Sparkles className="mr-2 h-5 w-5"/>O que define o planeta regente de cada decanato?</h3>
-                        <p>A lógica vem de um sistema tradicional chamado triplicidade, que agrupa os signos conforme os quatro elementos: Fogo, Terra, Ar e Água.</p>
-                        <p>Textos antigos da Índia trazem esse sistema, que o astrólogo britânico Alan Leo, um dos responsáveis por popularizar o horóscopo moderno, introduziu na Astrologia Ocidental no século XX.</p>
-                        <p>A aplicação funciona assim:</p>
-                        <ul className="list-disc list-inside pl-2 space-y-1">
-                          <li>Cada signo tem um planeta regente principal</li>
-                          <li>O 1º decanato sempre é regido por esse planeta — ou seja, carrega a essência pura do signo</li>
-                          <li>O 2º e o 3º decanatos são regidos pelos planetas dos outros dois signos do mesmo elemento</li>
-                        </ul>
-                        <p className="font-bold">Exemplo prático:</p>
-                        <p>Por exemplo, os decanato do signo de Touro, que é um signo de Terra, ficam assim:</p>
-                         <ul className="list-disc list-inside pl-2 space-y-1">
-                          <li><strong>Touro (1º decanato):</strong> regido por Vênus (planeta regente de Touro)</li>
-                          <li><strong>Touro (2º decanato):</strong> regido por Mercúrio (regente de Virgem, também signo de Terra)</li>
-                          <li><strong>Touro (3º decanato):</strong> regido por Saturno (regente de Capricórnio, outro signo de Terra)</li>
-                        </ul>
-                        <p>Por isso, quem nasce no início de Touro tende a expressar com mais força a essência do signo: estabilidade, prazer, sensualidade, presença.</p>
-                        <p>Já quem nasce no 2º ou 3º decanato pode apresentar traços virginianos (mente analítica) ou capricornianos (disciplina e foco).</p>
-                           <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
-                           <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
-                           <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
-                           <p>É o seu período de maior sorte, que ocorre quando o Sol transita pelo quinto signo a partir do seu (contando o seu como o primeiro). É uma fase de grande energia, criatividade, sorte no amor e prazer, ideal para iniciar projetos e socializar.</p>
-                      </div>
-                    </AccordionContent>
-                </AccordionItem>
+            <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
+              <AccordionItem value="item-1" className="border-b-0">
+                <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
+                  <div className="flex items-center text-lg font-serif">
+                    <BookOpenText className="mr-2 h-5 w-5 text-primary" />
+                    Entenda a Análise: O Segredo dos Decanatos e Ciclos Astrais
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />Como descobrir o elemento do seu decanato:</h3>
+                    <p>Para descobrir o elemento do seu decanato, consulte as datas específicas do seu signo no Zodíaco para identificar o decanato em que nasceu, e então verifique o elemento que rege cada decanato do seu signo para identificar o elemento. Os decanatos são subdivisões de 10 graus em cada signo, com o primeiro decanato sendo de 0-10 graus, o segundo de 11-20 graus e o terceiro de 21-30 graus.</p>
+                    <h4 className="font-bold">Passo 1: Identificar o seu signo e as datas de nascimento</h4>
+                    <ul className="list-disc list-inside pl-2 space-y-1">
+                      <li><b>Fogo:</b> Áries, Leão, Sagitário</li>
+                      <li><b>Terra:</b> Touro, Virgem, Capricórnio</li>
+                      <li><b>Ar:</b> Gêmeos, Libra, Aquário</li>
+                      <li><b>Água:</b> Câncer, Escorpião, Peixes</li>
+                    </ul>
+                    <h4 className="font-bold">Passo 2: Determine o seu decanato</h4>
+                    <p>Cada signo é dividido em três decanatos:</p>
+                     <ul className="list-disc list-inside pl-2 space-y-1">
+                        <li><b>1º Decanato:</b> 0º a 10º grau do signo.</li>
+                        <li><b>2º Decanato:</b> 11º a 20º grau do signo.</li>
+                        <li><b>3º Decanato:</b> 21º a 30º grau do signo.</li>
+                    </ul>
+                    <h4 className="font-bold">Passo 3: Consulte o elemento que rege seu decanato</h4>
+                    <p>Após identificar o seu decanato (por exemplo, 1º decanato de Touro), você pode consultar a tabela de decanatos e seus elementos associados para encontrar o elemento do seu decanato.</p>
+                    <p className="font-bold">Exemplo prático:</p>
+                    <p>Uma pessoa nascida nos primeiros dias do signo deTouro (por exemplo, 21 a 30 de abril) está no primeiro decanato de Touro. O primeiro decanato de Touro é regido pelo próprio signo deTouro, que é um signo de Terra. Portanto, o elemento do primeiro decanato de Touro é Terra.</p>
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
+                    <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
+                    <p>É o seu período de maior sorte, que ocorre quando o Sol transita pelo quinto signo a partir do seu (contando o seu como o primeiro). É uma fase de grande energia, criatividade, sorte no amor e prazer, ideal para iniciar projetos e socializar.</p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
             </Accordion>
+            <div className="flex justify-center mt-8">
+                <Image 
+                    src="/img/delicate.gif"
+                    alt="Delicate Místico"
+                    width={480}
+                    height={480}
+                    unoptimized
+                    className="rounded-lg"
+                    data-ai-hint="delicate mystical animation"
+                />
+            </div>
         </div>
       )}
 
@@ -456,18 +464,6 @@ export default function AstrologyPage() {
             </div>
         </>
       )}
-      
-       <div className="flex justify-center mt-8">
-            <Image 
-                src="/img/delicate.gif"
-                alt="Delicate Místico"
-                width={480}
-                height={480}
-                unoptimized
-                className="rounded-lg"
-                data-ai-hint="delicate mystical animation"
-            />
-        </div>
     </div>
   );
 }
