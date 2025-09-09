@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstralHellAndParadiseSigns } from '@/services/astrologyService';
@@ -78,6 +78,40 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
+const ElementCard = ({ element }: { element: string | null }) => {
+    const { t } = useLanguage();
+
+    if (!element) return null;
+
+    const elementData = {
+        'Fogo': { icon: <Flame className="h-7 w-7 text-red-500" />, description: 'Energia, paixão, iniciativa e criatividade. A força que impulsiona e ilumina o caminho.' },
+        'Terra': { icon: <Mountain className="h-7 w-7 text-green-700" />, description: 'Estabilidade, praticidade, segurança e sensualidade. A força que constrói e nutre a vida.' },
+        'Ar': { icon: <Wind className="h-7 w-7 text-sky-400" />, description: 'Intelecto, comunicação, relacionamentos e ideias. A força que conecta e espalha o conhecimento.' },
+        'Água': { icon: <Droplets className="h-7 w-7 text-blue-500" />, description: 'Emoções, intuição, sensibilidade e cura. A força que flui e purifica a alma.' },
+    };
+
+    const data = elementData[element as keyof typeof elementData];
+
+    if (!data) return null;
+
+    return (
+        <div className="animated-aurora-background rounded-xl">
+            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                <CardHeader className="p-0 mb-4">
+                    <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+                        {data.icon} Seu Elemento: {element}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                    <p className="text-foreground/90 italic text-justify">
+                        {data.description}
+                    </p>
+                </CardContent>
+            </Card>
+        </div>
+    );
+};
+
 
 export default function AstrologyPage() {
   const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
@@ -93,6 +127,7 @@ export default function AstrologyPage() {
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [userElement, setUserElement] = useState<string | null>(null);
 
   const creditsBalance = userCredits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
@@ -141,12 +176,14 @@ export default function AstrologyPage() {
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
+    setUserElement(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
         if (!zodiacInfo) {
             throw new Error("Não foi possível determinar o signo para a data fornecida.");
         }
+        setUserElement(zodiacInfo.element);
 
         const deductionResult = await deductCredit(currentUser.uid, READING_COST);
         if (!deductionResult.success) {
@@ -183,6 +220,7 @@ export default function AstrologyPage() {
     setDailyMessage(null);
     setError(null);
     setIsLoading(false);
+    setUserElement(null);
   };
   
   return (
@@ -286,6 +324,7 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
+                    <ElementCard element={userElement} />
                     <Image
                         src="/img/CORE ASTROL.gif"
                         alt="Coração Cósmico"
