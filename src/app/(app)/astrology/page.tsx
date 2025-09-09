@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate, getAstralHellAndParadiseSigns } from '@/services/astrologyService';
@@ -23,6 +23,8 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
 
 const READING_COST = 2;
 
@@ -259,39 +261,87 @@ export default function AstrologyPage() {
       )}
 
       {!decanateResult && !isLoading && (
-        <div className="max-w-xl mx-auto animated-aurora-background rounded-xl">
-            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                <CardHeader className="p-0 mb-4 text-center">
-                    <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center justify-center gap-3">
-                        <Calendar className="h-7 w-7 text-primary" /> Revelar meu Caminho
-                    </CardTitle>
-                    <CardDescription>Insira sua data de nascimento para a análise.</CardDescription>
-                </CardHeader>
-                <CardContent className="p-0 space-y-4">
-                    <div>
-                        <Label htmlFor="birth-date">Sua Data de Nascimento</Label>
-                        <Input
-                            id="birth-date"
-                            type="date"
-                            value={birthDate}
-                            onChange={(e) => setBirthDate(e.target.value)}
-                            className="w-full mt-2"
-                            disabled={isLoading}
-                         />
-                    </div>
-                     <div className="text-center text-sm font-semibold text-muted-foreground">
-                      {creditsLoading ? (
-                          <Skeleton className="h-5 w-40 mx-auto" />
-                      ) : (
-                         `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
-                      )}
-                    </div>
-                    <Button onClick={handleGenerateReading} disabled={isLoading || creditsLoading || !birthDate || !hasSufficientCredits} className="w-full">
-                        {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        Gerar Análise do Decanato
-                    </Button>
-                </CardContent>
-            </Card>
+        <div className="max-w-xl mx-auto space-y-8">
+            <div className="animated-aurora-background rounded-xl">
+                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                    <CardHeader className="p-0 mb-4 text-center">
+                        <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center justify-center gap-3">
+                            <Calendar className="h-7 w-7 text-primary" /> Revelar meu Caminho
+                        </CardTitle>
+                        <CardDescription>Insira sua data de nascimento para a análise.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="p-0 space-y-4">
+                        <div>
+                            <Label htmlFor="birth-date">Sua Data de Nascimento</Label>
+                            <Input
+                                id="birth-date"
+                                type="date"
+                                value={birthDate}
+                                onChange={(e) => setBirthDate(e.target.value)}
+                                className="w-full mt-2"
+                                disabled={isLoading}
+                             />
+                        </div>
+                         <div className="text-center text-sm font-semibold text-muted-foreground">
+                          {creditsLoading ? (
+                              <Skeleton className="h-5 w-40 mx-auto" />
+                          ) : (
+                             `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
+                          )}
+                        </div>
+                        <Button onClick={handleGenerateReading} disabled={isLoading || creditsLoading || !birthDate || !hasSufficientCredits} className="w-full">
+                            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                            Gerar Análise do Decanato
+                        </Button>
+                    </CardContent>
+                </Card>
+            </div>
+             <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
+                <AccordionItem value="item-1" className="border-b-0">
+                    <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
+                        <div className='flex items-center text-lg font-serif'>
+                        <BookOpenText className="h-6 w-6 mr-3 text-primary" />
+                        Entenda a Análise: O Segredo dos Decanatos e Ciclos Astrais
+                        </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                        <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                            
+                            <div className="space-y-2">
+                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5"/>Como funciona a divisão dos decanatos?</h3>
+                                <p>Cada signo do Zodíaco tem 30 graus e é dividido em três partes de 10 graus, chamadas de decanatos. Essa divisão ajuda a mostrar diferenças mais sutis entre as pessoas do mesmo signo.</p>
+                                <ul className="list-disc list-inside pl-2 space-y-1">
+                                  <li><strong>1º decanato:</strong> do 0º ao 10º grau (ou primeiros 10 dias do signo)</li>
+                                  <li><strong>2º decanato:</strong> do 11º ao 20º grau (ou dias intermediários)</li>
+                                  <li><strong>3º decanato:</strong> do 21º ao 30º grau (ou últimos 10 dias)</li>
+                                </ul>
+                                <p>Cada decanato tem um planeta regente que adiciona características específicas à sua personalidade.</p>
+                            </div>
+
+                            <div className="space-y-2">
+                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sparkles className="mr-2 h-5 w-5"/>O que define o planeta regente do decanato?</h3>
+                                <p>A lógica vem de um sistema tradicional chamado triplicidade, que agrupa os signos conforme os quatro elementos (Fogo, Terra, Ar e Água). O 1º decanato é sempre regido pelo planeta regente do próprio signo. O 2º e o 3º são regidos pelos planetas dos outros dois signos do mesmo elemento.</p>
+                                <p><strong>Exemplo (Touro - Terra):</strong></p>
+                                 <ul className="list-disc list-inside pl-2 space-y-1">
+                                  <li><strong>1º decanato:</strong> regido por Vênus (planeta regente de Touro).</li>
+                                  <li><strong>2º decanato:</strong> regido por Mercúrio (regente de Virgem, também de Terra).</li>
+                                  <li><strong>3º decanato:</strong> regido por Saturno (regente de Capricórnio, outro signo de Terra).</li>
+                                </ul>
+                            </div>
+                            
+                            <div className="space-y-2">
+                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
+                                <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
+                            </div>
+
+                             <div className="space-y-2">
+                                <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
+                                <p>É o seu período de maior sorte, que ocorre quando o Sol transita pelo quinto signo a partir do seu (contando o seu como o primeiro). É uma fase de grande energia, criatividade, sorte no amor e prazer, ideal para iniciar projetos e socializar.</p>
+                            </div>
+                        </div>
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>
         </div>
       )}
 
