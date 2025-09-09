@@ -118,7 +118,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                         <p className="text-foreground/90 italic text-justify">
                             {elementData?.interpretation}
                         </p>
-                        <blockquote className="border-l-4 border-accent pl-4 text-sm font-semibold text-accent-foreground/80">
+                        <blockquote className="border-l-4 border-accent pl-4 text-sm font-semibold text-foreground">
                            {elementData?.advice}
                         </blockquote>
                     </>
