@@ -1,5 +1,4 @@
 // src/lib/horoscope-types.ts
-'use server'; // This directive is intentionally left here as a comment from a previous incorrect version. It should be ignored.
 
 import { z } from 'zod';
 
