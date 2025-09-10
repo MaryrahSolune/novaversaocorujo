@@ -451,7 +451,7 @@ export default function AstrologyPage() {
                     </CardContent>
                     <CardFooter className="flex flex-col gap-4 pt-6">
                         <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} className="w-full">
-                           <Star className="mr-2 h-4 w-4"/> Gerar Análise de Decanatos (-{DECANATE_READING_COST} créditos)
+                           <Star className="mr-2 h-4 w-4"/> Gerar Análise (-{DECANATE_READING_COST} créditos)
                         </Button>
                          <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" className="w-full">
                             <YinYang className="mr-2 h-4 w-4"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
@@ -687,8 +687,7 @@ export default function AstrologyPage() {
                         <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
                     </Button>
                 </CardFooter>
-                <AdSlot id="ad-chinese-horoscope-bottom" />
-                <div className="flex justify-center mt-8">
+                 <div className="flex justify-center mt-8">
                     <Image
                         src="/img/cobra.gif"
                         alt="Animação mística de cobra"
@@ -699,6 +698,7 @@ export default function AstrologyPage() {
                         className="rounded-lg"
                     />
                 </div>
+                <AdSlot id="ad-chinese-horoscope-bottom" />
             </div>
         </>
       )}
