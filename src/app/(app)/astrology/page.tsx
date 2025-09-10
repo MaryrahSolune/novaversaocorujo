@@ -31,12 +31,6 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
 
 
 const READING_COST = 2;
@@ -113,32 +107,17 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
-const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
+const WisdomCard = ({ quote, author }: { quote: string; author: string }) => {
   return (
     <div className="pt-4">
         <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
             <Gift className="h-4 w-4" />
             <span>Presente do Oráculo</span>
         </div>
-        <p className="mt-1 font-serif text-base italic text-center text-muted-foreground">
-            {text}
-        </p>
-        {answer && (
-            <div className="mt-4 flex justify-center">
-                <TooltipProvider>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <Button variant="outline" size="sm">
-                                <MessageSquare className="mr-2 h-4 w-4" /> Ver Resposta
-                            </Button>
-                        </TooltipTrigger>
-                        <TooltipContent align="center" className="w-auto max-w-sm">
-                            <p>{answer}</p>
-                        </TooltipContent>
-                    </Tooltip>
-                </TooltipProvider>
-            </div>
-        )}
+        <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
+            "{quote}"
+        </blockquote>
+        <p className="mt-2 text-sm font-semibold text-right text-accent/80">- {author}</p>
     </div>
   );
 };
@@ -195,7 +174,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                                 {elementData.advice}
                             </blockquote>
                         </div>
-                       <EnigmaCard text={elementData.surprise.text} answer={elementData.surprise.answer} />
+                       <WisdomCard quote={elementData.wisdomQuote.quote} author={elementData.wisdomQuote.author} />
                     </>
                 )}
             </CardContent>
@@ -455,7 +434,7 @@ export default function AstrologyPage() {
                         </div>
                         <Button onClick={handleGenerateReading} disabled={isLoading || creditsLoading || !birthDate || !hasSufficientCredits} className="w-full">
                             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Gerar Análise do Decanato
+                            Gerar Análise
                         </Button>
                     </CardContent>
                 </Card>
