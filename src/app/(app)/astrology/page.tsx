@@ -11,12 +11,12 @@ import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Mo
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
-import { getChineseZodiac, type ChineseZodiacData } from '@/services/chineseZodiacService';
 import { generateDailyAstrologyReading } from '@/ai/flows/generate-daily-astrology-reading';
 import { generateDecanateInterpretation, type DecanateInterpretationOutput } from '@/ai/flows/generate-decanate-interpretation';
 import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
 import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
+import { getChineseZodiac, type ChineseZodiacData } from '@/services/chineseZodiacService';
 import { generateChineseHoroscope, type ChineseHoroscopeOutput } from '@/ai/flows/generate-chinese-horoscope';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
@@ -194,7 +194,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                             </p>
                         </div>
                         <blockquote className="pl-4 font-serif text-base italic text-justify border-l-4 border-accent">
-                            {elementData.advice}
+                           {elementData.advice}
                         </blockquote>
                        <EnigmaCard text={elementData.surprise.text} answer={elementData.surprise.answer} />
                     </>
@@ -594,69 +594,82 @@ export default function AstrologyPage() {
                         </div>
                        </>
                      )}
-                     {isLoadingImage ? (
-                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
-                            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-                            <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                     
+                    <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
+                        <div className="md:col-span-3">
+                           {isLoadingChineseHoroscope ? (
+                            <Card className="animated-aurora-background">
+                                <CardContent className="p-6 relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm h-48 flex items-center justify-center">
+                                     <Loader2 className="mr-2 h-8 w-8 animate-spin" />
+                                     <span>Revelando seu Horóscopo Chinês...</span>
+                                </CardContent>
+                            </Card>
+                           ) : !chineseHoroscopeResult ? (
+                                <div className="animated-aurora-background rounded-xl">
+                                    <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm">
+                                        <CardContent className="p-6">
+                                            <Button 
+                                                onClick={handleGenerateChineseHoroscope} 
+                                                variant="secondary" 
+                                                className="w-full"
+                                                disabled={creditsBalance < CHINESE_HOROSCOPE_COST}
+                                            >
+                                                <Bone className="mr-2 h-4 w-4" /> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
+                                            </Button>
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            ) : (
+                                <div className="animated-aurora-background rounded-xl">
+                                    <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                                        <CardHeader className="p-0 mb-4">
+                                        <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                            <Bone className="h-7 w-7 text-primary"/> Seu Horóscopo Chinês
+                                        </CardTitle>
+                                        <CardDescription>Sua personalidade e destino segundo a sabedoria oriental.</CardDescription>
+                                        <Separator className="mt-4 bg-accent" />
+                                        </CardHeader>
+                                        <CardContent className="p-0 space-y-4">
+                                        <p><strong>Animal:</strong> {chineseHoroscopeResult.animal} de {chineseHoroscopeResult.element}</p>
+                                        <p><strong>Personalidade:</strong> {chineseHoroscopeResult.personality}</p>
+                                        <p><strong>Compatibilidade Amorosa:</strong> {chineseHoroscopeResult.loveCompatibility}</p>
+                                        <p><strong>Carreira:</strong> {chineseHoroscopeResult.career}</p>
+                                        <blockquote className="border-l-4 border-accent pl-4 italic">
+                                            <strong>Previsão:</strong> {chineseHoroscopeResult.prediction}
+                                        </blockquote>
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            )}
                         </div>
-                        ) : astralImage?.imageUri ? (
-                        <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
-                            <Image
-                            src={astralImage.imageUri}
-                            alt={`Bênção astral para ${decanateResult.sign}`}
-                            data-ai-hint="astral blessing zodiac energy"
-                            width={1024}
-                            height={1024}
-                            className="w-full h-auto object-contain relative z-10 bg-black/10"
-                            />
-                        </div>
-                    ) : null}
 
+                        <div className="md:col-span-2">
+                            {isLoadingImage ? (
+                                <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] w-full">
+                                    <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+                                    <p className="font-semibold text-muted-foreground">Canalizando sua bênção astral...</p>
+                                </div>
+                                ) : astralImage?.imageUri ? (
+                                <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
+                                    <Image
+                                    src={astralImage.imageUri}
+                                    alt={`Bênção astral para ${decanateResult.sign}`}
+                                    data-ai-hint="astral blessing zodiac energy"
+                                    width={1024}
+                                    height={1024}
+                                    className="w-full h-auto object-contain relative z-10 bg-black/10"
+                                    />
+                                </div>
+                            ) : null}
+                        </div>
+                    </div>
                 </div>
             </div>
-             <CardFooter className="pt-6 flex-col gap-4">
+            <CardFooter className="pt-6">
                 <Button onClick={handleReset} variant="outline" className="w-full">
                     <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
                 </Button>
-                {isLoadingChineseHoroscope ? (
-                  <Button disabled className="w-full">
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Revelando seu Horóscopo Chinês...
-                  </Button>
-                ) : !chineseHoroscopeResult ? (
-                  <Button 
-                    onClick={handleGenerateChineseHoroscope} 
-                    variant="secondary" 
-                    className="w-full"
-                    disabled={creditsBalance < CHINESE_HOROSCOPE_COST}
-                  >
-                    <Bone className="mr-2 h-4 w-4" /> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
-                  </Button>
-                ) : null}
             </CardFooter>
-
-            {chineseHoroscopeResult && (
-              <div className="mt-8 animated-aurora-background rounded-xl">
-                 <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4">
-                      <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
-                         <Bone className="h-7 w-7 text-primary"/> Seu Horóscopo Chinês
-                      </CardTitle>
-                      <CardDescription>Sua personalidade e destino segundo a sabedoria oriental.</CardDescription>
-                      <Separator className="mt-4 bg-accent" />
-                    </CardHeader>
-                    <CardContent className="p-0 space-y-4">
-                      <p><strong>Animal:</strong> {chineseHoroscopeResult.animal} de {chineseHoroscopeResult.element}</p>
-                      <p><strong>Personalidade:</strong> {chineseHoroscopeResult.personality}</p>
-                      <p><strong>Compatibilidade Amorosa:</strong> {chineseHoroscopeResult.loveCompatibility}</p>
-                       <p><strong>Carreira:</strong> {chineseHoroscopeResult.career}</p>
-                      <blockquote className="border-l-4 border-accent pl-4 italic">
-                        <strong>Previsão:</strong> {chineseHoroscopeResult.prediction}
-                      </blockquote>
-                    </CardContent>
-                 </Card>
-              </div>
-            )}
             
             <div className="mt-8 space-y-4">
                 <AdSlot id="ad-astrology-bottom" />
