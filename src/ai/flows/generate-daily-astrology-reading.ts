@@ -56,6 +56,10 @@ Crie a mensagem do dia para **{{sunSign}}**.
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 const generateDailyAstrologyReadingFlow = ai.defineFlow(
   {
     name: 'generateDailyAstrologyReadingFlow',
@@ -63,7 +67,24 @@ const generateDailyAstrologyReadingFlow = ai.defineFlow(
     outputSchema: GenerateDailyAstrologyReadingOutputSchema,
   },
   async (input) => {
-    const { output } = await dailyReadingPrompt(input);
-    return output!;
+    const maxRetries = 3;
+    let attempt = 0;
+    while (attempt < maxRetries) {
+        try {
+            const { output } = await dailyReadingPrompt(input);
+            return output!;
+        } catch (error: any) {
+            attempt++;
+            if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+                console.error(`Failed to generate daily reading after ${attempt} attempts.`, error);
+                throw error;
+            }
+            console.warn(`Attempt ${attempt} for daily reading failed with 503. Retrying in ${attempt}s...`);
+            await sleep(attempt * 1000); // Wait 1s, then 2s
+        }
+    }
+    // This part should ideally not be reached if maxRetries is > 0,
+    // as the loop will either return or throw. It's a safeguard.
+    throw new Error('Failed to generate daily astrology reading after multiple retries.');
   }
 );
