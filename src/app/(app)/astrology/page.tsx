@@ -561,6 +561,14 @@ export default function AstrologyPage() {
                         unoptimized
                     />
                     <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
+                    <Image
+                        src="/img/esfera colorida.gif"
+                        alt="Esfera Cósmica"
+                        data-ai-hint="cosmic sphere animation"
+                        width={500}
+                        height={500}
+                        unoptimized
+                    />
                     <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
 
@@ -707,7 +715,7 @@ export default function AstrologyPage() {
                             unoptimized
                             className="rounded-lg"
                         />
-                        <FallingPetals count={30} />
+                        <FallingPetals />
                     </div>
                 </div>
                 <AdSlot id="ad-chinese-horoscope-bottom" />
