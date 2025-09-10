@@ -86,6 +86,10 @@ Gere um objeto com as chaves 'interpretation', 'advice', e 'surprise'.
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 const generateElementFlow = ai.defineFlow(
   {
     name: 'generateElementFlow',
@@ -93,14 +97,31 @@ const generateElementFlow = ai.defineFlow(
     outputSchema: ElementInterpretationOutputSchema,
   },
   async (input) => {
+    let output;
+    const maxRetries = 3;
+    let attempt = 0;
     
-    const { output } = await elementInterpretationPrompt({
-      ...input,
-      randomSeed: Math.random(), // Add random seed here
-    });
-
+    while (attempt < maxRetries) {
+      try {
+        const result = await elementInterpretationPrompt({
+          ...input,
+          randomSeed: Math.random(), // Add random seed here
+        });
+        output = result.output;
+        break; // Success, exit loop
+      } catch (error: any) {
+        attempt++;
+        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate element interpretation after ${attempt} attempts.`, error);
+          throw error;
+        }
+        console.warn(`Attempt ${attempt} for element interpretation failed with 503. Retrying in ${attempt}s...`);
+        await sleep(attempt * 1000);
+      }
+    }
+    
     if (!output) {
-      throw new Error("A IA falhou em gerar a interpretação do elemento.");
+      throw new Error("A IA falhou em gerar a interpretação do elemento após várias tentativas.");
     }
     
     return {
