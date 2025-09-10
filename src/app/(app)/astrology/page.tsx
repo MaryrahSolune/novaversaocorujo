@@ -395,11 +395,11 @@ export default function AstrologyPage() {
       </Button>
 
       <header className="text-center">
-        <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary flex items-center justify-center gap-3">
-          <Sparkles className="h-10 w-10" />
+        <h1 className="text-5xl md:text-6xl font-bold font-serif text-primary flex items-center justify-center gap-3">
+          <Sparkles className="h-12 w-12" />
           Oráculos Astrais
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
+        <p className="mt-4 text-xl text-muted-foreground">
           Descubra as nuances do seu signo solar, seus ciclos anuais e sua sabedoria oriental.
         </p>
       </header>
@@ -421,7 +421,7 @@ export default function AstrologyPage() {
       )}
 
       {showInitialForm && (
-        <div className="max-w-2xl mx-auto space-y-8">
+        <div className="max-w-3xl mx-auto space-y-8">
             <div className="animated-aurora-background rounded-xl">
                 <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                     <CardHeader className="p-0 mb-4 text-center">
@@ -442,7 +442,7 @@ export default function AstrologyPage() {
                                 disabled={isLoading}
                              />
                         </div>
-                         <div className="text-center text-md font-semibold text-muted-foreground">
+                         <div className="text-center text-lg font-semibold text-muted-foreground">
                           {creditsLoading ? (
                               <Skeleton className="h-5 w-40 mx-auto" />
                           ) : (
@@ -451,11 +451,11 @@ export default function AstrologyPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="flex flex-col gap-4 pt-6">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} size="lg" className="w-full">
-                           <Star className="mr-2 h-4 w-4"/> Gerar Análise (-{DECANATE_READING_COST} créditos)
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} size="lg" className="w-full text-xl py-7">
+                           <Star className="mr-2 h-5 w-5"/> Gerar Análise (-{DECANATE_READING_COST} créditos)
                         </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" size="lg" className="w-full">
-                            <YinYang className="mr-2 h-4 w-4"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" size="lg" className="w-full text-xl py-7">
+                            <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
                         </Button>
                     </CardFooter>
                 </Card>
@@ -463,13 +463,13 @@ export default function AstrologyPage() {
             <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
               <AccordionItem value="item-1" className="border-b-0">
                 <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
-                  <div className="flex items-center text-lg font-serif">
+                  <div className="flex items-center text-xl font-serif">
                     <BookOpenText className="mr-2 h-5 w-5 text-primary" />
                     Entenda as Análises
                   </div>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                  <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify text-lg">
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />Análise de Decanatos</h3>
                     <p>Cada signo do zodíaco é dividido em três partes de 10 graus, chamadas decanatos. Cada decanato tem um planeta regente diferente, que adiciona uma camada única de energia e características ao seu signo solar. Esta análise revela a influência específica do seu decanato, seus ciclos de Inferno e Paraíso Astral, seu elemento e uma bênção visual única.</p>
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><YinYang className="mr-2 h-5 w-5"/>Horóscopo Chinês</h3>
@@ -495,7 +495,7 @@ export default function AstrologyPage() {
       {(isLoading || isLoadingChineseHoroscope) && (
          <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full">
             <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-            <p className="font-semibold text-muted-foreground text-center">
+            <p className="font-semibold text-muted-foreground text-center text-lg">
                 Alinhando as estrelas para você...
             </p>
         </div>
@@ -503,18 +503,18 @@ export default function AstrologyPage() {
       
       {showDecanateResults && decanateResult && (
         <>
-           <div className="text-center mb-8 max-w-4xl mx-auto">
+           <div className="text-center mb-8 max-w-5xl mx-auto">
               <div className="flex justify-center items-center gap-4">
-                <h2 className="text-4xl font-serif text-foreground">
+                <h2 className="text-5xl font-serif text-foreground">
                   Análise Astral
                 </h2>
                 <Button variant="outline" size="icon" onClick={handleReset}>
-                  <RefreshCw className="h-4 w-4" />
+                  <RefreshCw className="h-5 w-5" />
                 </Button>
               </div>
-              <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
+              <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-3 text-muted-foreground font-semibold text-lg">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />{' '}
+                  <Calendar className="h-5 w-5" />{' '}
                   {birthDate
                     ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
                     : 'N/A'}
@@ -522,22 +522,22 @@ export default function AstrologyPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start max-w-5xl mx-auto">
                 <div className="md:col-span-2 space-y-8">
                     {dailyMessage && (
                          <div className="animated-aurora-background rounded-xl">
                             <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6">
                                 <CardHeader className="p-0 mb-4">
-                                <CardTitle className="text-xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
-                                    <Wand2 className="h-6 w-6 mr-2 text-primary" /> Mensagem do Dia
+                                <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center">
+                                    <Wand2 className="h-7 w-7 mr-2 text-primary" /> Mensagem do Dia
                                 </CardTitle>
-                                <CardDescription className="flex items-center gap-2">
+                                <CardDescription className="flex items-center gap-2 text-base">
                                     Para o seu signo: {decanateResult.sign} {getZodiacIcon(decanateResult.sign)}
                                 </CardDescription>
                                  <Separator className="mt-4 bg-accent" />
                                 </CardHeader>
                                 <CardContent className="p-0">
-                                    <p className="text-foreground/90 italic text-justify">
+                                    <p className="text-foreground/90 italic text-justify text-lg">
                                     {dailyMessage}
                                     </p>
                                 </CardContent>
@@ -558,7 +558,7 @@ export default function AstrologyPage() {
 
                 <div className="md:col-span-3 space-y-8">
                      {isLoadingImage ? (
-                        <Skeleton className="h-96 w-full rounded-lg" />
+                        <Skeleton className="h-[40rem] w-full rounded-lg" />
                      ) : astralImage?.imageUri && (
                          <div className="animated-aurora-background rounded-xl overflow-hidden shadow-lg">
                             <Image
@@ -574,13 +574,13 @@ export default function AstrologyPage() {
                     <div className="animated-aurora-background rounded-xl">
                         <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                             <CardHeader className="p-0 mb-6 text-center">
-                                <CardTitle className="text-3xl font-serif text-primary">Análise do seu Decanato</CardTitle>
-                                <CardDescription className="text-lg font-semibold flex items-center justify-center gap-2">
+                                <CardTitle className="text-4xl font-serif text-primary">Análise do seu Decanato</CardTitle>
+                                <CardDescription className="text-xl font-semibold flex items-center justify-center gap-2">
                                    {getZodiacIcon(decanateResult.sign)} {decanateResult.sign} - {decanateResult.decanate}º Decanato (Regente: {decanateResult.ruler} {getPlanetIcon(decanateResult.ruler)})
                                 </CardDescription>
                                 <Separator className="mt-4 bg-accent" />
                             </CardHeader>
-                            <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
+                            <CardContent className="p-0 prose-lg lg:prose-xl dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                                 <p>{decanateResult.interpretation}</p>
                             </CardContent>
                         </Card>
@@ -591,13 +591,13 @@ export default function AstrologyPage() {
                         <div className="animated-aurora-background rounded-xl">
                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
-                                <CardTitle className="text-3xl font-serif text-destructive flex items-center justify-center gap-2">
+                                <CardTitle className="text-4xl font-serif text-destructive flex items-center justify-center gap-2">
                                     Seu Inferno Astral ({astralCyclesResult.astralHell.sign} {getZodiacIcon(astralCyclesResult.astralHell.sign)})
                                 </CardTitle>
-                                <CardDescription className="text-lg font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
+                                <CardDescription className="text-xl font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
                                 <Separator className="mt-4 bg-accent" />
                                 </CardHeader>
-                                <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                                <CardContent className="p-0 prose-lg lg:prose-xl dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
                                     <p>{astralCyclesResult.astralHell.interpretation}</p>
                                 </CardContent>
                             </Card>
@@ -605,13 +605,13 @@ export default function AstrologyPage() {
                         <div className="animated-aurora-background rounded-xl">
                             <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
-                                <CardTitle className="text-3xl font-serif text-green-400 flex items-center justify-center gap-2">
+                                <CardTitle className="text-4xl font-serif text-green-400 flex items-center justify-center gap-2">
                                     Seu Paraíso Astral ({astralCyclesResult.astralParadise.sign} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})
                                 </CardTitle>
-                                <CardDescription className="text-lg font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
+                                <CardDescription className="text-xl font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
                                 <Separator className="mt-4 bg-accent" />
                                 </CardHeader>
-                                <CardContent className="p-0 prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                                <CardContent className="p-0 prose-lg lg:prose-xl dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
                                     <p>{astralCyclesResult.astralParadise.interpretation}</p>
                                 </CardContent>
                             </Card>
@@ -623,7 +623,7 @@ export default function AstrologyPage() {
             
             <div className="mt-8 space-y-4">
                 <CardFooter className="pt-6">
-                    <Button onClick={handleReset} variant="outline" className="w-full">
+                    <Button onClick={handleReset} variant="outline" className="w-full text-lg py-7">
                         <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
                     </Button>
                 </CardFooter>
@@ -634,31 +634,31 @@ export default function AstrologyPage() {
 
       {showChineseResults && chineseHoroscopeResult && (
           <>
-           <div className="text-center mb-8 max-w-4xl mx-auto">
+           <div className="text-center mb-8 max-w-5xl mx-auto">
               <div className="flex justify-center items-center gap-4">
-                <h2 className="text-4xl font-serif text-foreground">
+                <h2 className="text-5xl font-serif text-foreground">
                   Horóscopo Chinês
                 </h2>
                 <Button variant="outline" size="icon" onClick={handleReset}>
-                  <RefreshCw className="h-4 w-4" />
+                  <RefreshCw className="h-5 w-5" />
                 </Button>
               </div>
-              <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
+              <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-3 text-muted-foreground font-semibold text-lg">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />{' '}
+                  <Calendar className="h-5 w-5" />{' '}
                   {birthDate
                     ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
                     : 'N/A'}
                 </div>
               </div>
             </div>
-            <div className="animated-aurora-background rounded-xl max-w-4xl mx-auto">
+            <div className="animated-aurora-background rounded-xl max-w-5xl mx-auto">
                 <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                     <CardHeader className="p-0 mb-4">
-                        <CardTitle className="text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
-                            <YinYang className="h-7 w-7 text-primary"/> Sua Sabedoria Oriental
+                        <CardTitle className="text-4xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                            <YinYang className="h-8 w-8 text-primary"/> Sua Sabedoria Oriental
                         </CardTitle>
-                        <CardDescription className="text-lg">Sua personalidade e destino segundo a astrologia chinesa.</CardDescription>
+                        <CardDescription className="text-xl">Sua personalidade e destino segundo a astrologia chinesa.</CardDescription>
                         <Separator className="mt-4 bg-accent" />
                     </CardHeader>
                     <CardContent className="p-0 space-y-6">
@@ -667,11 +667,11 @@ export default function AstrologyPage() {
                                 <Image src={chineseHoroscopeImage} alt={`Imagem de ${chineseHoroscopeResult.animal} de ${chineseHoroscopeResult.element}`} width={512} height={512} className="w-full h-auto" />
                             </div>
                         )}
-                        <div className="space-y-1 text-lg">
+                        <div className="space-y-2 text-xl">
                             <p className="font-bold flex items-center gap-2">Animal: <span className="font-normal">{chineseHoroscopeResult.animal}</span></p>
                             <p className="font-bold flex items-center gap-2">Elemento: {getElementIcon(chineseHoroscopeResult.element)} <span className="font-normal">{chineseHoroscopeResult.element}</span></p>
                         </div>
-                        <div className="space-y-4 prose-lg dark:prose-invert max-w-none text-foreground/90 text-justify">
+                        <div className="space-y-4 prose-lg lg:prose-xl dark:prose-invert max-w-none text-foreground/90 text-justify">
                             <div><h4 className="font-bold text-primary font-serif">Personalidade:</h4><p>{chineseHoroscopeResult.personality}</p></div>
                             <div><h4 className="font-bold text-primary font-serif">Compatibilidade Amorosa:</h4><p>{chineseHoroscopeResult.loveCompatibility}</p></div>
                             <div><h4 className="font-bold text-primary font-serif">Carreira:</h4><p>{chineseHoroscopeResult.career}</p></div>
@@ -682,10 +682,10 @@ export default function AstrologyPage() {
                     </CardContent>
                 </Card>
             </div>
-            <div className="mt-8 space-y-4 max-w-4xl mx-auto">
+            <div className="mt-8 space-y-4 max-w-5xl mx-auto">
                 <CardFooter className="pt-6">
-                    <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
-                        <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
+                    <Button onClick={handleReset} variant="outline" size="lg" className="w-full text-lg py-7">
+                        <RefreshCw className="mr-2 h-5 w-5" /> Fazer Outra Análise
                     </Button>
                 </CardFooter>
                  <div className="relative flex justify-center mt-8">
@@ -710,5 +710,3 @@ export default function AstrologyPage() {
     </div>
   );
 }
-
-    
