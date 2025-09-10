@@ -31,8 +31,8 @@ export const FallingPetals = ({ count = 30 }) => {
       {petals.map(petal => (
         <Leaf
           key={petal.id}
-          className="absolute text-red-600/80 animate-fall-and-fade-petal pointer-events-none"
-          style={{ ...petal.style, filter: 'drop-shadow(0 0 5px #ef4444)' }}
+          className="absolute text-red-500/90 animate-fall-and-fade-petal pointer-events-none"
+          style={{ ...petal.style, filter: 'drop-shadow(0 0 5px #ff1111)' }}
         />
       ))}
     </>
