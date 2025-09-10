@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin, Bone } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar as CalendarIcon, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin, Bone } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
@@ -23,6 +23,11 @@ import type { GenerateChineseHoroscopeImageInput, ChineseHoroscopeOutput } from 
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import { cn } from '@/lib/utils';
 import { 
     SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon, AriesIcon, TaurusIcon, GeminiIcon, CancerIcon, LeoIcon, VirgoIcon, LibraIcon, ScorpioIcon, SagittariusIcon, CapricornIcon, AquariusIcon, PiscesIcon, YinYang
 } from '@/components/MysticIcons';
@@ -189,7 +194,7 @@ export default function AstrologyPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
 
-  const [birthDate, setBirthDate] = useState<string>('');
+  const [birthDate, setBirthDate] = useState<Date | undefined>(undefined);
   const [dailyTransits, setDailyTransits] = useState<PlanetTransit[]>([]);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
@@ -230,7 +235,8 @@ export default function AstrologyPage() {
   }, []);
   
   const handleGenerateDecanateReading = useCallback(async () => {
-    if (!birthDate) {
+    const dateString = birthDate ? format(birthDate, 'yyyy-MM-dd') : '';
+    if (!dateString) {
       toast({
         title: "Data Necessária",
         description: "Por favor, insira sua data de nascimento.",
@@ -265,7 +271,7 @@ export default function AstrologyPage() {
     setAstralImage(null);
 
     try {
-        const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
+        const zodiacInfo = await getZodiacSignAndDecanate(dateString);
         if (!zodiacInfo) {
             throw new Error("Não foi possível determinar o signo para a data fornecida.");
         }
@@ -278,7 +284,7 @@ export default function AstrologyPage() {
 
         // Dispara todas as gerações em paralelo
         const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes, blessingRes] = await Promise.all([
-             generateDecanateInterpretation({ birthDate }),
+             generateDecanateInterpretation({ birthDate: dateString }),
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
              generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element, decanateRuler: zodiacInfo.ruler }),
@@ -309,7 +315,8 @@ export default function AstrologyPage() {
   }, [birthDate, currentUser, creditsLoading, creditsBalance, dailyTransits, toast, refreshCredits, t]);
 
   const handleGenerateChineseHoroscope = useCallback(async () => {
-    if (!birthDate || !currentUser) {
+    const dateString = birthDate ? format(birthDate, 'yyyy-MM-dd') : '';
+    if (!dateString || !currentUser) {
         toast({
         title: "Data Necessária",
         description: "Por favor, insira sua data de nascimento.",
@@ -341,7 +348,7 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const birthYear = new Date(birthDate).getFullYear();
+        const birthYear = new Date(dateString).getFullYear();
         const zodiacInfo = await getChineseZodiac(birthYear);
 
         const result = await generateChineseHoroscope({ birthYear, zodiacInfo });
@@ -368,7 +375,7 @@ export default function AstrologyPage() {
   }, [birthDate, currentUser, creditsBalance, refreshCredits, toast, t]);
 
   const handleReset = () => {
-    setBirthDate('');
+    setBirthDate(undefined);
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
@@ -426,21 +433,40 @@ export default function AstrologyPage() {
                 <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                     <CardHeader className="p-0 mb-4 text-center">
                         <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center justify-center gap-3">
-                            <Calendar className="h-7 w-7 text-primary" /> Revelar meu Caminho
+                            <CalendarIcon className="h-7 w-7 text-primary" /> Revelar meu Caminho
                         </CardTitle>
                         <CardDescription className="text-lg">Insira sua data de nascimento para a análise.</CardDescription>
                     </CardHeader>
                     <CardContent className="p-0 space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="birth-date" className="text-lg">Sua Data de Nascimento</Label>
-                            <Input
-                                id="birth-date"
-                                type="date"
-                                value={birthDate}
-                                onChange={(e) => setBirthDate(e.target.value)}
-                                className="w-full mt-2 text-xl py-4"
-                                disabled={isLoading}
-                             />
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                <Button
+                                    variant={"outline"}
+                                    className={cn(
+                                    "w-full justify-start text-left font-normal text-xl py-6",
+                                    !birthDate && "text-muted-foreground"
+                                    )}
+                                    disabled={isLoading}
+                                >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {birthDate ? format(birthDate, "dd/MM/yyyy", { locale: ptBR }) : <span>dd/mm/aaaa</span>}
+                                </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                    mode="single"
+                                    selected={birthDate}
+                                    onSelect={setBirthDate}
+                                    initialFocus
+                                    locale={ptBR}
+                                    captionLayout="dropdown-buttons"
+                                    fromYear={1900}
+                                    toYear={new Date().getFullYear()}
+                                />
+                                </PopoverContent>
+                            </Popover>
                         </div>
                          <div className="text-center text-lg font-semibold text-muted-foreground">
                           {creditsLoading ? (
@@ -514,9 +540,9 @@ export default function AstrologyPage() {
               </div>
               <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-3 text-muted-foreground font-semibold text-lg">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5" />{' '}
+                  <CalendarIcon className="h-5 w-5" />{' '}
                   {birthDate
-                    ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
+                    ? new Date(birthDate.getTime() - birthDate.getTimezoneOffset() * -60000).toLocaleDateString('pt-BR')
                     : 'N/A'}
                 </div>
               </div>
@@ -645,9 +671,9 @@ export default function AstrologyPage() {
               </div>
               <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-3 text-muted-foreground font-semibold text-lg">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5" />{' '}
+                  <CalendarIcon className="h-5 w-5" />{' '}
                   {birthDate
-                    ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
+                    ? new Date(birthDate.getTime() - birthDate.getTimezoneOffset() * -60000).toLocaleDateString('pt-BR')
                     : 'N/A'}
                 </div>
               </div>
