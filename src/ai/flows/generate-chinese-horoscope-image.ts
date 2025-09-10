@@ -13,7 +13,9 @@ import {
     GenerateChineseHoroscopeImageOutput,
     GenerateChineseHoroscopeImageInputSchema,
     GenerateChineseHoroscopeImageOutputSchema
-} from './generate-chinese-horoscope'; // Import schemas and types
+} from '@/lib/horoscope-types'; 
+
+export type { GenerateChineseHoroscopeImageInput, GenerateChineseHoroscopeImageOutput };
 
 export async function generateChineseHoroscopeImage(input: GenerateChineseHoroscopeImageInput): Promise<GenerateChineseHoroscopeImageOutput> {
   return generateChineseHoroscopeImageFlow(input);
