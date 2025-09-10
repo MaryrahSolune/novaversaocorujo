@@ -18,7 +18,7 @@ import { generateElementInterpretation, type ElementInterpretationOutput } from 
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
 import { getChineseZodiac } from '@/services/chineseZodiacService';
 import { generateChineseHoroscope, type ChineseHoroscopeOutput } from '@/ai/flows/generate-chinese-horoscope';
-import { generateChineseHoroscopeImage } from '@/ai/flows/generate-chinese-horoscope-image';
+import { generateChineseHoroscopeImage, type GenerateChineseHoroscopeImageInput, type GenerateChineseHoroscopeImageOutput } from '@/ai/flows/generate-chinese-horoscope-image';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -361,10 +361,11 @@ export default function AstrologyPage() {
         setChineseHoroscopeResult(result);
         
         // Generate image after getting the prompt by calling the server action
-        const imageResult = await generateChineseHoroscopeImage({ imagePrompt: result.imagePrompt });
-        
-        if (imageResult.imageUri) {
-            setChineseHoroscopeImage(imageResult.imageUri);
+        if (result.imagePrompt) {
+            const imageResult = await generateChineseHoroscopeImage({ imagePrompt: result.imagePrompt });
+            if (imageResult.imageUri) {
+                setChineseHoroscopeImage(imageResult.imageUri);
+            }
         }
 
         toast({ title: "Horóscopo Chinês Revelado!", description: "A sabedoria ancestral do oriente foi desvendada." });
@@ -607,10 +608,9 @@ export default function AstrologyPage() {
                        </>
                      )}
                      
-                    <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
-
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
-                        <div className="md:col-span-3">
+                        <div className="md:col-span-3 space-y-6">
+                           <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                            {isLoadingChineseHoroscope ? (
                             <Card className="animated-aurora-background">
                                 <CardContent className="p-6 relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm h-48 flex items-center justify-center">
@@ -625,10 +625,10 @@ export default function AstrologyPage() {
                                             <Button 
                                                 onClick={handleGenerateChineseHoroscope} 
                                                 variant="secondary" 
-                                                className="w-full"
+                                                className="w-full text-lg py-6"
                                                 disabled={creditsBalance < CHINESE_HOROSCOPE_COST}
                                             >
-                                                <Bone className="mr-2 h-4 w-4" /> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
+                                                <Bone className="mr-2 h-5 w-5" /> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
                                             </Button>
                                         </CardContent>
                                     </Card>
@@ -687,15 +687,16 @@ export default function AstrologyPage() {
                             ) : null}
                         </div>
                     </div>
-                    <CardFooter className="pt-6">
-                        <Button onClick={handleReset} variant="outline" className="w-full">
-                            <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
-                        </Button>
-                    </CardFooter>
+                    
                 </div>
             </div>
             
             <div className="mt-8 space-y-4">
+                <CardFooter className="pt-6">
+                    <Button onClick={handleReset} variant="outline" className="w-full">
+                        <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
+                    </Button>
+                </CardFooter>
                 <AdSlot id="ad-astrology-bottom" />
             </div>
         </>
