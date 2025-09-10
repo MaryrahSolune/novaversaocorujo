@@ -15,7 +15,6 @@ import { z } from 'zod';
 import type { ChineseZodiacData } from '@/services/chineseZodiacService';
 
 // Input for the main flow
-export type GenerateChineseHoroscopeInput = z.infer<typeof GenerateChineseHoroscopeInputSchema>;
 const GenerateChineseHoroscopeInputSchema = z.object({
   birthYear: z.number().describe("The user's year of birth."),
   zodiacInfo: z.object({
@@ -24,9 +23,10 @@ const GenerateChineseHoroscopeInputSchema = z.object({
       yinYang: z.string(),
   }).describe("The user's Chinese Zodiac information."),
 });
+export type GenerateChineseHoroscopeInput = z.infer<typeof GenerateChineseHoroscopeInputSchema>;
+
 
 // Output for the main flow
-export type ChineseHoroscopeOutput = z.infer<typeof ChineseHoroscopeOutputSchema>;
 const ChineseHoroscopeOutputSchema = z.object({
   animal: z.string().describe("O animal do Zodíaco Chinês do usuário."),
   element: z.string().describe("O elemento do Zodíaco Chinês do usuário."),
@@ -36,18 +36,21 @@ const ChineseHoroscopeOutputSchema = z.object({
   prediction: z.string().describe("Uma previsão poética e impactante para o ano corrente."),
   imagePrompt: z.string().describe("Um prompt de imagem para gerar uma pintura mística no estilo nanquim (ink wash painting) do animal interagindo com seu elemento. Ex: 'Pintura em nanquim de um leal cão preto (Cão de Água) emergindo de um rio sereno sob um salgueiro-chorão, com a lua cheia refletida na água.'"),
 });
+export type ChineseHoroscopeOutput = z.infer<typeof ChineseHoroscopeOutputSchema>;
+
 
 // Input for the image generation flow (now defined here)
-export type GenerateChineseHoroscopeImageInput = z.infer<typeof GenerateChineseHoroscopeImageInputSchema>;
 export const GenerateChineseHoroscopeImageInputSchema = z.object({
   imagePrompt: z.string().describe("The detailed text prompt for image generation, in English."),
 });
+export type GenerateChineseHoroscopeImageInput = z.infer<typeof GenerateChineseHoroscopeImageInputSchema>;
+
 
 // Output for the image generation flow (now defined here)
-export type GenerateChineseHoroscopeImageOutput = z.infer<typeof GenerateChineseHoroscopeImageOutputSchema>;
 export const GenerateChineseHoroscopeImageOutputSchema = z.object({
   imageUri: z.string().optional().describe("A data URI of the generated mystical image representing the Chinese Zodiac animal and element."),
 });
+export type GenerateChineseHoroscopeImageOutput = z.infer<typeof GenerateChineseHoroscopeImageOutputSchema>;
 
 
 export async function generateChineseHoroscope(input: GenerateChineseHoroscopeInput): Promise<ChineseHoroscopeOutput> {

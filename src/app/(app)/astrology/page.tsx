@@ -115,11 +115,11 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
 const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
   return (
     <div className="pt-4">
-        <div className="flex items-center gap-2 text-sm font-semibold text-accent">
+        <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
             <Gift className="h-4 w-4" />
             <span>Presente do Oráculo</span>
         </div>
-        <p className="mt-1 font-serif text-base italic text-justify text-muted-foreground">
+        <p className="mt-1 font-serif text-base italic text-center text-muted-foreground">
             {text}
         </p>
         {answer && (
@@ -547,6 +547,7 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
+                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                     <Image
                         src="/img/CORE ASTROL.gif"
                         alt="Coração Cósmico"
@@ -555,8 +556,6 @@ export default function AstrologyPage() {
                         height={500}
                         unoptimized
                     />
-                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
-                    <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
@@ -608,6 +607,8 @@ export default function AstrologyPage() {
                        </>
                      )}
                      
+                    <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
+
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
                         <div className="md:col-span-3">
                            {isLoadingChineseHoroscope ? (
