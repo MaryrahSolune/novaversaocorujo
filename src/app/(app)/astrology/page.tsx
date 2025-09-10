@@ -194,7 +194,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                         </div>
                         <div className="flex items-start gap-3">
                            <span className="mt-1">{getElementIcon(oppositeElement)}</span>
-                           <blockquote className="pl-4 font-serif text-base italic font-semibold text-justify border-l-4 border-accent flex-1">
+                           <blockquote className="pl-4 font-serif text-base italic text-justify border-l-4 border-accent flex-1">
                               {elementData.advice}
                            </blockquote>
                         </div>
