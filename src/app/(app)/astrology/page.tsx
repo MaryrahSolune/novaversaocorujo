@@ -33,7 +33,7 @@ import { deductCredit } from '@/services/creditService';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
-const READING_COST = 2;
+const DECANATE_READING_COST = 2;
 const CHINESE_HOROSCOPE_COST = 2;
 
 const getPlanetIcon = (planetName: string) => {
@@ -197,7 +197,6 @@ export default function AstrologyPage() {
   const [dailyMessage, setDailyMessage] = useState<string | null>(null);
   const [elementResult, setElementResult] = useState<ElementInterpretationOutput | null>(null);
   const [astralImage, setAstralImage] = useState<GenerateAstralBlessingOutput | null>(null);
-  const [isLoadingImage, setIsLoadingImage] = useState(false);
   
   const [chineseHoroscopeResult, setChineseHoroscopeResult] = useState<ChineseHoroscopeOutput | null>(null);
   const [isLoadingChineseHoroscope, setIsLoadingChineseHoroscope] = useState(false);
@@ -206,11 +205,13 @@ export default function AstrologyPage() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingElement, setIsLoadingElement] = useState(false);
+  const [isLoadingImage, setIsLoadingImage] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  const [analysisType, setAnalysisType] = useState<'decanate' | 'chinese' | null>(null);
   
 
   const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
   
   useEffect(() => {
     const fetchTransits = async () => {
@@ -227,7 +228,7 @@ export default function AstrologyPage() {
     fetchTransits();
   }, []);
   
-  const handleGenerateReading = useCallback(async () => {
+  const handleGenerateDecanateReading = useCallback(async () => {
     if (!birthDate) {
       toast({
         title: "Data Necessária",
@@ -241,16 +242,17 @@ export default function AstrologyPage() {
         return;
     }
      if (creditsLoading) return;
-    if (!hasSufficientCredits) {
+    if (creditsBalance < DECANATE_READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            description: t('insufficientCreditsDescription', { cost: DECANATE_READING_COST }),
             variant: "destructive",
             action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
         });
         return;
     }
 
+    setAnalysisType('decanate');
     setIsLoading(true);
     setIsLoadingElement(true);
     setIsLoadingImage(true);
@@ -260,8 +262,6 @@ export default function AstrologyPage() {
     setDailyMessage(null);
     setElementResult(null);
     setAstralImage(null);
-    setChineseHoroscopeResult(null);
-    setChineseHoroscopeImage(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
@@ -269,7 +269,7 @@ export default function AstrologyPage() {
             throw new Error("Não foi possível determinar o signo para a data fornecida.");
         }
 
-        const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+        const deductionResult = await deductCredit(currentUser.uid, DECANATE_READING_COST);
         if (!deductionResult.success) {
           throw new Error(deductionResult.message || t('creditDeductionFailedError'));
         }
@@ -281,7 +281,7 @@ export default function AstrologyPage() {
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
              generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element, decanateRuler: zodiacInfo.ruler }),
-             generateAstralBlessing({ sunSign: zodiacInfo.sign, ascendantSign: zodiacInfo.ruler }), // Usando o regente como ascendente simbólico
+             generateAstralBlessing({ sunSign: zodiacInfo.sign, ascendantSign: zodiacInfo.ruler }),
         ]);
 
         setDecanateResult(decanateRes);
@@ -305,10 +305,17 @@ export default function AstrologyPage() {
       setIsLoadingElement(false);
       setIsLoadingImage(false);
     }
-  }, [birthDate, currentUser, creditsLoading, hasSufficientCredits, dailyTransits, toast, refreshCredits, t]);
+  }, [birthDate, currentUser, creditsLoading, creditsBalance, dailyTransits, toast, refreshCredits, t]);
 
   const handleGenerateChineseHoroscope = useCallback(async () => {
-    if (!birthDate || !currentUser) return;
+    if (!birthDate || !currentUser) {
+        toast({
+        title: "Data Necessária",
+        description: "Por favor, insira sua data de nascimento.",
+        variant: "destructive"
+      });
+      return;
+    }
     
     if (creditsBalance < CHINESE_HOROSCOPE_COST) {
         toast({
@@ -319,10 +326,12 @@ export default function AstrologyPage() {
         });
         return;
     }
-
+    
+    setAnalysisType('chinese');
     setIsLoadingChineseHoroscope(true);
     setChineseHoroscopeResult(null);
     setChineseHoroscopeImage(null);
+    setError(null);
 
     try {
         const deductionResult = await deductCredit(currentUser.uid, CHINESE_HOROSCOPE_COST);
@@ -350,6 +359,7 @@ export default function AstrologyPage() {
     } catch (err: any) {
         console.error("Error generating Chinese horoscope:", err);
         const errorMessage = err.message || "Não foi possível gerar seu horóscopo chinês.";
+        setError(errorMessage);
         toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
     } finally {
         setIsLoadingChineseHoroscope(false);
@@ -367,7 +377,13 @@ export default function AstrologyPage() {
     setChineseHoroscopeImage(null);
     setError(null);
     setIsLoading(false);
+    setIsLoadingChineseHoroscope(false);
+    setAnalysisType(null);
   };
+  
+  const showInitialForm = !analysisType && !isLoading && !isLoadingChineseHoroscope;
+  const showDecanateResults = analysisType === 'decanate' && !isLoading;
+  const showChineseResults = analysisType === 'chinese' && !isLoadingChineseHoroscope;
   
   return (
     <div className="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8 space-y-8">
@@ -380,10 +396,10 @@ export default function AstrologyPage() {
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary flex items-center justify-center gap-3">
           <Sparkles className="h-10 w-10" />
-          Oráculo dos Decanatos
+          Oráculos Astrais
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Descubra as nuances do seu signo solar e seus ciclos anuais de poder.
+          Descubra as nuances do seu signo solar, seus ciclos anuais e sua sabedoria oriental.
         </p>
       </header>
 
@@ -403,7 +419,7 @@ export default function AstrologyPage() {
         </div>
       )}
 
-      {!decanateResult && !isLoading && (
+      {showInitialForm && (
         <div className="max-w-xl mx-auto space-y-8">
             <div className="animated-aurora-background rounded-xl">
                 <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
@@ -429,14 +445,18 @@ export default function AstrologyPage() {
                           {creditsLoading ? (
                               <Skeleton className="h-5 w-40 mx-auto" />
                           ) : (
-                             `Custo da leitura: ${READING_COST} créditos | Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
+                             `Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
                           )}
                         </div>
-                        <Button onClick={handleGenerateReading} disabled={isLoading || creditsLoading || !birthDate || !hasSufficientCredits} className="w-full">
-                            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Gerar Análise
-                        </Button>
                     </CardContent>
+                    <CardFooter className="flex flex-col sm:flex-row gap-4 pt-6">
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} className="w-full">
+                           <Star className="mr-2 h-4 w-4"/> Gerar Análise de Decanatos (-{DECANATE_READING_COST} créditos)
+                        </Button>
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" className="w-full">
+                            <Bone className="mr-2 h-4 w-4"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
+                        </Button>
+                    </CardFooter>
                 </Card>
             </div>
             <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
@@ -444,17 +464,15 @@ export default function AstrologyPage() {
                 <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
                   <div className="flex items-center text-lg font-serif">
                     <BookOpenText className="mr-2 h-5 w-5 text-primary" />
-                    Entenda a Análise: O Segredo dos Decanatos e Ciclos Astrais
+                    Entenda as Análises
                   </div>
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
-                    <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />O que é um Decanato?</h3>
-                    <p>Cada um dos 12 signos do zodíaco ocupa um arco de 30 graus no céu. Os decanatos são subdivisões de 10 graus dentro de cada signo, criando três "fatias" de personalidade. Cada decanato é regido por um planeta diferente, adicionando uma camada única de energia e características ao seu signo solar. Esta análise revela a influência específica do seu decanato.</p>
-                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Flame className="mr-2 h-5 w-5"/>O que é o Inferno Astral?</h3>
-                    <p>É o período de 30 dias que antecede o seu aniversário, correspondendo ao signo anterior ao seu. É uma fase de encerramento de ciclo, ideal para reflexão, balanço e finalizações, mas que pode trazer desafios e sensibilidade à tona.</p>
-                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Sun className="mr-2 h-5 w-5"/>O que é o Paraíso Astral?</h3>
-                    <p>É o seu período de maior sorte, que ocorre quando o Sol transita pelo quinto signo a partir do seu (contando o seu como o primeiro). É uma fase de grande energia, criatividade, sorte no amor e prazer, ideal para iniciar projetos e socializar.</p>
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />Análise de Decanatos</h3>
+                    <p>Cada signo do zodíaco é dividido em três partes de 10 graus, chamadas decanatos. Cada decanato tem um planeta regente diferente, que adiciona uma camada única de energia e características ao seu signo solar. Esta análise revela a influência específica do seu decanato, seus ciclos de Inferno e Paraíso Astral, seu elemento e uma bênção visual única.</p>
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Bone className="mr-2 h-5 w-5"/>Horóscopo Chinês</h3>
+                    <p>Baseado no seu ano de nascimento, o Horóscopo Chinês revela seu animal e elemento correspondentes na astrologia oriental. Esta consulta explora sua personalidade, compatibilidade amorosa, carreira e uma previsão para o ano corrente sob a ótica desta sabedoria milenar.</p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -473,7 +491,7 @@ export default function AstrologyPage() {
         </div>
       )}
 
-      {isLoading && (
+      {(isLoading || isLoadingChineseHoroscope) && (
          <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[400px] w-full">
             <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
             <p className="font-semibold text-muted-foreground text-center">
@@ -482,15 +500,15 @@ export default function AstrologyPage() {
         </div>
       )}
       
-      {decanateResult && !isLoading && (
+      {showDecanateResults && decanateResult && (
         <>
            <div className="text-center mb-8">
               <div className="flex justify-center items-center gap-4">
                 <h2 className="text-3xl font-serif text-foreground">
                   Análise Astral
                 </h2>
-                <Button variant="outline" size="icon" onClick={() => handleReset()}>
-                  <Edit className="h-4 w-4" />
+                <Button variant="outline" size="icon" onClick={handleReset}>
+                  <RefreshCw className="h-4 w-4" />
                 </Button>
               </div>
               <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
@@ -599,60 +617,6 @@ export default function AstrologyPage() {
                         </div>
                        </>
                      )}
-                     
-                    <div className="animated-aurora-background rounded-xl">
-                        <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm">
-                            <CardContent className="p-6">
-                                {isLoadingChineseHoroscope ? (
-                                     <div className="h-24 flex items-center justify-center">
-                                        <Loader2 className="mr-2 h-8 w-8 animate-spin" />
-                                        <span>Revelando seu Horóscopo Chinês...</span>
-                                    </div>
-                                ) : !chineseHoroscopeResult ? (
-                                    <Button 
-                                        onClick={handleGenerateChineseHoroscope} 
-                                        variant="secondary" 
-                                        className="w-full text-lg py-8"
-                                        disabled={creditsBalance < CHINESE_HOROSCOPE_COST}
-                                    >
-                                        <Bone className="mr-2 h-5 w-5" /> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
-                                    </Button>
-                                ) : null}
-
-                                {chineseHoroscopeResult && (
-                                    <div className="space-y-4">
-                                        <CardHeader className="p-0 mb-4">
-                                            <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
-                                                <Bone className="h-7 w-7 text-primary"/> Seu Horóscopo Chinês
-                                            </CardTitle>
-                                            <CardDescription>Sua personalidade e destino segundo a sabedoria oriental.</CardDescription>
-                                            <Separator className="mt-4 bg-accent" />
-                                        </CardHeader>
-                                        <CardContent className="p-0 space-y-4">
-                                            {chineseHoroscopeImage && (
-                                                <div className="my-4 rounded-lg overflow-hidden shadow-md">
-                                                    <Image src={chineseHoroscopeImage} alt={`Imagem de ${chineseHoroscopeResult.animal} de ${chineseHoroscopeResult.element}`} width={512} height={512} className="w-full h-auto" />
-                                                </div>
-                                            )}
-                                            <div className="space-y-1">
-                                                <p className="font-bold flex items-center gap-2">Animal: <span className="font-normal">{chineseHoroscopeResult.animal}</span></p>
-                                                <p className="font-bold flex items-center gap-2">Elemento: {getElementIcon(chineseHoroscopeResult.element)} <span className="font-normal">{chineseHoroscopeResult.element}</span></p>
-                                            </div>
-                                            <div className="space-y-4 prose-base dark:prose-invert max-w-none text-foreground/90 text-justify">
-                                                <div><h4 className="font-bold text-primary font-serif">Personalidade:</h4><p>{chineseHoroscopeResult.personality}</p></div>
-                                                <div><h4 className="font-bold text-primary font-serif">Compatibilidade Amorosa:</h4><p>{chineseHoroscopeResult.loveCompatibility}</p></div>
-                                                <div><h4 className="font-bold text-primary font-serif">Carreira:</h4><p>{chineseHoroscopeResult.career}</p></div>
-                                                <blockquote className="border-l-4 border-accent pl-4 italic">
-                                                    <p><strong>Previsão:</strong> {chineseHoroscopeResult.prediction}</p>
-                                                </blockquote>
-                                            </div>
-                                        </CardContent>
-                                    </div>
-                                )}
-                            </CardContent>
-                        </Card>
-                    </div>
-                    
                 </div>
             </div>
             
@@ -666,6 +630,68 @@ export default function AstrologyPage() {
             </div>
         </>
       )}
+
+      {showChineseResults && chineseHoroscopeResult && (
+          <>
+           <div className="text-center mb-8">
+              <div className="flex justify-center items-center gap-4">
+                <h2 className="text-3xl font-serif text-foreground">
+                  Horóscopo Chinês
+                </h2>
+                <Button variant="outline" size="icon" onClick={handleReset}>
+                  <RefreshCw className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-2 text-muted-foreground font-semibold">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />{' '}
+                  {birthDate
+                    ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
+                    : 'N/A'}
+                </div>
+              </div>
+            </div>
+            <div className="animated-aurora-background rounded-xl max-w-3xl mx-auto">
+                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
+                    <CardHeader className="p-0 mb-4">
+                        <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                            <Bone className="h-7 w-7 text-primary"/> Sua Sabedoria Oriental
+                        </CardTitle>
+                        <CardDescription>Sua personalidade e destino segundo a astrologia chinesa.</CardDescription>
+                        <Separator className="mt-4 bg-accent" />
+                    </CardHeader>
+                    <CardContent className="p-0 space-y-4">
+                        {chineseHoroscopeImage && (
+                            <div className="my-4 rounded-lg overflow-hidden shadow-md">
+                                <Image src={chineseHoroscopeImage} alt={`Imagem de ${chineseHoroscopeResult.animal} de ${chineseHoroscopeResult.element}`} width={512} height={512} className="w-full h-auto" />
+                            </div>
+                        )}
+                        <div className="space-y-1">
+                            <p className="font-bold flex items-center gap-2">Animal: <span className="font-normal">{chineseHoroscopeResult.animal}</span></p>
+                            <p className="font-bold flex items-center gap-2">Elemento: {getElementIcon(chineseHoroscopeResult.element)} <span className="font-normal">{chineseHoroscopeResult.element}</span></p>
+                        </div>
+                        <div className="space-y-4 prose-base dark:prose-invert max-w-none text-foreground/90 text-justify">
+                            <div><h4 className="font-bold text-primary font-serif">Personalidade:</h4><p>{chineseHoroscopeResult.personality}</p></div>
+                            <div><h4 className="font-bold text-primary font-serif">Compatibilidade Amorosa:</h4><p>{chineseHoroscopeResult.loveCompatibility}</p></div>
+                            <div><h4 className="font-bold text-primary font-serif">Carreira:</h4><p>{chineseHoroscopeResult.career}</p></div>
+                            <blockquote className="border-l-4 border-accent pl-4 italic">
+                                <p><strong>Previsão:</strong> {chineseHoroscopeResult.prediction}</p>
+                            </blockquote>
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+            <div className="mt-8 space-y-4 max-w-3xl mx-auto">
+                <CardFooter className="pt-6">
+                    <Button onClick={handleReset} variant="outline" className="w-full">
+                        <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
+                    </Button>
+                </CardFooter>
+                <AdSlot id="ad-chinese-horoscope-bottom" />
+            </div>
+        </>
+      )}
+
     </div>
   );
 }
