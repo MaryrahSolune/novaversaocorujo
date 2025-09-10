@@ -1,4 +1,4 @@
-{'use server';
+'use server';
 
 /**
  * @fileOverview Flow for generating a concise Chinese Horoscope reading.
