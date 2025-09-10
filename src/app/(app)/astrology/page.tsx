@@ -421,28 +421,28 @@ export default function AstrologyPage() {
       )}
 
       {showInitialForm && (
-        <div className="max-w-xl mx-auto space-y-8">
+        <div className="max-w-2xl mx-auto space-y-8">
             <div className="animated-aurora-background rounded-xl">
                 <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                     <CardHeader className="p-0 mb-4 text-center">
                         <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center justify-center gap-3">
                             <Calendar className="h-7 w-7 text-primary" /> Revelar meu Caminho
                         </CardTitle>
-                        <CardDescription>Insira sua data de nascimento para a análise.</CardDescription>
+                        <CardDescription className="text-lg">Insira sua data de nascimento para a análise.</CardDescription>
                     </CardHeader>
                     <CardContent className="p-0 space-y-4">
-                        <div>
-                            <Label htmlFor="birth-date">Sua Data de Nascimento</Label>
+                        <div className="space-y-2">
+                            <Label htmlFor="birth-date" className="text-lg">Sua Data de Nascimento</Label>
                             <Input
                                 id="birth-date"
                                 type="date"
                                 value={birthDate}
                                 onChange={(e) => setBirthDate(e.target.value)}
-                                className="w-full mt-2"
+                                className="w-full mt-2 text-lg p-3"
                                 disabled={isLoading}
                              />
                         </div>
-                         <div className="text-center text-sm font-semibold text-muted-foreground">
+                         <div className="text-center text-md font-semibold text-muted-foreground">
                           {creditsLoading ? (
                               <Skeleton className="h-5 w-40 mx-auto" />
                           ) : (
@@ -451,10 +451,10 @@ export default function AstrologyPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="flex flex-col gap-4 pt-6">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} className="w-full">
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} size="lg" className="w-full">
                            <Star className="mr-2 h-4 w-4"/> Gerar Análise (-{DECANATE_READING_COST} créditos)
                         </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" className="w-full">
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" size="lg" className="w-full">
                             <YinYang className="mr-2 h-4 w-4"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
                         </Button>
                     </CardFooter>
@@ -482,8 +482,8 @@ export default function AstrologyPage() {
                 <Image 
                     src="/img/delicate.gif"
                     alt="Delicate Místico"
-                    width={480}
-                    height={480}
+                    width={500}
+                    height={500}
                     unoptimized
                     className="rounded-lg"
                     data-ai-hint="delicate mystical animation"
@@ -503,9 +503,9 @@ export default function AstrologyPage() {
       
       {showDecanateResults && decanateResult && (
         <>
-           <div className="text-center mb-8">
+           <div className="text-center mb-8 max-w-4xl mx-auto">
               <div className="flex justify-center items-center gap-4">
-                <h2 className="text-3xl font-serif text-foreground">
+                <h2 className="text-4xl font-serif text-foreground">
                   Análise Astral
                 </h2>
                 <Button variant="outline" size="icon" onClick={handleReset}>
@@ -522,7 +522,7 @@ export default function AstrologyPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start max-w-7xl mx-auto">
                 <div className="md:col-span-2 space-y-8">
                     {dailyMessage && (
                          <div className="animated-aurora-background rounded-xl">
@@ -634,9 +634,9 @@ export default function AstrologyPage() {
 
       {showChineseResults && chineseHoroscopeResult && (
           <>
-           <div className="text-center mb-8">
+           <div className="text-center mb-8 max-w-4xl mx-auto">
               <div className="flex justify-center items-center gap-4">
-                <h2 className="text-3xl font-serif text-foreground">
+                <h2 className="text-4xl font-serif text-foreground">
                   Horóscopo Chinês
                 </h2>
                 <Button variant="outline" size="icon" onClick={handleReset}>
@@ -652,26 +652,26 @@ export default function AstrologyPage() {
                 </div>
               </div>
             </div>
-            <div className="animated-aurora-background rounded-xl max-w-3xl mx-auto">
+            <div className="animated-aurora-background rounded-xl max-w-4xl mx-auto">
                 <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                     <CardHeader className="p-0 mb-4">
-                        <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                        <CardTitle className="text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
                             <YinYang className="h-7 w-7 text-primary"/> Sua Sabedoria Oriental
                         </CardTitle>
-                        <CardDescription>Sua personalidade e destino segundo a astrologia chinesa.</CardDescription>
+                        <CardDescription className="text-lg">Sua personalidade e destino segundo a astrologia chinesa.</CardDescription>
                         <Separator className="mt-4 bg-accent" />
                     </CardHeader>
-                    <CardContent className="p-0 space-y-4">
+                    <CardContent className="p-0 space-y-6">
                         {chineseHoroscopeImage && (
                             <div className="my-4 rounded-lg overflow-hidden shadow-md">
                                 <Image src={chineseHoroscopeImage} alt={`Imagem de ${chineseHoroscopeResult.animal} de ${chineseHoroscopeResult.element}`} width={512} height={512} className="w-full h-auto" />
                             </div>
                         )}
-                        <div className="space-y-1">
+                        <div className="space-y-1 text-lg">
                             <p className="font-bold flex items-center gap-2">Animal: <span className="font-normal">{chineseHoroscopeResult.animal}</span></p>
                             <p className="font-bold flex items-center gap-2">Elemento: {getElementIcon(chineseHoroscopeResult.element)} <span className="font-normal">{chineseHoroscopeResult.element}</span></p>
                         </div>
-                        <div className="space-y-4 prose-base dark:prose-invert max-w-none text-foreground/90 text-justify">
+                        <div className="space-y-4 prose-lg dark:prose-invert max-w-none text-foreground/90 text-justify">
                             <div><h4 className="font-bold text-primary font-serif">Personalidade:</h4><p>{chineseHoroscopeResult.personality}</p></div>
                             <div><h4 className="font-bold text-primary font-serif">Compatibilidade Amorosa:</h4><p>{chineseHoroscopeResult.loveCompatibility}</p></div>
                             <div><h4 className="font-bold text-primary font-serif">Carreira:</h4><p>{chineseHoroscopeResult.career}</p></div>
@@ -682,9 +682,9 @@ export default function AstrologyPage() {
                     </CardContent>
                 </Card>
             </div>
-            <div className="mt-8 space-y-4 max-w-3xl mx-auto">
+            <div className="mt-8 space-y-4 max-w-4xl mx-auto">
                 <CardFooter className="pt-6">
-                    <Button onClick={handleReset} variant="outline" className="w-full">
+                    <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
                         <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
                     </Button>
                 </CardFooter>
