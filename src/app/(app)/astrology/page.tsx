@@ -35,6 +35,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { ai } from '@/ai/genkit';
 
 
 const READING_COST = 2;
