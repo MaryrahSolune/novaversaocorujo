@@ -68,6 +68,10 @@ Use uma linguagem poética e inspiradora, mas mantenha a análise clara e útil.
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 const generateAstralHellAndParadiseFlow = ai.defineFlow(
   {
     name: 'generateAstralHellAndParadiseFlow',
@@ -81,15 +85,32 @@ const generateAstralHellAndParadiseFlow = ai.defineFlow(
       throw new Error("Could not determine the astral signs for the provided sun sign.");
     }
     
-    // 2. Generate the interpretation using the calculated signs.
-    const { output } = await astralInterpretationPrompt({
-        sunSign: input.sunSign,
-        hellSign: astralSigns.hellSign,
-        paradiseSign: astralSigns.paradiseSign,
-    });
-
+    // 2. Generate the interpretation using the calculated signs, with retry logic.
+    let output;
+    const maxRetries = 3;
+    let attempt = 0;
+    while (attempt < maxRetries) {
+      try {
+        const result = await astralInterpretationPrompt({
+          sunSign: input.sunSign,
+          hellSign: astralSigns.hellSign,
+          paradiseSign: astralSigns.paradiseSign,
+        });
+        output = result.output;
+        break; // Success, exit loop
+      } catch (error: any) {
+        attempt++;
+        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate astral interpretation after ${attempt} attempts.`, error);
+          throw error;
+        }
+        console.warn(`Attempt ${attempt} for astral interpretation failed with 503. Retrying in ${attempt}s...`);
+        await sleep(attempt * 1000);
+      }
+    }
+    
     if (!output) {
-      throw new Error("The AI failed to generate an astral interpretation.");
+      throw new Error("The AI failed to generate an astral interpretation after multiple retries.");
     }
 
     // 3. Return the AI-generated object directly.
