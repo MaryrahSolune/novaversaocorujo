@@ -297,7 +297,7 @@ export default function AstrologyPage() {
              generateDecanateInterpretation({ birthDate }),
              generateDailyAstrologyReading({ sunSign: zodiacInfo.sign, transits: dailyTransits }),
              generateAstralHellAndParadise({ sunSign: zodiacInfo.sign }),
-             generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element }),
+             generateElementInterpretation({ sign: zodiacInfo.sign, element: zodiacInfo.element, decanateRuler: zodiacInfo.ruler }),
              generateAstralBlessing({ sunSign: zodiacInfo.sign, ascendantSign: zodiacInfo.ruler }), // Usando o regente como ascendente simbólico
         ]);
 

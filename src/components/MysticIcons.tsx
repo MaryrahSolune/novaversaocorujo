@@ -19,12 +19,13 @@ export const MoonIcon = (props: SVGProps<SVGSVGElement>) => (
 
 export const MercuryIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+        <circle cx="50" cy="50" r="25" />
         <path d="M50 75 V 90" />
         <path d="M35 90 H 65" />
-        <circle cx="50" cy="50" r="25" />
-        <path d="M25 25 C 25 10, 75 10, 75 25" />
+        <path d="M35 25 C 35 10 65 10 65 25" />
     </svg>
 );
+
 
 export const VenusIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" {...props}>

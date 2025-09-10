@@ -14,13 +14,14 @@ import { z } from 'zod';
 const GenerateElementInterpretationInputSchema = z.object({
   sign: z.string().describe("The user's zodiac sign (e.g., 'Áries')."),
   element: z.string().describe("The user's element (e.g., 'Fogo')."),
+  decanateRuler: z.string().describe("The ruling planet of the user's decanate (e.g., 'Marte').")
 });
 export type GenerateElementInterpretationInput = z.infer<typeof GenerateElementInterpretationInputSchema>;
 
 
 const ElementInterpretationOutputSchema = z.object({
   element: z.string().describe("The user's element."),
-  interpretation: z.string().describe("A detailed and poetic interpretation of the element's influence on the user's sign."),
+  interpretation: z.string().describe("A detailed and poetic interpretation of the element's influence on the user's sign, explicitly mentioning the decanate ruler's influence."),
   advice: z.string().describe("A practical and inspiring piece of advice on how to balance and best express the element's energy."),
   surprise: z.object({
     type: z.enum(['enigma', 'challenge', 'thought_seed', 'image', 'question']),
@@ -44,7 +45,7 @@ const elementInterpretationPrompt = ai.definePrompt({
   name: 'elementInterpretationPrompt',
   input: { schema: PromptInputSchema },
   output: { schema: z.object({
-    interpretation: z.string().describe("Uma análise filosófica e poética sobre o elemento, explicando suas características, luz e sombra, e como ele se manifesta no signo específico do consulente. Seja conciso e direto, em um único parágrafo."),
+    interpretation: z.string().describe("Uma análise filosófica e poética sobre o elemento, explicando suas características, luz e sombra, e como ele se manifesta no signo específico do consulente. **Crucialmente, a análise deve mencionar como o planeta regente do decanato ({{decanateRuler}}) tinge ou modifica a expressão desse elemento.** Seja conciso e direto, em um único parágrafo."),
     advice: z.string().describe("Um conselho prático e sábio, inspirado em Sócrates, sobre como o consulente pode equilibrar a energia do seu elemento no dia a dia, mencionando como o elemento oposto pode ajudar nesse equilíbrio. Seja conciso, em um único parágrafo."),
     surprise: z.object({
         type: z.enum(['enigma', 'challenge', 'thought_seed', 'image', 'question']),
@@ -52,11 +53,12 @@ const elementInterpretationPrompt = ai.definePrompt({
         answer: z.string().optional().describe("A resposta para a surpresa. DEVE SER OMITIDO se o elemento for Fogo.")
     }).describe("Uma surpresa final, personalizada para o elemento.")
   }) },
-  prompt: `Você é um filósofo-astrólogo, um sábio que, como Sócrates, admira a busca pelo equilíbrio e autoconhecimento. Sua tarefa é criar uma análise profunda e um conselho prático para um consulente, baseando-se em seu elemento astrológico. Evite clichês e linguagem vulgar. Inspire-se na busca pela virtude e harmonia. Seja conciso.
+  prompt: `Você é um filósofo-astrólogo, um sábio que, como Sócrates, admira a busca pelo equilíbrio e autoconhecimento. Sua tarefa é criar uma análise profunda e um conselho prático para um consulente, baseando-se em seu elemento astrológico e na influência do regente de seu decanato. Evite clichês e linguagem vulgar. Inspire-se na busca pela virtude e harmonia. Seja conciso.
 
 **Dados do Consulente:**
 - **Signo:** {{sign}}
 - **Elemento:** {{element}}
+- **Regente do Decanato:** {{decanateRuler}}
 - **Fator de Aleatoriedade:** {{randomSeed}}
 
 **Instruções:**
@@ -64,8 +66,9 @@ const elementInterpretationPrompt = ai.definePrompt({
 Gere um objeto com as chaves 'interpretation', 'advice', e 'surprise'.
 
 1.  **'interpretation':**
-    *   Em um único parágrafo conciso, descreva a essência do elemento **{{element}}**: suas qualidades principais (luz) e seus excessos (sombra).
-    *   Explique como essa essência se manifesta especificamente através do signo de **{{sign}}**. (ex: "Em você de **{{sign}}**, esse Fogo se torna a coragem de liderar...").
+    *   Em um único parágrafo conciso, descreva a essência do elemento **{{element}}**.
+    *   Explique como essa essência se manifesta através do signo de **{{sign}}**.
+    *   **Crucialmente, explique como a energia do regente do decanato, {{decanateRuler}}, adiciona uma camada de complexidade a essa expressão.** (ex: "Em você de Áries, esse Fogo se torna a coragem de liderar, mas sendo do decanato regido por Júpiter, sua chama busca um propósito maior, uma expansão filosófica, e não apenas a batalha pela batalha.").
 
 2.  **'advice':**
     *   Em um único parágrafo conciso, ofereça um conselho claro e sábio sobre como o consulente pode equilibrar seu elemento.
