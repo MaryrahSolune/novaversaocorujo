@@ -109,7 +109,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
 
 const WisdomCard = ({ quote, author }: { quote: string; author: string }) => {
   return (
-    <div className="pt-4">
+    <div className="pt-4 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
         <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
             <Gift className="h-4 w-4" />
             <span>Presente do Oráculo</span>
