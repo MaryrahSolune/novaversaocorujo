@@ -1,27 +1,19 @@
-
 'use server';
 
 /**
  * @fileOverview A dedicated server-side flow for generating an image for the Chinese Horoscope.
- * This ensures that client-side components do not import server-only modules like 'fs'.
+ * This ensures that client-side components do not import server-only modules.
  *
  * - generateChineseHoroscopeImage - Generates an image based on a text prompt.
- * - GenerateChineseHoroscopeImageInput - The input type for the function.
- * - GenerateChineseHoroscopeImageOutput - The return type for the function.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'zod';
-
-export const GenerateChineseHoroscopeImageInputSchema = z.object({
-  imagePrompt: z.string().describe("The detailed text prompt for image generation, in English."),
-});
-export type GenerateChineseHoroscopeImageInput = z.infer<typeof GenerateChineseHoroscopeImageInputSchema>;
-
-export const GenerateChineseHoroscopeImageOutputSchema = z.object({
-  imageUri: z.string().optional().describe("A data URI of the generated mystical image representing the Chinese Zodiac animal and element."),
-});
-export type GenerateChineseHoroscopeImageOutput = z.infer<typeof GenerateChineseHoroscopeImageOutputSchema>;
+import { 
+    GenerateChineseHoroscopeImageInput, 
+    GenerateChineseHoroscopeImageOutput,
+    GenerateChineseHoroscopeImageInputSchema,
+    GenerateChineseHoroscopeImageOutputSchema
+} from './generate-chinese-horoscope'; // Import schemas and types
 
 export async function generateChineseHoroscopeImage(input: GenerateChineseHoroscopeImageInput): Promise<GenerateChineseHoroscopeImageOutput> {
   return generateChineseHoroscopeImageFlow(input);
@@ -30,8 +22,8 @@ export async function generateChineseHoroscopeImage(input: GenerateChineseHorosc
 const generateChineseHoroscopeImageFlow = ai.defineFlow(
   {
     name: 'generateChineseHoroscopeImageFlow',
-    inputSchema: GenerateChineseHoroscopeImageInputSchema,
-    outputSchema: GenerateChineseHoroscopeImageOutputSchema,
+    inputSchema: GenerateChineseHoroscopeImageInputSchema, // Use imported schema
+    outputSchema: GenerateChineseHoroscopeImageOutputSchema, // Use imported schema
   },
   async ({ imagePrompt }) => {
     try {
@@ -58,4 +50,3 @@ const generateChineseHoroscopeImageFlow = ai.defineFlow(
     }
   }
 );
-
