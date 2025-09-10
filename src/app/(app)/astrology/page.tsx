@@ -1,4 +1,5 @@
 
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -120,7 +121,7 @@ const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
             {text}
         </p>
         {answer && (
-            <div className="mt-4">
+            <div className="mt-4 flex justify-center">
                 <TooltipProvider>
                     <Tooltip>
                         <TooltipTrigger asChild>
