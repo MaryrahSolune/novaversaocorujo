@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar as CalendarIcon, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin, Bone } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar as CalendarIcon, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
@@ -194,7 +194,7 @@ export default function AstrologyPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
 
-  const [birthDate, setBirthDate] = useState<Date | undefined>(undefined);
+  const [birthDate, setBirthDate] = useState<string>(''); // Changed to string
   const [dailyTransits, setDailyTransits] = useState<PlanetTransit[]>([]);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
@@ -235,7 +235,7 @@ export default function AstrologyPage() {
   }, []);
   
   const handleGenerateDecanateReading = useCallback(async () => {
-    const dateString = birthDate ? format(birthDate, 'yyyy-MM-dd') : '';
+    const dateString = birthDate;
     if (!dateString) {
       toast({
         title: "Data Necessária",
@@ -315,7 +315,7 @@ export default function AstrologyPage() {
   }, [birthDate, currentUser, creditsLoading, creditsBalance, dailyTransits, toast, refreshCredits, t]);
 
   const handleGenerateChineseHoroscope = useCallback(async () => {
-    const dateString = birthDate ? format(birthDate, 'yyyy-MM-dd') : '';
+    const dateString = birthDate;
     if (!dateString || !currentUser) {
         toast({
         title: "Data Necessária",
@@ -348,7 +348,7 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const birthYear = new Date(dateString).getFullYear();
+        const birthYear = new Date(dateString + 'T00:00:00').getFullYear(); // Added timezone offset fix
         const zodiacInfo = await getChineseZodiac(birthYear);
 
         const result = await generateChineseHoroscope({ birthYear, zodiacInfo });
@@ -375,7 +375,7 @@ export default function AstrologyPage() {
   }, [birthDate, currentUser, creditsBalance, refreshCredits, toast, t]);
 
   const handleReset = () => {
-    setBirthDate(undefined);
+    setBirthDate('');
     setDecanateResult(null);
     setAstralCyclesResult(null);
     setDailyMessage(null);
@@ -440,33 +440,15 @@ export default function AstrologyPage() {
                     <CardContent className="p-0 space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="birth-date" className="text-lg">Sua Data de Nascimento</Label>
-                            <Popover>
-                                <PopoverTrigger asChild>
-                                <Button
-                                    variant={"outline"}
-                                    className={cn(
-                                    "w-full justify-start text-left font-normal text-xl py-6",
-                                    !birthDate && "text-muted-foreground"
-                                    )}
-                                    disabled={isLoading}
-                                >
-                                    <CalendarIcon className="mr-2 h-4 w-4" />
-                                    {birthDate ? format(birthDate, "dd/MM/yyyy", { locale: ptBR }) : <span>dd/mm/aaaa</span>}
-                                </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0">
-                                <Calendar
-                                    mode="single"
-                                    selected={birthDate}
-                                    onSelect={setBirthDate}
-                                    initialFocus
-                                    locale={ptBR}
-                                    captionLayout="dropdown-buttons"
-                                    fromYear={1900}
-                                    toYear={new Date().getFullYear()}
-                                />
-                                </PopoverContent>
-                            </Popover>
+                             <Input
+                                id="birth-date"
+                                type="date"
+                                value={birthDate}
+                                onChange={(e) => setBirthDate(e.target.value)}
+                                className="text-xl py-6"
+                                disabled={isLoading}
+                                max={format(new Date(), 'yyyy-MM-dd')} // Prevents future dates
+                            />
                         </div>
                          <div className="text-center text-lg font-semibold text-muted-foreground">
                           {creditsLoading ? (
@@ -542,7 +524,7 @@ export default function AstrologyPage() {
                 <div className="flex items-center gap-2">
                   <CalendarIcon className="h-5 w-5" />{' '}
                   {birthDate
-                    ? new Date(birthDate.getTime() - birthDate.getTimezoneOffset() * -60000).toLocaleDateString('pt-BR')
+                    ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
                     : 'N/A'}
                 </div>
               </div>
@@ -673,7 +655,7 @@ export default function AstrologyPage() {
                 <div className="flex items-center gap-2">
                   <CalendarIcon className="h-5 w-5" />{' '}
                   {birthDate
-                    ? new Date(birthDate.getTime() - birthDate.getTimezoneOffset() * -60000).toLocaleDateString('pt-BR')
+                    ? new Date(birthDate + 'T00:00:00').toLocaleDateString('pt-BR')
                     : 'N/A'}
                 </div>
               </div>
