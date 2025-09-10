@@ -31,6 +31,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { FallingPetals } from '@/components/FallingPetals';
 
 
 const DECANATE_READING_COST = 2;
@@ -687,16 +688,19 @@ export default function AstrologyPage() {
                         <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
                     </Button>
                 </CardFooter>
-                 <div className="flex justify-center mt-8">
-                    <Image
-                        src="/img/cobra.gif"
-                        alt="Animação mística de cobra"
-                        data-ai-hint="mystical snake animation"
-                        width={480}
-                        height={480}
-                        unoptimized
-                        className="rounded-lg"
-                    />
+                 <div className="relative flex justify-center mt-8">
+                    <div className="relative pointer-events-none overflow-hidden">
+                        <Image
+                            src="/img/cobra.gif"
+                            alt="Animação mística de cobra"
+                            data-ai-hint="mystical snake animation"
+                            width={672}
+                            height={672}
+                            unoptimized
+                            className="rounded-lg"
+                        />
+                        <FallingPetals count={30} />
+                    </div>
                 </div>
                 <AdSlot id="ad-chinese-horoscope-bottom" />
             </div>
