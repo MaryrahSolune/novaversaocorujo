@@ -27,10 +27,11 @@ export type ChineseHoroscopeOutput = z.infer<typeof ChineseHoroscopeOutputSchema
 const ChineseHoroscopeOutputSchema = z.object({
   animal: z.string().describe("O animal do Zodíaco Chinês do usuário."),
   element: z.string().describe("O elemento do Zodíaco Chinês do usuário."),
-  personality: z.string().describe("Uma descrição concisa e perspicaz da personalidade, combinando o animal e seu elemento."),
-  loveCompatibility: z.string().describe("Uma breve análise da compatibilidade amorosa, destacando os signos mais e menos compatíveis."),
-  career: z.string().describe("Uma breve análise sobre carreira e trabalho, sugerindo áreas de sucesso."),
-  prediction: z.string().describe("Uma previsão curta e impactante para o ano corrente."),
+  personality: z.string().describe("Uma descrição detalhada (pelo menos um parágrafo longo) da personalidade, combinando o animal e seu elemento."),
+  loveCompatibility: z.string().describe("Uma análise detalhada (pelo menos um parágrafo longo) da compatibilidade amorosa, destacando os signos mais e menos compatíveis e explicando o porquê."),
+  career: z.string().describe("Uma análise detalhada (pelo menos um parágrafo longo) sobre carreira e trabalho, sugerindo áreas de sucesso e o estilo de trabalho."),
+  prediction: z.string().describe("Uma previsão poética e impactante para o ano corrente."),
+  imagePrompt: z.string().describe("Um prompt de imagem para gerar uma pintura mística no estilo nanquim (ink wash painting) do animal interagindo com seu elemento. Ex: 'Pintura em nanquim de um leal cão preto (Cão de Água) emergindo de um rio sereno sob um salgueiro-chorão, com a lua cheia refletida na água.'"),
 });
 
 
@@ -43,7 +44,7 @@ const chineseHoroscopePrompt = ai.definePrompt({
   name: 'chineseHoroscopePrompt',
   input: { schema: GenerateChineseHoroscopeInputSchema },
   output: { schema: ChineseHoroscopeOutputSchema },
-  prompt: `Você é um sábio mestre da astrologia chinesa. Sua tarefa é criar uma análise concisa, mas profunda, do Horóscopo Chinês para um consulente.
+  prompt: `Você é um sábio mestre da astrologia chinesa. Sua tarefa é criar uma análise profunda e detalhada do Horóscopo Chinês para um consulente.
 
 **Dados do Consulente:**
 - **Ano de Nascimento:** {{birthYear}}
@@ -51,16 +52,17 @@ const chineseHoroscopePrompt = ai.definePrompt({
 - **Elemento:** {{zodiacInfo.element}}
 - **Polaridade:** {{zodiacInfo.yinYang}}
 
-**Instruções (Seja conciso e direto em cada item):**
+**Instruções (Seja detalhado e poético):**
 
 1.  **'animal':** Retorne o nome do animal: "{{zodiacInfo.animal}}".
 2.  **'element':** Retorne o nome do elemento: "{{zodiacInfo.element}}".
-3.  **'personality':** Gere uma descrição de 2-3 frases sobre a personalidade do **{{zodiacInfo.animal}} de {{zodiacInfo.element}}**. Explique como o elemento (ex: Fogo) modifica as características do animal (ex: Tigre).
-4.  **'loveCompatibility':** Gere uma descrição de 1-2 frases sobre a compatibilidade amorosa. Mencione 1 ou 2 animais de alta compatibilidade e 1 de baixa compatibilidade.
-5.  **'career':** Gere uma descrição de 1-2 frases sobre a carreira, sugerindo 2-3 profissões ou áreas onde a pessoa se destacaria.
-6.  **'prediction':** Gere uma previsão curta e poética (máximo 2 frases) para o ano corrente, baseada na interação do animal do consulente com o animal do ano atual.
+3.  **'personality':** Gere uma descrição detalhada em pelo menos um parágrafo substancial. Explique como a personalidade do **{{zodiacInfo.animal}}** é profundamente influenciada pelo elemento **{{zodiacInfo.element}}**. Fale sobre os pontos fortes, as fraquezas e a dinâmica interna dessa combinação.
+4.  **'loveCompatibility':** Gere uma análise detalhada em um parágrafo sobre a compatibilidade amorosa. Mencione os animais de alta compatibilidade (como o Coelho e o Cavalo para o Cão) e os de baixa compatibilidade (como o Dragão para o Cão), explicando o *porquê* dessas dinâmicas.
+5.  **'career':** Gere uma análise detalhada em um parágrafo sobre a carreira. Sugira profissões ou áreas onde a pessoa se destacaria e explique como a combinação de seu animal e elemento influencia seu estilo de trabalho e suas ambições.
+6.  **'prediction':** Gere uma previsão poética e impactante para o ano corrente, com pelo menos duas frases, baseada na interação do animal do consulente com o animal do ano atual.
+7.  **'imagePrompt':** Crie um prompt de imagem, em inglês, para gerar uma pintura mística no estilo "ink wash painting" (nanquim). A imagem deve mostrar o **{{zodiacInfo.animal}}** interagindo artisticamente com seu elemento **{{zodiacInfo.element}}**. Exemplo para Cão de Água: "Mystical ink wash painting of a loyal black Dog emerging from a serene river under a weeping willow tree, full moon reflected in the water." Exemplo para Galo de Metal: "Mystical ink wash painting of a proud Rooster perched on a twisted pine branch, with intricate metallic feathers gleaming in the dawn light."
 
-Use uma linguagem clara, inspiradora e direta ao ponto.
+Use uma linguagem rica, inspiradora e cheia de sabedoria ancestral.
 `,
 });
 

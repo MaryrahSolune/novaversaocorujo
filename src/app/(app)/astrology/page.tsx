@@ -16,7 +16,7 @@ import { generateDecanateInterpretation, type DecanateInterpretationOutput } fro
 import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from '@/ai/flows/generate-astral-hell-and-paradise';
 import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
-import { getChineseZodiac, type ChineseZodiacData } from '@/services/chineseZodiacService';
+import { getChineseZodiac } from '@/services/chineseZodiacService';
 import { generateChineseHoroscope, type ChineseHoroscopeOutput } from '@/ai/flows/generate-chinese-horoscope';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
@@ -223,6 +223,7 @@ export default function AstrologyPage() {
   
   const [chineseHoroscopeResult, setChineseHoroscopeResult] = useState<ChineseHoroscopeOutput | null>(null);
   const [isLoadingChineseHoroscope, setIsLoadingChineseHoroscope] = useState(false);
+  const [chineseHoroscopeImage, setChineseHoroscopeImage] = useState<string | null>(null);
 
 
   const [isLoading, setIsLoading] = useState(false);
@@ -282,6 +283,7 @@ export default function AstrologyPage() {
     setElementResult(null);
     setAstralImage(null);
     setChineseHoroscopeResult(null);
+    setChineseHoroscopeImage(null);
 
     try {
         const zodiacInfo = await getZodiacSignAndDecanate(birthDate);
@@ -342,6 +344,7 @@ export default function AstrologyPage() {
 
     setIsLoadingChineseHoroscope(true);
     setChineseHoroscopeResult(null);
+    setChineseHoroscopeImage(null);
 
     try {
         const deductionResult = await deductCredit(currentUser.uid, CHINESE_HOROSCOPE_COST);
@@ -355,6 +358,16 @@ export default function AstrologyPage() {
 
         const result = await generateChineseHoroscope({ birthYear, zodiacInfo });
         setChineseHoroscopeResult(result);
+        
+        // Generate image after getting the prompt
+        const imageResult = await ai.generate({ 
+          model: 'googleai/gemini-2.0-flash-preview-image-generation',
+          prompt: result.imagePrompt
+        });
+        if(imageResult.media) {
+            setChineseHoroscopeImage(imageResult.media.url);
+        }
+
         toast({ title: "Horóscopo Chinês Revelado!", description: "A sabedoria ancestral do oriente foi desvendada." });
 
     } catch (err: any) {
@@ -374,6 +387,7 @@ export default function AstrologyPage() {
     setElementResult(null);
     setAstralImage(null);
     setChineseHoroscopeResult(null);
+    setChineseHoroscopeImage(null);
     setError(null);
     setIsLoading(false);
   };
@@ -623,20 +637,30 @@ export default function AstrologyPage() {
                                 <div className="animated-aurora-background rounded-xl">
                                     <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                         <CardHeader className="p-0 mb-4">
-                                        <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
-                                            <Bone className="h-7 w-7 text-primary"/> Seu Horóscopo Chinês
-                                        </CardTitle>
-                                        <CardDescription>Sua personalidade e destino segundo a sabedoria oriental.</CardDescription>
-                                        <Separator className="mt-4 bg-accent" />
+                                            <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
+                                                <Bone className="h-7 w-7 text-primary"/> Seu Horóscopo Chinês
+                                            </CardTitle>
+                                            <CardDescription>Sua personalidade e destino segundo a sabedoria oriental.</CardDescription>
+                                            <Separator className="mt-4 bg-accent" />
                                         </CardHeader>
                                         <CardContent className="p-0 space-y-4">
-                                        <p><strong>Animal:</strong> {chineseHoroscopeResult.animal} de {chineseHoroscopeResult.element}</p>
-                                        <p><strong>Personalidade:</strong> {chineseHoroscopeResult.personality}</p>
-                                        <p><strong>Compatibilidade Amorosa:</strong> {chineseHoroscopeResult.loveCompatibility}</p>
-                                        <p><strong>Carreira:</strong> {chineseHoroscopeResult.career}</p>
-                                        <blockquote className="border-l-4 border-accent pl-4 italic">
-                                            <strong>Previsão:</strong> {chineseHoroscopeResult.prediction}
-                                        </blockquote>
+                                            {chineseHoroscopeImage && (
+                                                <div className="my-4 rounded-lg overflow-hidden shadow-md">
+                                                    <Image src={chineseHoroscopeImage} alt={`Imagem de ${chineseHoroscopeResult.animal} de ${chineseHoroscopeResult.element}`} width={512} height={512} className="w-full h-auto" />
+                                                </div>
+                                            )}
+                                            <div className="space-y-1">
+                                                <p className="font-bold flex items-center gap-2">Animal: <span className="font-normal">{chineseHoroscopeResult.animal}</span></p>
+                                                <p className="font-bold flex items-center gap-2">Elemento: {getElementIcon(chineseHoroscopeResult.element)} <span className="font-normal">{chineseHoroscopeResult.element}</span></p>
+                                            </div>
+                                            <div className="space-y-4 prose-base dark:prose-invert max-w-none text-foreground/90 text-justify">
+                                                <div><h4 className="font-bold text-primary font-serif">Personalidade:</h4><p>{chineseHoroscopeResult.personality}</p></div>
+                                                <div><h4 className="font-bold text-primary font-serif">Compatibilidade Amorosa:</h4><p>{chineseHoroscopeResult.loveCompatibility}</p></div>
+                                                <div><h4 className="font-bold text-primary font-serif">Carreira:</h4><p>{chineseHoroscopeResult.career}</p></div>
+                                                <blockquote className="border-l-4 border-accent pl-4 italic">
+                                                    <p><strong>Previsão:</strong> {chineseHoroscopeResult.prediction}</p>
+                                                </blockquote>
+                                            </div>
                                         </CardContent>
                                     </Card>
                                 </div>
