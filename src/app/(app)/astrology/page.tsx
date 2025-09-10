@@ -18,6 +18,7 @@ import { generateElementInterpretation, type ElementInterpretationOutput } from 
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
 import { getChineseZodiac } from '@/services/chineseZodiacService';
 import { generateChineseHoroscope, type ChineseHoroscopeOutput } from '@/ai/flows/generate-chinese-horoscope';
+import { generateChineseHoroscopeImage } from '@/ai/flows/generate-chinese-horoscope-image';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -35,7 +36,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { ai } from '@/ai/genkit';
 
 
 const READING_COST = 2;
@@ -143,13 +143,13 @@ const EnigmaCard = ({ text, answer }: { text: string; answer?: string }) => {
 };
 
 const getElementIcon = (elementName: string | null) => {
-    if (!elementName) return <Star className="h-6 w-6 text-primary"/>;
+    if (!elementName) return <Bone className="h-5 w-5 text-primary"/>;
     const lowerCaseElement = elementName.toLowerCase();
     if (lowerCaseElement.includes('fogo')) return <Flame className="h-5 w-5 text-red-500" />;
     if (lowerCaseElement.includes('terra')) return <Mountain className="h-5 w-5 text-green-600" />;
     if (lowerCaseElement.includes('ar')) return <Wind className="h-5 w-5 text-sky-400" />;
     if (lowerCaseElement.includes('água')) return <Droplets className="h-5 w-5 text-blue-500" />;
-    return <Star className="h-6 w-6 text-primary"/>;
+    return <Bone className="h-5 w-5 text-primary"/>;
 };
 
 const getOppositeElement = (elementName: string | null) => {
@@ -360,13 +360,11 @@ export default function AstrologyPage() {
         const result = await generateChineseHoroscope({ birthYear, zodiacInfo });
         setChineseHoroscopeResult(result);
         
-        // Generate image after getting the prompt
-        const imageResult = await ai.generate({ 
-          model: 'googleai/gemini-2.0-flash-preview-image-generation',
-          prompt: result.imagePrompt
-        });
-        if(imageResult.media) {
-            setChineseHoroscopeImage(imageResult.media.url);
+        // Generate image after getting the prompt by calling the server action
+        const imageResult = await generateChineseHoroscopeImage({ imagePrompt: result.imagePrompt });
+        
+        if (imageResult.imageUri) {
+            setChineseHoroscopeImage(imageResult.imageUri);
         }
 
         toast({ title: "Horóscopo Chinês Revelado!", description: "A sabedoria ancestral do oriente foi desvendada." });
@@ -688,13 +686,13 @@ export default function AstrologyPage() {
                             ) : null}
                         </div>
                     </div>
+                    <CardFooter className="pt-6">
+                        <Button onClick={handleReset} variant="outline" className="w-full">
+                            <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
+                        </Button>
+                    </CardFooter>
                 </div>
             </div>
-            <CardFooter className="pt-6">
-                <Button onClick={handleReset} variant="outline" className="w-full">
-                    <RefreshCw className="mr-2 h-4 w-4" /> Fazer Outra Análise
-                </Button>
-            </CardFooter>
             
             <div className="mt-8 space-y-4">
                 <AdSlot id="ad-astrology-bottom" />

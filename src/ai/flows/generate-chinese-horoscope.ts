@@ -1,5 +1,4 @@
-// src/ai/flows/generate-chinese-horoscope.ts
-'use server';
+{'use server';
 
 /**
  * @fileOverview Flow for generating a concise Chinese Horoscope reading.
@@ -27,7 +26,7 @@ export type ChineseHoroscopeOutput = z.infer<typeof ChineseHoroscopeOutputSchema
 const ChineseHoroscopeOutputSchema = z.object({
   animal: z.string().describe("O animal do Zodíaco Chinês do usuário."),
   element: z.string().describe("O elemento do Zodíaco Chinês do usuário."),
-  personality: z.string().describe("Uma descrição detalhada (pelo menos um parágrafo longo) da personalidade, combinando o animal e seu elemento."),
+  personality: z.string().describe("Uma descrição detalhada (pelo menos três parágrafos) da personalidade, combinando o animal e seu elemento."),
   loveCompatibility: z.string().describe("Uma análise detalhada (pelo menos um parágrafo longo) da compatibilidade amorosa, destacando os signos mais e menos compatíveis e explicando o porquê."),
   career: z.string().describe("Uma análise detalhada (pelo menos um parágrafo longo) sobre carreira e trabalho, sugerindo áreas de sucesso e o estilo de trabalho."),
   prediction: z.string().describe("Uma previsão poética e impactante para o ano corrente."),
@@ -56,7 +55,7 @@ const chineseHoroscopePrompt = ai.definePrompt({
 
 1.  **'animal':** Retorne o nome do animal: "{{zodiacInfo.animal}}".
 2.  **'element':** Retorne o nome do elemento: "{{zodiacInfo.element}}".
-3.  **'personality':** Gere uma descrição detalhada em pelo menos um parágrafo substancial. Explique como a personalidade do **{{zodiacInfo.animal}}** é profundamente influenciada pelo elemento **{{zodiacInfo.element}}**. Fale sobre os pontos fortes, as fraquezas e a dinâmica interna dessa combinação.
+3.  **'personality':** Gere uma descrição detalhada em pelo menos três parágrafos substanciais. Explique como a personalidade do **{{zodiacInfo.animal}}** é profundamente influenciada pelo elemento **{{zodiacInfo.element}}**. Fale sobre os pontos fortes, as fraquezas e a dinâmica interna dessa combinação.
 4.  **'loveCompatibility':** Gere uma análise detalhada em um parágrafo sobre a compatibilidade amorosa. Mencione os animais de alta compatibilidade (como o Coelho e o Cavalo para o Cão) e os de baixa compatibilidade (como o Dragão para o Cão), explicando o *porquê* dessas dinâmicas.
 5.  **'career':** Gere uma análise detalhada em um parágrafo sobre a carreira. Sugira profissões ou áreas onde a pessoa se destacaria e explique como a combinação de seu animal e elemento influencia seu estilo de trabalho e suas ambições.
 6.  **'prediction':** Gere uma previsão poética e impactante para o ano corrente, com pelo menos duas frases, baseada na interação do animal do consulente com o animal do ano atual.
@@ -66,6 +65,10 @@ Use uma linguagem rica, inspiradora e cheia de sabedoria ancestral.
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 const generateChineseHoroscopeFlow = ai.defineFlow(
   {
     name: 'generateChineseHoroscopeFlow',
@@ -73,10 +76,27 @@ const generateChineseHoroscopeFlow = ai.defineFlow(
     outputSchema: ChineseHoroscopeOutputSchema,
   },
   async (input) => {
-    // A lógica de retry pode ser adicionada aqui se necessário.
-    const { output } = await chineseHoroscopePrompt(input);
+    let output;
+    const maxRetries = 3;
+    let attempt = 0;
+    while (attempt < maxRetries) {
+      try {
+        const result = await chineseHoroscopePrompt(input);
+        output = result.output;
+        break; // Success, exit loop
+      } catch (error: any) {
+        attempt++;
+        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate Chinese horoscope after ${attempt} attempts.`, error);
+          throw error;
+        }
+        console.warn(`Attempt ${attempt} for Chinese horoscope failed with 503. Retrying in ${attempt}s...`);
+        await sleep(attempt * 1000); // Wait 1s, then 2s
+      }
+    }
+    
     if (!output) {
-      throw new Error("A IA falhou em gerar a interpretação do Horóscopo Chinês.");
+      throw new Error("A IA falhou em gerar a interpretação do Horóscopo Chinês após várias tentativas.");
     }
     return output;
   }

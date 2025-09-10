@@ -19,3 +19,4 @@ import '@/ai/flows/generate-decanate-interpretation.ts';
 import '@/ai/flows/generate-astral-hell-and-paradise.ts';
 import '@/ai/flows/generate-element-interpretation.ts';
 import '@/ai/flows/generate-chinese-horoscope.ts';
+import '@/ai/flows/generate-chinese-horoscope-image.ts';
