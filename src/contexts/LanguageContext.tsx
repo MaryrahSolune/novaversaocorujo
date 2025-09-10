@@ -1074,7 +1074,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Desvende as mensagens ocultas dos seus sonhos.',
     oghamMenuDescription: 'Conecte-se com a sabedoria sagrada das árvores celtas.',
     yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
-    astrologyMenuDescription: 'Cadastre seu mapa astral e receba insights diários.',
+    astrologyMenuDescription: 'Saiba o Planeta de seu Decanato e seu Elemento de Poder. Consulte o Oráculo Chinês.',
     creditsMenuDescription: 'Compre mais créditos para continuar sua jornada.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
