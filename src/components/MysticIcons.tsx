@@ -86,6 +86,13 @@ export const PlutoIcon = (props: SVGProps<SVGSVGElement>) => (
     </svg>
 );
 
+export const YinYang = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
+    <path d="M12 4a8 8 0 0 0 0 16 4 4 0 0 0 0-8 4 4 0 0 1 0-8z" />
+  </svg>
+);
+
 
 export const OghamIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -186,3 +193,5 @@ export const PiscesIcon = (props: SVGProps<SVGSVGElement>) => (
         <path d="M20 50 H 80" />
     </svg>
 );
+
+    
