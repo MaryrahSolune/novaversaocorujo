@@ -17,8 +17,9 @@ import { generateAstralHellAndParadise, type AstralHellAndParadiseOutput } from 
 import { generateElementInterpretation, type ElementInterpretationOutput } from '@/ai/flows/generate-element-interpretation';
 import { generateAstralBlessing, type GenerateAstralBlessingOutput } from '@/ai/flows/generate-astral-blessing';
 import { getChineseZodiac } from '@/services/chineseZodiacService';
-import { generateChineseHoroscope, type ChineseHoroscopeOutput } from '@/ai/flows/generate-chinese-horoscope';
-import { generateChineseHoroscopeImage, type GenerateChineseHoroscopeImageInput, type GenerateChineseHoroscopeImageOutput } from '@/ai/flows/generate-chinese-horoscope-image';
+import { generateChineseHoroscope } from '@/ai/flows/generate-chinese-horoscope';
+import { generateChineseHoroscopeImage } from '@/ai/flows/generate-chinese-horoscope-image';
+import type { GenerateChineseHoroscopeImageInput, GenerateChineseHoroscopeImageOutput, GenerateChineseHoroscopeInput, ChineseHoroscopeOutput } from '@/lib/horoscope-types';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
@@ -548,7 +549,6 @@ export default function AstrologyPage() {
                             </Card>
                         </div>
                     )}
-                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                     <Image
                         src="/img/CORE ASTROL.gif"
                         alt="Coração Cósmico"
@@ -557,6 +557,7 @@ export default function AstrologyPage() {
                         height={500}
                         unoptimized
                     />
+                    <TodayTransitsCard transits={dailyTransits} isLoading={isLoadingTransits} />
                 </div>
 
                 <div className="lg:col-span-2 space-y-8">
