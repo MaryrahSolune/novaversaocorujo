@@ -359,6 +359,9 @@ export type TranslationKey =
   | 'oghamMenuDescription'
   | 'yidamsMenuDescription'
   | 'astrologyMenuDescription'
+  | 'astrologyMenuDescription1'
+  | 'astrologyMenuDescription2'
+  | 'astrologyMenuDescription3'
   | 'creditsMenuDescription'
   | 'buziosOracle'
   | 'buziosMenuDescription'
@@ -720,7 +723,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Unveil the hidden messages from your dreams.',
     oghamMenuDescription: 'Connect with the sacred wisdom of the Celtic trees.',
     yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
-    astrologyMenuDescription: 'Get daily messages from the Cosmos. See your Decanate Planet. Access your Chinese Oracle.',
+    astrologyMenuDescription: 'Get daily messages from the Cosmos. Consult your Decanate Planet. Access your Chinese Oracle.',
+    astrologyMenuDescription1: 'Receba mensagens diárias dos Cosmos.',
+    astrologyMenuDescription2: 'Consulte o Planeta de seu Decanato.',
+    astrologyMenuDescription3: 'Acesse seu Oráculo Chinês.',
     creditsMenuDescription: 'Purchase more credits to continue your journey.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
@@ -1074,7 +1080,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Desvende as mensagens ocultas dos seus sonhos.',
     oghamMenuDescription: 'Conecte-se com a sabedoria sagrada das árvores celtas.',
     yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
-    astrologyMenuDescription: 'Receba mensagens diárias dos Cosmos. Consulte o Planeta de seu Decanato. Acesse seu Oráculo Chinês.',
+    astrologyMenuDescription: 'Receba mensagens diárias do Cosmos. Consulte o Planeta de seu Decanato. Acesse seu Oráculo Chinês.',
+    astrologyMenuDescription1: 'Receba mensagens diárias dos Cosmos.',
+    astrologyMenuDescription2: 'Consulte o Planeta de seu Decanato.',
+    astrologyMenuDescription3: 'Acesse seu Oráculo Chinês.',
     creditsMenuDescription: 'Compre mais créditos para continuar sua jornada.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',

@@ -65,7 +65,12 @@ const oracleLinks = [
     ],
   },
   { href: '/buzios', icon: <Shell />, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
-  { href: '/astrology', icon: <Sparkles />, titleKey: 'astrology', descriptionKey: 'astrologyMenuDescription' },
+  { 
+    href: '/astrology', 
+    icon: <Sparkles />, 
+    titleKey: 'astrology', 
+    specialDescription: true
+  },
 ]
 
 
@@ -238,8 +243,16 @@ export default function DashboardPage() {
                        {React.cloneElement(link.icon as React.ReactElement, { className: "h-8 w-8 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" })}
                     </CardHeader>
                     <CardContent className="flex-grow">
-                        <p className="text-lg font-semibold text-foreground/90 mb-4">
-                           {link.descriptionKey ? t(link.descriptionKey as TranslationKey) : (
+                        <div className="text-lg font-semibold text-foreground/90 mb-4">
+                           {link.specialDescription ? (
+                                <>
+                                    <p>{t('astrologyMenuDescription1')}</p>
+                                    <p>{t('astrologyMenuDescription2')}</p>
+                                    <p>{t('astrologyMenuDescription3')}</p>
+                                </>
+                           ) : link.descriptionKey ? (
+                                <p>{t(link.descriptionKey as TranslationKey)}</p>
+                           ) : (
                                 <>
                                 {link.descriptionParts?.map((part, partIndex) => 
                                     part.isHighlighted ? (
@@ -252,7 +265,7 @@ export default function DashboardPage() {
                                 )}
                                 </>
                             )}
-                        </p>
+                        </div>
                     </CardContent>
                 </Card>
                 </div>
