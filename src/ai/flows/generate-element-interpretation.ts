@@ -24,7 +24,7 @@ const ElementInterpretationOutputSchema = z.object({
   interpretation: z.string().describe("A detailed and poetic interpretation of the element's influence on the user's sign, explicitly mentioning the decanate ruler's influence."),
   advice: z.string().describe("A practical and inspiring piece of advice on how to balance and best express the element's energy."),
   surprise: z.object({
-    type: z.enum(['enigma', 'challenge', 'thought_seed', 'image', 'question']),
+    type: z.enum(['enigma', 'challenge', 'thought_seed', 'question']),
     text: z.string().describe("The main text of the surprise (the enigma, challenge, question, etc.)."),
     answer: z.string().optional().describe("The answer or reflection to the surprise text. This field should be omitted for Fire element challenges.")
   }).describe("A final, personalized surprise based on the element.")
@@ -48,7 +48,7 @@ const elementInterpretationPrompt = ai.definePrompt({
     interpretation: z.string().describe("Uma análise filosófica e poética sobre o elemento, explicando suas características, luz e sombra, e como ele se manifesta no signo específico do consulente. **Crucialmente, a análise deve mencionar como o planeta regente do decanato ({{decanateRuler}}) tinge ou modifica a expressão desse elemento.** Seja conciso e direto, em um único parágrafo."),
     advice: z.string().describe("Um conselho prático e sábio, inspirado em Sócrates, sobre como o consulente pode equilibrar a energia do seu elemento no dia a dia, mencionando como o elemento oposto pode ajudar nesse equilíbrio. Seja conciso, em um único parágrafo."),
     surprise: z.object({
-        type: z.enum(['enigma', 'challenge', 'thought_seed', 'image', 'question']),
+        type: z.enum(['enigma', 'challenge', 'thought_seed', 'question']),
         text: z.string().describe("O texto principal da surpresa (o enigma, desafio, pergunta, etc.)."),
         answer: z.string().optional().describe("A resposta para a surpresa. DEVE SER OMITIDO se o elemento for Fogo.")
     }).describe("Uma surpresa final, personalizada para o elemento.")
