@@ -60,7 +60,7 @@ const oracleLinks = [
     descriptionParts: [
       { text: "Escolha uma Carta ", isHighlighted: false },
       { text: "para descobrir a ", isHighlighted: false },
-      { text: "Divindade ", isHighlighted: true, color: "text-orange-400" },
+      { text: "Divindade ", isHighlighted: false },
       { text: "de sua jornada.", isHighlighted: false },
     ],
   },
