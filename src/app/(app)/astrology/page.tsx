@@ -449,7 +449,7 @@ export default function AstrologyPage() {
                           )}
                         </div>
                     </CardContent>
-                    <CardFooter className="flex flex-col sm:flex-row gap-4 pt-6">
+                    <CardFooter className="flex flex-col gap-4 pt-6">
                         <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} className="w-full">
                            <Star className="mr-2 h-4 w-4"/> Gerar Análise de Decanatos (-{DECANATE_READING_COST} créditos)
                         </Button>
