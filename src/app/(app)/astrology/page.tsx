@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin, Bone } from 'lucide-react';
+import { Loader2, Sparkles, Wand2, Star, ArrowLeft, Calendar, RefreshCw, Sun, Moon, Wind, Droplets, Mountain, Flame, BookOpenText, Gift, MessageSquare, Edit, Clock, MapPin, YinYang } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { getTodayTransits, type PlanetTransit, getZodiacSignAndDecanate } from '@/services/astrologyService';
@@ -123,13 +123,13 @@ const WisdomCard = ({ quote, author }: { quote: string; author: string }) => {
 };
 
 const getElementIcon = (elementName: string | null) => {
-    if (!elementName) return <Bone className="h-5 w-5 text-primary"/>;
+    if (!elementName) return <YinYang className="h-5 w-5 text-primary"/>;
     const lowerCaseElement = elementName.toLowerCase();
     if (lowerCaseElement.includes('fogo')) return <Flame className="h-5 w-5 text-red-500" />;
     if (lowerCaseElement.includes('terra')) return <Mountain className="h-5 w-5 text-green-600" />;
     if (lowerCaseElement.includes('ar')) return <Wind className="h-5 w-5 text-sky-400" />;
     if (lowerCaseElement.includes('água')) return <Droplets className="h-5 w-5 text-blue-500" />;
-    return <Bone className="h-5 w-5 text-primary"/>;
+    return <YinYang className="h-5 w-5 text-primary"/>;
 };
 
 const getOppositeElement = (elementName: string | null) => {
@@ -454,7 +454,7 @@ export default function AstrologyPage() {
                            <Star className="mr-2 h-4 w-4"/> Gerar Análise de Decanatos (-{DECANATE_READING_COST} créditos)
                         </Button>
                          <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" className="w-full">
-                            <Bone className="mr-2 h-4 w-4"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
+                            <YinYang className="mr-2 h-4 w-4"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
                         </Button>
                     </CardFooter>
                 </Card>
@@ -471,7 +471,7 @@ export default function AstrologyPage() {
                   <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Star className="mr-2 h-5 w-5" />Análise de Decanatos</h3>
                     <p>Cada signo do zodíaco é dividido em três partes de 10 graus, chamadas decanatos. Cada decanato tem um planeta regente diferente, que adiciona uma camada única de energia e características ao seu signo solar. Esta análise revela a influência específica do seu decanato, seus ciclos de Inferno e Paraíso Astral, seu elemento e uma bênção visual única.</p>
-                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><Bone className="mr-2 h-5 w-5"/>Horóscopo Chinês</h3>
+                    <h3 className="text-xl font-bold font-serif text-accent flex items-center pt-4"><YinYang className="mr-2 h-5 w-5"/>Horóscopo Chinês</h3>
                     <p>Baseado no seu ano de nascimento, o Horóscopo Chinês revela seu animal e elemento correspondentes na astrologia oriental. Esta consulta explora sua personalidade, compatibilidade amorosa, carreira e uma previsão para o ano corrente sob a ótica desta sabedoria milenar.</p>
                   </div>
                 </AccordionContent>
@@ -655,7 +655,7 @@ export default function AstrologyPage() {
                 <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                     <CardHeader className="p-0 mb-4">
                         <CardTitle className="text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center gap-3">
-                            <Bone className="h-7 w-7 text-primary"/> Sua Sabedoria Oriental
+                            <YinYang className="h-7 w-7 text-primary"/> Sua Sabedoria Oriental
                         </CardTitle>
                         <CardDescription>Sua personalidade e destino segundo a astrologia chinesa.</CardDescription>
                         <Separator className="mt-4 bg-accent" />
