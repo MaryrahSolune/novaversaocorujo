@@ -688,6 +688,17 @@ export default function AstrologyPage() {
                     </Button>
                 </CardFooter>
                 <AdSlot id="ad-chinese-horoscope-bottom" />
+                <div className="flex justify-center mt-8">
+                    <Image
+                        src="/img/cobra.gif"
+                        alt="Animação mística de cobra"
+                        data-ai-hint="mystical snake animation"
+                        width={480}
+                        height={480}
+                        unoptimized
+                        className="rounded-lg"
+                    />
+                </div>
             </div>
         </>
       )}
