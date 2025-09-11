@@ -111,6 +111,45 @@ async function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+const houses = [
+  { name: "O Cavaleiro", description: "A mente, pensamentos, como o consulente se apresenta." },
+  { name: "O Trevo", description: "Obstáculos imediatos, sorte pequena." },
+  { name: "O Navio", description: "Jornadas, saudades, mudanças lentas." },
+  { name: "A Casa", description: "O lar, a família, a estrutura." },
+  { name: "A Árvore", description: "Saúde, ancestralidade, crescimento." },
+  { name: "As Nuvens", description: "Confusão, dúvidas, instabilidade." },
+  { name: "A Serpente", description: "Traição, sabedoria, sexualidade." },
+  { name: "O Caixão", description: "Fim de ciclo, transformação." },
+  { name: "O Buquê", description: "Alegrias, presentes, beleza." },
+  { name: "A Foice", description: "Cortes, decisões, colheita." },
+  { name: "O Chicote", description: "Conflitos, repetição, disciplina." },
+  { name: "Os Pássaros", description: "Comunicação, encontros, agitação." },
+  { name: "A Criança", description: "Novos inícios, inocência, filhos." },
+  { name: "A Raposa", description: "Trabalho, estratégia, armadilhas." },
+  { name: "O Urso", description: "Força, poder, ciúmes, proteção." },
+  { name: "A Estrela", description: "Destino, espiritualidade, sucesso." },
+  { name: "A Cegonha", description: "Novidades, mudanças." },
+  { name: "O Cão", description: "Amizade, lealdade." },
+  { name: "A Torre", description: "Introspecção, isolamento, o eu." },
+  { name: "O Jardim", description: "Vida social, público." },
+  { name: "A Montanha", description: "Desafios, justiça." },
+  { name: "Os Caminhos", description: "Escolhas, decisões." },
+  { name: "Os Ratos", description: "Desgaste, perdas, estresse." },
+  { name: "O Coração", description: "Amor, sentimentos." },
+  { name: "O Anel", description: "Relacionamentos, parcerias." },
+  { name: "Os Livros", description: "Segredos, estudos, conhecimento." },
+  { name: "A Carta", description: "Notícias, comunicação." },
+  { name: "O Homem", description: "O consulente (se homem) ou figura masculina." },
+  { name: "A Mulher", description: "A consulente (se mulher) ou figura feminina." },
+  { name: "Os Lírios", description: "Paz, maturidade, harmonia." },
+  { name: "O Sol", description: "Sucesso, clareza, vitalidade." },
+  { name: "A Lua", description: "Reconhecimento, emoções, intuição." },
+  { name: "A Chave", description: "Soluções, respostas, sucesso." },
+  { name: "Os Peixes", description: "Dinheiro, negócios, prosperidade." },
+  { name: "A Âncora", description: "Estabilidade, segurança, trabalho." },
+  { name: "A Cruz", description: "Vitória, fardo, destino, fé." }
+];
+
 const generateMesaRealInterpretationFlow = ai.defineFlow(
   {
     name: 'generateMesaRealInterpretationFlow',
@@ -235,3 +274,5 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     };
   }
 );
+
+    
