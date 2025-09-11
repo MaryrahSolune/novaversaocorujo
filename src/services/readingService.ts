@@ -58,6 +58,7 @@ export interface YidamsReadingData {
   yidamImageUri?: string | null;
   mandalaCouncil: string;
   mandalaImageUri?: string;
+  legendOfAwakening: string;
   interpretationTimestamp: number | object;
 }
 
