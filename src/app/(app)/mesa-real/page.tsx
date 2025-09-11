@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -338,6 +338,11 @@ export default function MesaRealPage() {
                     <FallingPetals colorClass="text-pink-400/80" shadowColor="#f472b6" />
                 </div>
             </div>
+        </div>
+      )}
+      {!interpretationResult && (
+        <div className="mt-8">
+            <AdSlot id="ad-mesa-real-bottom" />
         </div>
       )}
     </div>
