@@ -4,8 +4,12 @@
 import { useEffect, useState } from 'react';
 import { Leaf } from 'lucide-react';
 
-// New component for dynamic leaf animation
-export const FallingPetals = ({ count = 30 }) => {
+// New component for dynamic leaf animation, now accepting color props
+export const FallingPetals = ({ 
+  count = 30,
+  colorClass = 'text-red-500/90',
+  shadowColor = '#ff1111'
+}) => {
   const [petals, setPetals] = useState<any[]>([]);
 
   useEffect(() => {
@@ -31,8 +35,8 @@ export const FallingPetals = ({ count = 30 }) => {
       {petals.map(petal => (
         <Leaf
           key={petal.id}
-          className="absolute text-red-500/90 animate-fall-and-fade-petal pointer-events-none"
-          style={{ ...petal.style, filter: 'drop-shadow(0 0 5px #ff1111)' }}
+          className={`absolute animate-fall-and-fade-petal pointer-events-none ${colorClass}`}
+          style={{ ...petal.style, filter: `drop-shadow(0 0 5px ${shadowColor})` }}
         />
       ))}
     </>

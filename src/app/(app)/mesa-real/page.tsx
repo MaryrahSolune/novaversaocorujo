@@ -386,10 +386,18 @@ export default function MesaRealPage() {
       
       {!readingStarted && (
           <div className="relative flex justify-center -mt-8">
-              <div className="relative w-full max-w-xl h-auto">
-                <img src="/img/rosa.gif" alt="Rosa Mística" className={cn("w-full h-auto", "transform scale-80")} />
-                <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                    <FallingPetals />
+              <div className="relative w-full max-w-xl h-auto pointer-events-none">
+                <Image 
+                  src="/img/rosa.gif" 
+                  alt="Rosa Mística" 
+                  width={480} 
+                  height={480} 
+                  unoptimized 
+                  className={cn("w-full h-auto", "transform scale-80")} 
+                  data-ai-hint="mystical rose animation"
+                />
+                <div className="absolute inset-0">
+                    <FallingPetals colorClass="text-pink-400/80" shadowColor="#f472b6" />
                 </div>
               </div>
           </div>

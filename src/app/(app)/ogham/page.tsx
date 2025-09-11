@@ -27,7 +27,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 const READING_COST = 3;
 
 // New component for dynamic leaf animation
-const FallingLeaves = ({ count = 20 }) => {
+const FallingLeaves = ({ 
+  count = 20,
+  colorClass = 'text-green-400/80',
+  shadowColor = '#65f57a'
+}) => {
   const [leaves, setLeaves] = useState<any[]>([]);
 
   useEffect(() => {
@@ -53,8 +57,8 @@ const FallingLeaves = ({ count = 20 }) => {
       {leaves.map(leaf => (
         <Leaf
           key={leaf.id}
-          className="absolute h-6 w-6 text-green-400/80 animate-fall-and-fade pointer-events-none"
-          style={{ ...leaf.style, filter: 'drop-shadow(0 0 4px #65f57a)' }}
+          className={`absolute animate-fall-and-fade pointer-events-none ${colorClass}`}
+          style={{ ...leaf.style, filter: `drop-shadow(0 0 4px ${shadowColor})` }}
         />
       ))}
     </>
@@ -475,7 +479,7 @@ export default function OghamPage() {
                 <img src="/img/arvore.gif" alt={t('oghamMysticalTreeAlt')} className="rounded-lg w-full h-auto" />
                  {/* Dynamic falling leaves container */}
                 <div className="absolute inset-0 pointer-events-none">
-                  <FallingLeaves />
+                  <FallingLeaves colorClass="text-green-400/80" shadowColor="#65f57a" />
                 </div>
               </div>
             </div>
