@@ -217,8 +217,8 @@ export default function MesaRealPage() {
                 src="/img/fogueira.gif"
                 alt="Animação Mística Decorativa de Fogueira"
                 data-ai-hint="mystical animation bonfire"
-                width={420}
-                height={420}
+                width={714}
+                height={714}
                 unoptimized={true}
                 className="rounded-lg shadow-lg"
               />
