@@ -1,4 +1,3 @@
-
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -10,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretIChingReading, type InterpretIChingReadingOutput } from '@/ai/flows/interpret-i-ching-reading';
 import { I_CHING_HEXAGRAMS, getHexagramByLines, type Hexagram, type ChangingLine } from '@/services/iChingService';
-import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw, ArrowLeft } from 'lucide-react';
+import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw, ArrowLeft, BookHeart, Wind, Mountain } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -21,6 +20,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { AdSlot } from '@/components/AdSlot';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const READING_COST = 3;
 
@@ -406,6 +406,43 @@ export default function IChingPage() {
         </div>
         
         {!readingStarted && (
+           <div className="max-w-4xl mx-auto mt-12 w-full">
+            <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
+                <AccordionItem value="item-1" className="border-b-0">
+                    <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
+                      <div className='flex items-center text-lg font-serif'>
+                        <BookHeart className="h-6 w-6 mr-3 text-primary" />
+                        Aprenda Sobre o I Ching: O Livro das Mutações
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                          
+                          <div className="space-y-2">
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><BookCopy className="mr-2 h-5 w-5"/>O que é o I Ching?</h3>
+                              <p>O I Ching, ou "Livro das Mutações", é um dos textos mais antigos e profundos da cultura chinesa, com mais de 3.000 anos de história. Mais do que um simples oráculo, ele é um livro de sabedoria que descreve o universo e a vida como um fluxo constante de mudança. Ele nos ensina a compreender essas mudanças, a nos alinhar com o fluxo do Tao (o "Caminho") e a tomar decisões mais sábias em harmonia com o momento presente.</p>
+                          </div>
+
+                          <div className="space-y-2">
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Mountain className="mr-2 h-5 w-5"/>Os Hexagramas</h3>
+                              <p>O coração do I Ching são os 64 hexagramas, figuras compostas por seis linhas. Cada linha pode ser inteira (Yang, representando o masculino, o céu, a força, a luz) ou partida (Yin, representando o feminino, a terra, a receptividade, a escuridão). A combinação dessas linhas em um hexagrama cria um arquétipo que descreve uma situação específica da vida, como "A Dificuldade Inicial", "A Paz" ou "A Revolução".</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Dices className="mr-2 h-5 w-5"/>Como Funciona a Consulta Aqui?</h3>
+                              <p>Nossa plataforma simula o método tradicional de consulta com moedas de forma digital e interativa:</p>
+                              <ol className="list-decimal list-inside space-y-2 pl-4">
+                                  <li><strong>Concentre-se na sua Pergunta:</strong> Antes de tudo, formule a questão para a qual você busca orientação. Pode ser sobre qualquer área da sua vida.</li>
+                                  <li><strong>Lance as Moedas:</strong> Você clicará no botão "Lançar Moeda" seis vezes. Cada lançamento corresponde a uma das seis linhas do seu hexagrama, começando de baixo para cima.</li>
+                                  <li><strong>Formação do Hexagrama:</strong> A cada lançamento, nosso sistema interpreta o resultado das "moedas" para formar uma linha Yin ou Yang, que pode ser estável ou mutável.</li>
+                                  <li><strong>A Resposta do Oráculo:</strong> Após os seis lançamentos, o hexagrama completo é revelado. A Mestra Coruja então interpretará a mensagem do "Julgamento" (o conselho geral), da "Imagem" (a lição da natureza) e das "Linhas Mutáveis" (os detalhes específicos da sua situação), oferecendo uma orientação profunda e poética para sua jornada.</li>
+                              </ol>
+                              <p>O I Ching não "prevê o futuro" de forma determinista. Em vez disso, ele revela a energia do momento presente e aconselha sobre a melhor forma de agir para criar o futuro mais harmonioso possível.</p>
+                          </div>
+                      </div>
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>
             <div className="mt-12 flex justify-center">
                 <Image 
                     src="/img/yag.gif" 
@@ -417,6 +454,7 @@ export default function IChingPage() {
                     data-ai-hint="yin yang animation"
                 />
             </div>
+        </div>
         )}
 
         {(readingStarted || result || error) && (
