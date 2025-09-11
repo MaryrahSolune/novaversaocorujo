@@ -32,6 +32,7 @@ const READING_COST = 10;
 export default function NewReadingPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUri, setImageDataUri] = useState<string | null>(null);
+  const [imageContentType, setImageContentType] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [query, setQuery] = useState<string>('');
   const [readingType, setReadingType] = useState<ReadingType>('tarot');
@@ -53,6 +54,7 @@ export default function NewReadingPage() {
     setImagePreview(null);
     setImageDataUri(null);
     setFileName(null);
+    setImageContentType(null);
     setQuery('');
     setInterpretationResult(null);
     setError(null);
@@ -76,7 +78,7 @@ export default function NewReadingPage() {
         return;
     }
 
-    if (!imageDataUri) {
+    if (!imageDataUri || !imageContentType) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
       return;
     }
@@ -102,7 +104,7 @@ export default function NewReadingPage() {
       }
       await refreshCredits();
 
-      const input = { cardSpreadImage: imageDataUri, query };
+      const input = { cardSpreadImage: imageDataUri, cardSpreadImageContentType: imageContentType, query };
       let result: InterpretationResult;
 
       if (readingType === 'tarot') {
@@ -150,8 +152,9 @@ export default function NewReadingPage() {
       reader.onloadend = () => {
         const dataUri = reader.result as string;
         setFileName(file.name);
-        setImagePreview(dataUri);
         setImageDataUri(dataUri);
+        setImageContentType(file.type); // Store the content type
+        setImagePreview(dataUri);
         setInterpretationResult(null); 
         setError(null);
       };

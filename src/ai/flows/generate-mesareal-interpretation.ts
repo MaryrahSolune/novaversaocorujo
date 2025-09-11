@@ -18,6 +18,7 @@ const GenerateMesaRealInterpretationInputSchema = z.object({
     .describe(
       "A photo of the Mesa Real (36 cards) spread, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
+  cardSpreadImageContentType: z.string().describe("The MIME type of the card spread image, e.g., 'image/jpeg'."),
 });
 export type GenerateMesaRealInterpretationInput = z.infer<
   typeof GenerateMesaRealInterpretationInputSchema
@@ -164,7 +165,7 @@ Sua interpretação DEVE seguir a análise de cada uma das 36 casas abaixo, uma 
 
 Considerando a imagem da tiragem da Mesa Real fornecida, ofereça sua interpretação, seguindo rigorosamente todas as instruções e integrando todos os seus conhecimentos.
 
-Imagem da Tiragem: {{media url=cardSpreadImage}}
+Imagem da Tiragem: {{media url=cardSpreadImage contentType=cardSpreadImageContentType}}
 
 Ao final de sua interpretação, inclua uma saudação respeitosa a Exu, como por exemplo: "Laroyê Exu! Salve o Guardião desta página e de toda a humanidade!"
 `,

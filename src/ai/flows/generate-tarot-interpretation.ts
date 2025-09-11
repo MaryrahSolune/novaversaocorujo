@@ -18,6 +18,7 @@ const GenerateTarotInterpretationInputSchema = z.object({
     .describe(
       "A photo of the Traditional Tarot (e.g., Marseille) card spread, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
+  cardSpreadImageContentType: z.string().describe("The MIME type of the card spread image, e.g., 'image/jpeg'."),
   query: z.string().describe('The user query or context for the reading.'),
 });
 export type GenerateTarotInterpretationInput = z.infer<
@@ -93,7 +94,7 @@ XXI - O Mundo: Oxalá, Saturno
 
 Considerando a imagem da tiragem de Tarot fornecida e a pergunta do consulente, ofereça sua interpretação, seguindo rigorosamente todas as instruções e integrando todos os seus conhecimentos.
 
-Imagem da Tiragem: {{media url=cardSpreadImage}}
+Imagem da Tiragem: {{media url=cardSpreadImage contentType=cardSpreadImageContentType}}
 Pergunta do Consulente: {{{query}}}
 `,
   config: {

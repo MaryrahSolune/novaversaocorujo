@@ -18,6 +18,7 @@ const AnalyzeCardReadingInputSchema = z.object({
     .describe(
       "A photo of a Tarot or Cigano card spread, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'. A imagem pode conter cartas de qualquer sistema oracular, incluindo Tarot, Baralho Cigano, Lenormand (como o de Rana George) ou outros oráculos."
     ),
+  photoContentType: z.string().describe("The MIME type of the photo, e.g., 'image/jpeg'."),
 });
 export type AnalyzeCardReadingInput = z.infer<typeof AnalyzeCardReadingInputSchema>;
 
@@ -176,7 +177,7 @@ XXI - O Mundo: Oxalá, Saturno
 
 Interprete a seguinte tiragem de cartas, seguindo rigorosamente todas as instruções e integrando todos os seus conhecimentos:
 
-{{media url=photoDataUri}}
+{{media url=photoDataUri contentType=photoContentType}}
 
 Ao final de sua interpretação, inclua uma saudação respeitosa a Exu, como por exemplo: "Laroyê Exu! Salve o Guardião desta página e de toda a humanidade!"
 `,
