@@ -212,7 +212,7 @@ export default function MesaRealPage() {
               </div>
             </div>
           </CardContent>
-           <CardFooter className="flex-col justify-center items-center">
+           <CardFooter className="flex-col justify-center items-center bg-black">
             <Image
                 src="/img/fogueira.gif"
                 alt="Animação Mística Decorativa de Fogueira"
