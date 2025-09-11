@@ -360,13 +360,13 @@ export default function HomePage() {
         <section className="py-16 text-center">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto space-y-8">
-              <AdSlot id="ad-homepage-bottom" />
               <img
                 src="/img/shiva copy.gif"
                 alt="Mystic Smoke Woman GIF"
                 className="mx-auto"
                 data-ai-hint="mystical shiva animation"
               />
+              <AdSlot id="ad-homepage-bottom" />
             </div>
           </div>
         </section>
