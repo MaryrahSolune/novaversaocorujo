@@ -212,6 +212,17 @@ export default function MesaRealPage() {
               </div>
             </div>
           </CardContent>
+           <CardFooter className="flex-col justify-center items-center">
+            <Image
+                src="/img/fogueira.gif"
+                alt="Animação Mística Decorativa de Fogueira"
+                data-ai-hint="mystical animation bonfire"
+                width={420}
+                height={420}
+                unoptimized={true}
+                className="rounded-lg shadow-lg"
+              />
+          </CardFooter>
           <CardFooter className="flex-col sm:flex-row gap-2">
             <Button onClick={handleReset} variant="outline" className="w-full sm:w-auto">
                 <RefreshCw className="mr-2 h-4 w-4" /> Fazer Nova Consulta
