@@ -103,23 +103,24 @@ const interpretIChingReadingFlow = ai.defineFlow(
     outputSchema: InterpretIChingReadingOutputSchema,
   },
   async (input) => {
+    const maxRetries = 3;
+
     // 1. Generate text interpretation with retry logic
     let promptOutput;
-    const maxRetries = 3;
-    let attempt = 0;
-    while (attempt < maxRetries) {
+    let textAttempt = 0;
+    while (textAttempt < maxRetries) {
       try {
         const { output } = await iChingInterpretationPrompt(input);
         promptOutput = output;
         break; // Success
       } catch (error: any) {
-        attempt++;
-        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-          console.error(`Failed to generate I Ching text after ${attempt} attempts.`, error);
+        textAttempt++;
+        if (textAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate I Ching text after ${textAttempt} attempts.`, error);
           throw error;
         }
-        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
-        await sleep(attempt * 1000);
+        console.warn(`Attempt ${textAttempt} for I Ching text failed with 503. Retrying in ${textAttempt}s...`);
+        await sleep(textAttempt * 1000);
       }
     }
 
@@ -127,20 +128,37 @@ const interpretIChingReadingFlow = ai.defineFlow(
         throw new Error('Failed to generate I Ching interpretation after multiple retries.');
     }
 
-    // 2. Generate the image
-    const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: promptOutput.imagePrompt,
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-        ],
-      },
-    });
+    // 2. Generate the image with retry logic
+    let media;
+    let imageAttempt = 0;
+    while (imageAttempt < maxRetries) {
+        try {
+            const result = await ai.generate({
+                model: 'googleai/gemini-2.0-flash-preview-image-generation',
+                prompt: promptOutput.imagePrompt,
+                config: {
+                    responseModalities: ['TEXT', 'IMAGE'],
+                    safetySettings: [
+                        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+                        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+                    ],
+                },
+            });
+            media = result.media;
+            break; // Success
+        } catch (error: any) {
+            imageAttempt++;
+            if (imageAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+                console.error(`Failed to generate I Ching image after ${imageAttempt} attempts.`, error);
+                media = null;
+                break;
+            }
+            console.warn(`Attempt ${imageAttempt} for I Ching image failed with 503. Retrying in ${imageAttempt}s...`);
+            await sleep(imageAttempt * 1000);
+        }
+    }
 
     // 3. Return combined results
     return {

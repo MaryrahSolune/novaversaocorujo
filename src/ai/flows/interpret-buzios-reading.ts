@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -100,6 +101,10 @@ Execute a leitura com a sabedoria de Ifá. Axé!
 `,
 });
 
+async function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 const interpretBuziosReadingFlow = ai.defineFlow(
   {
     name: 'interpretBuziosReadingFlow',
@@ -107,6 +112,7 @@ const interpretBuziosReadingFlow = ai.defineFlow(
     outputSchema: InterpretBuziosReadingOutputSchema,
   },
   async (input) => {
+    const maxRetries = 3;
     // 1. Simulate the cast
     const { mainOdu, complementaryOdus } = getRandomOdus();
     
@@ -121,21 +127,38 @@ const interpretBuziosReadingFlow = ai.defineFlow(
       throw new Error("Failed to generate Búzios interpretation text.");
     }
     
-    // 3. Generate the image
-    const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: output.imagePrompt,
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-        ],
-      },
-    });
-
+    // 3. Generate the image with retry logic
+    let media;
+    let imageAttempt = 0;
+    while (imageAttempt < maxRetries) {
+      try {
+        const result = await ai.generate({
+          model: 'googleai/gemini-2.0-flash-preview-image-generation',
+          prompt: output.imagePrompt,
+          config: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            safetySettings: [
+              { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+              { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+              { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+              { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+            ],
+          },
+        });
+        media = result.media;
+        break; // Success
+      } catch (error: any) {
+        imageAttempt++;
+        if (imageAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate Buzios image after ${imageAttempt} attempts.`, error);
+          media = null; // Proceed without image
+          break;
+        }
+        console.warn(`Attempt ${imageAttempt} for Buzios image failed with 503. Retrying in ${imageAttempt}s...`);
+        await sleep(imageAttempt * 1000);
+      }
+    }
+    
     // 4. Return combined results
     return {
       mainOdu,

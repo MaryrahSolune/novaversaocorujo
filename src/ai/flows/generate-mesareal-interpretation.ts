@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -201,23 +202,24 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     outputSchema: GenerateMesaRealInterpretationOutputSchema,
   },
   async input => {
+    const maxRetries = 3;
+    
     // 1. Generate the text interpretation and the mandala prompt with retry logic
     let promptOutput;
-    const maxRetries = 3;
-    let attempt = 0;
-    while (attempt < maxRetries) {
+    let textAttempt = 0;
+    while (textAttempt < maxRetries) {
       try {
         const { output } = await mesaRealInterpretationPrompt(input);
         promptOutput = output;
-        break; // Success, exit loop
+        break; // Success
       } catch (error: any) {
-        attempt++;
-        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-          console.error(`Failed to generate Mesa Real text after ${attempt} attempts.`, error);
+        textAttempt++;
+        if (textAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate Mesa Real text after ${textAttempt} attempts.`, error);
           throw error;
         }
-        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
-        await sleep(attempt * 1000); // Wait 1s, then 2s
+        console.warn(`Attempt ${textAttempt} for Mesa Real text failed with 503. Retrying in ${textAttempt}s...`);
+        await sleep(textAttempt * 1000);
       }
     }
     
@@ -225,41 +227,50 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
       throw new Error('Failed to generate reading interpretation text after multiple retries.');
     }
 
-    // 2. Generate both images in parallel
-    const [mandalaResult, artisticImageResult] = await Promise.allSettled([
-      ai.generate({
-        model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: promptOutput.mandalaPrompt,
-        config: {
-          responseModalities: ['TEXT', 'IMAGE'],
-          safetySettings: [
-            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-          ],
-        },
-      }),
-      promptOutput.imagePrompt ? ai.generate({
-        model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: promptOutput.imagePrompt,
-        config: {
-          responseModalities: ['TEXT', 'IMAGE'],
-          safetySettings: [
-            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-          ],
-        },
-      }) : Promise.resolve(null),
+    // 2. Generate both images in parallel, with retry logic for each.
+    const generateImageWithRetry = async (prompt: string | undefined, type: string) => {
+        if (!prompt) return null;
+
+        let imageAttempt = 0;
+        while (imageAttempt < maxRetries) {
+            try {
+                const result = await ai.generate({
+                    model: 'googleai/gemini-2.0-flash-preview-image-generation',
+                    prompt: prompt,
+                    config: {
+                        responseModalities: ['TEXT', 'IMAGE'],
+                        safetySettings: [
+                            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+                            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+                        ],
+                    },
+                });
+                return result.media; // Success
+            } catch (error: any) {
+                imageAttempt++;
+                if (imageAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+                    console.error(`Failed to generate ${type} image after ${imageAttempt} attempts.`, error);
+                    return null; // Proceed without image
+                }
+                console.warn(`Attempt ${imageAttempt} for ${type} image failed with 503. Retrying in ${imageAttempt}s...`);
+                await sleep(imageAttempt * 1000);
+            }
+        }
+        return null;
+    };
+
+    const [mandalaMedia, artisticImageMedia] = await Promise.all([
+      generateImageWithRetry(promptOutput.mandalaPrompt, 'mandala'),
+      generateImageWithRetry(promptOutput.imagePrompt, 'artistic')
     ]);
     
     // 3. Combine results and return.
     return {
       interpretation: promptOutput.interpretation,
-      mandalaImageUri: mandalaResult.status === 'fulfilled' ? mandalaResult.value.media?.url : undefined,
-      imageUri: artisticImageResult.status === 'fulfilled' && artisticImageResult.value ? artisticImageResult.value.media?.url : undefined,
+      mandalaImageUri: mandalaMedia?.url,
+      imageUri: artisticImageMedia?.url,
     };
   }
 );

@@ -95,13 +95,13 @@ const interpretOghamReadingFlow = ai.defineFlow(
     outputSchema: InterpretOghamReadingOutputSchema,
   },
   async (input) => {
+    const maxRetries = 3;
     const chosenLetter = input.chosenLetter;
     
     // 1. Generate the interpretation and the advice image prompt with retry logic.
     let promptOutput;
-    const maxRetries = 3;
-    let attempt = 0;
-    while (attempt < maxRetries) {
+    let textAttempt = 0;
+    while (textAttempt < maxRetries) {
       try {
         const { output } = await interpretOghamPrompt({
             query: input.query,
@@ -111,15 +111,15 @@ const interpretOghamReadingFlow = ai.defineFlow(
             locale: input.locale,
         });
         promptOutput = output;
-        break; // Success, exit loop
+        break; // Success
       } catch (error: any) {
-        attempt++;
-        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-          console.error(`Failed to generate Ogham text after ${attempt} attempts.`, error);
+        textAttempt++;
+        if (textAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate Ogham text after ${textAttempt} attempts.`, error);
           throw error;
         }
-        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
-        await sleep(attempt * 1000); // Wait 1s, then 2s
+        console.warn(`Attempt ${textAttempt} for Ogham text failed with 503. Retrying in ${textAttempt}s...`);
+        await sleep(textAttempt * 1000);
       }
     }
     
@@ -127,53 +127,50 @@ const interpretOghamReadingFlow = ai.defineFlow(
       throw new Error('Failed to generate Ogham interpretation text after multiple retries.');
     }
 
-    // 2. Generate both tree image and advice image in parallel.
-    const [treeImageResult, adviceImageResult] = await Promise.allSettled([
-        ai.generate({
-            model: 'googleai/gemini-2.0-flash-preview-image-generation',
-            prompt: `Uma imagem realista, encantada e mágica de uma grande e antiga árvore de ${chosenLetter.tree}. O estilo deve ser como uma bela carta de tarô, com bordas geométricas intrincadas e símbolos místicos brilhantes. Iluminação etérea.`,
-            config: {
-                responseModalities: ['TEXT', 'IMAGE'],
-                safetySettings: [
-                    { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-                    { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-                    { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-                    { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-                ],
-            },
-        }),
-        ai.generate({
-            model: 'googleai/gemini-2.0-flash-preview-image-generation',
-            prompt: promptOutput.adviceImagePrompt,
-            config: {
-                responseModalities: ['TEXT', 'IMAGE'],
-                safetySettings: [
-                    { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-                    { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-                    { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-                    { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-                ],
-            },
-        }),
-    ]);
+    const generateImageWithRetry = async (prompt: string, type: 'tree' | 'advice') => {
+        let imageAttempt = 0;
+        while (imageAttempt < maxRetries) {
+            try {
+                const result = await ai.generate({
+                    model: 'googleai/gemini-2.0-flash-preview-image-generation',
+                    prompt: prompt,
+                    config: {
+                        responseModalities: ['TEXT', 'IMAGE'],
+                        safetySettings: [
+                            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+                            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+                        ],
+                    },
+                });
+                return result.media; // Success
+            } catch (error: any) {
+                imageAttempt++;
+                if (imageAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+                    console.error(`Failed to generate Ogham ${type} image after ${imageAttempt} attempts.`, error);
+                    return null; // Proceed without image
+                }
+                console.warn(`Attempt ${imageAttempt} for Ogham ${type} image failed with 503. Retrying in ${imageAttempt}s...`);
+                await sleep(imageAttempt * 1000);
+            }
+        }
+        return null;
+    };
 
-    const treeImageUri = (treeImageResult.status === 'fulfilled' && treeImageResult.value.media?.url) ? treeImageResult.value.media.url : null;
-    const adviceImageUri = (adviceImageResult.status === 'fulfilled' && adviceImageResult.value.media?.url) ? adviceImageResult.value.media.url : null;
-   
-    if (treeImageResult.status === 'rejected') {
-        console.error('Error generating Ogham tree image:', treeImageResult.reason);
-    }
-     if (adviceImageResult.status === 'rejected') {
-        console.error('Error generating Ogham advice image:', adviceImageResult.reason);
-    }
+    // 2. Generate both tree image and advice image in parallel.
+    const [treeMedia, adviceMedia] = await Promise.all([
+        generateImageWithRetry(`Uma imagem realista, encantada e mágica de uma grande e antiga árvore de ${chosenLetter.tree}. O estilo deve ser como uma bela carta de tarô, com bordas geométricas intrincadas e símbolos místicos brilhantes. Iluminação etérea.`, 'tree'),
+        generateImageWithRetry(promptOutput.adviceImagePrompt, 'advice')
+    ]);
 
     // 3. Return the complete output
     return {
       interpretation: promptOutput.interpretation,
       oghamLetter: chosenLetter.letter,
       oghamSymbol: chosenLetter.symbol,
-      treeImageUri: treeImageUri,
-      adviceImageUri: adviceImageUri,
+      treeImageUri: treeMedia?.url ?? null,
+      adviceImageUri: adviceMedia?.url ?? null,
     };
   }
 );

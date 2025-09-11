@@ -129,23 +129,24 @@ const generateTarotInterpretationFlow = ai.defineFlow(
     outputSchema: GenerateTarotInterpretationOutputSchema,
   },
   async input => {
+    const maxRetries = 3;
+
     // 1. Generate the text interpretation and the mandala prompt with retry logic.
     let promptOutput;
-    const maxRetries = 3;
-    let attempt = 0;
-    while (attempt < maxRetries) {
+    let textAttempt = 0;
+    while (textAttempt < maxRetries) {
       try {
         const { output } = await tarotInterpretationPrompt(input);
         promptOutput = output;
-        break; // Success, exit loop
+        break; // Success
       } catch (error: any) {
-        attempt++;
-        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-          console.error(`Failed to generate Tarot text after ${attempt} attempts.`, error);
+        textAttempt++;
+        if (textAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate Tarot text after ${textAttempt} attempts.`, error);
           throw error;
         }
-        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
-        await sleep(attempt * 1000); // Wait 1s, then 2s
+        console.warn(`Attempt ${textAttempt} for Tarot text failed with 503. Retrying in ${textAttempt}s...`);
+        await sleep(textAttempt * 1000);
       }
     }
 
@@ -153,20 +154,37 @@ const generateTarotInterpretationFlow = ai.defineFlow(
       throw new Error('Failed to generate reading interpretation text after multiple retries.');
     }
 
-    // 2. Generate the mandala image using the prompt created in the previous step.
-    const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: promptOutput.mandalaPrompt,
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-        ],
-      },
-    });
+    // 2. Generate the mandala image using the prompt created in the previous step, with retry logic.
+    let media;
+    let imageAttempt = 0;
+    while (imageAttempt < maxRetries) {
+      try {
+        const result = await ai.generate({
+          model: 'googleai/gemini-2.0-flash-preview-image-generation',
+          prompt: promptOutput.mandalaPrompt,
+          config: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            safetySettings: [
+              { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+              { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+              { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+              { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+            ],
+          },
+        });
+        media = result.media;
+        break; // Success
+      } catch (error: any) {
+        imageAttempt++;
+        if (imageAttempt >= maxRetries || !String(error.message || '').includes('503')) {
+          console.error(`Failed to generate Tarot mandala image after ${imageAttempt} attempts.`, error);
+          media = null; // Proceed without image
+          break;
+        }
+        console.warn(`Attempt ${imageAttempt} for Tarot mandala image failed with 503. Retrying in ${imageAttempt}s...`);
+        await sleep(imageAttempt * 1000);
+      }
+    }
     
     // 3. Combine results and return.
     return {
