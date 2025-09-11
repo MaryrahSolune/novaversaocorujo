@@ -223,7 +223,7 @@ export default function MesaRealPage() {
                       {shuffledCards.map((card, index) => (
                           <div key={card.id} className="aspect-[2/3] relative">
                                <Image
-                                src={readingStarted && !isLoading ? card.image : '/taro/verso-cigano.png'}
+                                src={readingStarted && !isLoading ? card.image : '/img/capa.png'}
                                 alt={readingStarted && !isLoading ? card.name : "Carta Cigana Virada"}
                                 fill
                                 sizes="(max-width: 768px) 10vw, 5vw"
@@ -343,16 +343,21 @@ export default function MesaRealPage() {
             <div className="max-w-2xl mx-auto pt-8">
                 <AdSlot id="ad-mesa-real-bottom" />
             </div>
-            <div className="mt-12 flex justify-center">
+            <div className="relative mt-12 flex justify-center">
+                <div className="relative z-10">
                  <Image
-                    src="/img/fogueira.gif"
+                    src="/img/rosa.gif"
                     alt="Animação Mística Decorativa de Fogueira"
                     data-ai-hint="mystical animation bonfire"
                     width={420}
-                    height={280}
+                    height={420}
                     unoptimized={true}
                     className="rounded-lg shadow-lg"
                  />
+                </div>
+                 <div className="absolute inset-0 pointer-events-none">
+                    <FallingPetals colorClass="text-red-400/80" shadowColor="#ef4444" />
+                </div>
             </div>
         </div>
       )}
