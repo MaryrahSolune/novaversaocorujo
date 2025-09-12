@@ -6,8 +6,12 @@
     "symbol": "䷁",
     "binary": "000000",
     "lines": [0, 0, 0, 0, 0, 0],
-    "judgment": "O Receptivo alcança o sublime sucesso através da perseverança, como a de uma égua. O homem nobre não deve liderar, mas seguir. Ao buscar um mestre, ele encontra orientação; ao se adiantar, ele se perde. É favorável encontrar amigos no oeste e no sul, e evitar amigos no leste e no norte.",
-    "image": "A terra, em sua devoção receptiva, carrega todas as coisas. Assim, o homem nobre, com sua ampla virtude, sustenta o mundo e todos os seres.",
+    "trigrams": {
+        "upper": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" },
+        "lower": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" }
+    },
+    "judgment": "O Receptivo. Sucesso sublime! Ele simboliza o que é exato e firme como uma égua. Quando o homem nobre tem um objetivo e toma a iniciativa, ele a princípio perde o rumo. Porém, se ele obedecer, encontrará orientação. É favorável encontrar amigos no oeste e no sul, mas amigos no leste e no norte serão perdidos. A persistência tranqüila e correta traz boa sorte.",
+    "image": "A terra sustenta e preserva todas coisas, boas e más, que vivem e se movem sobre ela, sem exceção. De igual modo o homem em busca de seu crescimento cultiva um caráter amplo, puro, resistente, de modo a dar apoio aos homens e às coisas.",
     "meaning": {
         "1": "Quando se pisa na geada, o gelo sólido não está longe. Pequenos sinais de desordem, se ignorados, levarão a grandes problemas. A prudência no início previne o mal.",
         "2": "Reto, quadrado, grande. A mente está vazia de artifícios e cheia de retidão. Sem esforço deliberado, tudo prospera naturalmente, pois a ação está em harmonia com a natureza.",

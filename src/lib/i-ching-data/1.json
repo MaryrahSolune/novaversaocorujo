@@ -6,14 +6,18 @@
     "symbol": "䷀",
     "binary": "111111",
     "lines": [1, 1, 1, 1, 1, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" },
+        "lower": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" }
+    },
     "judgment": "O Criativo promove o sublime sucesso. A perseverança é recompensada. A força do céu se manifesta na ação contínua e na liderança justa.",
     "image": "O movimento incessante do céu revela um poder infinito. Assim, o homem nobre fortalece a si mesmo, agindo com diligência e incansável determinação, sem jamais se desviar do caminho reto.",
     "meaning": {
-        "1": "O dragão está oculto nas profundezas. A energia criativa ainda se acumula. Não é momento para ação grandiosa. Cultive a virtude em silêncio e aguarde a oportunidade.",
-        "2": "O dragão aparece no campo. A virtude começa a ser notada. É favorável procurar a orientação de um mestre sábio ou de um líder justo. A influência começa a se expandir.",
-        "3": "O homem nobre trabalha incessantemente durante o dia e, à noite, reflete sobre seus planos. Esta diligência, embora correta, atrai perigo se não houver descanso. Mantenha-se alerta e prudente para evitar a culpa.",
-        "4": "Um voo hesitante sobre as profundezas. O momento é de transição e incerteza. Pode-se avançar ou recuar. A prudência e a flexibilidade para se adaptar à situação evitam o erro.",
-        "5": "O dragão voa majestosamente nos céus. A posição de liderança foi alcançada. É o momento de exercer influência e beneficiar o mundo. A união com um grande homem traz sucesso.",
-        "6": "O dragão, tendo voado alto demais, torna-se arrogante e se isola. A força excessiva, sem humildade, leva ao arrependimento e à queda. Toda ação tem um limite."
+        "1": "Dragão oculto. Não atue. A força criadora ainda está oculta na terra e, assim, seus efeitos, por enquanto, não são perceptíveis. Aplicado às circunstâncias humanas, isso significa que um grande homem ainda não é reconhecido como tal. Entretanto, ele permanece fiel a si mesmo. Não permite que êxitos e fracassos exteriores o influenciem, mas, confiante em sua força, espera no momento propício.",
+        "2": "Dragão aparecendo no campo. É favorável procurar o grande homem. Começam a manifestar-se aqui os efeitos do poder luminoso. Aplicado ao âmbito humano, significa que o grande homem aparece em seu campo de atividade. Não ocupa uma posição de comando, encontra-se ainda entre subalternos. Porém, o que o distingue dos outros é sua seriedade de propósitos, sua absoluta confiabilidade e a influência que exerce, sem esforço consciente, sobre seu ambiente.",
+        "3": "O homem superior permanece criativamente ativo o dia todo. Preocupações ainda o envolvem ao anoitecer. Perigo. Nenhuma culpa. Uma esfera de influência se abre para o grande homem. Sua fama começa a difundir-se. Multidões vêm a ele. Sua força interna está à altura do aumento de atividade externa. Mas um perigo ameaça nessa transição do plano inferior para as alturas. Aquele que permanecer em empatia com o tempo que surge e suas exigências, será assim prudente o suficiente para evitar desvios e culpas.",
+        "4": "Vôo hesitante sobre as profundezas. Nenhuma culpa. Alcançou-se aqui o ponto de transição, onde a liberdade de escolha pode atuar. Uma dupla possibilidade é apresentada ao grande homem: elevar-se tornando-se influente, ou recolher-se à solidão e desenvolver-se em silêncio. Se ele atua com toda veracidade e solidez, encontra o caminho que lhe corresponde e este será para ele o caminho certo e sem culpa.",
+        "5": "Dragão voando nos céus. É favorável ver o grande homem. O grande homem chegou, aqui, à esfera dos seres celestiais. Sua influência se estende, tornando-se visível em todo o mundo. Todo aquele que o contempla pode considerar-se abençoado.",
+        "6": "Dragão arrogante terá motivo de arrependimento. Quando alguém pretende subir tão alto que perde o contato com o resto da humanidade isola-se e isso conduz, necessariamente, ao fracasso. A conseqüência seria uma queda nas profundezas."
     }
 }

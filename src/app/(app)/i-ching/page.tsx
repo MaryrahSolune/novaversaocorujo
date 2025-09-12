@@ -1,3 +1,4 @@
+
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -8,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretIChingReading, type InterpretIChingReadingOutput } from '@/ai/flows/interpret-i-ching-reading';
-import { I_CHING_HEXAGRAMS, getHexagramByLines, type Hexagram, type ChangingLine } from '@/services/iChingService';
+import { getHexagramByLines, type Hexagram, type ChangingLine, type Trigram } from '@/services/iChingService';
 import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw, ArrowLeft, BookHeart, Wind, Mountain } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
@@ -25,6 +26,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 const READING_COST = 3;
 
 // --- Sub-componentes para a Interface ---
+
+const TrigramDisplay = ({ trigram, position }: { trigram?: Trigram, position: 'upper' | 'lower' }) => {
+    if (!trigram) return <div className="h-[52px] w-24"></div>; // Placeholder
+    return (
+        <div className="flex flex-col items-center text-center">
+            <span className="font-celtic text-4xl text-primary-foreground/80">{trigram.symbol}</span>
+            <span className="text-xs font-semibold text-muted-foreground">{trigram.name_portuguese}</span>
+        </div>
+    );
+};
+
 
 // Componente para renderizar uma única linha do hexagrama
 const HexagramLine = ({ isYang, isChanging }: { isYang: boolean; isChanging: boolean }) => {
@@ -287,39 +299,54 @@ export default function IChingPage() {
                                   </div>
                                   
                                   {/* Hexagramas */}
-                                  <div className="md:col-span-2 flex justify-center items-center gap-8">
-                                    <div className='flex flex-col items-center'>
-                                      <h3 className="font-semibold text-muted-foreground mb-2">Presente</h3>
-                                      <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
-                                        {Array.from({ length: 6 }).map((_, index) => (
-                                            <AnimatePresence key={index}>
-                                                {index < lines.length && (
+                                    <div className="md:col-span-2 flex justify-center items-center gap-8">
+                                    <div className="flex flex-col items-center">
+                                        <h3 className="font-semibold text-muted-foreground mb-2">Presente</h3>
+                                        <div className="flex items-center gap-2">
+                                            <div className="flex flex-col items-center p-4 rounded-lg bg-primary/10">
+                                                <TrigramDisplay trigram={hexagramInfo?.hexagram.trigrams.upper} position="upper" />
+                                                <div className="w-16 h-1 my-1 bg-border" />
+                                                <TrigramDisplay trigram={hexagramInfo?.hexagram.trigrams.lower} position="lower" />
+                                            </div>
+                                            <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
+                                                {Array.from({ length: 6 }).map((_, index) => (
+                                                <AnimatePresence key={index}>
+                                                    {index < lines.length && (
                                                     <motion.div
                                                         initial={{ opacity: 0, y: -20 }}
                                                         animate={{ opacity: 1, y: 0 }}
                                                         exit={{ opacity: 0 }}
                                                     >
                                                         <HexagramLine 
-                                                            isYang={lines[index] === 7 || lines[index] === 9}
-                                                            isChanging={lines[index] === 6 || lines[index] === 9}
+                                                        isYang={lines[index] === 7 || lines[index] === 9}
+                                                        isChanging={lines[index] === 6 || lines[index] === 9}
                                                         />
                                                     </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        ))}
-                                      </div>
+                                                    )}
+                                                </AnimatePresence>
+                                                ))}
+                                            </div>
+                                        </div>
                                     </div>
+
                                     {hexagramInfo?.futureHexagram && (
-                                       <div className='flex flex-col items-center'>
-                                          <h3 className="font-semibold text-muted-foreground mb-2">Futuro</h3>
-                                          <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10">
-                                            {hexagramInfo.futureHexagram.lines.map((line, index) => (
+                                        <div className="flex flex-col items-center">
+                                        <h3 className="font-semibold text-muted-foreground mb-2">Futuro</h3>
+                                         <div className="flex items-center gap-2">
+                                            <div className="flex flex-col items-center p-4 rounded-lg bg-accent/10">
+                                                <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.upper} position="upper" />
+                                                <div className="w-16 h-1 my-1 bg-border" />
+                                                <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.lower} position="lower" />
+                                            </div>
+                                            <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10">
+                                                {hexagramInfo.futureHexagram.lines.map((line, index) => (
                                                 <HexagramLine key={`future-${index}`} isYang={line === 1} isChanging={false} />
-                                            ))}
-                                          </div>
-                                      </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        </div>
                                     )}
-                                  </div>
+                                    </div>
                               </div>
 
                               {(isLoading && lines.length === 6) && (

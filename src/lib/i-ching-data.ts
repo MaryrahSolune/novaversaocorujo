@@ -1,3 +1,4 @@
+
 // src/lib/i-ching-data.ts
 
 import hexagram1 from './i-ching-data/1.json';
@@ -65,6 +66,12 @@ import hexagram62 from './i-ching-data/62.json';
 import hexagram63 from './i-ching-data/63.json';
 import hexagram64 from './i-ching-data/64.json';
 
+export interface Trigram {
+  name_chinese: string;
+  name_portuguese: string;
+  symbol: string;
+}
+
 export interface Hexagram {
   number: number;
   name_chinese: string;
@@ -72,9 +79,13 @@ export interface Hexagram {
   symbol: string;
   binary: string;
   lines: number[]; // Array of 0s and 1s representing Yin and Yang
+  trigrams: {
+    upper: Trigram;
+    lower: Trigram;
+  };
   judgment: string;
   image: string;
-  meaning: { // Renamed from 'lines' to 'meaning'
+  meaning: { 
     "1": string;
     "2": string;
     "3": string;
@@ -94,5 +105,3 @@ export const I_CHING_HEXAGRAMS: Hexagram[] = [
     hexagram49, hexagram50, hexagram51, hexagram52, hexagram53, hexagram54, hexagram55, hexagram56,
     hexagram57, hexagram58, hexagram59, hexagram60, hexagram61, hexagram62, hexagram63, hexagram64
 ].map(h => ({ ...h, lines: h.binary.split('').map(Number) }));
-
-    
