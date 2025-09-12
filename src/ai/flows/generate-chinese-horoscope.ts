@@ -14,6 +14,7 @@ import {
     ChineseHoroscopeOutput, 
     ChineseHoroscopeOutputSchema 
 } from '@/lib/horoscope-types';
+import { z } from 'zod';
 
 export type { GenerateChineseHoroscopeInput, ChineseHoroscopeOutput };
 
