@@ -305,9 +305,9 @@ export default function IChingPage() {
                                         {hexagramInfo && hexagramInfo.hexagram ? (
                                             <div className="flex items-center gap-2">
                                                 <div className="flex flex-col items-center p-4 rounded-lg bg-primary/10">
-                                                    <TrigramDisplay trigram={hexagramInfo.hexagram.trigrams.upper} position="upper" />
+                                                    <TrigramDisplay trigram={hexagramInfo.hexagram.trigrams?.upper} position="upper" />
                                                     <div className="w-16 h-1 my-1 bg-border" />
-                                                    <TrigramDisplay trigram={hexagramInfo.hexagram.trigrams.lower} position="lower" />
+                                                    <TrigramDisplay trigram={hexagramInfo.hexagram.trigrams?.lower} position="lower" />
                                                 </div>
                                                 <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
                                                     {Array.from({ length: 6 }).map((_, index) => (
@@ -338,9 +338,9 @@ export default function IChingPage() {
                                             <h3 className="font-semibold text-muted-foreground mb-2">Futuro</h3>
                                             <div className="flex items-center gap-2">
                                                 <div className="flex flex-col items-center p-4 rounded-lg bg-accent/10">
-                                                    <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.upper} position="upper" />
+                                                    <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams?.upper} position="upper" />
                                                     <div className="w-16 h-1 my-1 bg-border" />
-                                                    <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.lower} position="lower" />
+                                                    <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams?.lower} position="lower" />
                                                 </div>
                                                 <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10">
                                                     {hexagramInfo.futureHexagram.lines.map((line, index) => (
