@@ -6,6 +6,10 @@
     "symbol": "䷆",
     "binary": "000010",
     "lines": [0, 0, 0, 0, 1, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" },
+        "lower": { "name_chinese": "坎", "name_portuguese": "Água", "symbol": "☵" }
+    },
     "judgment": "O Exército. O exército precisa de perseverança e de um homem forte. Boa fortuna sem culpa.",
     "image": "No meio da terra há água: a imagem do Exército. Assim, o homem nobre aumenta suas massas sendo generoso e tolerante com o povo.",
     "meaning": {

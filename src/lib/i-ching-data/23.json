@@ -6,6 +6,10 @@
     "symbol": "䷖",
     "binary": "000001",
     "lines": [0, 0, 0, 0, 0, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" },
+        "lower": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" }
+    },
     "judgment": "Desintegração. Não é favorável ir a lugar algum.",
     "image": "A montanha repousa sobre a terra: a imagem da Desintegração. Assim, os de cima podem assegurar sua posição apenas dando generosamente aos de baixo.",
     "meaning": {

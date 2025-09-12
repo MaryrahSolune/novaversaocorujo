@@ -6,6 +6,10 @@
     "symbol": "䷋",
     "binary": "000111",
     "lines": [0, 0, 0, 1, 1, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" },
+        "lower": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" }
+    },
     "judgment": "A Estagnação. A influência de pessoas mesquinhas cresce; isso não favorece a perseverança do homem nobre. O grande parte e o pequeno se aproxima.",
     "image": "Céu e terra não se unem: a imagem da Estagnação. Assim, o homem nobre se retira para seu valor interior a fim de escapar das dificuldades. Ele não se permite ser honrado com rendimentos.",
     "meaning": {

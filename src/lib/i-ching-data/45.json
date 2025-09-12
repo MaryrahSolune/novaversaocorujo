@@ -6,6 +6,10 @@
     "symbol": "䷬",
     "binary": "010000",
     "lines": [0, 1, 0, 0, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "兌", "name_portuguese": "Lago", "symbol": "☱" },
+        "lower": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" }
+    },
     "judgment": "Reunião. Sucesso. O rei se aproxima de seu templo. É favorável ver o grande homem. Isso promove o sucesso. A perseverança favorece. Fazer grandes oferendas cria boa fortuna. É favorável empreender algo.",
     "image": "O lago sobre a terra: a imagem da Reunião. Assim, o homem nobre renova suas armas para enfrentar o imprevisto.",
     "meaning": {

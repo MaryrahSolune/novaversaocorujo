@@ -304,9 +304,9 @@ export default function IChingPage() {
                                         <h3 className="font-semibold text-muted-foreground mb-2">Presente</h3>
                                         <div className="flex items-center gap-2">
                                             <div className="flex flex-col items-center p-4 rounded-lg bg-primary/10">
-                                                <TrigramDisplay trigram={hexagramInfo?.hexagram.trigrams.upper} position="upper" />
+                                                <TrigramDisplay trigram={hexagramInfo?.hexagram?.trigrams.upper} position="upper" />
                                                 <div className="w-16 h-1 my-1 bg-border" />
-                                                <TrigramDisplay trigram={hexagramInfo?.hexagram.trigrams.lower} position="lower" />
+                                                <TrigramDisplay trigram={hexagramInfo?.hexagram?.trigrams.lower} position="lower" />
                                             </div>
                                             <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
                                                 {Array.from({ length: 6 }).map((_, index) => (
@@ -366,7 +366,7 @@ export default function IChingPage() {
                               {result && !isLoading && (
                                   <div className="space-y-6 pt-6">
                                       <div className="text-center">
-                                          <h2 className="text-2xl font-bold font-serif">{hexagramInfo?.hexagram.number}. {hexagramInfo?.hexagram.name_portuguese} {hexagramInfo?.hexagram.symbol}</h2>
+                                          <h2 className="text-2xl font-bold font-serif">{hexagramInfo?.hexagram?.number}. {hexagramInfo?.hexagram?.name_portuguese} {hexagramInfo?.hexagram?.symbol}</h2>
                                           {hexagramInfo?.futureHexagram && (
                                               <p className="text-muted-foreground font-semibold">Muda para: {hexagramInfo.futureHexagram.number}. {hexagramInfo.futureHexagram.name_portuguese} {hexagramInfo.futureHexagram.symbol}</p>
                                           )}
