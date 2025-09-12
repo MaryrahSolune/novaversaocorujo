@@ -6,6 +6,10 @@
     "symbol": "䷏",
     "binary": "000100",
     "lines": [0, 0, 0, 1, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "震", "name_portuguese": "Trovão", "symbol": "☳" },
+        "lower": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" }
+    },
     "judgment": "Entusiasmo. É favorável nomear ajudantes e colocar exércitos em marcha.",
     "image": "Trovão sai ressoando da terra: a imagem do Entusiasmo. Assim, os antigos reis faziam música para honrar o mérito e a ofereciam em grande estilo ao Deus Supremo, convidando seus ancestrais a estarem presentes.",
     "meaning": {

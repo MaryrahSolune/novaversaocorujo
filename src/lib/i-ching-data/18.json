@@ -6,6 +6,10 @@
     "symbol": "䷑",
     "binary": "110001",
     "lines": [1, 1, 0, 0, 0, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" },
+        "lower": { "name_chinese": "巽", "name_portuguese": "Vento", "symbol": "☴" }
+    },
     "judgment": "Trabalho sobre o que se Estragou tem sublime sucesso. É favorável atravessar a grande água. Antes do ponto de partida, três dias. Depois do ponto de partida, três dias.",
     "image": "Vento sopra ao pé da montanha: a imagem da Decadência. Assim, o homem nobre desperta o povo e fortalece seu espírito, sacudindo a indiferença e inspirando a renovação.",
     "meaning": {

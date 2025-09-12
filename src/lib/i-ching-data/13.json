@@ -6,6 +6,10 @@
     "symbol": "䷌",
     "binary": "101111",
     "lines": [1, 0, 1, 1, 1, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" },
+        "lower": { "name_chinese": "離", "name_portuguese": "Fogo", "symbol": "☲" }
+    },
     "judgment": "Comunhão com os homens em campo aberto. Sucesso. É favorável atravessar a grande água. A perseverança do homem nobre favorece.",
     "image": "Céu junto com fogo: a imagem da Comunhão com os Homens. Assim, o homem nobre organiza os clãs e distingue as coisas para promover a harmonia.",
     "meaning": {

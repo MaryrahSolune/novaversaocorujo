@@ -6,6 +6,10 @@
     "symbol": "䷒",
     "binary": "001100",
     "lines": [0, 0, 1, 1, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" },
+        "lower": { "name_chinese": "兌", "name_portuguese": "Lago", "symbol": "☱" }
+    },
     "judgment": "A Aproximação tem sublime sucesso. A perseverança favorece. Quando o oitavo mês chegar, haverá infortúnio.",
     "image": "A terra acima, o lago: a imagem da Aproximação. Assim, o homem nobre ensina e pensa no povo de forma inesgotável, e o tolera e protege sem limites.",
     "meaning": {

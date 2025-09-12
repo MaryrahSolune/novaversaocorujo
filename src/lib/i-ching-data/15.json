@@ -6,6 +6,10 @@
     "symbol": "䷎",
     "binary": "001000",
     "lines": [0, 0, 1, 0, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" },
+        "lower": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" }
+    },
     "judgment": "A Modéstia cria sucesso. O homem nobre leva as coisas a uma conclusão.",
     "image": "Dentro da terra, uma montanha: a imagem da Modéstia. Assim, o homem nobre reduz o que é demais e aumenta o que é de menos. Ele pesa as coisas e as torna iguais, estabelecendo o equilíbrio.",
     "meaning": {

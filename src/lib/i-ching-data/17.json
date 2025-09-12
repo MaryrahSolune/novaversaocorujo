@@ -6,6 +6,10 @@
     "symbol": "䷐",
     "binary": "011100",
     "lines": [0, 1, 1, 1, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "兌", "name_portuguese": "Lago", "symbol": "☱" },
+        "lower": { "name_chinese": "震", "name_portuguese": "Trovão", "symbol": "☳" }
+    },
     "judgment": "O Seguir tem sublime sucesso. A perseverança favorece. Nenhuma culpa.",
     "image": "Trovão no meio do lago: a imagem de Seguir. Assim, o homem nobre ao anoitecer vai para dentro para descansar e se refazer.",
     "meaning": {

@@ -6,6 +6,10 @@
     "symbol": "䷉",
     "binary": "011111",
     "lines": [0, 1, 1, 1, 1, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" },
+        "lower": { "name_chinese": "兌", "name_portuguese": "Lago", "symbol": "☱" }
+    },
     "judgment": "Pisar na cauda do tigre. Ele não morde o homem. Sucesso.",
     "image": "O céu acima, o lago abaixo: a imagem de Pisar. Assim, o homem nobre discrimina entre o alto e o baixo e, assim, consolida os corações do povo.",
     "meaning": {

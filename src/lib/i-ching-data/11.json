@@ -6,6 +6,10 @@
     "symbol": "䷊",
     "binary": "111000",
     "lines": [1, 1, 1, 0, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" },
+        "lower": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" }
+    },
     "judgment": "A Paz. O pequeno parte e o grande se aproxima. Boa fortuna. Sucesso.",
     "image": "Céu e terra se unem: a imagem da Paz. Assim, o governante modela e completa o curso do céu e da terra; ele promove e regula os dons do céu e da terra, e assim ajuda o povo.",
     "meaning": {

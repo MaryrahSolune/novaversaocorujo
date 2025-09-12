@@ -4,8 +4,12 @@
     "name_chinese": "小畜",
     "name_portuguese": "O Poder de Domar do Pequeno",
     "symbol": "䷈",
-    "binary": "110110",
-    "lines": [1, 1, 0, 1, 1, 0],
+    "binary": "110111",
+    "lines": [1, 1, 0, 1, 1, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "巽", "name_portuguese": "Vento", "symbol": "☴" },
+        "lower": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" }
+    },
     "judgment": "O Poder de Domar do Pequeno tem sucesso. Nuvens densas, sem chuva de nossa região oeste.",
     "image": "O vento sopra sobre o céu: a imagem do Poder de Domar do Pequeno. Assim, o homem nobre refina a forma exterior de sua natureza.",
     "meaning": {

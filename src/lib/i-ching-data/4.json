@@ -6,6 +6,10 @@
     "symbol": "䷃",
     "binary": "100010",
     "lines": [1, 0, 0, 0, 1, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" },
+        "lower": { "name_chinese": "坎", "name_portuguese": "Água", "symbol": "☵" }
+    },
     "judgment": "A Insensatez Juvenil tem sucesso. Não sou eu que busco o jovem insensato, é o jovem insensato que me busca. Na primeira consulta, eu o instruo. Se ele pergunta repetidamente, é importunação. Se ele importuna, não o instruo. A perseverança é favorável.",
     "image": "Uma fonte jorra ao pé da montanha: a imagem da Juventude. Assim, o homem nobre nutre seu caráter por meio de uma aplicação completa e cuidadosa a tudo que faz.",
     "meaning": {

@@ -6,6 +6,10 @@
     "symbol": "䷍",
     "binary": "101111",
     "lines": [1, 0, 1, 1, 1, 1],
+    "trigrams": {
+        "upper": { "name_chinese": "離", "name_portuguese": "Fogo", "symbol": "☲" },
+        "lower": { "name_chinese": "乾", "name_portuguese": "Céu", "symbol": "☰" }
+    },
     "judgment": "A Posse do Grande. Sublime sucesso.",
     "image": "Fogo no céu acima: a imagem da Posse do Grande. Assim, o homem nobre reprime o mal e promove o bem, e assim obedece à vontade benevolente do céu.",
     "meaning": {

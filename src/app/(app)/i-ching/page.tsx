@@ -302,48 +302,52 @@ export default function IChingPage() {
                                     <div className="md:col-span-2 flex justify-center items-center gap-8">
                                     <div className="flex flex-col items-center">
                                         <h3 className="font-semibold text-muted-foreground mb-2">Presente</h3>
-                                        <div className="flex items-center gap-2">
-                                            <div className="flex flex-col items-center p-4 rounded-lg bg-primary/10">
-                                                <TrigramDisplay trigram={hexagramInfo?.hexagram?.trigrams.upper} position="upper" />
-                                                <div className="w-16 h-1 my-1 bg-border" />
-                                                <TrigramDisplay trigram={hexagramInfo?.hexagram?.trigrams.lower} position="lower" />
+                                        {hexagramInfo && hexagramInfo.hexagram ? (
+                                            <div className="flex items-center gap-2">
+                                                <div className="flex flex-col items-center p-4 rounded-lg bg-primary/10">
+                                                    <TrigramDisplay trigram={hexagramInfo.hexagram.trigrams.upper} position="upper" />
+                                                    <div className="w-16 h-1 my-1 bg-border" />
+                                                    <TrigramDisplay trigram={hexagramInfo.hexagram.trigrams.lower} position="lower" />
+                                                </div>
+                                                <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
+                                                    {Array.from({ length: 6 }).map((_, index) => (
+                                                    <AnimatePresence key={index}>
+                                                        {index < lines.length && (
+                                                        <motion.div
+                                                            initial={{ opacity: 0, y: -20 }}
+                                                            animate={{ opacity: 1, y: 0 }}
+                                                            exit={{ opacity: 0 }}
+                                                        >
+                                                            <HexagramLine 
+                                                            isYang={lines[index] === 7 || lines[index] === 9}
+                                                            isChanging={lines[index] === 6 || lines[index] === 9}
+                                                            />
+                                                        </motion.div>
+                                                        )}
+                                                    </AnimatePresence>
+                                                    ))}
+                                                </div>
                                             </div>
-                                            <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-primary/10">
-                                                {Array.from({ length: 6 }).map((_, index) => (
-                                                <AnimatePresence key={index}>
-                                                    {index < lines.length && (
-                                                    <motion.div
-                                                        initial={{ opacity: 0, y: -20 }}
-                                                        animate={{ opacity: 1, y: 0 }}
-                                                        exit={{ opacity: 0 }}
-                                                    >
-                                                        <HexagramLine 
-                                                        isYang={lines[index] === 7 || lines[index] === 9}
-                                                        isChanging={lines[index] === 6 || lines[index] === 9}
-                                                        />
-                                                    </motion.div>
-                                                    )}
-                                                </AnimatePresence>
-                                                ))}
-                                            </div>
-                                        </div>
+                                        ) : (
+                                            <Skeleton className="h-40 w-40" />
+                                        )}
                                     </div>
 
                                     {hexagramInfo?.futureHexagram && (
                                         <div className="flex flex-col items-center">
-                                        <h3 className="font-semibold text-muted-foreground mb-2">Futuro</h3>
-                                         <div className="flex items-center gap-2">
-                                            <div className="flex flex-col items-center p-4 rounded-lg bg-accent/10">
-                                                <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.upper} position="upper" />
-                                                <div className="w-16 h-1 my-1 bg-border" />
-                                                <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.lower} position="lower" />
+                                            <h3 className="font-semibold text-muted-foreground mb-2">Futuro</h3>
+                                            <div className="flex items-center gap-2">
+                                                <div className="flex flex-col items-center p-4 rounded-lg bg-accent/10">
+                                                    <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.upper} position="upper" />
+                                                    <div className="w-16 h-1 my-1 bg-border" />
+                                                    <TrigramDisplay trigram={hexagramInfo.futureHexagram.trigrams.lower} position="lower" />
+                                                </div>
+                                                <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10">
+                                                    {hexagramInfo.futureHexagram.lines.map((line, index) => (
+                                                    <HexagramLine key={`future-${index}`} isYang={line === 1} isChanging={false} />
+                                                    ))}
+                                                </div>
                                             </div>
-                                            <div className="flex flex-col-reverse items-center gap-2 p-4 rounded-lg bg-accent/10">
-                                                {hexagramInfo.futureHexagram.lines.map((line, index) => (
-                                                <HexagramLine key={`future-${index}`} isYang={line === 1} isChanging={false} />
-                                                ))}
-                                            </div>
-                                        </div>
                                         </div>
                                     )}
                                     </div>
@@ -363,11 +367,11 @@ export default function IChingPage() {
                                   </Card>
                               )}
 
-                              {result && !isLoading && (
+                              {result && !isLoading && hexagramInfo?.hexagram && (
                                   <div className="space-y-6 pt-6">
                                       <div className="text-center">
-                                          <h2 className="text-2xl font-bold font-serif">{hexagramInfo?.hexagram?.number}. {hexagramInfo?.hexagram?.name_portuguese} {hexagramInfo?.hexagram?.symbol}</h2>
-                                          {hexagramInfo?.futureHexagram && (
+                                          <h2 className="text-2xl font-bold font-serif">{hexagramInfo.hexagram.number}. {hexagramInfo.hexagram.name_portuguese} {hexagramInfo.hexagram.symbol}</h2>
+                                          {hexagramInfo.futureHexagram && (
                                               <p className="text-muted-foreground font-semibold">Muda para: {hexagramInfo.futureHexagram.number}. {hexagramInfo.futureHexagram.name_portuguese} {hexagramInfo.futureHexagram.symbol}</p>
                                           )}
                                       </div>
