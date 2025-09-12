@@ -74,8 +74,13 @@ const generateChineseHoroscopeFlow = ai.defineFlow(
   },
   async (input) => {
     // Get the current year's zodiac information
-    const currentYear = new Date().getFullYear();
-    const currentYearZodiac = await getChineseZodiac(currentYear);
+    const currentDate = new Date();
+    const currentYear = currentDate.getFullYear();
+    const currentMonth = String(currentDate.getMonth() + 1).padStart(2, '0');
+    const currentDay = String(currentDate.getDate()).padStart(2, '0');
+    const todayDateString = `${currentYear}-${currentMonth}-${currentDay}`;
+    
+    const currentYearZodiac = await getChineseZodiac(todayDateString);
 
     let output;
     const maxRetries = 3;

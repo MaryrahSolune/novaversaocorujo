@@ -348,10 +348,9 @@ export default function AstrologyPage() {
         }
         await refreshCredits();
 
-        const birthYear = new Date(dateString + 'T00:00:00').getFullYear(); // Added timezone offset fix
-        const zodiacInfo = await getChineseZodiac(birthYear);
+        const zodiacInfo = await getChineseZodiac(dateString);
 
-        const result = await generateChineseHoroscope({ birthYear, zodiacInfo });
+        const result = await generateChineseHoroscope({ birthYear: new Date(dateString + 'T00:00:00').getFullYear(), zodiacInfo });
         setChineseHoroscopeResult(result);
         
         // Generate image after getting the prompt by calling the server action
