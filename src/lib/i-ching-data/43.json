@@ -4,8 +4,20 @@
     "name_chinese": "夬",
     "name_portuguese": "A Ruptura (Resolução)",
     "symbol": "䷪",
-    "binary": "111011",
+    "binary": "011111",
     "lines": [0, 1, 1, 1, 1, 1],
+    "trigrams": {
+        "upper": {
+            "name_chinese": "兌",
+            "name_portuguese": "Lago",
+            "symbol": "☱"
+        },
+        "lower": {
+            "name_chinese": "乾",
+            "name_portuguese": "Céu",
+            "symbol": "☰"
+        }
+    },
     "judgment": "Ruptura. Deve-se proclamar resolutamente na corte. Uma verdade soa. Perigo. É necessário notificar a própria cidade. Não favorece recorrer às armas. É favorável empreender algo.",
     "image": "O lago subiu ao céu: a imagem da Ruptura. Assim, o homem nobre dispensa riqueza para baixo e se abstém de descansar em sua virtude.",
     "meaning": {
@@ -17,4 +29,3 @@
         "6": "Nenhum grito. O tempo da ruptura passou. No final, o infortúnio vem, pois o mal que não foi eliminado retorna."
     }
 }
-
