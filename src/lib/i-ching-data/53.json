@@ -5,7 +5,26 @@
     "name_portuguese": "O Desenvolvimento (Progresso Gradual)",
     "symbol": "䷴",
     "binary": "110100",
-    "lines": [1, 1, 0, 1, 0, 0],
+    "lines": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+    ],
+    "trigrams": {
+        "upper": {
+            "name_chinese": "巽",
+            "name_portuguese": "Vento",
+            "symbol": "☴"
+        },
+        "lower": {
+            "name_chinese": "艮",
+            "name_portuguese": "Montanha",
+            "symbol": "☶"
+        }
+    },
     "judgment": "Desenvolvimento. A donzela é dada em casamento. Boa fortuna. A perseverança favorece.",
     "image": "Na montanha, uma árvore: a imagem do Desenvolvimento. Assim, o homem nobre habita em dignidade e virtude para melhorar os costumes.",
     "meaning": {

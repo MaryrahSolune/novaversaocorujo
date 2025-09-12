@@ -4,11 +4,26 @@
     "name_chinese": "升",
     "name_portuguese": "A Ascensão",
     "symbol": "䷭",
-    "binary": "010000",
-    "lines": [0, 1, 0, 0, 0, 0],
+    "binary": "000110",
+    "lines": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+    ],
     "trigrams": {
-        "upper": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" },
-        "lower": { "name_chinese": "巽", "name_portuguese": "Vento", "symbol": "☴" }
+        "upper": {
+            "name_chinese": "坤",
+            "name_portuguese": "Terra",
+            "symbol": "☷"
+        },
+        "lower": {
+            "name_chinese": "巽",
+            "name_portuguese": "Vento",
+            "symbol": "☴"
+        }
     },
     "judgment": "Ascensão tem sublime sucesso. Deve-se ver o grande homem. Não tema. Partir para o sul traz boa fortuna.",
     "image": "Dentro da terra, a madeira cresce: a imagem da Ascensão. Assim, o homem nobre, com devoção, acumula pequenas coisas para atingir o alto e o grande.",

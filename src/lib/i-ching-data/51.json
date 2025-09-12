@@ -5,7 +5,26 @@
     "name_portuguese": "O Despertar (Choque, Trovão)",
     "symbol": "䷲",
     "binary": "100100",
-    "lines": [1, 0, 0, 1, 0, 0],
+    "lines": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+    ],
+    "trigrams": {
+        "upper": {
+            "name_chinese": "震",
+            "name_portuguese": "Trovão",
+            "symbol": "☳"
+        },
+        "lower": {
+            "name_chinese": "震",
+            "name_portuguese": "Trovão",
+            "symbol": "☳"
+        }
+    },
     "judgment": "Choque traz sucesso. O choque vem: 'Ho, ho!' Risos e conversas: 'Ha, ha!' O trovão assusta por cem milhas, e ele não deixa cair o cálice e a colher sacrificial.",
     "image": "Trovão sobre trovão: a imagem do Choque. Assim, o homem nobre, com medo e apreensão, coloca sua vida em ordem e se examina.",
     "meaning": {

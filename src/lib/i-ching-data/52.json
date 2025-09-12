@@ -6,6 +6,10 @@
     "symbol": "䷳",
     "binary": "100100",
     "lines": [1, 0, 0, 1, 0, 0],
+    "trigrams": {
+        "upper": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" },
+        "lower": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" }
+    },
     "judgment": "Quietude. Manter as costas quietas para não mais sentir seu corpo. Ele entra em seu pátio e não vê seu povo. Nenhuma culpa.",
     "image": "Montanhas unidas: a imagem da Quietude. Assim, o homem nobre não permite que seus pensamentos ultrapassem sua situação.",
     "meaning": {

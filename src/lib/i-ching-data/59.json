@@ -5,7 +5,26 @@
     "name_portuguese": "A Dispersão (Dissolução)",
     "symbol": "䷺",
     "binary": "110010",
-    "lines": [1, 1, 0, 0, 1, 0],
+    "lines": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+    ],
+    "trigrams": {
+        "upper": {
+            "name_chinese": "巽",
+            "name_portuguese": "Vento",
+            "symbol": "☴"
+        },
+        "lower": {
+            "name_chinese": "坎",
+            "name_portuguese": "Água",
+            "symbol": "☵"
+        }
+    },
     "judgment": "Dispersão. Sucesso. O rei se aproxima de seu templo. É favorável atravessar a grande água. A perseverança favorece.",
     "image": "O vento sopra sobre a água: a imagem da Dispersão. Assim, os reis antigos ofereciam sacrifícios a Deus e construíam templos para unir o povo.",
     "meaning": {

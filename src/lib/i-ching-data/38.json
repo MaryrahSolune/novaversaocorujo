@@ -5,7 +5,26 @@
     "name_portuguese": "A Oposição",
     "symbol": "䷥",
     "binary": "101011",
-    "lines": [1, 0, 1, 0, 1, 1],
+    "lines": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+    ],
+    "trigrams": {
+        "upper": {
+            "name_chinese": "離",
+            "name_portuguese": "Fogo",
+            "symbol": "☲"
+        },
+        "lower": {
+            "name_chinese": "兌",
+            "name_portuguese": "Lago",
+            "symbol": "☱"
+        }
+    },
     "judgment": "Oposição. Em pequenas coisas, boa fortuna.",
     "image": "Acima, fogo; abaixo, o lago: a imagem da Oposição. Assim, o homem nobre, mesmo em comunhão com os outros, retém sua individualidade.",
     "meaning": {

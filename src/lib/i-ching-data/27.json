@@ -5,7 +5,14 @@
     "name_portuguese": "Os Cantos da Boca (Provisão)",
     "symbol": "䷚",
     "binary": "100001",
-    "lines": [1, 0, 0, 0, 0, 1],
+    "lines": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+    ],
     "trigrams": {
         "upper": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" },
         "lower": { "name_chinese": "震", "name_portuguese": "Trovão", "symbol": "☳" }

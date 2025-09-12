@@ -4,8 +4,8 @@
     "name_chinese": "剝",
     "name_portuguese": "A Desintegração",
     "symbol": "䷖",
-    "binary": "000001",
-    "lines": [0, 0, 0, 0, 0, 1],
+    "binary": "100000",
+    "lines": [1, 0, 0, 0, 0, 0],
     "trigrams": {
         "upper": { "name_chinese": "艮", "name_portuguese": "Montanha", "symbol": "☶" },
         "lower": { "name_chinese": "坤", "name_portuguese": "Terra", "symbol": "☷" }
