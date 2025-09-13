@@ -128,7 +128,7 @@ const generateYidamFlow = ai.defineFlow(
     }
 
     // 2. Create image prompt for the Yidam itself with enhanced details for quality
-    const yidamImagePrompt = `Uma bela e detalhada representação em 8k do Yidam **${chosenYidam.name}**, no estilo de uma pintura Thangka tradicional cinematográfica. A imagem deve capturar a essência de "${chosenYidam.symbolicImage}". Use cores vibrantes, simbolismo rico, detalhes intrincados, textura realista e um fundo sagrado e etéreo.`;
+    const yidamImagePrompt = `Uma pintura Thangka tradicional e cinematográfica em 8k do Yidam **${chosenYidam.name}** em seu templo sagrado. A imagem deve ser de corpo inteiro, mostrando a divindade em seu trono de poder, com todos os seus atributos e elementos característicos, como descrito em '${chosenYidam.symbolicImage}'. O foco deve ser na cena completa para meditação, capturando a energia e o simbolismo do reino da divindade.`;
     
     // 3. Generate both images in parallel using the dynamic mandala prompt.
     const [yidamImageResult, mandalaImageResult] = await Promise.allSettled([
