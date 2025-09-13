@@ -127,8 +127,8 @@ const generateYidamFlow = ai.defineFlow(
       throw new Error('Failed to generate Yidam textual details after multiple retries.');
     }
 
-    // 2. Create image prompt for the Yidam itself
-    const yidamImagePrompt = `Uma bela representação do Yidam **${chosenYidam.name}**, no estilo de uma pintura Thangka tradicional. A imagem deve capturar a essência de "${chosenYidam.symbolicImage}". Use cores vibrantes, simbolismo rico e um fundo sagrado e etéreo.`;
+    // 2. Create image prompt for the Yidam itself with enhanced details for quality
+    const yidamImagePrompt = `Uma bela e detalhada representação em 8k do Yidam **${chosenYidam.name}**, no estilo de uma pintura Thangka tradicional cinematográfica. A imagem deve capturar a essência de "${chosenYidam.symbolicImage}". Use cores vibrantes, simbolismo rico, detalhes intrincados, textura realista e um fundo sagrado e etéreo.`;
     
     // 3. Generate both images in parallel using the dynamic mandala prompt.
     const [yidamImageResult, mandalaImageResult] = await Promise.allSettled([
