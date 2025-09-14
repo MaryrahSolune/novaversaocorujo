@@ -104,13 +104,21 @@ export default function BuziosPage() {
 
             const buziosResult = await interpretBuziosReading({ query });
             setResult(buziosResult);
+            
+            if (buziosResult.interpretation) {
+              const readingToSave: Omit<any, 'interpretationTimestamp'> = {
+                  type: 'buzios',
+                  query: query,
+                  mainOdu: buziosResult.mainOdu,
+                  complementaryOdus: buziosResult.complementaryOdus,
+                  interpretation: buziosResult.interpretation,
+                  complementaryInterpretation: buziosResult.complementaryInterpretation,
+                  finalMessage: buziosResult.finalMessage,
+                  imageUri: buziosResult.imageUri,
+              };
+              await saveReading(currentUser.uid, readingToSave);
+            }
 
-            // This would be where you save the reading if you had a BuziosReadingData type
-            // const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
-            //     type: 'buzios',
-            //     // ... fill with relevant data from buziosResult
-            // };
-            // await saveReading(currentUser.uid, readingToSave);
 
             toast({ title: "Tiragem Realizada!", description: "Os búzios revelaram sua mensagem." });
 
@@ -118,7 +126,6 @@ export default function BuziosPage() {
             console.error("Error in Búzios reading process:", err);
             const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
             setError(errorMessage);
-            toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
         } finally {
             setIsLoading(false);
         }
@@ -159,8 +166,8 @@ export default function BuziosPage() {
                               src={result.imageUri}
                               alt="Imagem mística representando a tiragem de búzios"
                               data-ai-hint="orixa energy spiritual art"
-                              width={512}
-                              height={512}
+                              width={1024}
+                              height={1024}
                               className="w-full h-auto object-contain relative z-10 bg-black/10"
                           />
                       </div>
