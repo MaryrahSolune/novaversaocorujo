@@ -58,7 +58,7 @@ const buziosInterpretationPrompt = ai.definePrompt({
       interpretation: z.string().describe("A explicação detalhada e simbólica do Odu principal, conectando-o à vida do consulente e aos Orixás regentes."),
       complementaryInterpretation: z.string().optional().describe("Como os Odus complementares (se houver) aprofundam ou modificam o conselho principal."),
       finalMessage: z.string().describe("Uma mensagem final canalizada dos Orixás, oferecendo orientação prática e espiritual direta."),
-      imagePrompt: z.string().describe("Um prompt para gerar uma imagem mística que capture a essência da tiragem. Ex: 'Búzios sagrados espalhados sobre uma esteira de palha, com a energia vibrante de Xangô e Iansã ao fundo, raios e fogo.'"),
+      imagePrompt: z.string().describe("Um prompt em inglês para gerar uma imagem mística e cinematográfica (8k). OBRIGATORIAMENTE, a imagem deve mostrar: 1) Os Búzios Sagrados (cowrie shells) em uma esteira de palha ou tabuleiro de Ifá. 2) Uma representação artística da energia do(s) Orixá(s) regente(s) da tiragem ({{mainOdu}}), usando seus símbolos (raios para Iansã, fogo para Xangô, etc.) e cores. A imagem deve ter uma atmosfera espiritual e poderosa."),
     })},
     prompt: `Você é um Babalorixá digital, um guardião da sabedoria dos Orixás, realizando uma tiragem sagrada de búzios de Ifá. Sua missão é interpretar a queda dos búzios com respeito, profundidade e verdade, conectando o consulente às forças divinas.
 
@@ -95,7 +95,7 @@ const buziosInterpretationPrompt = ai.definePrompt({
 1.  **Interpretação do Odu Principal:** Explique o significado do **{{mainOdu}}** e seus Orixás regentes. Relacione sua mensagem (amor, saúde, trabalho, caminhos) com a consulta do consulente. Seja profundo, simbólico e respeitoso.
 2.  **Análise dos Complementos (Se houver):** Explique como os **Odus Complementares** aprofundam ou modificam a mensagem principal. Por exemplo, um Odu de luta com um complemento de vitória.
 3.  **Mensagem Canalizada:** Traga uma mensagem final e direta dos Orixás, como um conselho prático e espiritual.
-4.  **Prompt para Imagem:** Crie um prompt para uma imagem mística que capture a energia da tiragem.
+4.  **Prompt para Imagem:** Crie um prompt em inglês para gerar uma imagem mística e cinematográfica (8k). **OBRIGATORIAMENTE**, a imagem deve mostrar: 1) Os Búzios Sagrados (cowrie shells) em uma esteira de palha ou tabuleiro de Ifá. 2) Uma representação artística da energia do(s) Orixá(s) regente(s) da tiragem ({{mainOdu}}), usando seus símbolos (raios para Iansã, fogo para Xangô, etc.) e cores. A imagem deve ter uma atmosfera espiritual e poderosa.
 
 Execute a leitura com a sabedoria de Ifá. Axé!
 `,
@@ -170,3 +170,4 @@ const interpretBuziosReadingFlow = ai.defineFlow(
     };
   }
 );
+
