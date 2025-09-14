@@ -11,7 +11,7 @@ import { getReadingById, type ReadingData } from '@/services/readingService';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy, Download, AlertTriangle } from 'lucide-react';
+import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy, Download, AlertTriangle, Shell } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { format } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
@@ -61,6 +61,16 @@ const getTextToNarrate = (reading: ReadingWithId | null): string => {
           `Mantra: ${reading.mantra}. ${reading.mantraPronunciation}.`,
           `Conselho da Mandala: ${reading.mandalaCouncil}`
         ].filter(Boolean).join('\n\n'); // filter(Boolean) removes empty strings
+        break;
+       case 'buzios':
+         textToNarrate = [
+          `Consulta sobre: ${reading.query}.`,
+          `Odu principal: ${reading.mainOdu}.`,
+          `Odus complementares: ${reading.complementaryOdus.join(', ')}.`,
+          `Interpretação: ${reading.interpretation}.`,
+          reading.complementaryInterpretation ? `Interpretação complementar: ${reading.complementaryInterpretation}` : '',
+          `Mensagem final: ${reading.finalMessage}`
+        ].filter(Boolean).join('\n\n');
         break;
       case 'mesa_real':
         textToNarrate = `Consulta sobre: ${reading.query}. Interpretações da Mesa Real: ` + reading.interpretations.map(i => `Casa ${i.position}, ${i.house.name}, com a carta ${i.card.name}: ${i.interpretation}`).join('\n\n');
@@ -239,6 +249,9 @@ export default function ViewReadingPage() {
   } else if (reading.type === 'yidams') {
     pageTitle = t('yidamsPathTitle');
     PageIcon = Flower;
+  } else if (reading.type === 'buzios') {
+    pageTitle = t('buziosOracle');
+    PageIcon = Shell;
   } else if (reading.type === 'mesa_real') {
     pageTitle = t('mesaRealTitle');
     PageIcon = Grid3x3;
@@ -376,6 +389,54 @@ export default function ViewReadingPage() {
                     </div>
                   </div>
                 )}
+              </>
+            )}
+
+             {reading.type === 'buzios' && (
+              <>
+                <div>
+                  <h3 className="text-xl font-bold font-serif mb-2 text-accent">{t('yourQuestionLabel')}</h3>
+                  <blockquote className="mt-2 border-l-4 border-accent pl-4 italic text-foreground/80 whitespace-pre-wrap">
+                    {reading.query}
+                  </blockquote>
+                </div>
+                 {reading.imageUri && (
+                    <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
+                        <Image
+                            src={reading.imageUri}
+                            alt="Imagem mística representando a tiragem de búzios"
+                            data-ai-hint="orixa energy spiritual art"
+                            width={512}
+                            height={512}
+                            className="w-full h-auto object-contain relative z-10 bg-black/10"
+                        />
+                    </div>
+                )}
+                 <div className="text-center bg-card/50 p-4 rounded-lg">
+                    <p className="text-muted-foreground font-semibold">Odu Principal Revelado:</p>
+                    <p className="text-2xl font-bold text-accent font-serif">{reading.mainOdu}</p>
+                    {reading.complementaryOdus.length > 0 && (
+                        <>
+                            <p className="text-muted-foreground font-semibold mt-2">Com o conselho de:</p>
+                            <p className="text-lg font-semibold text-accent/90">{reading.complementaryOdus.join(', ')}</p>
+                        </>
+                    )}
+                  </div>
+                <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
+                      <h3 className="text-xl font-bold font-serif text-primary">Interpretação do Odu Principal</h3>
+                      <p>{reading.interpretation}</p>
+                      
+                      {reading.complementaryInterpretation && (
+                        <>
+                          <h3 className="text-xl font-bold font-serif text-primary">Conselho dos Odus Complementares</h3>
+                          <p>{reading.complementaryInterpretation}</p>
+                        </>
+                      )}
+                      <h3 className="text-xl font-bold font-serif text-primary">Mensagem Final dos Orixás</h3>
+                      <blockquote className="border-l-4 border-accent pl-4 italic">
+                        {reading.finalMessage}
+                      </blockquote>
+                  </div>
               </>
             )}
 

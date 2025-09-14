@@ -33,6 +33,19 @@ export interface DreamInterpretationData {
   interpretationTimestamp: number | object;
 }
 
+export interface BuziosReadingData {
+  type: 'buzios';
+  query: string;
+  mainOdu: string;
+  complementaryOdus: string[];
+  interpretation: string;
+  complementaryInterpretation?: string;
+  finalMessage: string;
+  imageUri?: string;
+  interpretationTimestamp: number | object;
+}
+
+
 export interface OghamReadingData {
   type: 'ogham';
   query: string;
@@ -85,13 +98,9 @@ export interface IChingReadingData {
 }
 
 
-export type ReadingData = TarotReadingData | CiganoReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData | IChingReadingData;
+export type ReadingData = TarotReadingData | CiganoReadingData | DreamInterpretationData | OghamReadingData | YidamsReadingData | MesaRealReadingData | IChingReadingData | BuziosReadingData;
 
 export async function saveReading(uid: string, readingData: Omit<ReadingData, 'interpretationTimestamp'>): Promise<string | null> {
-  // Retorna nulo para evitar salvar no banco de dados e reduzir custos.
-  return null;
-
-  /*
   const readingsRef = ref(rtdb, `users/${uid}/readings`);
   const newReadingRef = push(readingsRef); // Generates a unique ID
   
@@ -114,7 +123,6 @@ export async function saveReading(uid: string, readingData: Omit<ReadingData, 'i
     console.error("Error saving reading to RTDB:", error);
     throw error;
   }
-  */
 }
 
 export async function getUserReadings(uid: string, limit: number = 5): Promise<Array<ReadingData & { id: string }>> {
