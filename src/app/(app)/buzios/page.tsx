@@ -153,17 +153,6 @@ export default function BuziosPage() {
                 </Card>
             ) : result && (
                 <CardContent className="space-y-6">
-                  <div className="text-center bg-card/50 p-4 rounded-lg">
-                    <p className="text-muted-foreground font-semibold">Odu Principal Revelado:</p>
-                    <p className="text-2xl font-bold text-accent font-serif">{result.mainOdu}</p>
-                    {result.complementaryOdus.length > 0 && (
-                        <>
-                            <p className="text-muted-foreground font-semibold mt-2">Com o conselho de:</p>
-                            <p className="text-lg font-semibold text-accent/90">{result.complementaryOdus.join(', ')}</p>
-                        </>
-                    )}
-                  </div>
-
                   {result.imageUri && (
                       <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
                           <Image
@@ -176,6 +165,16 @@ export default function BuziosPage() {
                           />
                       </div>
                   )}
+                  <div className="text-center bg-card/50 p-4 rounded-lg">
+                    <p className="text-muted-foreground font-semibold">Odu Principal Revelado:</p>
+                    <p className="text-2xl font-bold text-accent font-serif">{result.mainOdu}</p>
+                    {result.complementaryOdus.length > 0 && (
+                        <>
+                            <p className="text-muted-foreground font-semibold mt-2">Com o conselho de:</p>
+                            <p className="text-lg font-semibold text-accent/90">{result.complementaryOdus.join(', ')}</p>
+                        </>
+                    )}
+                  </div>
                   
                   <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
                       <h3 className="text-xl font-bold font-serif text-primary">Interpretação do Odu Principal</h3>
@@ -364,3 +363,5 @@ export default function BuziosPage() {
     </div>
   );
 }
+
+    

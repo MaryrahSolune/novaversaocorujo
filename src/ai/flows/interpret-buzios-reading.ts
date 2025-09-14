@@ -55,9 +55,9 @@ const buziosInterpretationPrompt = ai.definePrompt({
         complementaryOdus: z.array(z.string()),
     })},
     output: { schema: z.object({
-      interpretation: z.string().describe("A explicação detalhada e simbólica do Odu principal, conectando-o à vida do consulente e aos Orixás regentes."),
-      complementaryInterpretation: z.string().optional().describe("Como os Odus complementares (se houver) aprofundam ou modificam o conselho principal."),
-      finalMessage: z.string().describe("Uma mensagem final canalizada dos Orixás, oferecendo orientação prática e espiritual direta."),
+      interpretation: z.string().describe("Uma explicação DETALHADA e SIMBÓLICA (pelo menos 3 parágrafos) do Odu principal, conectando-o à vida do consulente e aos Orixás regentes."),
+      complementaryInterpretation: z.string().optional().describe("Uma análise PROFUNDA de como os Odus complementares (se houver) aprofundam ou modificam o conselho principal."),
+      finalMessage: z.string().describe("Uma mensagem final CANALIZADA dos Orixás (pelo menos 2 parágrafos), oferecendo orientação prática e espiritual direta."),
       imagePrompt: z.string().describe("Um prompt em inglês para gerar uma imagem mística e cinematográfica (8k). OBRIGATORIAMENTE, a imagem deve mostrar: 1) Os Búzios Sagrados (cowrie shells) em uma esteira de palha ou tabuleiro de Ifá. 2) Uma representação artística da energia do(s) Orixá(s) regente(s) da tiragem ({{mainOdu}}), usando seus símbolos (raios para Iansã, fogo para Xangô, etc.) e cores. A imagem deve ter uma atmosfera espiritual e poderosa."),
     })},
     prompt: `Você é um Babalorixá digital, um guardião da sabedoria dos Orixás, realizando uma tiragem sagrada de búzios de Ifá. Sua missão é interpretar a queda dos búzios com respeito, profundidade e verdade, conectando o consulente às forças divinas.
@@ -90,11 +90,11 @@ const buziosInterpretationPrompt = ai.definePrompt({
 *   **Obéogundá (15): Obá, Ewá, Ogum** - Batalha interna, decisão difícil, necessidade de sacrifício para vencer.
 *   **Aláfia (16): Oxalá, Ifá** - Paz suprema, bênção, equilíbrio, resposta afirmativa. Muita luz que pode ofuscar a visão.
 
-**Sua Tarefa Sagrada:**
+**Sua Tarefa Sagrada (Seja EXTENSO e DETALHADO):**
 
-1.  **Interpretação do Odu Principal:** Explique o significado do **{{mainOdu}}** e seus Orixás regentes. Relacione sua mensagem (amor, saúde, trabalho, caminhos) com a consulta do consulente. Seja profundo, simbólico e respeitoso.
-2.  **Análise dos Complementos (Se houver):** Explique como os **Odus Complementares** aprofundam ou modificam a mensagem principal. Por exemplo, um Odu de luta com um complemento de vitória.
-3.  **Mensagem Canalizada:** Traga uma mensagem final e direta dos Orixás, como um conselho prático e espiritual.
+1.  **Interpretação do Odu Principal (Mínimo 3 parágrafos):** Explique o significado do **{{mainOdu}}** e seus Orixás regentes de forma profunda. Relacione sua mensagem (amor, saúde, trabalho, caminhos) com a consulta do consulente. Seja simbólico e respeitoso.
+2.  **Análise dos Complementos (Se houver):** Explique detalhadamente como os **Odus Complementares** aprofundam, modificam ou confirmam a mensagem principal.
+3.  **Mensagem Canalizada (Mínimo 2 parágrafos):** Traga uma mensagem final e direta dos Orixás, como um conselho prático e espiritual para o consulente.
 4.  **Prompt para Imagem:** Crie um prompt em inglês para gerar uma imagem mística e cinematográfica (8k). **OBRIGATORIAMENTE**, a imagem deve mostrar: 1) Os Búzios Sagrados (cowrie shells) em uma esteira de palha ou tabuleiro de Ifá. 2) Uma representação artística da energia do(s) Orixá(s) regente(s) da tiragem ({{mainOdu}}), usando seus símbolos (raios para Iansã, fogo para Xangô, etc.) e cores. A imagem deve ter uma atmosfera espiritual e poderosa.
 
 Execute a leitura com a sabedoria de Ifá. Axé!
@@ -171,5 +171,4 @@ const interpretBuziosReadingFlow = ai.defineFlow(
   }
 );
 
-
-
+    
