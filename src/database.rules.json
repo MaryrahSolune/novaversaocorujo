@@ -2,7 +2,7 @@
 {
   "rules": {
     "users": {
-      ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
+      ".read": true,
       ".indexOn": ["profile/email"],
       "$uid": {
         ".write": "auth != null && auth.uid == $uid",
