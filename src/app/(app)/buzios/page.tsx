@@ -1,4 +1,3 @@
-
 // src/app/(app)/buzios/page.tsx
 'use client';
 
