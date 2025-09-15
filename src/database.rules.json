@@ -2,8 +2,7 @@
 {
   "rules": {
     "users": {
-      ".read": true,
-      ".indexOn": "profile/email",
+      ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
       "$uid": {
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
@@ -11,12 +10,6 @@
           ".write": "auth != null && auth.uid == $uid",
           "role": {
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
-          },
-          "dailyRewardStreak": {
-            ".write": "auth != null && auth.uid == $uid"
-          },
-          "lastClaimTimestamp": {
-             ".write": "auth != null && auth.uid == $uid"
           }
         },
         "credits": {
@@ -39,7 +32,7 @@
           ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
           "$readingId": {
-            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
