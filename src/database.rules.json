@@ -13,11 +13,11 @@
           "role": {
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           },
-          "dailyRewardStreak": {
+           "dailyRewardStreak": {
             ".write": "auth != null && auth.uid == $uid"
           },
           "lastClaimTimestamp": {
-            ".write": "auth != null && auth.uid == $uid"
+             ".write": "auth != null && auth.uid == $uid"
           }
         },
         "credits": {

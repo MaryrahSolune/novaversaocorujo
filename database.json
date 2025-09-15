@@ -19,6 +19,7 @@
           }
         },
         "credits": {
+          ".read": "auth != null && auth.uid == $uid",
           "balance": {
             ".validate": "newData.isNumber()"
           },
