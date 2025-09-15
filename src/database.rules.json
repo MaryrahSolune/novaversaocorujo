@@ -5,7 +5,6 @@
       ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
       ".indexOn": ["profile/email"],
       "$uid": {
-        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
           ".read": "auth != null",
