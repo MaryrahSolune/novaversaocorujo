@@ -1,12 +1,13 @@
+
 {
   "rules": {
     "users": {
       ".indexOn": ["profile/email"],
-      ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
+          ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
           "role": {
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
@@ -19,6 +20,7 @@
           }
         },
         "credits": {
+          ".read": "auth != null && auth.uid == $uid",
           "balance": {
             ".validate": "newData.isNumber()"
           },
@@ -30,6 +32,7 @@
           }
         },
         "readings": {
+          ".read": "auth != null && auth.uid == $uid",
           ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
           "$readingId": {

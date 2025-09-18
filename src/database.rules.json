@@ -1,51 +1,29 @@
+
 {
   "rules": {
-    // Nó principal que armazena os dados de todos os usuários.
     "users": {
-      // Otimiza as buscas por e-mail. Essencial para o login.
       ".indexOn": ["profile/email"],
-
-      // PERMISSÃO DE LOGIN: Permite que o sistema busque um usuário pelo e-mail
-      // ANTES do login. Esta é a regra que estava faltando e que corrigirá o erro.
-      ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
-      
-      // Regra para um usuário específico, identificado por seu ID único ($uid).
       "$uid": {
-        // PERMISSÃO DE LEITURA (Pós-login): Uma vez logado, apenas o próprio
-        // usuário ou um administrador pode ler TODOS os seus dados (perfil, créditos, leituras).
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-        
-        // PERMISSÃO DE ESCRITA GERAL: Apenas o próprio usuário pode escrever em
-        // seu nó de dados. Regras mais específicas abaixo controlam o que pode ser escrito.
         ".write": "auth != null && auth.uid == $uid",
-        
-        // Nó do perfil do usuário.
         "profile": {
+          ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
-          // Regra para o campo 'role'.
           "role": {
-            // Apenas o próprio usuário pode se definir como 'user' (na criação) ou
-            // um admin pode alterar a 'role'.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           },
-          // Regra para a sequência de recompensas diárias.
           "dailyRewardStreak": {
             ".write": "auth != null && auth.uid == $uid"
           },
-          // Regra para o timestamp do último resgate.
           "lastClaimTimestamp": {
-             ".write": "auth != null && auth.uid == $uid"
+            ".write": "auth != null && auth.uid == $uid"
           }
         },
-        
-        // Nó dos créditos do usuário.
         "credits": {
-          // Regra para o saldo de créditos.
+          ".read": "auth != null && auth.uid == $uid",
           "balance": {
-            // Valida que o novo valor do saldo seja sempre um número.
             ".validate": "newData.isNumber()"
           },
-          // Regra para o controle de resgate de crédito gratuito.
           "freeCreditClaimed": {
             ".validate": "newData.isBoolean()"
           },
@@ -53,55 +31,37 @@
             ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
           }
         },
-        
-        // Nó das leituras do usuário.
         "readings": {
+          ".read": "auth != null && auth.uid == $uid",
           ".write": "auth != null && auth.uid == $uid",
-          // Otimiza as buscas por data da leitura.
           ".indexOn": "interpretationTimestamp",
-          // Validação para cada nova leitura.
           "$readingId": {
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
-    
-    // Nó para controle futuro de resgates de crédito por IP (atualmente bloqueado).
     "ipFreeCreditClaims": {
       "$hashedIp": {
         ".read": false,
         ".write": false
       }
     },
-    
-    // Nó que armazena as configurações das recompensas diárias.
     "dailyRewards": {
       "cycle": {
-        // Todos podem ler as recompensas.
         ".read": true,
-        // Apenas administradores podem modificar as recompensas.
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-    
-    // Nó para o dicionário de sonhos.
     "dreamDictionary": {
-      // Todos podem ler.
       ".read": true,
-      // Apenas administradores podem editar.
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-    
-    // Nó de metadados gerais.
     "metadata": {
-      // Contagem de usuários.
       "userCount": {
-        // Todos podem ler.
         ".read": true,
-        // A contagem só pode ser incrementada de 1 em 1.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
