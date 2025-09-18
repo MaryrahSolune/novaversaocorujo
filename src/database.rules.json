@@ -1,4 +1,3 @@
-
 {
   "rules": {
     "users": {
@@ -6,51 +5,39 @@
       ".indexOn": ["profile/email"],
       // Regra para cada usuário individual, identificado por seu ID único ($uid).
       "$uid": {
-        // PERMISSÃO DE ESCRITA GERAL: Um usuário só pode escrever (modificar) seus próprios dados.
+        // LEI DE LEITURA MESTRA: Um usuário pode ler TODOS os seus próprios dados (profile, credits, readings), e um admin também.
+        // Esta regra é crucial. Sem ela, nenhuma regra de leitura nos nós filhos (profile, credits) funcionará.
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+        
+        // LEI DE ESCRITA GERAL: Um usuário só pode escrever em seu próprio nó.
         ".write": "auth != null && auth.uid == $uid",
 
         "profile": {
-          // PERMISSÃO DE LEITURA DO PERFIL: Permite que o sistema encontre um perfil por email para o login, mas não permite listar todos os perfis.
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          // PERMISSÃO DE ESCRITA DO PERFIL: Garante que apenas o próprio usuário possa escrever em seu perfil.
-          ".write": "auth != null && auth.uid == $uid",
-          // VALIDAÇÃO DA 'ROLE': Regra específica para o campo 'role' (função).
+          // VALIDAÇÃO DE ESCRITA - ROLE: Permite que um usuário se torne 'user' ou que um admin mude a role.
           "role": {
-            // Permite que um usuário se defina como 'user' na criação, ou que um admin modifique a função. Impede um usuário comum de se tornar admin.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           }
         },
 
         "credits": {
-          // PERMISSÃO DE LEITURA DOS CRÉDITOS: Um usuário autenticado pode ler seus próprios créditos, e um admin também.
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          // VALIDAÇÃO DO SALDO: Garante que o saldo ('balance') seja sempre um número.
+          // As regras de leitura estão no nó pai ($uid). Aqui, focamos na validação da escrita.
           "balance": {
-             ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1 ))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+             // VALIDAÇÃO DE ESCRITA - BALANCE: Permite que um admin escreva qualquer valor. Permite que um usuário normal apenas debite créditos de 1 em 1 ou tenha seu saldo inicializado com 0.
+            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
             ".validate": "newData.isNumber()"
           },
-          // VALIDAÇÃO DO CRÉDITO GRÁTIS: Garante que a flag 'freeCreditClaimed' seja sempre um valor booleano (true/false).
           "freeCreditClaimed": {
+            // VALIDAÇÃO DE ESCRITA - FREE CREDIT: Permite ao usuário registrar que resgatou o crédito grátis.
             ".write": "auth != null && auth.uid == $uid",
             ".validate": "newData.isBoolean()"
-          },
-          // VALIDAÇÃO DA DATA DO CRÉDITO GRÁTIS: Garante que a data seja um número (timestamp).
-          "lastFreeCreditClaimTimestamp": {
-            ".write": "auth != null && auth.uid == $uid",
-            ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
           }
         },
 
         "readings": {
-          // PERMISSÃO DE LEITURA DAS LEITURAS: Um usuário autenticado pode ler seu próprio histórico de leituras, e um admin também.
-          ".read": "auth != null && auth.uid == $uid",
-          // PERMISSÃO DE ESCRITA DAS LEITURAS: Permite que o usuário salve novas leituras em seu próprio histórico.
-          ".write": "auth != null && auth.uid == $uid",
-          // Otimiza a busca de leituras por data de criação.
+          // Otimiza a busca de leituras por data.
           ".indexOn": "interpretationTimestamp",
-          // VALIDAÇÃO DE CADA LEITURA: Regra para cada nova leitura salva ($readingId).
+          // VALIDAÇÃO DE CADA LEITURA: Garante que cada nova leitura salva tenha uma estrutura de dados correta.
           "$readingId": {
-            // Garante que cada leitura tenha um 'tipo' e uma 'data' válidos, prevenindo dados malformados.
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
