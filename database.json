@@ -1,4 +1,3 @@
-
 {
   "rules": {
     "users": {
@@ -7,27 +6,9 @@
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
-          ".read": "auth != null",
-          ".write": "auth != null && auth.uid == $uid",
+          ".read": "query.orderByChild === 'email' && query.equalTo != null",
           "role": {
-            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
-          },
-          "dailyRewardStreak": {
-            ".write": "auth != null && auth.uid == $uid"
-          },
-          "lastClaimTimestamp": {
-             ".write": "auth != null && auth.uid == $uid"
-          }
-        },
-        "credits": {
-          "balance": {
-            ".validate": "newData.isNumber()"
-          },
-          "freeCreditClaimed": {
-            ".validate": "newData.isBoolean()"
-          },
-          "lastFreeCreditClaimTimestamp": {
-            ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           }
         },
         "readings": {
