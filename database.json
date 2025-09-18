@@ -5,17 +5,22 @@
       ".indexOn": ["profile/email"],
       // Regra para cada usuário individual, identificado por seu ID único ($uid).
       "$uid": {
-        // PERMISSÃO DE LEITURA MESTRA: Um usuário autenticado pode ler TODOS os seus próprios dados (profile, credits, readings), e um admin também pode. Esta regra central resolve o erro de "Permission denied".
-        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         // PERMISSÃO DE ESCRITA GERAL: Um usuário só pode escrever (modificar) seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
+
         "profile": {
-          // VALIDAÇÃO DA 'ROLE': Regra específica para o campo 'role' (função). Impede um usuário comum de se tornar admin.
+          // PERMISSÃO DE LEITURA DO PERFIL: Um usuário autenticado pode ler CUALQUER perfil. Isto é necessário para a consulta de login por email.
+          ".read": "auth != null",
+          // VALIDAÇÃO DA 'ROLE': Regra específica para o campo 'role' (função).
           "role": {
+            // Permite que um usuário se defina como 'user' na criação, ou que um admin modifique a função. Impede um usuário comum de se tornar admin.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           }
         },
+
         "credits": {
+          // PERMISSÃO DE LEITURA DOS CRÉDITOS: Um usuário autenticado pode ler seus próprios créditos, e um admin também.
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           "balance": {
             // VALIDAÇÃO DE ESCRITA - BALANCE: Garante que o saldo de créditos só possa diminuir em 1 (gasto normal) ou ser definido na criação, a menos que seja um admin.
             ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
@@ -29,8 +34,11 @@
             ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
           }
         },
+
         "readings": {
-          // Otimiza a busca de leituras por data de criação.
+          // PERMISSÃO DE LEITURA DAS LEITURAS: Um usuário autenticado pode ler seu próprio histórico de leituras, e um admin também.
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+          // Otimiza a busca de leituras pela data de criação.
           ".indexOn": "interpretationTimestamp",
           // VALIDAÇÃO DE CADA LEITURA: Regra para cada nova leitura salva ($readingId).
           "$readingId": {
