@@ -1,4 +1,3 @@
-
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -102,8 +101,7 @@ export default function IChingPage() {
   const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   
   const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
-
+  
   const hexagramInfo = useMemo(() => {
     if (lines.length < 6) return null;
     return getHexagramByLines([...lines].reverse());
@@ -196,7 +194,7 @@ export default function IChingPage() {
       return;
     }
      if (creditsLoading) return;
-    if (!hasSufficientCredits) {
+    if (creditsBalance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
             description: t('insufficientCreditsDescription', { cost: READING_COST }),
@@ -268,7 +266,7 @@ export default function IChingPage() {
                                     </div>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button type="submit" className="w-full text-lg py-6" disabled={creditsLoading || !query.trim() || !hasSufficientCredits}>
+                                    <Button type="submit" className="w-full text-lg py-6" disabled={creditsLoading || !query.trim()}>
                                         <Dices className="mr-2 h-5 w-5" />
                                         Iniciar Leitura (-{READING_COST} {t('creditsUnit')})
                                     </Button>

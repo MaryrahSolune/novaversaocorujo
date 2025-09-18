@@ -1,4 +1,3 @@
-
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
@@ -62,8 +61,7 @@ export default function NewReadingPage() {
   }
 
   const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
-
+  
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
@@ -75,6 +73,16 @@ export default function NewReadingPage() {
     
     if (creditsLoading) {
         toast({ title: "Aguarde", description: "Aguardando a confirmação do seu saldo de créditos...", variant: "default"});
+        return;
+    }
+
+    if (creditsBalance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
         return;
     }
 
@@ -93,14 +101,7 @@ export default function NewReadingPage() {
     try {
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
-          toast({
-              title: t('insufficientCreditsTitle'),
-              description: deductionResult.message || t('insufficientCreditsDescription', { cost: READING_COST }),
-              variant: "destructive",
-              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-          });
-          setIsLoading(false);
-          return;
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
       }
       await refreshCredits();
 
@@ -320,7 +321,7 @@ export default function NewReadingPage() {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || creditsLoading || !imageDataUri || !query.trim() || !hasSufficientCredits}>
+                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || creditsLoading || !imageDataUri || !query.trim()}>
                         {isLoading || creditsLoading ? (
                             <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</>
                         ) : (

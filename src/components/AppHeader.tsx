@@ -23,6 +23,7 @@ import { OghamIcon } from './MysticIcons';
 import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Skeleton } from './ui/skeleton';
 
 const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: TranslationKey; icon: React.ReactNode }[] = [
   { href: '/dashboard', labelKey: 'dashboard', descriptionKey: 'dashboardMenuDescription', icon: <LayoutDashboard className="h-6 w-6 text-primary" /> },
@@ -70,7 +71,7 @@ export const LanguageSwitcher = () => {
 
 
 export default function AppHeader() {
-  const { currentUser, logout, loading: authLoading } = useAuth();
+  const { currentUser, userCredits, creditsLoading, logout, loading: authLoading } = useAuth();
   const userProfile = currentUser; // Simplificação
   const { t } = useLanguage();
   const pathname = usePathname();
@@ -121,8 +122,23 @@ export default function AppHeader() {
         
         <div className="flex-grow"></div>
 
+        <div className="flex items-center gap-4">
+          {isClient && currentUser && !isAdmin && (
+             <div className="hidden sm:flex items-center gap-3 bg-card/70 p-2 rounded-lg border border-border/50">
+               <div className="flex items-center gap-2">
+                 <CreditCard className="h-5 w-5 text-accent"/>
+                 {creditsLoading ? (
+                   <Skeleton className="h-5 w-8" />
+                 ) : (
+                   <span className="font-bold text-foreground text-lg">{userCredits?.balance ?? 0}</span>
+                 )}
+               </div>
+               <Button asChild size="sm" variant="secondary">
+                 <Link href="/credits">{t('buyCreditsButton')}</Link>
+               </Button>
+             </div>
+          )}
 
-        <div className="flex items-center gap-2">
           <LanguageSwitcher />
 
           {/* Mobile Menu Trigger */}

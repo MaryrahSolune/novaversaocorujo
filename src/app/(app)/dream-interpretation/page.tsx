@@ -1,4 +1,3 @@
-
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
@@ -112,6 +111,17 @@ export default function DreamInterpretationPage() {
 
     if(creditsLoading) return;
 
+    const creditsBalance = userCredits?.balance ?? 0;
+    if (creditsBalance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
+
     if (!dreamDescription.trim()) {
       toast({ title: t('noDreamErrorTitle'), description: t('noDreamErrorDescription'), variant: 'destructive' });
       return;
@@ -127,14 +137,7 @@ export default function DreamInterpretationPage() {
     try {
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
-          toast({
-              title: t('insufficientCreditsTitle'),
-              description: deductionResult.message || t('creditDeductionFailedError'),
-              variant: "destructive",
-              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-          });
-          setIsLoading(false);
-          return;
+          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
       }
       await refreshCredits();
 
@@ -170,8 +173,7 @@ export default function DreamInterpretationPage() {
   };
   
   const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
-
+  
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <Button asChild variant="outline" size="sm" className="mb-6">
@@ -224,8 +226,7 @@ export default function DreamInterpretationPage() {
                   isLoading ||
                   creditsLoading ||
                   !dreamDescription.trim() || 
-                  dreamDescription.trim().length < 10 ||
-                  !hasSufficientCredits
+                  dreamDescription.trim().length < 10
                 }
               >
                 {isLoading || creditsLoading ? (

@@ -1,4 +1,3 @@
-
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -366,6 +365,7 @@ export type TranslationKey =
   | 'buziosOracle'
   | 'buziosMenuDescription'
   | 'consultarBuzios'
+  | 'buyCreditsButton'
   ;
 
 interface LanguageContextType {
@@ -731,6 +731,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
     consultarBuzios: 'Consultar Búzios',
+    buyCreditsButton: 'Buy Credits',
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -1088,6 +1089,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
     consultarBuzios: 'Consultar Búzios',
+    buyCreditsButton: 'Comprar Créditos',
   }
 };
 
