@@ -54,7 +54,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
     if (isMounted) {
       setLoading(false);
-      setCreditsLoading(false);
+      // Mantemos creditsLoading como true até que a busca ativa termine.
     }
     return () => { isMounted = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,15 +74,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return true;
       } else {
         toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive"});
+        setCreditsLoading(false);
         return false; 
       }
     } catch (error) {
       console.error("Login error:", error);
       toast({ title: "Falha no Login", description: "Ocorreu um erro ao tentar fazer login.", variant: "destructive"});
+      setCreditsLoading(false);
       return false;
     } finally {
       setLoading(false);
-      setCreditsLoading(false);
     }
   };
 
@@ -93,6 +94,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const existingUser = await getUserProfileByEmail(email);
         if (existingUser) {
             toast({ title: "Erro de Cadastro", description: "Este e-mail já está em uso.", variant: "destructive"});
+            setCreditsLoading(false);
             return false;
         }
 
@@ -104,6 +106,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             await refreshCredits(newUser.uid);
             return true;
         }
+        setCreditsLoading(false);
         return false;
     } catch (error: any) {
         console.error("Signup page error:", error);
@@ -112,10 +115,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             description: error.message || "Ocorreu um erro desconhecido.",
             variant: "destructive",
         });
+        setCreditsLoading(false);
         return false;
     } finally {
         setLoading(false);
-        setCreditsLoading(false);
     }
   };
 
@@ -159,12 +162,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           const snapshot = await get(creditsRef);
           if (snapshot.exists()) {
              setUserCredits(snapshot.val() as UserCreditsData);
+          } else {
+             // Se não existir, significa que é um usuário novo, inicializamos com o padrão.
+             const initialCredits = { balance: 3, freeCreditClaimed: false };
+             await set(creditsRef, initialCredits);
+             setUserCredits(initialCredits);
           }
        } catch (error) {
           console.error("Error refreshing credits manually:", error);
+          setUserCredits(null); // Limpa em caso de erro para evitar dados obsoletos
        } finally {
           setCreditsLoading(false);
        }
+    } else {
+        setCreditsLoading(false); // Garante que o loading termine se não houver usuário.
     }
   }, [currentUser?.uid]);
 
