@@ -20,7 +20,6 @@
           }
         },
         "credits": {
-          ".read": "auth != null && auth.uid == $uid",
           "balance": {
             ".validate": "newData.isNumber()"
           },
@@ -32,8 +31,6 @@
           }
         },
         "readings": {
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
           "$readingId": {
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
