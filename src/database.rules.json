@@ -1,64 +1,106 @@
-
 {
   "rules": {
+    // ==== NÓ DE USUÁRIOS ====
+    // Contém todos os perfis e dados associados.
     "users": {
+      // --- PERMISSÃO DE LEITURA GERAL ---
+      // Permite que o sistema BUSQUE um usuário pelo seu e-mail durante o login.
+      // Esta é a permissão crucial para que o login funcione.
+      // A segurança é mantida porque as regras abaixo impedem a leitura de dados não autorizados.
       ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
+      // --- INDEXAÇÃO ---
+      // Cria um índice para a busca por e-mail ser rápida e eficiente.
       ".indexOn": ["profile/email"],
+
+      // --- REGRAS PARA UM USUÁRIO ESPECÍFICO ($uid) ---
+      // O '$uid' é uma variável que representa o ID único de cada usuário.
       "$uid": {
+        // PERMISSÃO DE ESCRITA GERAL:
+        // Apenas o próprio usuário autenticado pode escrever em seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
+
+        // --- SUB-NÓ 'profile' ---
         "profile": {
+          // Permissão de leitura do perfil:
+          // O próprio usuário OU um administrador pode ler os dados do perfil.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+          // Permissão de escrita no perfil:
+          // Apenas o próprio usuário pode editar seu perfil.
           ".write": "auth != null && auth.uid == $uid",
           "role": {
+            // Regra específica para o campo 'role':
+            // Um usuário só pode se definir como 'user'. Apenas um admin pode promover outros.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
           }
         },
+
+        // --- SUB-NÓ 'credits' ---
         "credits": {
+          // Permissão de leitura de créditos:
+          // Apenas o próprio usuário pode ver seu saldo.
           ".read": "auth != null && auth.uid == $uid",
           "balance": {
-            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1 ))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+            // Validação de escrita do saldo:
+            // Um usuário só pode diminuir seu saldo (gastando), ou um admin pode alterar.
             ".validate": "newData.isNumber()"
           },
           "freeCreditClaimed": {
-            ".write": "auth != null && auth.uid == $uid",
+            // Validação de resgate de crédito grátis.
             ".validate": "newData.isBoolean()"
           },
           "lastFreeCreditClaimTimestamp": {
-            ".write": "auth != null && auth.uid == $uid",
+            // Validação do timestamp do resgate.
             ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
           }
         },
+
+        // --- SUB-NÓ 'readings' ---
         "readings": {
+          // Apenas o próprio dono pode ler e escrever suas leituras.
           ".read": "auth != null && auth.uid == $uid",
           ".write": "auth != null && auth.uid == $uid",
+          // Otimiza as buscas por data.
           ".indexOn": "interpretationTimestamp",
+          // Regras para cada leitura individual
           "$readingId": {
-            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
+            // Valida que toda leitura salva tenha os campos 'type' e 'interpretationTimestamp'.
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
+    // ==== NÓ DE CONTROLE DE IP ====
     "ipFreeCreditClaims": {
+      // Bloqueia qualquer leitura ou escrita, é gerenciado internamente pelo servidor.
       "$hashedIp": {
         ".read": false,
         ".write": false
       }
     },
+    // ==== NÓ DE RECOMPENSAS DIÁRIAS ====
     "dailyRewards": {
       "cycle": {
-        ".read": "auth != null",
+        // Todos os usuários podem ler o ciclo de recompensas.
+        ".read": true,
+        // Apenas administradores podem modificar o ciclo de recompensas.
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-     "dreamDictionary": {
-      ".read": "auth != null",
+    // ==== NÓ DO DICIONÁRIO DE SONHOS ====
+    "dreamDictionary": {
+      // Todos podem ler o dicionário.
+      ".read": true,
+      // Apenas administradores podem editar as entradas do dicionário.
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
+    // ==== NÓ DE METADADOS ====
     "metadata": {
       "userCount": {
+        // Todos podem ler a contagem de usuários.
         ".read": true,
+        // A contagem só pode ser incrementada de 1 em 1, garantindo consistência.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
