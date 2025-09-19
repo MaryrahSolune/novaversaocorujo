@@ -6,7 +6,6 @@
       ".indexOn": ["profile/email"],
       "$uid": {
         // LEI MESTRA: Permite que um usuário logado leia e escreva APENAS seus próprios dados.
-        // Esta regra se aplica a tudo dentro de /users/$uid (profile, readings, etc.)
         ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && auth.uid == $uid",
         
@@ -17,9 +16,9 @@
           "credits": {
             "balance": {
               // PERMISSÃO DE ESCRITA REFINADA:
-              // 1. Permite que um usuário autenticado escreva no próprio saldo APENAS se for uma dedução de um valor de custo conhecido (1, 2, 3, 5, 10).
+              // 1. Permite que um usuário autenticado escreva no próprio saldo APENAS se for uma DEDUÇÃO (novo valor < valor antigo).
               // 2. Permite que um administrador escreva qualquer valor no saldo (para adicionar créditos).
-              ".write": "(auth != null && auth.uid == $uid && (newData.val() == data.val() - 1 || newData.val() == data.val() - 2 || newData.val() == data.val() - 3 || newData.val() == data.val() - 5 || newData.val() == data.val() - 10)) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
             "freeCreditClaimed": {
