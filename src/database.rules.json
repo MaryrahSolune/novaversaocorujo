@@ -2,68 +2,64 @@
 {
   "rules": {
     "users": {
-      // PERMISSÃO DE CONSULTA PARA LOGIN: Permite que a aplicação busque um usuário por e-mail,
-      // mas não permite listar todos os usuários. Isso é essencial para a tela de login.
       ".read": "auth == null && query.orderByChild == 'profile/email'",
       ".indexOn": ["profile/email"],
-
-      // REGRA PARA CADA USUÁRIO INDIVIDUAL
       "$uid": {
-        // LEI DA POSSE (LEITURA): O dono dos dados pode ler TUDO que está abaixo de seu UID.
-        // É esta regra que finalmente consertará a exibição de "0 créditos".
-        // Um admin também pode ler todos os dados de um usuário.
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-
-        // LEI DA POSSE (ESCRITA): O dono só pode escrever nos seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
-
         "profile": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid == $uid",
+          "role": {
+            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
+          },
           "credits": {
-            // LEI DA DEDUÇÃO E ADMINISTRAÇÃO: Regras de escrita específicas para o saldo.
+            ".read": "auth != null",
             "balance": {
-              // A escrita no saldo só é permitida se:
-              // 1. O próprio usuário estiver gastando (o novo valor é menor que o antigo).
-              // 2. OU se a alteração for feita por um administrador.
-              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+              ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1 ))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
-            // Demais regras para créditos
             "freeCreditClaimed": {
+              ".write": "auth != null && auth.uid == $uid",
               ".validate": "newData.isBoolean()"
             },
             "lastFreeCreditClaimTimestamp": {
-               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
         "readings": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
-           "$readingId": {
+          "$readingId": {
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
-    
-    // REGRAS DAS RECOMPENSAS DIÁRIAS: Acessível para todos os usuários lerem, mas apenas admins podem escrever.
+    "ipFreeCreditClaims": {
+      "$hashedIp": {
+        ".read": false,
+        ".write": false
+      }
+    },
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-    // REGRAS DO DICIONÁRIO DE SONHOS: Acessível para todos os usuários lerem, mas apenas admins podem escrever.
      "dreamDictionary": {
       ".read": "auth != null",
       "$letter": {
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-    // REGRAS DE METADADOS: Contagem de usuários pública.
     "metadata": {
       "userCount": {
         ".read": true,
-        // Permite apenas o incremento do contador.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
