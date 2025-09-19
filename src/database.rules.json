@@ -1,12 +1,11 @@
 
 {
   "rules": {
-    // === REGRAS DE USUÁRIOS ===
     "users": {
-      // PERMISSÃO DE LEITURA RESTRITA: Permite APENAS a consulta por e-mail, essencial para o login, sem expor todos os dados.
-      ".read": "query.orderByChild == 'profile/email'",
       // OTIMIZAÇÃO: Indexa os perfis por e-mail para tornar a consulta de login eficiente.
       ".indexOn": ["profile/email"],
+      // PERMISSÃO DE LEITURA RESTRITA: Permite APENAS a consulta por e-mail, essencial para o login, sem expor todos os dados.
+      ".read": "query.orderByChild == 'profile/email'",
       
       // REGRAS PARA CADA USUÁRIO INDIVIDUAL ($uid)
       "$uid": {
@@ -48,9 +47,8 @@
         },
         // LEI DAS LEITURAS (LEITURA E ESCRITA)
         "readings": {
-          // O próprio usuário pode ler suas leituras.
+          // O próprio usuário pode ler e escrever suas leituras.
           ".read": "auth != null && auth.uid == $uid",
-          // O próprio usuário pode escrever novas leituras.
           ".write": "auth != null && auth.uid == $uid",
           // OTIMIZAÇÃO: Indexa as leituras por data para carregar o histórico mais rápido.
           ".indexOn": "interpretationTimestamp",
@@ -68,6 +66,16 @@
         // LEITURA: Qualquer usuário logado pode ler o ciclo de recompensas.
         ".read": "auth != null",
         // ESCRITA: Apenas administradores podem modificar o ciclo de recompensas.
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+      }
+    },
+
+     // === REGRAS DO DICIONÁRIO DE SONHOS ===
+    "dreamDictionary": {
+      // LEITURA: Qualquer usuário logado pode ler o dicionário.
+      ".read": "auth != null",
+      // ESCRITA: Apenas administradores podem modificar o dicionário.
+      "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
