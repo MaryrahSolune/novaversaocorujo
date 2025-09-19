@@ -1,33 +1,41 @@
 {
   "rules": {
     "users": {
-      // Permite a consulta por e-mail para o login, mas não a listagem de todos os usuários.
+      // Permite a consulta por e-mail para o login.
       ".read": "query.orderByChild == 'profile/email'",
       ".indexOn": ["profile/email"],
       
       "$uid": {
-        // LEI MESTRA: Garante que o dono dos dados (e somente ele) possa LER tudo que está abaixo daqui.
-        ".read": "auth != null && auth.uid == $uid",
-        // Permite que o usuário escreva em seus próprios dados.
+        // Um usuário só pode escrever em seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
-          // PERMISSÃO ADICIONAL: Permite que um admin também leia os perfis.
+          // O próprio usuário ou um admin podem ler o perfil.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           
           "credits": {
+            // LEI CORRIGIDA: Permite que o usuário leia seus próprios créditos.
+            ".read": "auth != null && auth.uid == $uid",
             "balance": {
-              // LEI DA DEDUÇÃO: Permite a escrita no saldo SOMENTE se for para diminuir o valor ou se for um admin.
+              // Permite a dedução de créditos pelo usuário ou a adição por um admin.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
+            },
+            "freeCreditClaimed": {
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isBoolean()"
+            },
+            "lastFreeCreditClaimTimestamp": {
+               ".write": "auth != null && auth.uid == $uid",
+               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
         "readings": {
-          // Otimiza a busca de leituras por data de criação.
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
            "$readingId": {
-            // VALIDAÇÃO: Garante que os dados de leitura salvos tenham a estrutura correta.
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
