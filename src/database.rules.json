@@ -22,8 +22,9 @@
           
           "credits": {
             "balance": {
-              // LEI DA DEDUÇÃO: A escrita no saldo só é permitida se for para diminuir o valor (gastar)
-              // OU se a alteração for feita por um administrador.
+              // LEI DA DEDUÇÃO E ADMINISTRAÇÃO: A escrita no saldo só é permitida se:
+              // 1. O próprio usuário estiver gastando (o novo valor é menor que o antigo).
+              // 2. OU se a alteração for feita por um administrador.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
