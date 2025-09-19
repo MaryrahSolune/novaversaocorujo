@@ -18,7 +18,6 @@
         
         "profile": {
           // PERMISSÃO ADICIONAL PARA ADMINS (LEITURA): Um administrador também pode ler o perfil de qualquer usuário.
-          // Esta regra se soma à permissão de leitura do próprio usuário no nó pai.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           
           "credits": {
