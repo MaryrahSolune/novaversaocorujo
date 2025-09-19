@@ -1,40 +1,29 @@
-
 {
   "rules": {
     "users": {
-      // Permite a consulta por e-mail para o login.
+      // Permite a consulta por e-mail para o login, mas não a listagem de todos os usuários.
       ".read": "query.orderByChild == 'profile/email'",
       ".indexOn": ["profile/email"],
       
       "$uid": {
-        // LEI MESTRA DE LEITURA: Garante que um usuário autenticado possa ler todos os seus próprios dados.
-        // Isso resolve o problema de leitura de créditos e leituras salvas.
+        // LEI MESTRA: Garante que o dono dos dados (e somente ele) possa LER tudo que está abaixo daqui.
         ".read": "auth != null && auth.uid == $uid",
-        // LEI MESTRA DE ESCRITA: Permite ao usuário escrever em seus próprios dados (será refinada abaixo).
+        // Permite que o usuário escreva em seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
-          // PERMISSÃO ADICIONAL DE LEITURA: Permite que um admin também leia o perfil.
+          // PERMISSÃO ADICIONAL: Permite que um admin também leia os perfis.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           
           "credits": {
             "balance": {
-              // REGRA DE DEDUÇÃO: Permite a escrita no saldo se for para diminuir o valor (gastar) ou se for um admin.
+              // LEI DA DEDUÇÃO: Permite a escrita no saldo SOMENTE se for para diminuir o valor ou se for um admin.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
-            },
-            "freeCreditClaimed": {
-              ".write": "auth != null && auth.uid == $uid",
-              ".validate": "newData.isBoolean()"
-            },
-            "lastFreeCreditClaimTimestamp": {
-               ".write": "auth != null && auth.uid == $uid",
-               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
         "readings": {
-          // A permissão de leitura e escrita já é herdada da regra em $uid.
           // Otimiza a busca de leituras por data de criação.
           ".indexOn": "interpretationTimestamp",
            "$readingId": {
