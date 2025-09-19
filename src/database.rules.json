@@ -2,23 +2,23 @@
 {
   "rules": {
     "users": {
-      // LEI DO LOGIN: Permite que o sistema busque um usuário pelo e-mail para autenticação.
+      // LEI DO LOGIN: Permite que a aplicação busque um usuário pelo e-mail para autenticação.
       // Sem esta regra, o login falha. Isto NÃO permite que todos os dados sejam lidos.
       ".read": "query.orderByChild == 'profile/email'",
       // ÍNDICE: Otimiza a busca por e-mail, é obrigatório para a regra de leitura acima.
       ".indexOn": ["profile/email"],
       
       "$uid": {
-        // LEI DA POSSE (LEITURA): O usuário dono dos dados pode ler TUDO que está abaixo do seu UID (perfil, créditos, leituras, etc).
+        // LEI DA POSSE (LEITURA): O usuário dono dos dados pode ler TUDO que está abaixo do seu UID.
         // É esta lei que corrige o bug dos "zero créditos".
         ".read": "auth != null && auth.uid == $uid",
 
         // LEI DA POSSE (ESCRITA): O usuário dono dos dados pode escrever em seu próprio nó.
-        // Regras mais específicas abaixo podem restringir essa escrita.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
-          // LEI DO ADMIN (LEITURA): Um administrador também pode ler o perfil de qualquer usuário.
+          // PERMISSÃO ADICIONAL PARA ADMINS (LEITURA): Um administrador também pode ler o perfil de qualquer usuário.
+          // Esta regra se soma à permissão de leitura do próprio usuário no nó pai.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           
           "credits": {
@@ -28,12 +28,10 @@
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
-            // LEI DO RESGATE GRATUITO
             "freeCreditClaimed": {
               ".write": "auth != null && auth.uid == $uid",
               ".validate": "newData.isBoolean()"
             },
-            // LEI DO RESGATE DIÁRIO
             "lastFreeCreditClaimTimestamp": {
                ".write": "auth != null && auth.uid == $uid",
                ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
@@ -41,9 +39,6 @@
           }
         },
         "readings": {
-          // LEI DAS LEITURAS: O usuário pode ler e escrever suas próprias leituras.
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid",
           // ÍNDICE: Otimiza a busca por leituras recentes.
           ".indexOn": "interpretationTimestamp",
            "$readingId": {
