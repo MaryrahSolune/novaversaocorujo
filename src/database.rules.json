@@ -1,25 +1,24 @@
 {
   "rules": {
     "users": {
-      // PERMISSÃO DE LEITURA PARA LOGIN:
-      // Esta regra é a chave para consertar o login. Ela permite que o sistema leia o nó "users",
-      // mas SOMENTE se a consulta for para encontrar um usuário por e-mail.
-      // Isso permite a autenticação sem expor todos os dados dos usuários.
-      ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
-
-      // Otimiza a busca por e-mail.
-      ".indexOn": "profile/email",
-
-      // Regra para cada usuário individual.
+      // Otimiza as buscas por email para a função de login.
+      ".indexOn": ["profile/email"],
+      
       "$uid": {
-        // PERMISSÃO DE ESCRITA:
-        // Um usuário só pode escrever (criar, editar, deletar) em seus próprios dados.
-        ".write": "auth != null && auth.uid == $uid"
+        // LEI DE LEITURA PRINCIPAL: Permite que um usuário logado leia SEU PRÓPRIO nó de usuário ($uid).
+        // Esta é a correção fundamental que permite o acesso aos sub-nós como 'credits' e 'readings' após o login.
+        ".read": "auth != null && auth.uid === $uid",
+
+        // LEI DE ESCRITA PRINCIPAL: Permite que um usuário logado escreva apenas em SEU PRÓPRIO nó.
+        ".write": "auth != null && auth.uid === $uid",
+
+        "profile": {
+          // Permissão adicional para que o sistema possa consultar o perfil por email durante o login, antes da autenticação completa.
+          ".read": "query.orderByChild === 'email' && query.equalTo != null"
+        }
       }
     },
-    // As regras abaixo permanecem como estão, pois já são seguras e funcionais
-    // para suas respectivas áreas, permitindo acesso público quando necessário (recompensas, dicionário)
-    // ou bloqueando-o completamente (controle de IP).
+    // As regras abaixo permanecem como estão, pois são para outras áreas da aplicação.
     "ipFreeCreditClaims": {
       "$hashedIp": {
         ".read": false,
