@@ -1,53 +1,60 @@
 
 {
   "rules": {
-    // LEI GERAL DE LEITURA (A PORTA ABERTA): Permite que a aplicação consulte o índice de e-mails para fazer o login.
-    // Sem isso, a query `orderByChild('profile/email')` falha com "Permission Denied".
-    // A segurança dos dados individuais é garantida nas regras mais específicas abaixo.
-    ".read": "true",
     "users": {
-      // Otimiza a busca por email. Essencial para o login.
-      ".indexOn": ["profile/email"],
-      // Regra para cada usuário individual.
       "$uid": {
-        // LEI DA CHAVE PESSOAL: Apenas o dono dos dados pode ler e escrever em seus próprios dados.
-        // Isso concede acesso a /users/$uid/profile, /users/$uid/readings, etc.
-        ".read": "auth != null && auth.uid == $uid",
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
         ".write": "auth != null && auth.uid == $uid",
-        
         "profile": {
-          // PERMISSÃO ADICIONAL: Um admin também pode ler o perfil de qualquer usuário.
-          // Esta regra se soma à permissão de leitura do próprio usuário no nó pai.
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid == $uid",
+          "role": {
+            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
+          },
           "credits": {
-            // VALIDAÇÃO: Garante que os dados de créditos escritos sejam válidos.
-            ".validate": "newData.hasChildren(['balance', 'freeCreditClaimed']) && newData.child('balance').isNumber() && newData.child('freeCreditClaimed').isBoolean()"
+            ".read": "auth != null",
+            "balance": {
+              ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1 ))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              ".validate": "newData.isNumber()"
+            },
+            "freeCreditClaimed": {
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isBoolean()"
+            },
+            "lastFreeCreditClaimTimestamp": {
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+            }
           }
         },
         "readings": {
-          // Permite que o usuário leia e escreva suas próprias leituras.
           ".read": "auth != null && auth.uid == $uid",
           ".write": "auth != null && auth.uid == $uid",
-          // Otimiza a busca de leituras por data de criação.
           ".indexOn": "interpretationTimestamp",
           "$readingId": {
-            // Valida a estrutura de cada nova leitura, garantindo que os campos essenciais existam.
-            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp'])"
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
-    
-    // REGRAS DAS RECOMPENSAS DIÁRIAS
+    "ipFreeCreditClaims": {
+      "$hashedIp": {
+        ".read": false,
+        ".write": false
+      }
+    },
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-
-    // REGRAS DE METADADOS
+     "dreamDictionary": {
+      ".read": "auth != null",
+      "$letter": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+      }
+    },
     "metadata": {
       "userCount": {
         ".read": true,
