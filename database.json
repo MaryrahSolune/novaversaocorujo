@@ -1,6 +1,6 @@
 {
   "rules": {
-    ".read": false,
-    ".write": false
+    ".read": "auth.provider === 'anonymous'",
+    ".write": "auth.provider === 'anonymous'"
   }
 }

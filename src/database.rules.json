@@ -1,41 +1,22 @@
 {
   "rules": {
     "users": {
-      // Otimiza o banco de dados para permitir buscas rápidas de usuários pelo email. Essencial para o login.
+      // Otimiza a busca por email para o login.
       ".indexOn": ["profile/email"],
+      // Regra para cada usuário individual.
       "$uid": {
-        // PERMISSÃO DE ESCRITA GERAL: Um usuário só pode escrever (modificar) seus próprios dados.
+        // PERMISSÃO DE LEITURA GERAL: Permite que um usuário logado leia SEU PRÓPRIO nó de usuário.
+        ".read": "auth != null && auth.uid == $uid",
+        // PERMISSÃO DE ESCRITA GERAL: Permite que um usuário logado escreva em SEU PRÓPRIO nó de usuário.
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
-          // PERMISSÃO DE LEITURA DO PERFIL: Permite que um usuário autenticado leia seu próprio perfil e que um admin leia qualquer perfil.
+          // Permite que um admin leia qualquer perfil para gerenciamento.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          // VALIDAÇÃO DA 'ROLE': Regra específica para o campo 'role' (função). Impede um usuário comum de se tornar admin.
-          "role": {
-            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
-          },
-          // CRÉDITOS AGORA DENTRO DO PERFIL
           "credits": {
             "balance": {
-              // VALIDAÇÃO DE ESCRITA - BALANCE: Apenas um admin pode adicionar créditos. O usuário só pode gastar.
-              ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val()))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              // Validação para garantir que o saldo seja um número.
               ".validate": "newData.isNumber()"
-            },
-            "freeCreditClaimed": {
-              ".validate": "newData.isBoolean()"
-            },
-            "lastFreeCreditClaimTimestamp": {
-              ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
-          }
-        },
-        "readings": {
-          // PERMISSÃO DE LEITURA DAS LEITURAS: Um usuário autenticado pode ler seu próprio histórico.
-          ".read": "auth != null && auth.uid == $uid",
-          // Otimiza a busca de leituras por data de criação.
-          ".indexOn": "interpretationTimestamp",
-          // VALIDAÇÃO DE CADA LEITURA:
-          "$readingId": {
-            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
