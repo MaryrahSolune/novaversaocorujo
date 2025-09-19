@@ -65,11 +65,10 @@ export default function AdminDashboardPage() {
     setIsLoadingUsers(true);
     try {
       const profiles = await getAllUserProfiles();
-      const usersWithCreditsPromises = profiles.map(async (profile) => {
-        const credits = await getUserCredits(profile.uid);
-        return { ...profile, credits };
+      const usersWithCreditsData = profiles.map(profile => {
+        // Acessa os créditos de dentro do perfil
+        return { ...profile, credits: profile.credits || null };
       });
-      const usersWithCreditsData = await Promise.all(usersWithCreditsPromises);
       setUsers(usersWithCreditsData);
     } catch (error) {
       console.error("Error fetching users:", error);
@@ -78,6 +77,7 @@ export default function AdminDashboardPage() {
       setIsLoadingUsers(false);
     }
   }, [t, toast]);
+
 
   const fetchRewardCycle = useCallback(async () => {
     setIsLoadingRewards(true);

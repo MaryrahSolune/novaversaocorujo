@@ -157,7 +157,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const userId = uid || currentUser?.uid;
     if (userId) {
        setCreditsLoading(true);
-       const creditsRef = ref(rtdb, `users/${userId}/credits`);
+       const creditsRef = ref(rtdb, `users/${userId}/profile/credits`);
        try {
           const snapshot = await get(creditsRef);
           if (snapshot.exists()) {

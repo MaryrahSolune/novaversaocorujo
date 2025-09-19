@@ -3,21 +3,31 @@
     "users": {
       // Otimiza a busca por email para o login.
       ".indexOn": ["profile/email"],
-      // Regra para cada usuário individual.
       "$uid": {
-        // PERMISSÃO DE LEITURA GERAL: Permite que um usuário logado leia SEU PRÓPRIO nó de usuário.
+        // Permite que um usuário logado leia e escreva apenas seus próprios dados.
         ".read": "auth != null && auth.uid == $uid",
-        // PERMISSÃO DE ESCRITA GERAL: Permite que um usuário logado escreva em SEU PRÓPRIO nó de usuário.
         ".write": "auth != null && auth.uid == $uid",
+        
         "profile": {
-          // Permite que um admin leia qualquer perfil para gerenciamento.
+          // Permissão adicional para administradores lerem perfis.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+          
           "credits": {
+            // Regras de validação para o nó de créditos, agora dentro de 'profile'.
             "balance": {
-              // Validação para garantir que o saldo seja um número.
               ".validate": "newData.isNumber()"
+            },
+            "freeCreditClaimed": {
+              ".validate": "newData.isBoolean()"
+            },
+            "lastFreeCreditClaimTimestamp": {
+               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
+        },
+        "readings": {
+           // Otimiza a busca de leituras por data de criação.
+          ".indexOn": "interpretationTimestamp"
         }
       }
     },

@@ -20,7 +20,7 @@ const REWARD_CYCLE_LENGTH = 30;
 
 
 export async function initializeUserCredits(uid: string): Promise<void> {
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
+  const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
   
   const initialData: UserCreditsData = {
     balance: INITIAL_CREDITS,
@@ -38,7 +38,7 @@ export async function initializeUserCredits(uid: string): Promise<void> {
 }
 
 export async function getUserCredits(uid: string): Promise<UserCreditsData | null> {
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
+  const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
   try {
     const snapshot = await get(creditsRef);
     if (snapshot.exists()) {
@@ -54,7 +54,7 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
 }
 
 export async function claimFreeCredit(uid: string): Promise<{ success: boolean; message: string; newBalance?: number }> {
-    const creditsRef = ref(rtdb, `users/${uid}/credits`);
+    const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
     try {
       const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
         if (currentData === null) {
@@ -131,7 +131,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     const reward = await getRewardForDay(claimedDay);
     
     if (reward.type === 'credits') {
-      const creditsRef = ref(rtdb, `users/${uid}/credits`);
+      const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
       await runTransaction(creditsRef, (currentCredits) => {
           if (currentCredits) {
               currentCredits.balance = (currentCredits.balance || 0) + reward.value;
@@ -152,7 +152,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
 
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
+  const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
       // If no data exists, treat as 0 balance.
@@ -191,7 +191,7 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   if (amount <= 0) {
     return { success: false, message: "Credit amount must be positive." };
   }
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
+  const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
   try {
     const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
       if (currentData === null) {

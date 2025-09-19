@@ -4,6 +4,7 @@
 
 import { rtdb } from '@/lib/firebase';
 import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, orderByChild, equalTo, push } from 'firebase/database';
+import type { UserCreditsData } from './creditService';
 
 export interface BirthChartData {
   name: string;
@@ -12,8 +13,6 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// A senha não deve ser armazenada aqui na vida real.
-// Isto é apenas para seguir a instrução explícita do usuário.
 export interface UserProfileData {
   uid: string;
   displayName: string | null;
@@ -29,6 +28,7 @@ export interface UserProfileData {
   dailyRewardStreak: number;
   lastClaimTimestamp: number | null;
   birthChart?: BirthChartData;
+  credits?: UserCreditsData;
 }
 
 
@@ -41,8 +41,7 @@ export async function createUserProfileWithPassword(displayName: string, email: 
         throw new Error("Failed to generate a unique user ID.");
     }
 
-    const profileData: UserProfileData = {
-        uid: uid,
+    const profileData: Omit<UserProfileData, 'uid'> = {
         displayName: displayName,
         email: email,
         password_DO_NOT_USE: password_DO_NOT_USE, // **RISCO DE SEGURANÇA**
@@ -51,22 +50,22 @@ export async function createUserProfileWithPassword(displayName: string, email: 
         dailyRewardStreak: 0,
         lastClaimTimestamp: null,
         avatar: null,
+        credits: {
+          balance: 3,
+          freeCreditClaimed: false
+        }
     };
 
     try {
         await set(newUserRef, { profile: profileData });
         
-        // Inicializa créditos para o novo usuário
-        const creditsRef = ref(rtdb, `users/${uid}/credits`);
-        await set(creditsRef, { balance: 3, freeCreditClaimed: false });
-
         // Incrementa contador de usuários
         const userCountRef = ref(rtdb, 'metadata/userCount');
         await runTransaction(userCountRef, (currentCount) => {
             return (currentCount || 0) + 1;
         });
 
-        return { uid, profile: profileData };
+        return { uid, profile: { uid, ...profileData } };
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;

@@ -1,6 +1,44 @@
 {
-  "rules": {
-    ".read": "auth.provider === 'anonymous'",
-    ".write": "auth.provider === 'anonymous'"
+  "users": {
+    "user1_uid": {
+      "profile": {
+        "displayName": "Juliana S.",
+        "email": "juliana.s@exemplo.com",
+        "password_DO_NOT_USE": "123456",
+        "createdAt": { ".sv": "timestamp" },
+        "role": "user",
+        "dailyRewardStreak": 0,
+        "lastClaimTimestamp": null,
+        "credits": {
+          "balance": 3,
+          "freeCreditClaimed": false
+        }
+      }
+    },
+    "new_admin_uid": {
+       "profile": {
+        "displayName": "Admin User",
+        "email": "admin@corujamistica.com",
+        "password_DO_NOT_USE": "admin123",
+        "createdAt": { ".sv": "timestamp" },
+        "role": "admin",
+        "dailyRewardStreak": 0,
+        "lastClaimTimestamp": null,
+        "credits": {
+          "balance": 999,
+          "freeCreditClaimed": true
+        }
+      }
+    }
+  },
+  "metadata": {
+    "userCount": 2
+  },
+  "dailyRewards": {
+    "cycle": {}
+  },
+  "dreamDictionary": {
+    "A": "Sonhar com a letra A...",
+    "B": "Sonhar com Babar..."
   }
 }
