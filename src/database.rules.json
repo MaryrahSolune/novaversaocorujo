@@ -9,47 +9,26 @@
       
       // REGRAS PARA CADA USUÁRIO INDIVIDUAL ($uid)
       "$uid": {
+        // LEI DA CHAVE PESSOAL: Apenas o dono dos dados pode ler suas próprias informações.
+        // Isso abre o caminho para ler /profile, /credits e /readings.
+        ".read": "auth != null && auth.uid == $uid",
         // LEI DA PROPRIEDADE (ESCRITA): Um usuário só pode escrever em seu próprio nó.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
-          // LEI DA PRIVACIDADE (LEITURA): O próprio usuário ou um admin podem ler o perfil.
+          // PERMISSÃO ADICIONAL: Um admin também pode ler o perfil de qualquer usuário.
+          // Esta regra se soma à permissão de leitura do próprio usuário no nó pai.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           
           "credits": {
-            // LEI DOS CRÉDITOS (LEITURA): O próprio usuário pode ler seu saldo de créditos.
-            ".read": "auth != null && auth.uid == $uid",
-            
-            // LEI DA DEDUÇÃO E ADMINISTRAÇÃO (ESCRITA NO SALDO)
             "balance": {
-              // Permite a escrita se for para diminuir o valor (gastar) OU se for um admin.
+              // LEI DA DEDUÇÃO: Permite a escrita no saldo SOMENTE se for para diminuir o valor (gastar créditos) OU se for um admin.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-              // VALIDAÇÃO: Garante que o saldo seja sempre um número.
               ".validate": "newData.isNumber()"
-            },
-            
-            // LEI DO BÔNUS (ESCRITA)
-            "freeCreditClaimed": {
-              // O usuário pode atualizar seu status de resgate do bônus.
-              ".write": "auth != null && auth.uid == $uid",
-              // VALIDAÇÃO: Garante que o valor seja booleano (true/false).
-              ".validate": "newData.isBoolean()"
-            },
-
-             // LEI DO TEMPO DO BÔNUS (ESCRITA)
-            "lastFreeCreditClaimTimestamp": {
-               // O usuário pode atualizar o timestamp do seu último resgate.
-               ".write": "auth != null && auth.uid == $uid",
-               // VALIDAÇÃO: Garante que é um número (timestamp) válido.
-               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
-        // LEI DAS LEITURAS (LEITURA E ESCRITA)
         "readings": {
-          // O próprio usuário pode ler e escrever suas leituras.
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid",
           // OTIMIZAÇÃO: Indexa as leituras por data para carregar o histórico mais rápido.
           ".indexOn": "interpretationTimestamp",
            // VALIDAÇÃO: Garante que toda nova leitura tenha um tipo válido e um timestamp.
