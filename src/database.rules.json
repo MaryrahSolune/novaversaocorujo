@@ -2,38 +2,36 @@
 {
   "rules": {
     "users": {
-      // LEI DO LOGIN: Permite que a aplicação busque um usuário pelo e-mail para autenticação.
-      // Sem esta regra, o login falha. Isto NÃO permite que todos os dados sejam lidos.
-      ".read": "query.orderByChild == 'profile/email'",
-      // ÍNDICE: Otimiza a busca por e-mail, é obrigatório para a regra de leitura acima.
+      // PERMISSÃO DE CONSULTA PARA LOGIN: Permite que a aplicação busque um usuário por e-mail,
+      // mas não permite listar todos os usuários. Isso é essencial para a tela de login.
+      ".read": "auth == null && query.orderByChild == 'profile/email'",
       ".indexOn": ["profile/email"],
-      
-      "$uid": {
-        // LEI DA POSSE (LEITURA): O usuário dono dos dados pode ler TUDO que está abaixo do seu UID.
-        // É esta lei que corrige o bug dos "zero créditos".
-        ".read": "auth != null && auth.uid == $uid",
 
-        // LEI DA POSSE (ESCRITA): O usuário dono dos dados pode escrever em seu próprio nó.
+      // REGRA PARA CADA USUÁRIO INDIVIDUAL
+      "$uid": {
+        // LEI DA POSSE (LEITURA): O dono dos dados pode ler TUDO que está abaixo de seu UID.
+        // É esta regra que finalmente consertará a exibição de "0 créditos".
+        // Um admin também pode ler todos os dados de um usuário.
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+
+        // LEI DA POSSE (ESCRITA): O dono só pode escrever nos seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
-        
+
         "profile": {
-          // PERMISSÃO ADICIONAL PARA ADMINS (LEITURA): Um administrador também pode ler o perfil de qualquer usuário.
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          
           "credits": {
+            // LEI DA DEDUÇÃO E ADMINISTRAÇÃO: Regras de escrita específicas para o saldo.
             "balance": {
-              // LEI DA DEDUÇÃO E ADMINISTRAÇÃO: A escrita no saldo só é permitida se:
+              // A escrita no saldo só é permitida se:
               // 1. O próprio usuário estiver gastando (o novo valor é menor que o antigo).
               // 2. OU se a alteração for feita por um administrador.
-              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
+            // Demais regras para créditos
             "freeCreditClaimed": {
-              ".write": "auth != null && auth.uid == $uid",
               ".validate": "newData.isBoolean()"
             },
             "lastFreeCreditClaimTimestamp": {
-               ".write": "auth != null && auth.uid == $uid",
                ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
@@ -47,21 +45,25 @@
       }
     },
     
+    // REGRAS DAS RECOMPENSAS DIÁRIAS: Acessível para todos os usuários lerem, mas apenas admins podem escrever.
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
+    // REGRAS DO DICIONÁRIO DE SONHOS: Acessível para todos os usuários lerem, mas apenas admins podem escrever.
      "dreamDictionary": {
       ".read": "auth != null",
       "$letter": {
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
+    // REGRAS DE METADADOS: Contagem de usuários pública.
     "metadata": {
       "userCount": {
         ".read": true,
+        // Permite apenas o incremento do contador.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
