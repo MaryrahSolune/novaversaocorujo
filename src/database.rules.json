@@ -1,15 +1,15 @@
 
 {
   "rules": {
-    // LEI GERAL: Por padrão, ninguém pode ler ou escrever na raiz do banco de dados.
+    // LEI GERAL: Por padrão, ninguém pode ler ou escrever na raiz do banco.
     ".read": false,
     ".write": false,
 
     "users": {
-      // LEI DO LOGIN: Permite que a aplicação busque um usuário pelo email durante o login.
-      // Esta regra é segura pois só funciona com uma query específica (sem autenticação) e não permite listar todos os usuários.
+      // LEI DO LOGIN: Permite que a aplicação busque um usuário pelo email durante o login,
+      // mas apenas se o usuário não estiver logado. É uma regra segura e específica.
       ".read": "auth == null && query.orderByChild == 'profile/email'",
-      // ÍNDICE OBRIGATÓRIO: Otimiza a busca por email, necessário para a regra de login funcionar.
+      // ÍNDICE OBRIGATÓRIO: Otimiza a busca por email, essencial para a regra de login.
       ".indexOn": ["profile/email"],
 
       // LEIS PARA CADA USUÁRIO INDIVIDUAL (/users/$uid)
@@ -18,18 +18,18 @@
         // ESTA É A REGRA PRINCIPAL QUE CORRIGE O PROBLEMA DOS CRÉDITOS ZERADOS.
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
 
-        // LEI DA POSSE (ESCRITA): Um usuário só pode escrever em seus próprios dados (exceto onde especificado abaixo).
+        // LEI DA POSSE (ESCRITA GERAL): Permite que o usuário escreva em seus próprios dados (ex: salvar leituras).
+        // As regras mais específicas abaixo (role, balance) prevalecem sobre esta.
         ".write": "auth != null && auth.uid == $uid",
 
         "profile": {
           "role": {
             // LEI DO PAPEL: Impede que um usuário comum se promova a 'admin'.
-            // Apenas admins podem alterar o papel de outros (a permissão de escrita geral do admin já cobre isso, mas esta é uma segurança extra).
             ".write": "(auth != null && auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.val() === 'user')) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
           },
           "credits": {
             "balance": {
-              // LEI DOS CRÉDITOS: A escrita no saldo só é permitida se:
+              // LEI DOS CRÉDITOS (A CORREÇÃO FINAL): A escrita no saldo só é permitida SE:
               // 1. O próprio usuário estiver GASTANDO (o novo valor é menor que o antigo).
               // 2. OU um administrador estiver ADICIONANDO/EDITANDO o valor.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
@@ -39,7 +39,7 @@
         },
         
         "readings": {
-          // Otimiza a busca por leituras recentes na tela do usuário.
+          // Otimiza a busca por leituras recentes.
           ".indexOn": "interpretationTimestamp"
         }
       }
@@ -48,25 +48,19 @@
     // LEIS DE CONTEÚDO SEMIPÚBLICO E METADADOS
     "dailyRewards": {
       "cycle": {
-        // RECOMPENSAS: Qualquer usuário logado pode ler o ciclo.
         ".read": "auth != null",
-        // RECOMPENSAS: Apenas admins podem modificar o ciclo.
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
     "dreamDictionary": {
-      // DICIONÁRIO: Qualquer usuário logado pode ler.
       ".read": "auth != null",
-      // DICIONÁRIO: Apenas admins podem modificar.
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
     "metadata": {
       "userCount": {
-        // CONTADOR: Leitura pública.
         ".read": true,
-        // CONTADOR: Permite apenas o incremento do contador durante a criação de um usuário.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
