@@ -2,34 +2,36 @@
 {
   "rules": {
     "users": {
+      // Otimiza a busca por email para o login.
+      ".indexOn": ["profile/email"],
       "$uid": {
-        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+        // LEI MESTRA: Permite que um usuário logado leia e escreva APENAS seus próprios dados.
+        // Esta regra se aplica a tudo dentro de /users/$uid (profile, readings, etc.)
+        ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && auth.uid == $uid",
+        
         "profile": {
-          ".read": "auth != null",
-          ".write": "auth != null && auth.uid == $uid",
-          "role": {
-            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
-          },
+          // PERMISSÃO ADICIONAL: Permite que um admin também leia o perfil de outros usuários.
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+          
           "credits": {
-            ".read": "auth != null",
             "balance": {
-              ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() < data.val() && newData.val() == data.val() - 1 ))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+              // PERMISSÃO DE ESCRITA REFINADA:
+              // 1. Permite que um usuário autenticado escreva no próprio saldo APENAS se for uma dedução de um valor de custo conhecido (1, 2, 3, 5, 10).
+              // 2. Permite que um administrador escreva qualquer valor no saldo (para adicionar créditos).
+              ".write": "(auth != null && auth.uid == $uid && (newData.val() == data.val() - 1 || newData.val() == data.val() - 2 || newData.val() == data.val() - 3 || newData.val() == data.val() - 5 || newData.val() == data.val() - 10)) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
             "freeCreditClaimed": {
-              ".write": "auth != null && auth.uid == $uid",
               ".validate": "newData.isBoolean()"
             },
             "lastFreeCreditClaimTimestamp": {
-              ".write": "auth != null && auth.uid == $uid",
-              ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
         "readings": {
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid",
+           // Otimiza a busca de leituras por data de criação.
           ".indexOn": "interpretationTimestamp",
           "$readingId": {
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
@@ -37,24 +39,16 @@
         }
       }
     },
-    "ipFreeCreditClaims": {
-      "$hashedIp": {
-        ".read": false,
-        ".write": false
-      }
-    },
+    
+    // REGRAS DAS RECOMPENSAS DIÁRIAS
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-     "dreamDictionary": {
-      ".read": "auth != null",
-      "$letter": {
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
-      }
-    },
+
+    // REGRAS DE METADADOS
     "metadata": {
       "userCount": {
         ".read": true,
