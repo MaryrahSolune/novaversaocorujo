@@ -1,33 +1,17 @@
 {
   "rules": {
+    ".read": "true",
     "users": {
-      // Permite a consulta por e-mail para o login.
-      ".read": "query.orderByChild == 'profile/email'",
       ".indexOn": ["profile/email"],
-      
       "$uid": {
-        // Um usuário só pode escrever em seus próprios dados.
+        ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && auth.uid == $uid",
-        
         "profile": {
-          // O próprio usuário ou um admin podem ler o perfil.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          
           "credits": {
-            // LEI CORRIGIDA: Permite que o usuário leia seus próprios créditos.
-            ".read": "auth != null && auth.uid == $uid",
+            ".validate": "newData.hasChildren(['balance', 'freeCreditClaimed']) && newData.child('balance').isNumber() && newData.child('freeCreditClaimed').isBoolean()",
             "balance": {
-              // Permite a dedução de créditos pelo usuário ou a adição por um admin.
-              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-              ".validate": "newData.isNumber()"
-            },
-            "freeCreditClaimed": {
-              ".write": "auth != null && auth.uid == $uid",
-              ".validate": "newData.isBoolean()"
-            },
-            "lastFreeCreditClaimTimestamp": {
-               ".write": "auth != null && auth.uid == $uid",
-               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
             }
           }
         },
@@ -41,16 +25,12 @@
         }
       }
     },
-    
-    // REGRAS DAS RECOMPENSAS DIÁRIAS
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-
-    // REGRAS DE METADADOS
     "metadata": {
       "userCount": {
         ".read": true,
