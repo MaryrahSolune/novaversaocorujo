@@ -2,44 +2,58 @@
 {
   "rules": {
     "users": {
-      // OTIMIZAÇÃO: Indexa os perfis por e-mail para tornar a consulta de login eficiente.
+      // Otimiza a busca por email. Essencial para o login.
       ".indexOn": ["profile/email"],
-      // PERMISSÃO DE LEITURA RESTRITA: Permite APENAS a consulta por e-mail, essencial para o login, sem expor todos os dados.
+      // Permite a consulta por e-mail para o login, sem expor todos os dados.
       ".read": "query.orderByChild == 'profile/email'",
       
-      // REGRAS PARA CADA USUÁRIO INDIVIDUAL ($uid)
       "$uid": {
-        // LEI DA CHAVE PESSOAL: Apenas o dono dos dados pode ler suas próprias informações.
-        // Isso abre o caminho para ler /profile, /credits e /readings.
-        ".read": "auth != null && auth.uid == $uid",
-        // LEI DA PROPRIEDADE (ESCRITA): Um usuário só pode escrever em seu próprio nó.
+        // LEI DA CHAVE PESSOAL: Apenas o dono dos dados pode escrever em seu próprio nó.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
-          // PERMISSÃO ADICIONAL: Um admin também pode ler o perfil de qualquer usuário.
-          // Esta regra se soma à permissão de leitura do próprio usuário no nó pai.
+          // O próprio usuário ou um admin podem ler o perfil.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-          
+          "role": {
+             // O usuário não pode se promover a admin. Apenas um admin pode mudar o role.
+            ".write": "(auth.uid == $uid && newData.val() == 'user' && data.val() != 'admin') || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+          },
           "credits": {
+            // O dono dos créditos pode ler suas informações de crédito.
+            ".read": "auth != null && auth.uid == $uid",
             "balance": {
-              // LEI DA DEDUÇÃO: Permite a escrita no saldo SOMENTE se for para diminuir o valor (gastar créditos) OU se for um admin.
+              // LEI DA DEDUÇÃO E ADMINISTRAÇÃO: 
+              // 1. O usuário pode deduzir (gastar) seus próprios créditos.
+              // 2. Um admin pode adicionar/modificar créditos livremente.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
+            },
+            "freeCreditClaimed": {
+              // O usuário pode atualizar seu status de resgate de crédito gratuito.
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isBoolean()"
+            },
+            "lastFreeCreditClaimTimestamp": {
+               // O usuário pode atualizar o timestamp de sua última recompensa.
+               ".write": "auth != null && auth.uid == $uid",
+               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
         "readings": {
-          // OTIMIZAÇÃO: Indexa as leituras por data para carregar o histórico mais rápido.
+          // O usuário pode ler e escrever suas próprias leituras.
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid",
+          // Otimiza a busca por leituras recentes.
           ".indexOn": "interpretationTimestamp",
-           // VALIDAÇÃO: Garante que toda nova leitura tenha um tipo válido e um timestamp.
            "$readingId": {
+             // VALIDAÇÃO DE LEITURA: Garante que toda nova leitura tenha os campos essenciais.
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
     
-    // === REGRAS DAS RECOMPENSAS DIÁRIAS ===
     "dailyRewards": {
       "cycle": {
         // LEITURA: Qualquer usuário logado pode ler o ciclo de recompensas.
@@ -49,8 +63,7 @@
       }
     },
 
-     // === REGRAS DO DICIONÁRIO DE SONHOS ===
-    "dreamDictionary": {
+     "dreamDictionary": {
       // LEITURA: Qualquer usuário logado pode ler o dicionário.
       ".read": "auth != null",
       // ESCRITA: Apenas administradores podem modificar o dicionário.
@@ -59,7 +72,6 @@
       }
     },
 
-    // === REGRAS DE METADADOS ===
     "metadata": {
       "userCount": {
         // LEITURA: Qualquer um pode ler o contador de usuários.
