@@ -10,10 +10,9 @@
       ".indexOn": ["profile/email"],
       // Regra para cada usuário individual.
       "$uid": {
-        // LEI DA CHAVE PESSOAL: Apenas o dono dos dados pode ler suas próprias informações.
+        // LEI DA CHAVE PESSOAL: Apenas o dono dos dados pode ler e escrever em seus próprios dados.
         // Isso concede acesso a /users/$uid/profile, /users/$uid/readings, etc.
         ".read": "auth != null && auth.uid == $uid",
-        // Apenas o dono pode escrever em seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
@@ -24,6 +23,17 @@
           "credits": {
             // VALIDAÇÃO: Garante que os dados de créditos escritos sejam válidos.
             ".validate": "newData.hasChildren(['balance', 'freeCreditClaimed']) && newData.child('balance').isNumber() && newData.child('freeCreditClaimed').isBoolean()"
+          }
+        },
+        "readings": {
+          // Permite que o usuário leia e escreva suas próprias leituras.
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid",
+          // Otimiza a busca de leituras por data de criação.
+          ".indexOn": "interpretationTimestamp",
+          "$readingId": {
+            // Valida a estrutura de cada nova leitura, garantindo que os campos essenciais existam.
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp'])"
           }
         }
       }
