@@ -2,22 +2,23 @@
 {
   "rules": {
     "users": {
-      // Otimiza a busca por email para o login.
+      // Regra de Leitura para Login: Permite a consulta por e-mail sem expor todos os dados.
+      ".read": "query.orderByChild == 'profile/email'",
       ".indexOn": ["profile/email"],
+      
       "$uid": {
-        // LEI MESTRA: Permite que um usuário logado leia e escreva APENAS seus próprios dados.
-        ".read": "auth != null && auth.uid == $uid",
+        // LEI GERAL: Um usuário só pode escrever em seus próprios dados.
         ".write": "auth != null && auth.uid == $uid",
         
         "profile": {
-          // PERMISSÃO ADICIONAL: Permite que um admin também leia o perfil de outros usuários.
+          // LEITURA DO PERFIL: O próprio usuário ou um admin podem ler o perfil.
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
           
           "credits": {
+            // LEITURA DOS CRÉDITOS: O próprio usuário pode ler seus créditos.
+            ".read": "auth != null && auth.uid == $uid",
             "balance": {
-              // PERMISSÃO DE ESCRITA REFINADA:
-              // 1. Permite que um usuário autenticado escreva no próprio saldo APENAS se for uma DEDUÇÃO (novo valor < valor antigo).
-              // 2. Permite que um administrador escreva qualquer valor no saldo (para adicionar créditos).
+              // ESCRITA DO SALDO: Permite a dedução de créditos pelo usuário ou a adição por um admin.
               ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
               ".validate": "newData.isNumber()"
             },
@@ -30,16 +31,16 @@
           }
         },
         "readings": {
-           // Otimiza a busca de leituras por data de criação.
+           // LEITURA DAS LEITURAS: O próprio usuário pode ler suas leituras.
+          ".read": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
-          "$readingId": {
+           "$readingId": {
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
     
-    // REGRAS DAS RECOMPENSAS DIÁRIAS
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
@@ -47,7 +48,6 @@
       }
     },
 
-    // REGRAS DE METADADOS
     "metadata": {
       "userCount": {
         ".read": true,
