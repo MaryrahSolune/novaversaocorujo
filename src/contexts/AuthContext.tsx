@@ -69,8 +69,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (userRecord && userRecord.password === password_DO_NOT_USE) {
         const fullProfile: CurrentUserType = { uid: userRecord.uid, ...userRecord.profile };
         setCurrentUser(fullProfile);
+        // Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
+        setUserCredits(fullProfile.credits || { balance: 0, freeCreditClaimed: false }); 
         sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
-        await refreshCredits(userRecord.uid);
+        setCreditsLoading(false); // Créditos foram carregados com o perfil.
         return true;
       } else {
         toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive"});
@@ -102,8 +104,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         if(newUser) {
             const fullProfile: CurrentUserType = { uid: newUser.uid, ...newUser.profile };
             setCurrentUser(fullProfile);
+            // Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
+            setUserCredits(fullProfile.credits || { balance: 3, freeCreditClaimed: false });
             sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
-            await refreshCredits(newUser.uid);
+            setCreditsLoading(false);
             return true;
         }
         setCreditsLoading(false);
@@ -139,6 +143,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             if(profileData){
                 const fullProfile: CurrentUserType = { uid: currentUser.uid, ...profileData };
                 setCurrentUser(fullProfile);
+                setUserCredits(fullProfile.credits || null);
                 sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
             } else {
                 await logout();
