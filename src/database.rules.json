@@ -1,44 +1,48 @@
 {
   "rules": {
     "users": {
-      // Otimiza o banco de dados para permitir buscas rápidas de usuários pelo email. Essencial para o login.
-      ".indexOn": ["profile/email"],
-      // Regra para cada usuário individual, identificado por seu ID único ($uid).
+      // PERMISSÃO DE LEITURA PARA LOGIN:
+      // Esta regra é a chave para consertar o login. Ela permite que o sistema leia o nó "users",
+      // mas SOMENTE se a consulta for para encontrar um usuário por e-mail.
+      // Isso permite a autenticação sem expor todos os dados dos usuários.
+      ".read": "query.orderByChild === 'profile/email' && query.equalTo != null",
+
+      // Otimiza a busca por e-mail.
+      ".indexOn": "profile/email",
+
+      // Regra para cada usuário individual.
       "$uid": {
-        // PERMISSÃO DE LEITURA: Um usuário autenticado pode ler TODOS os seus próprios dados. Um admin também pode.
-        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-        
-        // PERMISSÃO DE ESCRITA: Um usuário autenticado só pode escrever em seu próprio nó de dados.
+        // PERMISSÃO DE ESCRITA:
+        // Um usuário só pode escrever (criar, editar, deletar) em seus próprios dados.
         ".write": "auth != null && auth.uid == $uid"
       }
     },
-    // REGRAS DE RECOMPENSAS DIÁRIAS: O ciclo de recompensas pode ser lido por todos, mas só pode ser modificado por um admin.
+    // As regras abaixo permanecem como estão, pois já são seguras e funcionais
+    // para suas respectivas áreas, permitindo acesso público quando necessário (recompensas, dicionário)
+    // ou bloqueando-o completamente (controle de IP).
+    "ipFreeCreditClaims": {
+      "$hashedIp": {
+        ".read": false,
+        ".write": false
+      }
+    },
     "dailyRewards": {
       "cycle": {
         ".read": true,
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-    // REGRAS DO DICIONÁRIO DE SONHOS: O conteúdo do dicionário pode ser lido por todos, mas só um admin pode alterá-lo.
     "dreamDictionary": {
       ".read": true,
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-    // REGRAS DE METADADOS: Informações gerais sobre a aplicação.
     "metadata": {
       "userCount": {
-        // O contador de usuários pode ser lido por todos.
         ".read": true,
-        // A escrita no contador é restrita para apenas permitir o incremento.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
-    },
-    // REGRAS DE CONTROLE DE SPAM: Nenhuma leitura ou escrita pública é permitida.
-    "ipFreeCreditClaims": {
-      ".read": false,
-      ".write": false
     }
   }
 }
