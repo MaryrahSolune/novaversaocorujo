@@ -1,0 +1,63 @@
+{
+  "rules": {
+    "users": {
+      // Otimiza a busca por e-mail para o processo de login.
+      ".indexOn": "profile/email",
+      // Regra para cada nó de usuário individual ($uid).
+      "$uid": {
+        // PERMISSÃO DE ESCRITA GERAL:
+        // Um usuário autenticado só pode escrever em seu próprio nó de dados.
+        ".write": "auth != null && auth.uid == $uid",
+        "profile": {
+          // PERMISSÃO DE LEITURA DO PERFIL:
+          // Permite a leitura do perfil se o usuário estiver autenticado.
+          // Isto é crucial para que o login possa verificar as credenciais e para que o app leia os dados do usuário após o login.
+          ".read": "auth != null",
+          // PERMISSÃO DE ESCRITA DO PERFIL:
+          // Garante que apenas o próprio usuário possa escrever em seu perfil.
+          ".write": "auth != null && auth.uid == $uid"
+        },
+        "credits": {
+          // PERMISSÃO DE LEITURA DOS CRÉDITOS:
+          // Permite que um usuário autenticado (ou um admin) leia seus próprios créditos.
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
+        },
+        "readings": {
+          // PERMISSÃO DE LEITURA DAS LEITURAS:
+          // Permite que um usuário autenticado (ou um admin) leia seu próprio histórico de leituras.
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+          // PERMISSÃO DE ESCRITA DAS LEITURAS:
+          // Permite que um usuário autenticado salve novas leituras em seu próprio histórico.
+          ".write": "auth != null && auth.uid == $uid"
+        }
+      }
+    },
+    // REGRAS DAS RECOMPENSAS DIÁRIAS:
+    "dailyRewards": {
+      "cycle": {
+        // Todos os usuários autenticados podem ler o ciclo de recompensas.
+        ".read": "auth != null",
+        // Apenas um admin pode modificar o ciclo de recompensas.
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+      }
+    },
+    // REGRAS DO DICIONÁRIO DE SONHOS:
+    "dreamDictionary": {
+      // Todos os usuários autenticados podem ler o dicionário.
+      ".read": "auth != null",
+      // Apenas um admin pode modificar as entradas do dicionário.
+      "$letter": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+      }
+    },
+    // REGRAS DE METADADOS:
+    "metadata": {
+      "userCount": {
+        // Todos podem ler o contador de usuários.
+        ".read": true,
+        // A escrita só é permitida para incrementar o contador em 1, garantindo consistência.
+        ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
+      }
+    }
+  }
+}
