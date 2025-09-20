@@ -131,14 +131,9 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     const reward = await getRewardForDay(claimedDay);
     
     if (reward.type === 'credits') {
-      const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
-      await runTransaction(creditsRef, (currentCredits) => {
-          if (currentCredits) {
-              currentCredits.balance = (currentCredits.balance || 0) + reward.value;
-          } else { 
-            return { balance: (INITIAL_CREDITS + reward.value), freeCreditClaimed: false };
-          }
-          return currentCredits;
+      const creditsRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
+      await runTransaction(creditsRef, (currentBalance) => {
+        return (currentBalance || 0) + reward.value;
       });
     }
     
@@ -179,18 +174,14 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   if (amount <= 0) {
     return { success: false, message: "Credit amount must be positive." };
   }
-  const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
+  const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
-    const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      if (currentData === null) {
-        return { balance: amount, freeCreditClaimed: false };
-      }
-      currentData.balance = (currentData.balance || 0) + amount;
-      return currentData;
+    const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
+        return (currentBalance || 0) + amount;
     });
 
      if (result.committed && result.snapshot.exists()) {
-      return { success: true, message: `${amount} credits added successfully.`, newBalance: result.snapshot.val().balance };
+      return { success: true, message: `${amount} credits added successfully.`, newBalance: result.snapshot.val() };
     } else {
       return { success: false, message: "Failed to add credits." };
     }

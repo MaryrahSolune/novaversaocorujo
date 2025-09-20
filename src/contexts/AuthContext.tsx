@@ -1,3 +1,4 @@
+
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -73,7 +74,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (userRecord && userRecord.password === password_DO_NOT_USE) {
         const fullProfile: CurrentUserType = { uid: userRecord.uid, ...userRecord.profile };
         setCurrentUser(fullProfile);
-        // CORREÇÃO: Os créditos estão dentro de 'profile'. Acessamos diretamente.
+        // Os créditos estão dentro de 'profile'. Acessamos diretamente.
         setUserCredits(fullProfile.credits || { balance: 0, freeCreditClaimed: false }); 
         sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
         setCreditsLoading(false);
@@ -108,7 +109,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         if(newUser) {
             const fullProfile: CurrentUserType = { uid: newUser.uid, ...newUser.profile };
             setCurrentUser(fullProfile);
-            // CORREÇÃO: Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
+            // Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
             setUserCredits(fullProfile.credits || { balance: 3, freeCreditClaimed: false });
             sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
             setCreditsLoading(false);
@@ -174,6 +175,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           const snapshot = await get(creditsRef);
           if (snapshot.exists()) {
              setUserCredits(snapshot.val() as UserCreditsData);
+             // Also update the currentUser object to keep it in sync
+             setCurrentUser(prevUser => {
+                if (!prevUser) return null;
+                const updatedProfile = { ...prevUser, credits: snapshot.val() };
+                sessionStorage.setItem('currentUser', JSON.stringify(updatedProfile));
+                return updatedProfile;
+             });
           } else {
              const initialCredits = { balance: 3, freeCreditClaimed: false };
              await set(creditsRef, initialCredits);
