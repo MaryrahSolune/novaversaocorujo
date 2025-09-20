@@ -4,7 +4,7 @@
     ".read": false,
     ".write": false,
     "users": {
-      ".indexOn": "profile/email",
+      ".indexOn": ["profile/email"],
       ".read": "auth == null && query.orderByChild == 'profile/email'",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
@@ -16,12 +16,13 @@
           }
         },
         "profile": {
+          "role": {
+            ".write": "(auth != null && auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.val() === 'user')) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
+          },
           "credits": {
             "balance": {
-              // LEI CORRIGIDA: Permite a escrita, mas valida a transação.
-              // O novo saldo deve ser igual ao antigo menos um valor (gasto) OU o usuário é admin.
-              // Isso permite que outras regras de escrita no mesmo nível (como lastClaimTimestamp) funcionem.
-              ".validate": "newData.isNumber() && ( (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin') || (data.exists() && newData.val() <= data.val()) || (!data.exists()) )"
+              ".write": "(auth != null && auth.uid == $uid && newData.val() <= data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin') || (!data.exists() && newData.val() >= 0)",
+              ".validate": "newData.isNumber()"
             }
           }
         }
