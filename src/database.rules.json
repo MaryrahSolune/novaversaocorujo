@@ -17,9 +17,8 @@
             ".write": "(auth != null && auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.val() === 'user')) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
           },
           "credits": {
-             // LEI SIMPLIFICADA: Permite que o usuário escreva no nó de créditos,
-             // desde que o novo saldo seja menor que o antigo. Isso permite
-             // a atualização de outros campos como timestamps, resolvendo o erro.
+             // LEI SIMPLIFICADA: Permite que o usuário escreva no seu próprio nó de créditos,
+             // desde que o novo saldo seja menor que o antigo (permitindo gasto).
              // Apenas um admin pode aumentar o saldo.
             ".write": "(auth != null && auth.uid == $uid && newData.child('balance').val() < data.child('balance').val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
             ".validate": "newData.hasChildren(['balance']) && newData.child('balance').isNumber()"

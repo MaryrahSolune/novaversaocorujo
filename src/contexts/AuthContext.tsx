@@ -39,22 +39,26 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   // Revised useEffect for session initialization
   useEffect(() => {
     let isMounted = true;
+    setLoading(true);
     const sessionUserStr = sessionStorage.getItem('currentUser');
     if (sessionUserStr) {
         try {
             const sessionUser: CurrentUserType = JSON.parse(sessionUserStr);
             if (sessionUser && sessionUser.uid && isMounted) {
+                // Set user immediately for faster UI response
                 setCurrentUser(sessionUser);
-                refreshCredits(sessionUser.uid); // Pass uid directly
+                setUserCredits(sessionUser.credits || null);
+                setCreditsLoading(false);
+                // Then, refresh data in the background to ensure it's up-to-date
+                refreshUserProfile(sessionUser.uid);
             }
         } catch (error) {
             console.error("Failed to parse user from sessionStorage:", error);
             sessionStorage.removeItem('currentUser');
         }
     }
-    if (isMounted) {
+     if (isMounted) {
       setLoading(false);
-      // Mantemos creditsLoading como true até que a busca ativa termine.
     }
     return () => { isMounted = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -69,10 +73,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (userRecord && userRecord.password === password_DO_NOT_USE) {
         const fullProfile: CurrentUserType = { uid: userRecord.uid, ...userRecord.profile };
         setCurrentUser(fullProfile);
-        // Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
+        // CORREÇÃO: Os créditos estão dentro de 'profile'. Acessamos diretamente.
         setUserCredits(fullProfile.credits || { balance: 0, freeCreditClaimed: false }); 
         sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
-        setCreditsLoading(false); // Créditos foram carregados com o perfil.
+        setCreditsLoading(false);
         return true;
       } else {
         toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive"});
@@ -104,7 +108,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         if(newUser) {
             const fullProfile: CurrentUserType = { uid: newUser.uid, ...newUser.profile };
             setCurrentUser(fullProfile);
-            // Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
+            // CORREÇÃO: Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
             setUserCredits(fullProfile.credits || { balance: 3, freeCreditClaimed: false });
             sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
             setCreditsLoading(false);
@@ -135,13 +139,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     router.push('/login');
   };
 
-  const refreshUserProfile = useCallback(async () => {
-     if (currentUser?.uid) {
+  const refreshUserProfile = useCallback(async (uid?: string) => {
+     const userId = uid || currentUser?.uid;
+     if (userId) {
         setLoading(true);
+        setCreditsLoading(true);
         try {
-            const profileData = await getUserProfile(currentUser.uid);
+            const profileData = await getUserProfile(userId);
             if(profileData){
-                const fullProfile: CurrentUserType = { uid: currentUser.uid, ...profileData };
+                const fullProfile: CurrentUserType = { uid: userId, ...profileData };
                 setCurrentUser(fullProfile);
                 setUserCredits(fullProfile.credits || null);
                 sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
@@ -153,6 +159,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             await logout();
         } finally {
             setLoading(false);
+            setCreditsLoading(false);
         }
      }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -168,19 +175,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           if (snapshot.exists()) {
              setUserCredits(snapshot.val() as UserCreditsData);
           } else {
-             // Se não existir, significa que é um usuário novo, inicializamos com o padrão.
              const initialCredits = { balance: 3, freeCreditClaimed: false };
              await set(creditsRef, initialCredits);
              setUserCredits(initialCredits);
           }
        } catch (error) {
           console.error("Error refreshing credits manually:", error);
-          setUserCredits(null); // Limpa em caso de erro para evitar dados obsoletos
+          setUserCredits(null);
        } finally {
           setCreditsLoading(false);
        }
     } else {
-        setCreditsLoading(false); // Garante que o loading termine se não houver usuário.
+        setCreditsLoading(false);
     }
   }, [currentUser?.uid]);
 
