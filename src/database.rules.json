@@ -1,39 +1,52 @@
 
 {
   "rules": {
+    // LEI GERAL: Por padrão, ninguém pode ler ou escrever na raiz do banco.
     ".read": false,
     ".write": false,
 
     "users": {
+      // LEI DO LOGIN: Permite que a aplicação busque um usuário pelo email durante o login.
       ".read": "auth == null && query.orderByChild == 'profile/email'",
+      // ÍNDICE OBRIGATÓRIO: Otimiza a busca por email, essencial para a regra de login.
       ".indexOn": ["profile/email"],
 
+      // LEIS PARA CADA USUÁRIO INDIVIDUAL (/users/$uid)
       "$uid": {
+        // LEI DA POSSE (LEITURA): Um usuário só pode ler seus próprios dados. Um admin também pode ler os dados de qualquer usuário.
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+
+        // LEI DA POSSE (ESCRITA GERAL): Permite que o usuário escreva em seus próprios dados (ex: salvar leituras).
         ".write": "auth != null && auth.uid == $uid",
 
         "profile": {
           "role": {
+            // LEI DO PAPEL: Impede que um usuário comum se promova a 'admin'.
             ".write": "(auth != null && auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.val() === 'user')) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
           },
           "credits": {
-             // LEI SIMPLIFICADA: Permite que o usuário escreva no seu próprio nó de créditos,
-             // desde que o novo saldo seja menor que o antigo (permitindo gasto).
-             // Apenas um admin pode aumentar o saldo.
-            ".write": "(auth != null && auth.uid == $uid && newData.child('balance').val() < data.child('balance').val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-            ".validate": "newData.hasChildren(['balance']) && newData.child('balance').isNumber()"
+            "balance": {
+              // LEI DOS CRÉDITOS: A escrita no saldo só é permitida SE:
+              // 1. O próprio usuário estiver GASTANDO (o novo valor é menor que o antigo).
+              // 2. OU um administrador estiver ADICIONANDO/EDITANDO o valor.
+              ".write": "(auth != null && auth.uid == $uid && newData.val() < data.val()) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+              ".validate": "newData.isNumber()"
+            }
           }
         },
         
         "readings": {
+          // Otimiza a busca por leituras recentes.
           ".indexOn": "interpretationTimestamp",
            "$readingId": {
+            // VALIDAÇÃO DAS LEITURAS: Garante que cada nova leitura salva tenha os campos essenciais.
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
           }
         }
       }
     },
 
+    // LEIS DE CONTEÚDO SEMIPÚBLICO E METADADOS
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
