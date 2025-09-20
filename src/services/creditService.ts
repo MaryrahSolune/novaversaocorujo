@@ -152,33 +152,21 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
 
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
-  const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
+  const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
-    const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
-      // If no data exists, treat as 0 balance.
-      if (currentData === null) {
-        return { balance: 0, freeCreditClaimed: false }; 
+    const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
+      const balance = currentBalance || 0;
+      if (balance < amount) {
+        return; // Abort transaction
       }
-      
-      const currentBalance = currentData.balance || 0;
-      
-      // If balance is insufficient, abort the transaction by returning undefined.
-      if (currentBalance < amount) {
-        return; 
-      }
-      
-      // If sufficient, deduct the amount and return the updated data.
-      currentData.balance -= amount;
-      return currentData;
+      return balance - amount;
     });
 
     if (result.committed) {
-        const finalBalance = result.snapshot.exists() ? result.snapshot.val().balance : 0;
-        return { success: true, message: "Credit deducted successfully.", newBalance: finalBalance };
+        return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
     } else {
-        // Transaction was aborted, likely due to insufficient funds.
-        const finalCreditsSnapshot = await get(creditsRef);
-        const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val().balance : 0;
+        const finalCreditsSnapshot = await get(creditsBalanceRef);
+        const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val() : 0;
         return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}. Required: ${amount}.`, newBalance: finalBalance };
     }
   } catch (error: any) {
