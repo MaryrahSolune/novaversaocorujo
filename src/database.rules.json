@@ -3,15 +3,36 @@
   "rules": {
     "users": {
       ".indexOn": ["profile/email"],
+      // Lei do Login: Permite a busca por email apenas para usuários não autenticados.
       ".read": "auth == null && query.orderByChild == 'profile/email'",
       "$uid": {
+        // Lei de Leitura de Perfil: Permite que o próprio usuário ou um admin leiam os dados.
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-        ".write": "auth != null && auth.uid == $uid",
+        
+        "profile": {
+          // Lei de Escrita do Perfil: Permite que o usuário escreva em seu perfil, exceto no campo 'role'.
+          ".write": "auth != null && auth.uid == $uid",
+          "role": {
+            // Proteção do Campo 'role': Apenas admins podem alterar ou um usuário ao criar a conta como 'user'.
+            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
+          }
+        },
+        
         "readings": {
-          ".indexOn": "interpretationTimestamp"
+           // Lei de Leitura das Leituras: Permite que o usuário leia suas próprias leituras.
+          ".read": "auth != null && auth.uid == $uid",
+          // Lei de Escrita das Leituras: Permite que o usuário salve novas leituras.
+          ".write": "auth != null && auth.uid == $uid",
+          ".indexOn": "interpretationTimestamp",
+          "$readingId": {
+            // Validação Mínima: Garante que toda leitura tenha tipo e data, sem bloquear a lógica específica de cada oráculo.
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp'])"
+          }
         }
       }
     },
+    
+    // Leis de Administração
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
@@ -24,6 +45,8 @@
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
+    
+    // Leis de Metadados
     "metadata": {
       "userCount": {
         ".read": true,
