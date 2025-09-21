@@ -5,26 +5,23 @@
       ".indexOn": ["profile/email"],
       ".read": "auth == null && query.orderByChild == 'profile/email'",
       "$uid": {
-        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-        ".write": "auth != null && auth.uid == $uid"
-      }
-    },
-    "ipFreeCreditClaims": {
-      "$hashedIp": {
-        ".read": false,
-        ".write": false
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+        ".write": "auth != null && auth.uid == $uid",
+        "readings": {
+          ".indexOn": "interpretationTimestamp"
+        }
       }
     },
     "dailyRewards": {
       "cycle": {
         ".read": "auth != null",
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
      "dreamDictionary": {
       ".read": "auth != null",
       "$letter": {
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
+        ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
     "metadata": {
