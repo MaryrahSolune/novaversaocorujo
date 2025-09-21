@@ -6,7 +6,6 @@
       ".indexOn": "profile/email",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-        ".write": "auth != null && auth.uid == $uid",
         "profile": {
           ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
@@ -16,13 +15,16 @@
           "credits": {
             ".read": "auth != null",
             "balance": {
-              ".write": "(auth != null && auth.uid == $uid) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
+              ".write": "(auth != null && auth.uid == $uid) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+              ".validate": "newData.isNumber()"
             },
             "freeCreditClaimed": {
-              ".write": "auth != null && auth.uid == $uid"
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isBoolean()"
             },
             "lastFreeCreditClaimTimestamp": {
-              ".write": "auth != null && auth.uid == $uid"
+              ".write": "auth != null && auth.uid == $uid",
+              ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
             }
           }
         },
