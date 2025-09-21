@@ -152,23 +152,28 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
     const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
       const balance = currentBalance || 0;
       if (balance < amount) {
-        return; // Abort transaction
+        // Abort transaction by returning undefined
+        return;
       }
+      // Deduct the amount
       return balance - amount;
     });
 
     if (result.committed) {
-        return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
+      return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
     } else {
-        const finalCreditsSnapshot = await get(creditsBalanceRef);
-        const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val() : 0;
-        return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}. Required: ${amount}.`, newBalance: finalBalance };
+      // The transaction was aborted, likely due to insufficient funds.
+      // We can re-fetch the balance to be sure, but the logic inside the transaction is the source of truth.
+      const finalCreditsSnapshot = await get(creditsBalanceRef);
+      const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val() : 0;
+      return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}. Required: ${amount}.`, newBalance: finalBalance };
     }
   } catch (error: any) {
     console.error("Error deducting credit:", error);
     return { success: false, message: error.message || "An error occurred while deducting credit." };
   }
 }
+
 
 export async function adminAddCredits(uid: string, amount: number): Promise<{ success: boolean, message: string, newBalance?: number }> {
   if (amount <= 0) {
