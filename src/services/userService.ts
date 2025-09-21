@@ -132,7 +132,7 @@ export async function deleteUserRtdbData(uid: string): Promise<void> {
 
 
 // Update User Profile
-export async function updateUserProfile(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt' | 'password_DO_NOT_USE'>>): Promise<void> {
+export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt' | 'password_DO_NOT_USE'>>): Promise<void> {
   const userProfileRef = ref(rtdb, `users/${uid}/profile`);
   try {
     await update(userProfileRef, data);
