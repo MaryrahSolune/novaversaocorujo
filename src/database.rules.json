@@ -8,7 +8,20 @@
       ".read": "auth == null && query.orderByChild == 'profile/email'",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-        ".write": "auth != null && auth.uid == $uid"
+        ".write": "auth != null && auth.uid == $uid",
+        "readings": {
+          ".indexOn": "interpretationTimestamp",
+          "$readingId": {
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp'])"
+          }
+        },
+        "profile": {
+            "credits": {
+                "balance": {
+                    ".validate": "newData.isNumber()"
+                }
+            }
+        }
       }
     },
     "dailyRewards": {
