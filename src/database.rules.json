@@ -1,60 +1,135 @@
 
 {
   "rules": {
+    // ## NÓ 'users' ##
+    // Contém os dados de todos os usuários.
     "users": {
+      // Regra de variável curinga: '$uid' representa o ID de qualquer usuário.
+      // As regras dentro deste bloco se aplicam a cada usuário individualmente (ex: /users/user1_uid, /users/user2_uid, etc.).
       "$uid": {
+        // --- LEIS DE ACESSO GERAL PARA O NÓ DO USUÁRIO ---
+        // REGRA DE LEITURA:
+        // Permite a leitura de todos os dados de um usuário se:
+        // 1. O solicitante estiver autenticado (`auth != null`).
+        // 2. E UMA das seguintes condições for verdadeira:
+        //    a) O ID do solicitante (`auth.uid`) for o mesmo que o ID do usuário que está sendo acessado (`$uid`). (O dono pode ler seus próprios dados).
+        //    b) O solicitante tiver a função ('role') de 'admin' em seu próprio perfil. (Um admin pode ler os dados de qualquer usuário).
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+        
+        // REGRA DE ESCRITA:
+        // Permite a escrita de dados no nó de um usuário se:
+        // 1. O solicitante estiver autenticado (`auth != null`).
+        // 2. E o ID do solicitante (`auth.uid`) for o mesmo que o ID do usuário que está sendo modificado (`$uid`). (Um usuário só pode escrever em seus próprios dados).
         ".write": "auth != null && auth.uid == $uid",
+
+        // --- SUB-NÓS COM REGRAS ESPECÍFICAS ---
+
+        // ## NÓ 'profile' ##
+        // Contém informações do perfil do usuário.
         "profile": {
+          // As regras de leitura e escrita aqui são redundantes devido às regras mais amplas acima, mas servem para clareza.
           ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
+          
+          // REGRA PARA O CAMPO 'role':
+          // Controla quem pode alterar a função de um usuário.
           "role": {
+            // A escrita só é permitida se:
+            // 1. O solicitante estiver autenticado.
+            // 2. E UMA das seguintes for verdadeira:
+            //    a) O próprio usuário está definindo sua função como 'user' (seja na criação da conta ou se já era 'user'). Impede que um usuário se promova a admin.
+            //    b) O solicitante é um 'admin'.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
-          },
-          "credits": {
-            ".read": "auth != null",
-            "balance": {
-              ".validate": "newData.isNumber() && ((auth.uid == $uid && ((!data.exists() && newData.val() == 3) || (data.exists() && newData.val() < data.val()))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'))"
-            },
-            "freeCreditClaimed": {
-              ".validate": "newData.isBoolean()"
-            },
-            "lastClaimTimestamp": {
-               ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
-            }
           }
         },
+
+        // ## NÓ 'credits' ##
+        // Contém as informações de crédito do usuário.
+        "credits": {
+          ".read": "auth != null",
+          
+          // REGRA DE VALIDAÇÃO PARA O CAMPO 'balance':
+          "balance": {
+            // Permite a escrita, mas a VALIDAÇÃO abaixo controla a lógica.
+            // A validação é verificada *após* a regra de escrita.
+            // A escrita no saldo só é VÁLIDA se:
+            // 1. O novo valor for um número.
+            // 2. E UMA das seguintes for verdadeira:
+            //    a) O próprio usuário está fazendo a mudança E (o saldo não existia e o novo valor é 3 - criação de conta - OU o saldo existia e o novo valor é menor que o anterior - gasto de crédito).
+            //    b) O solicitante é um 'admin' (permitindo adicionar créditos pelo painel).
+            ".validate": "newData.isNumber() && ((auth.uid == $uid && ((!data.exists() && newData.val() == 3) || (data.exists() && newData.val() < data.val()))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'))"
+          },
+          // REGRA DE ESCRITA PARA 'freeCreditClaimed':
+          // Permite que o próprio usuário altere este campo.
+          "freeCreditClaimed": {
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.isBoolean()"
+          },
+          // REGRA DE ESCRITA PARA 'lastFreeCreditClaimTimestamp':
+          // Permite que o próprio usuário altere este campo.
+          "lastFreeCreditClaimTimestamp": {
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
+          }
+        },
+
+        // ## NÓ 'readings' ##
+        // Contém o histórico de leituras do usuário.
         "readings": {
           ".read": "auth != null && auth.uid == $uid",
           ".write": "auth != null && auth.uid == $uid",
+          // Otimiza as consultas que ordenam as leituras pela data.
           ".indexOn": "interpretationTimestamp",
+          // Regra de variável para cada leitura individual (ex: /readings/-Mabc123).
           "$readingId": {
+            // REGRA DE VALIDAÇÃO PARA NOVAS LEITURAS:
+            // Garante que qualquer nova leitura salva (seja i-ching, tarot, etc.)
+            // deve obrigatoriamente conter os campos 'type' e 'interpretationTimestamp'.
+            // Isso garante uma estrutura de dados mínima e consistente.
             ".validate": "newData.hasChildren(['type', 'interpretationTimestamp'])"
           }
         }
       }
     },
+
+    // ## NÓ 'ipFreeCreditClaims' ##
+    // Usado internamente para controle, sem acesso de cliente.
     "ipFreeCreditClaims": {
       "$hashedIp": {
         ".read": false,
         ".write": false
       }
     },
+
+    // ## NÓ 'dailyRewards' ##
+    // Contém a configuração do ciclo de recompensas diárias.
     "dailyRewards": {
       "cycle": {
+        // Qualquer usuário autenticado pode ler o ciclo de recompensas.
         ".read": "auth != null",
+        // Apenas um admin pode escrever (modificar) o ciclo de recompensas.
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
-     "dreamDictionary": {
+
+    // ## NÓ 'dreamDictionary' ##
+    // Contém o dicionário de sonhos.
+    "dreamDictionary": {
+      // Qualquer usuário autenticado pode ler as entradas do dicionário.
       ".read": "auth != null",
+      // Apenas um admin pode escrever (modificar) as entradas do dicionário.
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
       }
     },
+
+    // ## NÓ 'metadata' ##
+    // Contém metadados globais sobre a aplicação.
     "metadata": {
       "userCount": {
+        // Qualquer pessoa pode ler a contagem de usuários.
         ".read": true,
+        // A escrita só é permitida se o novo valor for o valor antigo + 1 (incremento na criação de conta).
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
