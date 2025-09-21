@@ -6,9 +6,22 @@
       ".read": "auth == null && query.orderByChild == 'profile/email'",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-        ".write": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
         "readings": {
-          ".indexOn": "interpretationTimestamp"
+          ".indexOn": "interpretationTimestamp",
+          "$readingId": {
+            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp'])"
+          }
+        },
+        "profile": {
+          "credits": {
+            "balance": {
+              // Regra de validação simplificada: garante que o novo valor seja um número.
+              // A lógica de negócio (dedução) é tratada pela aplicação via transação, que é segura.
+              // O admin ainda pode escrever qualquer número, pois sua permissão de escrita geral no nó do usuário ($uid) o permite.
+              ".validate": "newData.isNumber()"
+            }
+          }
         }
       }
     },
