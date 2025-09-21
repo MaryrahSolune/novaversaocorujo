@@ -73,24 +73,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       if (userRecord && userRecord.password === password_DO_NOT_USE) {
         const fullProfile: CurrentUserType = { uid: userRecord.uid, ...userRecord.profile };
+        
         setCurrentUser(fullProfile);
-        // Os créditos estão dentro de 'profile'. Acessamos diretamente.
         setUserCredits(fullProfile.credits || { balance: 0, freeCreditClaimed: false }); 
         sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
         setCreditsLoading(false);
+        setLoading(false);
         return true;
       } else {
         toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive"});
         setCreditsLoading(false);
+        setLoading(false);
         return false; 
       }
     } catch (error) {
       console.error("Login error:", error);
       toast({ title: "Falha no Login", description: "Ocorreu um erro ao tentar fazer login.", variant: "destructive"});
       setCreditsLoading(false);
-      return false;
-    } finally {
       setLoading(false);
+      return false;
     }
   };
 
