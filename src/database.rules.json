@@ -1,8 +1,6 @@
 
 {
   "rules": {
-    ".read": false,
-    ".write": false,
     "users": {
       ".indexOn": ["profile/email"],
       ".read": "auth == null && query.orderByChild == 'profile/email'",
@@ -16,11 +14,11 @@
           }
         },
         "profile": {
-            "credits": {
-                "balance": {
-                    ".validate": "newData.isNumber()"
-                }
+          "credits": {
+            "balance": {
+               ".validate": "newData.isNumber()"
             }
+          }
         }
       }
     },
