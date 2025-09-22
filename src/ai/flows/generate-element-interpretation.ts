@@ -23,10 +23,7 @@ const ElementInterpretationOutputSchema = z.object({
   element: z.string().describe("The user's element."),
   interpretation: z.string().describe("A detailed and poetic interpretation of the element's influence on the user's sign, explicitly mentioning the decanate ruler's influence."),
   advice: z.string().describe("A practical and inspiring piece of advice on how to balance and best express the element's energy."),
-  wisdomQuote: z.object({
-    quote: z.string().describe("A sabedoria, a citação inspiradora."),
-    author: z.string().describe("O autor da citação."),
-  }).describe("Uma citação de sabedoria de um intelectual, psicólogo ou artista, relevante para o elemento do consulente.")
+  oracleGift: z.string().describe("Uma frase curta, poética e sábia gerada pelo oráculo para o momento presente do consulente.")
 });
 export type ElementInterpretationOutput = z.infer<typeof ElementInterpretationOutputSchema>;
 
@@ -37,7 +34,7 @@ export async function generateElementInterpretation(input: GenerateElementInterp
 
 // Add a random seed to ensure uniqueness
 const PromptInputSchema = GenerateElementInterpretationInputSchema.extend({
-  randomSeed: z.number().describe("Um número aleatório para garantir que a citação gerada seja única e não repetitiva.")
+  randomSeed: z.number().describe("Um número aleatório para garantir que a frase gerada seja única e não repetitiva.")
 });
 
 const elementInterpretationPrompt = ai.definePrompt({
@@ -46,12 +43,9 @@ const elementInterpretationPrompt = ai.definePrompt({
   output: { schema: z.object({
     interpretation: z.string().describe("Uma análise filosófica e poética sobre o elemento, explicando suas características, luz e sombra, e como ele se manifesta no signo específico do consulente. **Crucialmente, a análise deve mencionar como o planeta regente do decanato ({{decanateRuler}}) tinge ou modifica a expressão desse elemento.** Seja conciso e direto, em um único parágrafo."),
     advice: z.string().describe("Um conselho prático e sábio sobre como o consulente pode equilibrar a energia do seu elemento no dia a dia, mencionando como o elemento oposto pode ajudar nesse equilíbrio. Seja conciso, em um único parágrafo."),
-    wisdomQuote: z.object({
-        quote: z.string().describe("A citação inspiradora."),
-        author: z.string().describe("O autor da citação."),
-    }).describe("Uma citação de sabedoria relevante para o elemento do consulente.")
+    oracleGift: z.string().describe("Uma frase de sabedoria curta, poética, atemporal e impactante, como se fosse uma máxima universal de um grande sábio, refletindo o momento presente do consulente."),
   }) },
-  prompt: `Você é um filósofo-astrólogo. Sua tarefa é criar uma análise profunda e um conselho prático para um consulente, baseando-se em seu elemento astrológico. Ao final, você oferecerá um "Presente do Oráculo": uma citação sábia de um intelectual, psicólogo, ou artista renomado que ressoe com a essência do elemento do consulente.
+  prompt: `Você é um filósofo-astrólogo. Sua tarefa é criar uma análise profunda e um conselho prático para um consulente, baseando-se em seu elemento astrológico. Ao final, você oferecerá um "Presente do Oráculo": uma frase curta, profunda e única, no estilo de grandes sábios (como Lao Tsé, Rumi, Sócrates, Clarice Lispector), que traga inspiração e clareza para o momento presente.
 
 **Dados do Consulente:**
 - **Signo:** {{sign}}
@@ -61,7 +55,7 @@ const elementInterpretationPrompt = ai.definePrompt({
 
 **Instruções:**
 
-Gere um objeto com as chaves 'interpretation', 'advice', e 'wisdomQuote'.
+Gere um objeto com as chaves 'interpretation', 'advice', e 'oracleGift'.
 
 1.  **'interpretation':**
     *   Em um único parágrafo conciso, descreva a essência do elemento **{{element}}**.
@@ -71,13 +65,10 @@ Gere um objeto com as chaves 'interpretation', 'advice', e 'wisdomQuote'.
 2.  **'advice':**
     *   Em um único parágrafo conciso, ofereça um conselho claro e sábio sobre como o consulente pode equilibrar seu elemento, mencionando como o elemento OPOSTO pode ajudar.
 
-3.  **'wisdomQuote' (Objeto):**
-    *   Selecione uma citação poderosa e relevante de um intelectual, psicólogo, filósofo ou artista famoso que se alinhe com o tema central do elemento **{{element}}**.
-        *   **Fogo:** Citações sobre paixão, ação, criatividade, liderança (ex: Nietzsche, Martin Luther King Jr.).
-        *   **Terra:** Citações sobre paciência, natureza, praticidade, estrutura (ex: Sêneca, Thoreau).
-        *   **Ar:** Citações sobre pensamento, comunicação, ideias, mudança social (ex: Sócrates, Voltaire, Carl Sagan).
-        *   **Água:** Citações sobre emoções, intuição, fluxo, profundidade da psique (ex: Carl Jung, Rumi, Virginia Woolf).
-    *   Preencha o campo 'quote' com a citação e 'author' com o nome do autor.
+3.  **'oracleGift':**
+    *   Gere uma frase curta, poética, atemporal e impactante que sirva como um conselho direto para o dia a dia.
+    *   **NÃO** cite nomes de sábios. Fale como se fosse uma máxima universal.
+    *   **EXEMPLOS:** “O silêncio de hoje é a semente da sua força de amanhã.” ou “Quando o coração se aquieta, o caminho se revela.” ou “Nada que seja seu por destino se perderá.”
 `,
 });
 
@@ -123,7 +114,7 @@ const generateElementFlow = ai.defineFlow(
       element: input.element,
       interpretation: output.interpretation,
       advice: output.advice,
-      wisdomQuote: output.wisdomQuote,
+      oracleGift: output.oracleGift,
     };
   }
 );

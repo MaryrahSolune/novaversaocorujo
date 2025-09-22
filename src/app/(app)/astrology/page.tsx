@@ -113,7 +113,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
-const WisdomCard = ({ quote, author }: { quote: string; author: string }) => {
+const OracleGiftCard = ({ gift }: { gift: string }) => {
   return (
     <div className="pt-4 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
         <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
@@ -121,9 +121,8 @@ const WisdomCard = ({ quote, author }: { quote: string; author: string }) => {
             <span>Presente do Oráculo</span>
         </div>
         <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
-            "{quote}"
+            "{gift}"
         </blockquote>
-        <p className="mt-2 text-sm font-semibold text-right text-accent/80">- {author}</p>
     </div>
   );
 };
@@ -180,7 +179,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
                                 {elementData.advice}
                             </blockquote>
                         </div>
-                       <WisdomCard quote={elementData.wisdomQuote.quote} author={elementData.wisdomQuote.author} />
+                       <OracleGiftCard gift={elementData.oracleGift} />
                     </>
                 )}
             </CardContent>
