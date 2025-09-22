@@ -189,11 +189,18 @@ export default function IChingPage() {
         toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
         return;
     }
-     if (!query.trim()) {
+    
+    // Brinde Místico para verificação do UID
+    toast({
+        title: "Verificação de Identidade",
+        description: `UID: ${currentUser.uid}`,
+    });
+
+    if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
-     if (creditsLoading) return;
+    if (creditsLoading) return;
     if (creditsBalance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
