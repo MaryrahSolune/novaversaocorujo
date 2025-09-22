@@ -9,17 +9,10 @@
         "profile": {
           "role": {
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
-          },
-          "credits": {
-            ".read": "true",
-            ".write": "true"
           }
         },
         "readings": {
-          ".indexOn": "interpretationTimestamp",
-          "$readingId": {
-            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching' || newData.child('type').val() == 'buzios') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
-          }
+          ".indexOn": "interpretationTimestamp"
         }
       }
     },
@@ -30,8 +23,8 @@
       }
     },
     "dailyRewards": {
+      ".read": "auth != null",
       "cycle": {
-        ".read": "auth != null",
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },

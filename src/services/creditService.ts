@@ -150,7 +150,8 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
     const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
-      const balance = currentBalance || 0;
+      // Force conversion to number to prevent type issues
+      const balance = Number(currentBalance) || 0;
       if (balance < amount) {
         // Abort transaction by returning undefined
         return;
@@ -163,9 +164,8 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
       return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
     } else {
       // The transaction was aborted, likely due to insufficient funds.
-      // We can re-fetch the balance to be sure, but the logic inside the transaction is the source of truth.
       const finalCreditsSnapshot = await get(creditsBalanceRef);
-      const finalBalance = finalCreditsSnapshot.exists() ? finalCreditsSnapshot.val() : 0;
+      const finalBalance = finalCreditsSnapshot.exists() ? Number(finalCreditsSnapshot.val()) : 0;
       return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}. Required: ${amount}.`, newBalance: finalBalance };
     }
   } catch (error: any) {
@@ -182,7 +182,7 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
     const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
-        return (currentBalance || 0) + amount;
+        return (Number(currentBalance) || 0) + amount;
     });
 
      if (result.committed && result.snapshot.exists()) {
