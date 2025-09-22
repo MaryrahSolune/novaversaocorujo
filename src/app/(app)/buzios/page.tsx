@@ -331,8 +331,8 @@ export default function BuziosPage() {
                             }}
                         >
                             <Image
-                                src={buzio.isOpen ? "/img/buzio-aberto.png" : "/img/buzio-fechado.png"}
-                                alt={buzio.isOpen ? "Búzio Aberto" : "Búzio Fechado"}
+                                src="/img/b1.png"
+                                alt="Búzio"
                                 width={40}
                                 height={40}
                                 className="drop-shadow-lg"
