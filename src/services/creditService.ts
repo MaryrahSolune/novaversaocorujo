@@ -153,7 +153,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
     const currentBalance = Number(snapshot.val()) || 0;
 
     if (currentBalance < amount) {
-      return { success: false, message: `Insufficient credits. Current balance: ${currentBalance}. Required: ${amount}.`, newBalance: currentBalance };
+      return { success: false, message: `Créditos insuficientes. Saldo atual: ${currentBalance}. Necessário: ${amount}.`, newBalance: currentBalance };
     }
 
     const newBalance = currentBalance - amount;
@@ -174,8 +174,9 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   }
   const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
-    const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
-        return (Number(currentBalance) || 0) + amount;
+    const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
+        // Ensure the operation is numeric
+        return (Number(currentBalance) || 0) + Number(amount);
     });
 
      if (result.committed && result.snapshot.exists()) {
