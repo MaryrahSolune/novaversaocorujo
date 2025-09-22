@@ -190,12 +190,6 @@ export default function IChingPage() {
         return;
     }
     
-    // Brinde Místico para verificação do UID
-    toast({
-        title: "Verificação de Identidade",
-        description: `UID: ${currentUser.uid}`,
-    });
-
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
