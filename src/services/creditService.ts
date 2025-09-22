@@ -149,25 +149,18 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
   const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
-    const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
-      // FIX: Ensure the current balance is treated as a number before comparing.
-      const balance = Number(currentBalance) || 0;
-      if (balance < amount) {
-        // Abort transaction by returning undefined
-        return;
-      }
-      // Deduct the amount
-      return balance - amount;
-    });
+    const snapshot = await get(creditsBalanceRef);
+    const currentBalance = Number(snapshot.val()) || 0;
 
-    if (result.committed) {
-      return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
-    } else {
-      // The transaction was aborted, likely due to insufficient funds.
-      const finalCreditsSnapshot = await get(creditsBalanceRef);
-      const finalBalance = finalCreditsSnapshot.exists() ? Number(finalCreditsSnapshot.val()) : 0;
-      return { success: false, message: `Insufficient credits. Current balance: ${finalBalance}. Required: ${amount}.`, newBalance: finalBalance };
+    if (currentBalance < amount) {
+      return { success: false, message: `Insufficient credits. Current balance: ${currentBalance}. Required: ${amount}.`, newBalance: currentBalance };
     }
+
+    const newBalance = currentBalance - amount;
+    await set(creditsBalanceRef, newBalance);
+
+    return { success: true, message: "Credit deducted successfully.", newBalance: newBalance };
+
   } catch (error: any) {
     console.error("Error deducting credit:", error);
     return { success: false, message: error.message || "An error occurred while deducting credit." };
@@ -182,7 +175,6 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
     const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
-        // FIX: Ensure the current balance is treated as a number before adding.
         return (Number(currentBalance) || 0) + amount;
     });
 
@@ -196,7 +188,3 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     return { success: false, message: error.message || "An error occurred while adding credits." };
   }
 }
-
-    
-
-    
