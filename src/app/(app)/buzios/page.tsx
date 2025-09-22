@@ -128,7 +128,7 @@ export default function BuziosPage() {
         } finally {
             setIsLoading(false);
         }
-    }, 2500); // Animation duration
+    }, 4000); // Animation duration increased from 2500ms to 4000ms
   };
 
   const handleReset = () => {
