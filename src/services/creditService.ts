@@ -182,6 +182,7 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   const creditsBalanceRef = ref(rtdb, `users/${uid}/profile/credits/balance`);
   try {
     const result = await runTransaction(creditsBalanceRef, (currentBalance: number | null) => {
+        // FIX: Ensure the current balance is treated as a number before adding.
         return (Number(currentBalance) || 0) + amount;
     });
 
@@ -195,3 +196,5 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     return { success: false, message: error.message || "An error occurred while adding credits." };
   }
 }
+
+    
