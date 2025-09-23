@@ -130,7 +130,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   );
 };
 
-const OracleGiftCard = ({ gift }: { gift: string }) => {
+const OracleGiftCard = ({ gift }: { gift: ElementInterpretationOutput['oracleGift'] }) => {
   return (
     <div className="relative pt-8 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
         <div className="relative z-10">
@@ -139,7 +139,8 @@ const OracleGiftCard = ({ gift }: { gift: string }) => {
                 <span>Presente do Oráculo</span>
             </div>
             <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
-                "{gift}"
+                "{gift.quote}"
+                 <footer className="mt-2 text-xs not-italic font-semibold text-accent/80">— {gift.author}</footer>
             </blockquote>
         </div>
         <FallingGifts />
