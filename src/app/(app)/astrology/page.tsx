@@ -43,6 +43,22 @@ import { FallingGifts } from '@/components/FallingGifts';
 const DECANATE_READING_COST = 2;
 const CHINESE_HOROSCOPE_COST = 2;
 
+const zodiacDates: Record<string, string> = {
+  'Áries': '21/03 a 20/04',
+  'Touro': '21/04 a 20/05',
+  'Gêmeos': '21/05 a 20/06',
+  'Câncer': '21/06 a 21/07',
+  'Leão': '22/07 a 22/08',
+  'Virgem': '23/08 a 22/09',
+  'Libra': '23/09 a 22/10',
+  'Escorpião': '23/10 a 21/11',
+  'Sagitário': '22/11 a 21/12',
+  'Capricórnio': '22/12 a 20/01',
+  'Aquário': '21/01 a 18/02',
+  'Peixes': '19/02 a 20/03',
+};
+
+
 const getPlanetIcon = (planetName: string) => {
     const lowerCasePlanet = planetName.toLowerCase();
     const iconClass = "h-6 w-6";
@@ -116,7 +132,7 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
 
 const OracleGiftCard = ({ gift }: { gift: string }) => {
   return (
-    <div className="relative pt-4 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
+    <div className="relative pt-8 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
         <div className="relative z-10">
             <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
                 <Gift className="h-4 w-4" />
@@ -130,6 +146,7 @@ const OracleGiftCard = ({ gift }: { gift: string }) => {
     </div>
   );
 };
+
 
 const getElementIcon = (elementName: string | null) => {
     if (!elementName) return <YinYang className="h-5 w-5 text-primary"/>;
@@ -610,7 +627,7 @@ export default function AstrologyPage() {
                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
                                 <CardTitle className="text-4xl font-serif text-destructive">
-                                    Seu Inferno Astral <span className="inline-flex items-center gap-2 whitespace-nowrap">({astralCyclesResult.astralHell.sign} {getZodiacIcon(astralCyclesResult.astralHell.sign)})</span>
+                                    Seu Inferno Astral <span className="inline-flex items-center gap-2 whitespace-nowrap">({astralCyclesResult.astralHell.sign} {zodiacDates[astralCyclesResult.astralHell.sign] || ''} {getZodiacIcon(astralCyclesResult.astralHell.sign)})</span>
                                 </CardTitle>
                                 <CardDescription className="text-xl font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
                                 <Separator className="mt-4 bg-accent" />
@@ -624,7 +641,7 @@ export default function AstrologyPage() {
                             <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
                                 <CardTitle className="text-4xl font-serif text-green-400">
-                                   Seu Paraíso Astral <span className="inline-flex items-center gap-2 whitespace-nowrap">({astralCyclesResult.astralParadise.sign} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})</span>
+                                   Seu Paraíso Astral <span className="inline-flex items-center gap-2 whitespace-nowrap">({astralCyclesResult.astralParadise.sign} {zodiacDates[astralCyclesResult.astralParadise.sign] || ''} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})</span>
                                 </CardTitle>
                                 <CardDescription className="text-xl font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
                                 <Separator className="mt-4 bg-accent" />
