@@ -1,3 +1,4 @@
+
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -81,8 +82,8 @@ export type TranslationKey =
   | 'dailyGiftSuccessToastTitle'
   | 'dailyGiftSuccessToastDescription' // Params: { count: string }
   | 'dailyGiftErrorToastTitle'
-  | 'dailyGiftCooldownError' // Params: { time: string }
-  | 'dailyGiftGenericError'
+  | 'rewardClaimErrorCooldown' // Params: { time: string }
+  | 'rewardClaimErrorGeneric'
   | 'recentReadingsTitle'
   | 'noRecentReadings'
   | 'noRecentReadingsPrompt_start'
@@ -723,10 +724,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Unveil the hidden messages from your dreams.',
     oghamMenuDescription: 'Connect with the sacred wisdom of the Celtic trees.',
     yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
-    astrologyMenuDescription: 'Get daily messages from the Cosmos. Consult your Decanate Planet. Access your Chinese Oracle.',
-    astrologyMenuDescription1: 'Receba mensagens diárias dos Cosmos.',
-    astrologyMenuDescription2: 'Consulte o Planeta de seu Decanato.',
-    astrologyMenuDescription3: 'Acesse seu Oráculo Chinês.',
+    astrologyMenuDescription: 'Receive daily messages from the Cosmos. Consult the Planet of your Decanate. Access your Chinese Oracle.',
+    astrologyMenuDescription1: 'Receive daily messages from the Cosmos.',
+    astrologyMenuDescription2: 'Consult the Planet of your Decanate.',
+    astrologyMenuDescription3: 'Access your Chinese Oracle.',
     creditsMenuDescription: 'Purchase more credits to continue your journey.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
@@ -1081,10 +1082,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Desvende as mensagens ocultas dos seus sonhos.',
     oghamMenuDescription: 'Conecte-se com a sabedoria sagrada das árvores celtas.',
     yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
-    astrologyMenuDescription: 'Receba mensagens diárias do Cosmos. Consulte o Planeta de seu Decanato. Acesse seu Oráculo Chinês.',
-    astrologyMenuDescription1: 'Receba mensagens diárias dos Cosmos.',
-    astrologyMenuDescription2: 'Consulte o Planeta de seu Decanato.',
-    astrologyMenuDescription3: 'Acesse seu Oráculo Chinês.',
+    astrologyMenuDescription: 'Receba mensagens diárias dos Cosmos. Consulte o Planeta de seu Decanato. Acesse seu Oráculo Chinês.',
+    astrologyMenuDescription1: 'Receba mensagens diárias do Cosmos.',
+    astrologyMenuDescription2: 'Consulte o planeta regente do seu Decanato.',
+    astrologyMenuDescription3: 'Desvende a sabedoria do seu Oráculo Chinês.',
     creditsMenuDescription: 'Compre mais créditos para continuar sua jornada.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
