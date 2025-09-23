@@ -606,7 +606,7 @@ export default function AstrologyPage() {
                            <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
                                 <CardTitle className="text-4xl font-serif text-destructive">
-                                    Seu Inferno Astral ({astralCyclesResult.astralHell.sign} {getZodiacIcon(astralCyclesResult.astralHell.sign)})
+                                    Seu Inferno Astral <span className="inline-flex items-center gap-2 whitespace-nowrap">({astralCyclesResult.astralHell.sign} {getZodiacIcon(astralCyclesResult.astralHell.sign)})</span>
                                 </CardTitle>
                                 <CardDescription className="text-xl font-semibold">Sua fase mais desafiadora do ano.</CardDescription>
                                 <Separator className="mt-4 bg-accent" />
@@ -620,7 +620,7 @@ export default function AstrologyPage() {
                             <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
                                 <CardHeader className="p-0 mb-6 text-center">
                                 <CardTitle className="text-4xl font-serif text-green-400">
-                                   Seu Paraíso Astral ({astralCyclesResult.astralParadise.sign} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})
+                                   Seu Paraíso Astral <span className="inline-flex items-center gap-2 whitespace-nowrap">({astralCyclesResult.astralParadise.sign} {getZodiacIcon(astralCyclesResult.astralParadise.sign)})</span>
                                 </CardTitle>
                                 <CardDescription className="text-xl font-semibold">Sua fase de maior sorte e prazer.</CardDescription>
                                 <Separator className="mt-4 bg-accent" />
