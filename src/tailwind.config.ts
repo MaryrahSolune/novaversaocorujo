@@ -180,6 +180,22 @@ export default {
             transform: 'translateY(120vh) rotate(360deg)',
           },
         },
+        'fall-and-fade-gift': {
+          '0%': {
+            opacity: '0',
+            transform: 'translateY(-50px) rotate(0deg)',
+          },
+          '10%': {
+            opacity: '1',
+          },
+          '90%': {
+            opacity: '1',
+          },
+          '100%': {
+            opacity: '0',
+            transform: 'translateY(80vh) rotate(720deg)',
+          },
+        },
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
@@ -198,6 +214,7 @@ export default {
         'fall-and-fade': 'fall-and-fade linear infinite',
         'gentle-rotate': 'gentle-rotate 5s ease-out',
         'fall-and-fade-petal': 'fall-and-fade-petal linear infinite',
+        'fall-and-fade-gift': 'fall-and-fade-gift linear infinite',
   		}
   	}
   },

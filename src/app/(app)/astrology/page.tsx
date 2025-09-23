@@ -37,6 +37,7 @@ import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { FallingPetals } from '@/components/FallingPetals';
+import { FallingGifts } from '@/components/FallingGifts';
 
 
 const DECANATE_READING_COST = 2;
@@ -115,14 +116,17 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
 
 const OracleGiftCard = ({ gift }: { gift: string }) => {
   return (
-    <div className="pt-4 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
-        <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
-            <Gift className="h-4 w-4" />
-            <span>Presente do Oráculo</span>
+    <div className="relative overflow-hidden pt-4 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
+        <div className="relative z-10">
+            <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
+                <Gift className="h-4 w-4" />
+                <span>Presente do Oráculo</span>
+            </div>
+            <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
+                "{gift}"
+            </blockquote>
         </div>
-        <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
-            "{gift}"
-        </blockquote>
+        <FallingGifts />
     </div>
   );
 };
