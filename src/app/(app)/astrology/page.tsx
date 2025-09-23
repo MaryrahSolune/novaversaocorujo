@@ -509,8 +509,8 @@ export default function AstrologyPage() {
                 <Image
                     src="/img/mar cosmos.gif"
                     alt="Mar Cósmico"
-                    width={500}
-                    height={500}
+                    width={800}
+                    height={800}
                     unoptimized
                     className="rounded-lg"
                     data-ai-hint="cosmic sea animation"
