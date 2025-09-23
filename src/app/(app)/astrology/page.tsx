@@ -131,21 +131,20 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
 };
 
 const OracleGiftCard = ({ gift }: { gift: ElementInterpretationOutput['oracleGift'] }) => {
-  return (
-    <div className="relative pt-8 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
+    return (
+      <div className="relative pt-8 p-4 rounded-lg bg-gradient-to-tr from-primary/10 to-transparent">
         <div className="relative z-10">
-            <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
-                <Gift className="h-4 w-4" />
-                <span>Presente do Oráculo</span>
-            </div>
-            <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
-                "{gift.quote}"
-                 <footer className="mt-2 text-xs not-italic font-semibold text-accent/80">— {gift.author}</footer>
-            </blockquote>
+          <div className="flex items-center justify-center gap-2 text-sm font-semibold text-accent">
+            <Gift className="h-4 w-4" />
+            <span>Presente do Oráculo</span>
+          </div>
+          <blockquote className="mt-1 font-serif text-base italic text-center text-muted-foreground border-none">
+            "{gift.quote}"
+            <footer className="mt-2 text-xs not-italic font-semibold text-accent/80">— {gift.author}</footer>
+          </blockquote>
         </div>
-        <FallingGifts />
-    </div>
-  );
+      </div>
+    );
 };
 
 
@@ -592,7 +591,8 @@ export default function AstrologyPage() {
                     <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
 
-                <div className="md:col-span-3 space-y-8">
+                <div className="md:col-span-3 space-y-8 relative">
+                     <FallingGifts />
                      {isLoadingImage ? (
                         <Skeleton className="h-[40rem] w-full rounded-lg" />
                      ) : astralImage?.imageUri && (
