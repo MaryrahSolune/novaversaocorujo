@@ -506,14 +506,14 @@ export default function AstrologyPage() {
               </AccordionItem>
             </Accordion>
             <div className="flex justify-center mt-8">
-                <Image 
-                    src="/img/delicate.gif"
-                    alt="Delicate Místico"
+                <Image
+                    src="/img/mar cosmos.gif"
+                    alt="Mar Cósmico"
                     width={500}
                     height={500}
                     unoptimized
                     className="rounded-lg"
-                    data-ai-hint="delicate mystical animation"
+                    data-ai-hint="cosmic sea animation"
                 />
             </div>
         </div>
@@ -529,7 +529,7 @@ export default function AstrologyPage() {
       )}
       
       {showDecanateResults && decanateResult && (
-        <>
+        <div className="relative">
            <div className="text-center mb-8 max-w-5xl mx-auto">
               <div className="flex justify-center items-center gap-4">
                 <h2 className="text-5xl font-serif text-foreground">
@@ -665,7 +665,7 @@ export default function AstrologyPage() {
                 </CardFooter>
                 <AdSlot id="ad-astrology-bottom" />
             </div>
-        </>
+        </div>
       )}
 
       {showChineseResults && chineseHoroscopeResult && (
