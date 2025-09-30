@@ -32,7 +32,7 @@ import { deductCredit } from '@/services/creditService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
 
-const READING_COST = 5;
+const READING_COST = 7;
 
 export interface MesaRealInterpretation {
   position: number;
