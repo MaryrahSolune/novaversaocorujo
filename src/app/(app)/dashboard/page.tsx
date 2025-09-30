@@ -1,4 +1,3 @@
-
 // src/app/(app)/dashboard/page.tsx
 'use client';
 
@@ -26,6 +25,7 @@ import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
+import { FallingGifts } from '@/components/FallingGifts';
 
 const GIFT_COOLDOWN_MILLISECONDS = 24 * 60 * 60 * 1000;
 const STREAK_RESET_MILLISECONDS = 48 * 60 * 60 * 1000;
@@ -391,6 +391,9 @@ export default function DashboardPage() {
           <span>{t('logout')}</span>
         </Button>
       </div>
+       <div className="absolute inset-0 -z-50 pointer-events-none">
+          <FallingGifts />
+        </div>
     </div>
   );
 }
