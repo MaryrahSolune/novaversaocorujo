@@ -9,10 +9,7 @@
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-          ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-          "role": {
-            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
-          }
+          ".write": "auth != null && auth.uid == $uid && newData.child('role').val() === data.child('role').val()"
         },
         "credits": {
           ".read": "auth != null",
@@ -54,3 +51,4 @@
     }
   }
 }
+
