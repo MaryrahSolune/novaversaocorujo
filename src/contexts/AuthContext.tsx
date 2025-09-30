@@ -137,7 +137,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setLoading(false);
     setCreditsLoading(false);
     sessionStorage.removeItem('currentUser');
-    router.push('/login');
+    router.push('/');
   };
 
   const refreshUserProfile = useCallback(async (uid?: string) => {
@@ -153,11 +153,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 setUserCredits(fullProfile.credits || null);
                 sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
             } else {
+                console.warn("No profile data found for user, logging out.");
                 await logout();
             }
         } catch (error) {
             console.error("Error refreshing user profile:", error);
-            await logout();
+            // Do NOT log out here, as it can cause unexpected redirects.
+            // Let AuthGuard handle the session state.
+            // await logout(); 
         } finally {
             setLoading(false);
             setCreditsLoading(false);

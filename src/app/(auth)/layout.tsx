@@ -24,14 +24,16 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </div>
 
       <div className="flex flex-col items-center text-center z-10 mb-8">
-        <Image 
-          src="/img/simples.png" 
-          alt="Coruja Mística Logo" 
-          width={120} 
-          height={120} 
-          className="sm:w-[180px] sm:h-[180px]" 
-          data-ai-hint="mystical owl logo"
-        />
+        <a href="/">
+          <Image 
+            src="/img/simples.png" 
+            alt="Coruja Mística Logo" 
+            width={120} 
+            height={120} 
+            className="sm:w-[180px] sm:h-[180px]" 
+            data-ai-hint="mystical owl logo"
+          />
+        </a>
         <h1 className="text-4xl sm:text-5xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
           {isClient ? t('mysticInsights') : "Coruja Mística"}
         </h1>
