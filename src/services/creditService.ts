@@ -88,38 +88,28 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   try {
     const transactionResult = await runTransaction(userProfileRef, (profile: UserProfileData | null) => {
       if (!profile) {
-        // User profile doesn't exist, can't proceed.
         return profile;
       }
 
       const now = Date.now();
       const lastClaim = profile.lastClaimTimestamp || 0;
 
-      // 1. Check for cooldown
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        // Return undefined to abort the transaction if on cooldown
-        // The logic outside the transaction will handle the error message.
         return; 
       }
 
-      // 2. Check and update streak
       let currentStreak = profile.dailyRewardStreak || 0;
       if (now - lastClaim > STREAK_RESET_MILLISECONDS) {
-        currentStreak = 0; // Reset streak
+        currentStreak = 0;
       }
       
-      // 3. Update profile data
       profile.dailyRewardStreak = currentStreak + 1;
       profile.lastClaimTimestamp = serverTimestamp();
       
-      // Return the modified profile to commit the transaction
       return profile;
     });
 
-    // 4. Handle transaction result
     if (!transactionResult.committed) {
-      // Transaction was aborted, likely due to cooldown.
-      // We need to fetch the current profile to get the actual cooldown time.
       const userProfileSnapshot = await get(userProfileRef);
       if (userProfileSnapshot.exists()) {
         const currentProfile = userProfileSnapshot.val() as UserProfileData;
@@ -135,7 +125,6 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
        return { success: false, message: "Não foi possível resgatar a recompensa. Tente novamente." };
     }
     
-    // 5. If successful, get reward and update credits
     const newProfile = transactionResult.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak;
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;

@@ -1,3 +1,4 @@
+
 // src/components/FallingGifts.tsx
 'use client';
 

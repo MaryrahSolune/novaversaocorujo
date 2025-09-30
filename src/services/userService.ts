@@ -143,13 +143,11 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
 }
 
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userRef = ref(rtdb, `users/${uid}`); // Ler o nó do usuário inteiro
+  const userRef = ref(rtdb, `users/${uid}/profile`); 
   try {
     const snapshot = await get(userRef);
     if (snapshot.exists()) {
-      const userData = snapshot.val();
-      // Retorna apenas o perfil, como esperado pela maioria da aplicação
-      return userData.profile as UserProfileData;
+      return snapshot.val() as UserProfileData;
     }
     return null;
   } catch (error) {
