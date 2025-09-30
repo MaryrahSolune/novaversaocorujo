@@ -88,7 +88,8 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
   try {
     const transactionResult = await runTransaction(userProfileRef, (profile: UserProfileData | null) => {
       if (!profile) {
-        return; // Abort if profile doesn't exist
+        // User profile doesn't exist, can't proceed.
+        return profile;
       }
 
       const now = Date.now();
@@ -96,7 +97,9 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
       // 1. Check for cooldown
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        return profile; // Abort transaction if on cooldown by returning current data
+        // Return undefined to abort the transaction if on cooldown
+        // The logic outside the transaction will handle the error message.
+        return; 
       }
 
       // 2. Check and update streak
@@ -109,23 +112,31 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
       profile.dailyRewardStreak = currentStreak + 1;
       profile.lastClaimTimestamp = serverTimestamp();
       
+      // Return the modified profile to commit the transaction
       return profile;
     });
 
     // 4. Handle transaction result
-    const newProfile = transactionResult.snapshot.val() as UserProfileData;
-    const now = Date.now();
-
-    // Check if the transaction was aborted due to cooldown
-    if (newProfile.lastClaimTimestamp && typeof newProfile.lastClaimTimestamp === 'number' && now - newProfile.lastClaimTimestamp < GIFT_COOLDOWN_MILLISECONDS) {
-       return { 
-         success: false, 
-         message: "Daily reward is still on cooldown.", 
-         cooldownEndTime: newProfile.lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS 
-       };
+    if (!transactionResult.committed) {
+      // Transaction was aborted, likely due to cooldown.
+      // We need to fetch the current profile to get the actual cooldown time.
+      const userProfileSnapshot = await get(userProfileRef);
+      if (userProfileSnapshot.exists()) {
+        const currentProfile = userProfileSnapshot.val() as UserProfileData;
+        const lastClaimTimestamp = currentProfile.lastClaimTimestamp || 0;
+        if (Date.now() - lastClaimTimestamp < GIFT_COOLDOWN_MILLISECONDS) {
+          return { 
+            success: false, 
+            message: "Daily reward is still on cooldown.", 
+            cooldownEndTime: lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS 
+          };
+        }
+      }
+       return { success: false, message: "Não foi possível resgatar a recompensa. Tente novamente." };
     }
     
     // 5. If successful, get reward and update credits
+    const newProfile = transactionResult.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak;
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     
@@ -181,9 +192,9 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     });
 
      if (result.committed && result.snapshot.exists()) {
-      return { success: true, message: `${amount} credits added successfully.`, newBalance: result.snapshot.val() };
+      return { success: true, message: `${amount} stars added successfully.`, newBalance: result.snapshot.val() };
     } else {
-      return { success: false, message: "Failed to add credits." };
+      return { success: false, message: "Failed to add stars." };
     }
   } catch (error: any) {
     console.error("Error adding credits (admin):", error);
