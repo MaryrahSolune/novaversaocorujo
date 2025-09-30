@@ -40,8 +40,8 @@ import { FallingPetals } from '@/components/FallingPetals';
 import { FallingGifts } from '@/components/FallingGifts';
 
 
-const DECANATE_READING_COST = 2;
-const CHINESE_HOROSCOPE_COST = 2;
+const DECANATE_READING_COST = 4;
+const CHINESE_HOROSCOPE_COST = 4;
 
 const zodiacDates: Record<string, string> = {
   'Áries': '21/03 a 20/04',
@@ -479,10 +479,10 @@ export default function AstrologyPage() {
                     </CardContent>
                     <CardFooter className="flex flex-col gap-4 pt-6">
                         <Button onClick={handleGenerateDecanateReading} disabled={isLoading || creditsLoading || !birthDate} size="lg" className="w-full text-xl py-7">
-                           <Star className="mr-2 h-5 w-5"/> Gerar Análise (-{DECANATE_READING_COST} créditos)
+                           <Star className="mr-2 h-5 w-5"/> Gerar Análise (-{DECANATE_READING_COST} estrelas)
                         </Button>
                          <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || creditsLoading || !birthDate} variant="secondary" size="lg" className="w-full text-xl py-7">
-                            <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} créditos)
+                            <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} estrelas)
                         </Button>
                     </CardFooter>
                 </Card>
