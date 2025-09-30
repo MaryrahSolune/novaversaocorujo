@@ -47,6 +47,7 @@ const astralImagePrompt = ai.definePrompt({
 
 Create the image prompt in English, ensuring it follows all instructions to generate a truly astrological and cosmic image where the Sun sign is the undeniable protagonist.
 `,
+    model: 'googleai/gemini-2.0-flash',
 });
 
 async function sleep(ms: number) {
@@ -91,7 +92,7 @@ const generateAstralBlessingFlow = ai.defineFlow(
      while (imageAttempt < maxRetries) {
         try {
             const result = await ai.generate({
-              model: 'googleai/gemini-2.0-flash-preview-image-generation',
+              model: 'googleai/gemini-2.5-flash-image-preview',
               prompt: promptData.imagePrompt,
               config: {
                 responseModalities: ['TEXT', 'IMAGE'],
