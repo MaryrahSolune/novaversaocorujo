@@ -96,7 +96,7 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
       // 1. Check for cooldown
       if (now - lastClaim < GIFT_COOLDOWN_MILLISECONDS) {
-        return; // Abort transaction if on cooldown
+        return profile; // Abort transaction if on cooldown by returning current data
       }
 
       // 2. Check and update streak
@@ -113,18 +113,19 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
     });
 
     // 4. Handle transaction result
-    if (!transactionResult.committed) {
-       const userSnapshot = await get(userProfileRef);
-       const lastClaimTimestamp = userSnapshot.val()?.lastClaimTimestamp || 0;
+    const newProfile = transactionResult.snapshot.val() as UserProfileData;
+    const now = Date.now();
+
+    // Check if the transaction was aborted due to cooldown
+    if (newProfile.lastClaimTimestamp && typeof newProfile.lastClaimTimestamp === 'number' && now - newProfile.lastClaimTimestamp < GIFT_COOLDOWN_MILLISECONDS) {
        return { 
          success: false, 
          message: "Daily reward is still on cooldown.", 
-         cooldownEndTime: lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS 
+         cooldownEndTime: newProfile.lastClaimTimestamp + GIFT_COOLDOWN_MILLISECONDS 
        };
     }
     
     // 5. If successful, get reward and update credits
-    const newProfile = transactionResult.snapshot.val() as UserProfileData;
     const newStreak = newProfile.dailyRewardStreak;
     const claimedDay = ((newStreak - 1) % REWARD_CYCLE_LENGTH) + 1;
     
