@@ -1,3 +1,4 @@
+
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretIChingReading, type InterpretIChingReadingOutput } from '@/ai/flows/interpret-i-ching-reading';
 import { getHexagramByLines, type Hexagram, type ChangingLine, type Trigram } from '@/services/iChingService';
-import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw, ArrowLeft, BookHeart, Wind, Mountain } from 'lucide-react';
+import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, BookCopy, RotateCcw, ArrowLeft, BookHeart, Wind, Mountain, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';

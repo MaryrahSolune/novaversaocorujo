@@ -1,3 +1,4 @@
+
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -8,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretBuziosReading, type InterpretBuziosReadingOutput } from '@/ai/flows/interpret-buzios-reading';
-import { Loader2, Wand2, Sparkles, RefreshCw, CreditCard, Shell, Dices, ArrowLeft } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, RefreshCw, CreditCard, Shell, Dices, ArrowLeft, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';

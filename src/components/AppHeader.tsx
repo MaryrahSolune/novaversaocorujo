@@ -1,3 +1,4 @@
+
 // src/components/AppHeader.tsx
 'use client';
 
@@ -18,7 +19,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage, type Locale, type TranslationKey } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, Globe, BrainCircuit, ShieldCheck, UserPlus, LogIn, MessageCircle, TreeDeciduous, Flower, Grid3x3, Loader2, BookCopy, Menu, Shell } from 'lucide-react';
+import { LayoutDashboard, ScanLine, UserCircle2, CreditCard, LogOut, Sparkles, Globe, BrainCircuit, ShieldCheck, UserPlus, LogIn, MessageCircle, TreeDeciduous, Flower, Grid3x3, Loader2, BookCopy, Menu, Shell, Star as StarIcon } from 'lucide-react';
 import { OghamIcon } from './MysticIcons';
 import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
@@ -35,7 +36,7 @@ const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: Transl
   { href: '/yidams', labelKey: 'yidamsPath', descriptionKey: 'yidamsMenuDescription', icon: <Flower className="h-6 w-6 text-primary" /> },
   { href: '/buzios', labelKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription', icon: <Shell className="h-6 w-6 text-primary" /> },
   { href: '/astrology', labelKey: 'astrology', descriptionKey: 'astrologyMenuDescription', icon: <Sparkles className="h-6 w-6 text-primary" /> },
-  { href: '/credits', labelKey: 'credits', descriptionKey: 'creditsMenuDescription', icon: <CreditCard className="h-6 w-6 text-primary" /> },
+  { href: '/credits', labelKey: 'credits', descriptionKey: 'creditsMenuDescription', icon: <StarIcon className="h-6 w-6 text-primary" /> },
 ];
 
 
@@ -126,7 +127,7 @@ export default function AppHeader() {
           {isClient && currentUser && !isAdmin && (
              <div className="hidden sm:flex items-center gap-3 bg-card/70 p-2 rounded-lg border border-border/50">
                <div className="flex items-center gap-2">
-                 <CreditCard className="h-5 w-5 text-accent"/>
+                 <StarIcon className="h-5 w-5 text-accent"/>
                  {creditsLoading ? (
                    <Skeleton className="h-5 w-8" />
                  ) : (
@@ -230,7 +231,7 @@ export default function AppHeader() {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/credits">
-                      <CreditCard className="mr-2 h-4 w-4" />
+                      <StarIcon className="mr-2 h-4 w-4" />
                       <span>{t('credits')}</span>
                     </Link>
                   </DropdownMenuItem>

@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
-import { updateUserProfile as updateUserProfileInRtdb, getUserProfile } from '@/services/userService';
+import { updateUserProfileInRtdb, getUserProfile } from '@/services/userService';
 import { Loader2, Edit3, UserCircle2, Palette, Check, Phone } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { IconAvatar, availableIcons, gradientMap } from '@/components/IconAvatar';
@@ -276,4 +276,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-

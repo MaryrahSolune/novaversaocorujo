@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { CreditCard, ShieldCheck, Zap, Gift, Loader2 } from 'lucide-react'; // Gift icon added, Loader2
+import { ShieldCheck, Zap, Gift, Loader2, Star } from 'lucide-react'; // Gift icon added, Loader2
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
@@ -101,7 +101,7 @@ export default function CreditsPage() {
     <div className="bg-black">
       <div className="container mx-auto p-4 sm:p-6 lg:p-8">
         <div className="text-center mb-12">
-          <CreditCard className="h-16 w-16 text-primary mx-auto mb-4" />
+          <Star className="h-16 w-16 text-primary mx-auto mb-4" />
           <h1 className="text-4xl font-bold font-serif mb-2 text-white">{t('purchaseCreditsTitle')}</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {t('purchaseCreditsDescription')}

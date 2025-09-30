@@ -1,3 +1,4 @@
+
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
@@ -11,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { generateTarotInterpretation, type GenerateTarotInterpretationOutput } from '@/ai/flows/generate-tarot-interpretation';
 import { generateCiganoInterpretation, type GenerateCiganoInterpretationOutput } from '@/ai/flows/generate-cigano-interpretation';
 import Image from 'next/image';
-import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard } from 'lucide-react';
+import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading, type TarotReadingData, type CiganoReadingData } from '@/services/readingService';
@@ -72,7 +73,7 @@ export default function NewReadingPage() {
     }
     
     if (creditsLoading) {
-        toast({ title: "Aguarde", description: "Aguardando a confirmação do seu saldo de créditos...", variant: "default"});
+        toast({ title: "Aguarde", description: "Aguardando a confirmação do seu saldo de estrelas...", variant: "default"});
         return;
     }
 

@@ -1,3 +1,4 @@
+
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { interpretDream, type InterpretDreamOutput } from '@/ai/flows/interpret-dream-flow';
-import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw, CreditCard, ArrowLeft } from 'lucide-react';
+import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw, CreditCard, ArrowLeft, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';

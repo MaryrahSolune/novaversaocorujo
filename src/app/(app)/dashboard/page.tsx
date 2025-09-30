@@ -1,3 +1,4 @@
+
 // src/app/(app)/dashboard/page.tsx
 'use client';
 
@@ -6,7 +7,7 @@ import { useEffect, useState, useCallback, type ComponentType, useRef } from 're
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { CreditCard, BookOpen, Lightbulb, PlusCircle, BookMarked, Gift, Loader2, Eye, BrainCircuit, LogOut, CheckCircle2, Lock, TreeDeciduous, VenetianMask, Flower, Grid3x3, BookCopy, Sparkles, Shell, YinYang } from 'lucide-react';
+import { CreditCard, BookOpen, Lightbulb, PlusCircle, BookMarked, Gift, Loader2, Eye, BrainCircuit, LogOut, CheckCircle2, Lock, TreeDeciduous, VenetianMask, Flower, Grid3x3, BookCopy, Sparkles, Shell, YinYang, Star as StarIcon } from 'lucide-react';
 import { 
   Gem, Sparkles as SparklesIcon, Moon, Sun, Star, Crown, Feather, Key, Scroll, 
   BrainCircuit as BrainIcon, Shield, Pyramid, Infinity as InfinityIcon, Hexagon, Flame, Leaf, 
@@ -349,7 +350,7 @@ export default function DashboardPage() {
                         )}
                     </CardContent>
                     <CardFooter className="mt-4 p-4 bg-primary/10 rounded-b-lg border-t border-primary/20 flex items-center justify-center text-center">
-                        <Star className="h-6 w-6 text-yellow-400 mr-3 flex-shrink-0 animate-subtle-pulse" />
+                        <StarIcon className="h-6 w-6 text-yellow-400 mr-3 flex-shrink-0 animate-subtle-pulse" />
                         <div>
                             <p className="font-bold text-primary">{t('specialPrizeNoticeTitle')}</p>
                             <p className="text-sm text-muted-foreground font-semibold">{t('specialPrizeNoticeDescription')}</p>

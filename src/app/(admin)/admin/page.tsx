@@ -17,7 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library, LogOut } from 'lucide-react';
+import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library, LogOut, Star } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
   const handleAddCredits = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedUserForCredits || creditsToAdd <= 0) {
-      toast({ title: t('errorGenericTitle'), description: "Invalid user or credit amount.", variant: 'destructive' });
+      toast({ title: t('errorGenericTitle'), description: "Invalid user or star amount.", variant: 'destructive' });
       return;
     }
     setIsAddingCredits(true);
@@ -287,12 +287,12 @@ export default function AdminDashboardPage() {
                         </span>
                       </div>
                       <div className="mt-4 pt-4 border-t flex justify-between items-center">
-                        <p className="text-sm">Créditos: <span className="font-bold">{user.credits?.balance ?? t('creditsCouldNotBeFetched')}</span></p>
+                        <p className="text-sm">Estrelas: <span className="font-bold">{user.credits?.balance ?? t('creditsCouldNotBeFetched')}</span></p>
                         <div className="flex space-x-2">
                           <Dialog onOpenChange={(open) => { if (open) { setSelectedUserForCredits(user); setCreditsToAdd(0); } else { setSelectedUserForCredits(null); } }}>
                             <DialogTrigger asChild>
                               <Button variant="outline" size="icon">
-                                <Coins className="h-4 w-4" />
+                                <Star className="h-4 w-4" />
                               </Button>
                             </DialogTrigger>
                              <DialogContent>
@@ -384,7 +384,7 @@ export default function AdminDashboardPage() {
                             <Dialog onOpenChange={(open) => { if (open) { setSelectedUserForCredits(user); setCreditsToAdd(0); } else { setSelectedUserForCredits(null); } }}>
                                 <DialogTrigger asChild>
                                 <Button variant="outline" size="sm">
-                                    <Coins className="mr-1 h-4 w-4" /> {t('addCreditsButton')}
+                                    <Star className="mr-1 h-4 w-4" /> {t('addCreditsButton')}
                                 </Button>
                                 </DialogTrigger>
                                 <DialogContent>

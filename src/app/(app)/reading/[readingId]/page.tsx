@@ -11,7 +11,7 @@ import { getReadingById, type ReadingData } from '@/services/readingService';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy, Download, AlertTriangle, Shell } from 'lucide-react';
+import { Loader2, BookOpenText, VenetianMask, BrainCircuit, ArrowLeft, Sparkles, Image as ImageIcon, Library, Flower, Hand, Book, Mic2, Pyramid, PlayCircle, Grid3x3, BookCopy, Download, AlertTriangle, Shell, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { format } from 'date-fns';
 import { ptBR, enUS } from 'date-fns/locale';
@@ -141,7 +141,7 @@ export default function ViewReadingPage() {
     if ((userCredits?.balance ?? 0) < AUDIO_GENERATION_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
-            description: `Você precisa de pelo menos ${AUDIO_GENERATION_COST} crédito para gerar o áudio.`,
+            description: `Você precisa de pelo menos ${AUDIO_GENERATION_COST} estrela para gerar o áudio.`,
             variant: "destructive",
             action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
         });
@@ -163,7 +163,7 @@ export default function ViewReadingPage() {
 
         const deductionResult = await deductCredit(currentUser.uid, AUDIO_GENERATION_COST);
         if (!deductionResult.success) {
-            throw new Error(deductionResult.message || "Falha ao deduzir crédito.");
+            throw new Error(deductionResult.message || "Falha ao deduzir estrela.");
         }
         await refreshCredits();
         
@@ -672,7 +672,7 @@ export default function ViewReadingPage() {
                   variant="mystic-glow"
                 >
                     {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlayCircle className="mr-2 h-4 w-4" />}
-                    {isGeneratingAudio ? "Gerando narração..." : `Ouvir Leitura (-${AUDIO_GENERATION_COST} crédito)`}
+                    {isGeneratingAudio ? "Gerando narração..." : `Ouvir Leitura (-${AUDIO_GENERATION_COST} ${t('creditsUnit')})`}
                 </Button>
                 {audioUrl && (
                     <div className="mt-4 space-y-3 animate-fade-in">
