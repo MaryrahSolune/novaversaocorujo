@@ -7,7 +7,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, YinYang, Star as StarIcon, Flower } from 'lucide-react';
+import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, YinYang, Star as StarIcon, Flower, Gift } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
@@ -16,6 +16,7 @@ import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
+import { FallingGifts } from '@/components/FallingGifts';
 
 const oracleLinks = [
   { href: '/new-reading', icon: <VenetianMask />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
@@ -119,11 +120,15 @@ export default function DashboardPage() {
         })}
        </div>
 
-       <div className="mt-12 text-center">
+        <div className="my-12 text-center relative">
           <h2 className="text-2xl font-bold font-serif mb-4">{t('discoverYourPathTitle')}</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-6 font-semibold">
             {t('discoverYourPathDescription')}
           </p>
+          <div className="relative flex justify-center items-center my-8 h-48">
+            <FallingGifts />
+            <Gift className="h-32 w-32 text-yellow-400 animate-subtle-pulse drop-shadow-[0_0_10px_hsl(var(--accent))]"/>
+          </div>
           <div className="animated-aurora-background rounded-xl inline-block">
             <Image 
               src="/img/cartas.gif" 
