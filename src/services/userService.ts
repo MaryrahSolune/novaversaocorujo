@@ -27,6 +27,7 @@ export interface UserProfileData {
   role: 'user' | 'admin';
   birthChart?: BirthChartData;
   credits?: UserCreditsData;
+  lastRewardClaimDay?: number | null; // Guarda o dia (1-31) do último resgate
 }
 
 
@@ -49,7 +50,8 @@ export async function createUserProfileWithPassword(displayName: string, email: 
         credits: {
           balance: 3,
           freeCreditClaimed: false
-        }
+        },
+        lastRewardClaimDay: null,
     };
 
     try {

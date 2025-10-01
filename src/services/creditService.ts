@@ -48,6 +48,27 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
   }
 }
 
+/**
+ * Salva o dia do mês em que o usuário resgatou a recompensa.
+ * @param uid O ID do usuário.
+ * @returns Um objeto indicando o sucesso da operação.
+ */
+export async function claimSimpleReward(uid: string): Promise<{ success: boolean; message: string }> {
+  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
+  const dayOfMonth = new Date().getDate(); // Pega o dia atual (ex: 5, 17, 28)
+
+  try {
+    await update(userProfileRef, {
+      lastRewardClaimDay: dayOfMonth,
+    });
+    return { success: true, message: "Dia do resgate registrado com sucesso." };
+  } catch (error: any) {
+    console.error("Error claiming simple reward:", error);
+    return { success: false, message: error.message || "Ocorreu um erro ao registrar o resgate." };
+  }
+}
+
+
 export async function claimFreeCredit(uid: string): Promise<{ success: boolean; message: string; newBalance?: number }> {
     const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
     try {
