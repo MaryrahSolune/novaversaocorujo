@@ -266,7 +266,7 @@ export default function HomePage() {
               {oracles.map((oracle, index) => (
                 <div key={index} className="group [perspective:1000px]">
                   <div className={cn('relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)]', oracle.shadowColor)}>
-                    <div className="absolute inset-0 shiva-hero-bg rounded-xl"></div>
+                    <div className="absolute inset-0 shiva-hero-bg rounded-xl bg-cover bg-center"></div>
                     <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
                     <div className="relative p-6 h-full flex flex-col items-center text-center">
                       {React.cloneElement(oracle.icon, { className: cn(oracle.icon.props.className) })}
