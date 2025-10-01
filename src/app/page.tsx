@@ -1,6 +1,7 @@
 
 'use client';
 
+import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -273,7 +274,7 @@ export default function HomePage() {
                       <p className="font-signature text-2xl text-foreground/80">
                         {oracle.descriptionParts?.map((part, partIndex) => 
                           part.isHighlighted ? (
-                            <span key={partIndex} className={cn("font-bold", part.color || "text-accent")}>
+                            <span key={partIndex} className={cn("font-bold animate-neon-glow", part.color || "text-accent")}>
                               {part.text}
                             </span>
                           ) : (
