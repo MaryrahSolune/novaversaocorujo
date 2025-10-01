@@ -125,8 +125,12 @@ export default {
           '50%': { opacity: '0.8', filter: 'drop-shadow(0 0 12px currentColor) drop-shadow(0 0 5px currentColor)' },
         },
         'neon-glow': {
-          '0%, 100%': { 'text-shadow': '0 0 2px currentColor, 0 0 5px currentColor, 0 0 10px hsl(var(--accent))' },
-          '50%': { 'text-shadow': '0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px hsl(var(--accent))' },
+          '0%, 100%': {
+            'text-shadow': '0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px hsl(var(--accent) / 0.5), 0 0 20px hsl(var(--accent) / 0.5)'
+          },
+          '50%': {
+            'text-shadow': '0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px hsl(var(--accent) / 0.7), 0 0 40px hsl(var(--accent) / 0.7)'
+          },
         },
         'float-up-and-fade': {
           '0%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
@@ -211,7 +215,7 @@ export default {
         'pulse_slow': 'pulse_slow 6s infinite ease-in-out',
         'background-pan': 'animate-background-pan 15s linear infinite alternate',
         'subtle-glow': 'subtle-glow 3.5s ease-in-out infinite',
-        'neon-glow': 'neon-glow 2.5s ease-in-out infinite alternate',
+        'neon-glow': 'neon-glow 3s ease-in-out infinite alternate',
         'float-up': 'float-up-and-fade 1.5s ease-out forwards',
         'icon-flow': 'icon-color-flow 4s linear infinite',
         'text-gradient-flow': 'text-gradient-flow 4s ease infinite',
