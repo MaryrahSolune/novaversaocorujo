@@ -963,7 +963,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     freeCreditClaimFailedToast: "Falha ao resgatar estrela gratuita. Tente novamente mais tarde.",
     ourOraclesTitle: "Nossos Oráculos",
     ourOraclesSubtitle: "Explore a sabedoria das Cartas, Mesa Real, Sonhos, Astrologia, Búzios, I Ching, Ogham e Yidams.",
-    missionIntuitionTitle: "Seu Tarôt",
+    missionIntuitionTitle: "Seu Tarô",
     missionIntuitionDescription: "Carregue sua tiragem de tarô para obter a interpretação mística e ainda Aprenda Tarô com a Mestra Coruja.",
     missionPrecisionTitle: 'Interpretação de Sonhos',
     missionPrecisionDescription: 'descreva seu sonho detalhado para obter interpretação profética',
