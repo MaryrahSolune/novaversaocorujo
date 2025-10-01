@@ -1,98 +1,41 @@
+
 {
   "rules": {
-    // Nó 'users': armazena todos os dados dos usuários.
     "users": {
-
-      // Regra de leitura para o nó 'users'.
-      // ".read": true
-      // Esta linha permite que QUALQUER pessoa (autenticada ou não) leia a lista completa de usuários.
-      // Isso é necessário para que a função de login possa pesquisar por um e-mail sem que o usuário esteja logado.
-      // Apesar de aberto para leitura, apenas os dados são visíveis, a segurança de escrita é mantida.
-      ".read": true,
-
-      // Regra de indexação.
-      // ".indexOn": "profile/email"
-      // Otimiza o banco de dados para buscas rápidas pelo campo 'email' dentro de 'profile'.
-      // Essencial para a eficiência da função de login 'getUserProfileByEmail'.
       ".indexOn": "profile/email",
-
-      // Variável '$uid': representa o ID de um usuário específico.
+      ".read": true,
       "$uid": {
-
-        // Regra de escrita para o nó de um usuário específico (ex: /users/user1_uid).
-        // ".write": "auth != null && auth.uid == $uid"
-        // Permite que um usuário escreva em seu próprio nó de dados.
-        // Condições:
-        // 1. O usuário deve estar autenticado ('auth != null').
-        // 2. O ID do usuário autenticado ('auth.uid') deve ser o mesmo do nó que ele está tentando modificar ('$uid').
-        // Esta é a regra principal que permite que um usuário salve suas recompensas, leituras e atualize o perfil.
-        ".write": "auth != null && auth.uid == $uid",
-        
-        // Nó 'profile': armazena as informações do perfil do usuário.
+        ".write": "auth != null && auth.uid == $uid && (newData.child('profile/role').val() === data.child('profile/role').val() || data.child('profile/role').val() == null)",
         "profile": {
-
-          // Regra de leitura para o nó 'profile'.
-          // ".read": true
-          // Garante que o perfil do usuário possa ser lido, uma vez que o acesso ao nó pai ('$uid') já foi verificado.
-          // Esta regra é redundante, pois a leitura já é permitida pela regra ".read": true em "users", mas a mantemos por clareza.
-          ".read": true,
-
-          // Nó 'role': controla a função do usuário (user ou admin).
-          "role": {
-            // Regra de escrita para o campo 'role'.
-            // Esta é uma regra de segurança crítica para impedir que usuários se promovam a administradores.
-            // ".write": "..."
-            // Condições para permitir a escrita:
-            // 1. O usuário deve estar autenticado.
-            // 2. E UMA das seguintes condições deve ser verdadeira:
-            //    a) O usuário que está escrevendo é o dono do perfil (auth.uid == $uid),
-            //       o novo valor é 'user', e ou o campo 'role' não existia antes ou já era 'user'.
-            //    OU
-            //    b) O usuário que está escrevendo já é um administrador.
-            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
-          }
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
+        },
+        "readings": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+          ".indexOn": "interpretationTimestamp"
         }
       }
     },
-
-    // Nó 'ipFreeCreditClaims': armazena um registro de IPs que já resgataram o crédito inicial gratuito.
     "ipFreeCreditClaims": {
       "$hashedIp": {
-        // Bloqueia completamente a leitura e a escrita deste nó por parte dos clientes.
-        // Apenas o servidor (com credenciais de administrador) pode interagir aqui.
-        // Isso protege a privacidade dos IPs e previne fraudes.
         ".read": false,
         ".write": false
       }
     },
-
-    // Nó 'dailyRewards': armazena as configurações do ciclo de recompensas diárias.
     "dailyRewards": {
-      // O ciclo de recompensas pode ser lido por qualquer usuário autenticado.
       "cycle": {
         ".read": "auth != null",
-        // Apenas administradores podem modificar o ciclo de recompensas.
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
-
-    // Nó 'dreamDictionary': armazena o dicionário de sonhos.
      "dreamDictionary": {
-      // Qualquer usuário autenticado pode ler o dicionário.
       ".read": "auth != null",
-      // Apenas administradores podem escrever ou modificar as entradas do dicionário.
       "$letter": {
         ".write": "auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
       }
     },
-
-    // Nó 'metadata': armazena metadados sobre o aplicativo, como a contagem de usuários.
     "metadata": {
-      // O contador de usuários pode ser lido por qualquer pessoa.
       "userCount": {
         ".read": true,
-        // A escrita no contador de usuários só é permitida se o novo valor for exatamente o valor antigo + 1,
-        // ou se o valor antigo não existia e o novo valor é 1. Isso garante que ele só possa ser incrementado.
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
