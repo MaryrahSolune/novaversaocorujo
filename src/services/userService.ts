@@ -25,8 +25,6 @@ export interface UserProfileData {
     gradient: string;
   } | null;
   role: 'user' | 'admin';
-  dailyRewardStreak: number;
-  lastClaimTimestamp: number | null;
   birthChart?: BirthChartData;
   credits?: UserCreditsData;
 }
@@ -47,8 +45,6 @@ export async function createUserProfileWithPassword(displayName: string, email: 
         password_DO_NOT_USE: password_DO_NOT_USE, // **RISCO DE SEGURANÇA**
         createdAt: serverTimestamp(),
         role: 'user',
-        dailyRewardStreak: 0,
-        lastClaimTimestamp: null,
         avatar: null,
         credits: {
           balance: 3,

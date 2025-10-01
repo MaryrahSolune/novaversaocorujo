@@ -6,7 +6,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getAllUserProfiles, deleteUserRtdbData, type UserProfileData } from '@/services/userService';
 import { adminAddCredits, getUserCredits, type UserCreditsData } from '@/services/creditService';
-import { getRewardCycle, setRewardForDay, type DailyReward } from '@/services/rewardService';
 import { getDictionaryLetterContent, updateDreamDictionaryEntry } from '@/services/dictionaryService';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -28,15 +27,6 @@ interface UserWithCredits extends UserProfileData {
   credits?: UserCreditsData | null;
 }
 
-const mysticalIconNames = [
-  'Gem', 'Sparkles', 'Moon', 'Sun', 'Star',
-  'Crown', 'Feather', 'Key', 'Scroll', 'Eye',
-  'BrainCircuit', 'Shield', 'Pyramid', 'Infinity', 'Hexagon',
-  'Flower', 'Flame', 'Leaf', 'Cat', 'Bird',
-  'Bot', 'Cloud', 'Dna', 'Fish', 'Ghost',
-  'Grape', 'Zap', 'Pentagon', 'Rainbow', 'Heart'
-];
-
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
 
 export default function AdminDashboardPage() {
@@ -49,11 +39,6 @@ export default function AdminDashboardPage() {
   const [selectedUserForCredits, setSelectedUserForCredits] = useState<UserWithCredits | null>(null);
   const [creditsToAdd, setCreditsToAdd] = useState<number>(0);
   const [isAddingCredits, setIsAddingCredits] = useState(false);
-
-  const [rewardCycle, setRewardCycle] = useState<DailyReward[]>([]);
-  const [isLoadingRewards, setIsLoadingRewards] = useState(true);
-  const [editingReward, setEditingReward] = useState<DailyReward | null>(null);
-  const [isSavingReward, setIsSavingReward] = useState(false);
 
   const [selectedDictionaryLetter, setSelectedDictionaryLetter] = useState('A');
   const [dictionaryContent, setDictionaryContent] = useState('');
@@ -79,19 +64,6 @@ export default function AdminDashboardPage() {
   }, [t, toast]);
 
 
-  const fetchRewardCycle = useCallback(async () => {
-    setIsLoadingRewards(true);
-    try {
-      const cycle = await getRewardCycle();
-      setRewardCycle(cycle);
-    } catch (error) {
-      console.error("Error fetching reward cycle:", error);
-      toast({ title: t('errorGenericTitle'), description: String(error) || t('genericErrorDescription'), variant: 'destructive' });
-    } finally {
-      setIsLoadingRewards(false);
-    }
-  }, [t, toast]);
-
   const fetchDictionaryEntry = useCallback(async (letter: string) => {
     setIsLoadingDictionary(true);
     try {
@@ -107,9 +79,8 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     if (adminProfile?.role === 'admin') {
       fetchUsersAndCredits();
-      fetchRewardCycle();
     }
-  }, [adminProfile, fetchUsersAndCredits, fetchRewardCycle]);
+  }, [adminProfile, fetchUsersAndCredits]);
 
   useEffect(() => {
     if (adminProfile?.role === 'admin') {
@@ -161,27 +132,6 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const handleSaveReward = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingReward) return;
-    setIsSavingReward(true);
-    try {
-      const { day, ...rewardData } = editingReward;
-      const result = await setRewardForDay(day, rewardData);
-       if (result.success) {
-        toast({ title: t('mysticInsights'), description: t('rewardUpdateSuccess') });
-        await fetchRewardCycle();
-        setEditingReward(null);
-      } else {
-        toast({ title: t('errorGenericTitle'), description: result.message || t('rewardUpdateError'), variant: 'destructive' });
-      }
-    } catch (error: any) {
-       toast({ title: t('errorGenericTitle'), description: error.message || t('rewardUpdateError'), variant: 'destructive' });
-    } finally {
-      setIsSavingReward(false);
-    }
-  };
-
   const handleSaveDictionaryEntry = async () => {
     setIsSavingDictionary(true);
     try {
@@ -209,12 +159,6 @@ export default function AdminDashboardPage() {
       </div>
     );
   }
-
-  const rewardTypeOptions: { value: DailyReward['type']; labelKey: 'rewardTypeCredits' | 'rewardTypeEbook' | 'rewardTypeTarotReading' }[] = [
-    { value: 'credits', labelKey: 'rewardTypeCredits' },
-    { value: 'ebook', labelKey: 'rewardTypeEbook' },
-    { value: 'tarot_reading', labelKey: 'rewardTypeTarotReading' },
-  ];
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
@@ -507,115 +451,6 @@ export default function AdminDashboardPage() {
           </CardContent>
         </div>
       </Card>
-
-
-      {/* Daily Rewards Management Section */}
-      <Card className="shadow-xl animated-aurora-background">
-        <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
-          <CardHeader>
-            <CardTitle className="text-2xl font-serif flex items-center">
-              <Gift className="h-7 w-7 mr-3 text-primary" />
-              {t('manageDailyRewardsTitle')}
-            </CardTitle>
-            <CardDescription>{t('manageDailyRewardsDescription')}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isLoadingRewards ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
-                {Array.from({ length: 30 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-lg" />)}
-              </div>
-            ) : (
-               <Dialog onOpenChange={(open) => !open && setEditingReward(null)}>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
-                  {rewardCycle.map((reward) => (
-                    <DialogTrigger key={reward.day} asChild>
-                      <Card 
-                        onClick={() => setEditingReward(reward)}
-                        className="cursor-pointer hover:border-primary transition-colors flex flex-col items-center justify-center p-2 text-center"
-                      >
-                        <CardHeader className="p-1">
-                          <CardDescription>{t('dayLabel', {day: reward.day})}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="p-1 flex-grow flex flex-col items-center justify-center">
-                          <p className="text-sm font-semibold">{reward.title}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {reward.value} {t(rewardTypeOptions.find(opt => opt.value === reward.type)?.labelKey ?? 'rewardTypeCredits')}
-                          </p>
-                        </CardContent>
-                      </Card>
-                    </DialogTrigger>
-                  ))}
-                </div>
-                {editingReward && (
-                  <DialogContent>
-                    <form onSubmit={handleSaveReward}>
-                      <DialogHeader>
-                        <DialogTitle>{t('editRewardForDay', { day: editingReward.day })}</DialogTitle>
-                      </DialogHeader>
-                      <div className="grid gap-4 py-4">
-                        <div className="space-y-1">
-                          <Label htmlFor="reward-title">{t('rewardTitleLabel')}</Label>
-                          <Input id="reward-title" value={editingReward.title} onChange={(e) => setEditingReward({...editingReward, title: e.target.value})} placeholder={t('rewardTitlePlaceholder')}/>
-                        </div>
-                        <div className="space-y-1">
-                          <Label htmlFor="reward-type">{t('rewardTypeLabel')}</Label>
-                          <Select
-                            value={editingReward.type}
-                            onValueChange={(value) => setEditingReward({ ...editingReward, type: value as DailyReward['type'] })}
-                          >
-                            <SelectTrigger id="reward-type">
-                              <SelectValue placeholder="Selecione o tipo" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {rewardTypeOptions.map(option => (
-                                <SelectItem key={option.value} value={option.value}>
-                                  {t(option.labelKey)}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <div className="space-y-1">
-                          <Label htmlFor="reward-value">{t('rewardValueLabel')}</Label>
-                          <Input id="reward-value" type="number" value={editingReward.value} onChange={(e) => setEditingReward({...editingReward, value: parseInt(e.target.value, 10) || 0})} placeholder={t('rewardValuePlaceholder')}/>
-                        </div>
-                         <div className="space-y-1">
-                          <Label htmlFor="reward-icon">{t('rewardIconLabel')}</Label>
-                           <Select
-                            value={editingReward.iconName}
-                            onValueChange={(value) => setEditingReward({ ...editingReward, iconName: value })}
-                          >
-                            <SelectTrigger id="reward-icon">
-                              <SelectValue placeholder="Selecione um ícone" />
-                            </SelectTrigger>
-                            <SelectContent>
-                               <ScrollArea className="h-72">
-                                {mysticalIconNames.map(iconName => (
-                                  <SelectItem key={iconName} value={iconName}>
-                                    {iconName}
-                                  </SelectItem>
-                                ))}
-                              </ScrollArea>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                      <DialogFooter>
-                        <DialogClose asChild><Button variant="outline" type="button">{t('cancelButton')}</Button></DialogClose>
-                        <Button type="submit" disabled={isSavingReward}>
-                          {isSavingReward ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                          {isSavingReward ? t('savingButton') : t('saveRewardButton')}
-                        </Button>
-                      </DialogFooter>
-                    </form>
-                  </DialogContent>
-                )}
-               </Dialog>
-            )}
-          </CardContent>
-        </div>
-      </Card>
-      
     </div>
   );
 }
