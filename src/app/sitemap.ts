@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/mesa-real',
     '/ogham',
     '/yidams',
+    '/rewards',
   ];
 
   return staticRoutes.map((route) => ({
