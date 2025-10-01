@@ -263,7 +263,7 @@ export default function HomePage() {
                         <>
                           {oracle.descriptionParts?.map((part, partIndex) => 
                             part.isHighlighted ? (
-                              <span key={partIndex} className={cn("font-signature text-2xl", part.color || "text-accent")}>
+                              <span key={partIndex} className={cn("font-signature text-2xl animate-neon-glow", part.color || "text-accent")}>
                                 {part.text}
                               </span>
                             ) : (
