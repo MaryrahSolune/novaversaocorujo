@@ -84,6 +84,7 @@ export default function HomePage() {
         { text: " para obter a interpretação mística da ", isHighlighted: false },
         { text: "Mestra Coruja.", isHighlighted: true, color: "text-yellow-400" },
       ],
+      shadowColor: 'shadow-yellow-400/30'
     },
     {
       icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
@@ -93,6 +94,7 @@ export default function HomePage() {
         { text: "Sonhos", isHighlighted: true, color: "text-pink-400" },
         { text: " detalhados para obter interpretação profética.", isHighlighted: false },
       ],
+      shadowColor: 'shadow-pink-400/30'
     },
     {
       icon: <Library className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -102,6 +104,7 @@ export default function HomePage() {
         { text: "foto da tiragem de seu Baralho Cigano", isHighlighted: true, color: "text-blue-400" },
         { text: " e receba a mensagem com a sua Energia Personalizada.", isHighlighted: false },
       ],
+      shadowColor: 'shadow-blue-400/30'
     },
     {
       icon: <Grid3x3 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -110,7 +113,8 @@ export default function HomePage() {
         { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
         { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-red-400" },
         { text: ".", isHighlighted: false }
-      ]
+      ],
+      shadowColor: 'shadow-red-400/30'
     },
     {
       icon: <BookCopy className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -120,6 +124,7 @@ export default function HomePage() {
         { text: "Oráculo Chinês", isHighlighted: true, color: "text-green-400" },
         { text: " para obter sabedoria.", isHighlighted: false },
       ],
+      shadowColor: 'shadow-green-400/30'
     },
     {
       icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -128,7 +133,8 @@ export default function HomePage() {
         { text: "Vibre na frequência das ", isHighlighted: false },
         { text: "Árvores Sagradas", isHighlighted: true, color: "text-amber-700" },
         { text: " e inicie sua Descoberta Espiritual.", isHighlighted: false },
-      ]
+      ],
+      shadowColor: 'shadow-amber-700/30'
     },
      {
       icon: <Shell className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -140,6 +146,7 @@ export default function HomePage() {
         { text: "Orixás", isHighlighted: true, color: "text-cyan-400" },
         { text: ".", isHighlighted: false },
       ],
+      shadowColor: 'shadow-cyan-400/30'
     },
     {
       icon: <Flower className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -148,6 +155,7 @@ export default function HomePage() {
         { text: "Escolha uma carta a aprenda sobre ", isHighlighted: false },
         { text: "A Divindade de sua jornada.", isHighlighted: true, color: "text-orange-400" },
       ],
+      shadowColor: 'shadow-orange-400/30'
     },
     {
       icon: <Sparkles className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -158,6 +166,7 @@ export default function HomePage() {
         { text: " e receba diariamente mensagens dos ", isHighlighted: false },
         { text: "Cosmos.", isHighlighted: true, color: "text-purple-400" },
       ],
+      shadowColor: 'shadow-purple-400/30'
     }
   ];
 
@@ -255,7 +264,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {oracles.map((oracle, index) => (
                 <div key={index} className="group">
-                  <Card className="bg-card/80 p-6 h-full flex flex-col items-center text-center backdrop-blur-sm transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-accent/20">
+                  <div className={cn('p-6 h-full flex flex-col items-center text-center backdrop-blur-sm transition-all duration-300 ease-in-out hover:scale-105 rounded-xl bg-card/80 shadow-lg hover:shadow-2xl', oracle.shadowColor)}>
                     {oracle.icon}
                     <h3 className="text-xl font-bold mb-3">{t(oracle.titleKey as any)}</h3>
                     <p className="text-lg font-semibold text-foreground/80">
@@ -273,7 +282,7 @@ export default function HomePage() {
                         </>
                       )}
                     </p>
-                  </Card>
+                  </div>
                 </div>
               ))}
             </div>

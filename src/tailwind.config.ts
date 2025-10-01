@@ -22,6 +22,17 @@ export default {
         'sacred-geometry-pattern': "url('/img/sacred_geometry_pattern.png')",
         'mesa-real-bg': "url('/img/toalha-mesa-real.jpeg')",
       },
+      boxShadow: {
+        'yellow-400/30': '0 0 25px 5px rgba(250, 204, 21, 0.3)',
+        'pink-400/30': '0 0 25px 5px rgba(244, 114, 182, 0.3)',
+        'blue-400/30': '0 0 25px 5px rgba(96, 165, 250, 0.3)',
+        'red-400/30': '0 0 25px 5px rgba(248, 113, 113, 0.3)',
+        'green-400/30': '0 0 25px 5px rgba(74, 222, 128, 0.3)',
+        'amber-700/30': '0 0 25px 5px rgba(180, 83, 9, 0.3)',
+        'cyan-400/30': '0 0 25px 5px rgba(34, 211, 238, 0.3)',
+        'orange-400/30': '0 0 25px 5px rgba(251, 146, 60, 0.3)',
+        'purple-400/30': '0 0 25px 5px rgba(192, 132, 252, 0.3)',
+      },
       colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
@@ -126,10 +137,10 @@ export default {
         },
         'neon-glow': {
           '0%, 100%': {
-            'text-shadow': '0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px hsl(var(--accent) / 0.5), 0 0 20px hsl(var(--accent) / 0.5)'
+            'text-shadow': '0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px hsl(var(--accent) / 0.5), 0 0 30px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.2)'
           },
           '50%': {
-            'text-shadow': '0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px hsl(var(--accent) / 0.7), 0 0 40px hsl(var(--accent) / 0.7)'
+            'text-shadow': '0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px hsl(var(--accent) / 0.7), 0 0 60px hsl(var(--accent) / 0.7), 0 0 80px hsl(var(--accent) / 0.2)'
           },
         },
         'float-up-and-fade': {
