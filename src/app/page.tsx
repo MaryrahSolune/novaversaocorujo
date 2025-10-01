@@ -76,7 +76,7 @@ export default function HomePage() {
 
   const oracles = [
     {
-      icon: <Wand2 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
+      icon: <Wand2 className="h-10 w-10 text-yellow-400 mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
       descriptionParts: [
         { text: "Carregue a ", isHighlighted: false },
@@ -87,7 +87,7 @@ export default function HomePage() {
       shadowColor: 'shadow-yellow-400/30'
     },
     {
-      icon: <Brain className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12" />,
+      icon: <Brain className="h-10 w-10 text-pink-400 mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionPrecisionTitle",
        descriptionParts: [
         { text: "Descreva seus ", isHighlighted: false },
@@ -97,7 +97,7 @@ export default function HomePage() {
       shadowColor: 'shadow-pink-400/30'
     },
     {
-      icon: <Library className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <Library className="h-10 w-10 text-blue-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "ciganoReadingType",
       descriptionParts: [
         { text: "Carregue a ", isHighlighted: false },
@@ -107,7 +107,7 @@ export default function HomePage() {
       shadowColor: 'shadow-blue-400/30'
     },
     {
-      icon: <Grid3x3 className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <Grid3x3 className="h-10 w-10 text-red-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "mesaRealTitle",
       descriptionParts: [
         { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
@@ -117,7 +117,7 @@ export default function HomePage() {
       shadowColor: 'shadow-red-400/30'
     },
     {
-      icon: <BookCopy className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <BookCopy className="h-10 w-10 text-green-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "iChingOracle",
       descriptionParts: [
         { text: "Consulte o antigo ", isHighlighted: false },
@@ -127,7 +127,7 @@ export default function HomePage() {
       shadowColor: 'shadow-green-400/30'
     },
     {
-      icon: <OghamIcon className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <OghamIcon className="h-10 w-10 text-amber-700 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "oghamOracleTitle",
        descriptionParts: [
         { text: "Vibre na frequência das ", isHighlighted: false },
@@ -137,7 +137,7 @@ export default function HomePage() {
       shadowColor: 'shadow-amber-700/30'
     },
      {
-      icon: <Shell className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <Shell className="h-10 w-10 text-cyan-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "buziosOracle",
        descriptionParts: [
         { text: "Consulte os ", isHighlighted: false },
@@ -149,7 +149,7 @@ export default function HomePage() {
       shadowColor: 'shadow-cyan-400/30'
     },
     {
-      icon: <Flower className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <Flower className="h-10 w-10 text-orange-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "yidamsPathTitle",
       descriptionParts: [
         { text: "Escolha uma carta a aprenda sobre ", isHighlighted: false },
@@ -158,7 +158,7 @@ export default function HomePage() {
       shadowColor: 'shadow-orange-400/30'
     },
     {
-      icon: <Sparkles className="h-10 w-10 text-accent mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <Sparkles className="h-10 w-10 text-purple-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "astrology",
       descriptionParts: [
         { text: "Veja sua configuração ", isHighlighted: false },
