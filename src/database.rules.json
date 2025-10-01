@@ -7,7 +7,10 @@
       "$uid": {
         ".write": "auth != null && auth.uid == $uid && (newData.child('profile/role').val() === data.child('profile/role').val() || data.child('profile/role').val() == null)",
         "profile": {
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+          "lastRewardClaimDay": {
+            ".write": "auth != null && auth.uid == $uid"
+          }
         },
         "readings": {
           ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
