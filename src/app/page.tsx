@@ -270,8 +270,8 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
                     <div className="relative p-6 h-full flex flex-col items-center text-center">
                       {React.cloneElement(oracle.icon, { className: cn(oracle.icon.props.className) })}
-                      <h3 className="font-serif text-2xl font-bold mb-3">{t(oracle.titleKey as any)}</h3>
-                      <p className="font-signature text-2xl text-foreground/80">
+                      <h3 className="font-serif text-2xl font-bold mb-3 drop-shadow-md">{t(oracle.titleKey as any)}</h3>
+                      <p className="font-signature text-2xl text-foreground/80 drop-shadow-md">
                         {oracle.descriptionParts?.map((part, partIndex) => 
                           part.isHighlighted ? (
                             <span key={partIndex} className={cn("font-bold animate-neon-glow", part.color || "text-accent")}>
