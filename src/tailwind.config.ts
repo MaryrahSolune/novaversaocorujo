@@ -137,10 +137,10 @@ export default {
         },
         'neon-glow': {
           '0%, 100%': {
-            'text-shadow': '0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px hsl(var(--accent) / 0.5), 0 0 30px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.2)'
+            textShadow: '0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px hsl(var(--accent) / 0.5), 0 0 30px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.2)'
           },
           '50%': {
-            'text-shadow': '0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px hsl(var(--accent) / 0.7), 0 0 60px hsl(var(--accent) / 0.7), 0 0 80px hsl(var(--accent) / 0.2)'
+            textShadow: '0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px hsl(var(--accent) / 0.7), 0 0 60px hsl(var(--accent) / 0.7), 0 0 80px hsl(var(--accent) / 0.2)'
           },
         },
         'float-up-and-fade': {

@@ -263,25 +263,25 @@ export default function HomePage() {
             <p className="text-lg font-bold text-muted-foreground mb-12 max-w-2xl mx-auto">{t('ourOraclesSubtitle')}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {oracles.map((oracle, index) => (
-                <div key={index} className="group">
-                  <div className={cn('p-6 h-full flex flex-col items-center text-center backdrop-blur-sm transition-all duration-300 ease-in-out hover:scale-105 rounded-xl bg-card/80 shadow-lg hover:shadow-2xl', oracle.shadowColor)}>
-                    {oracle.icon}
-                    <h3 className="text-xl font-bold mb-3">{t(oracle.titleKey as any)}</h3>
-                    <p className="text-lg font-semibold text-foreground/80">
-                      {oracle.descriptionKey ? t(oracle.descriptionKey as any) : (
-                        <>
-                          {oracle.descriptionParts?.map((part, partIndex) => 
-                            part.isHighlighted ? (
-                              <span key={partIndex} className={cn("font-signature text-2xl animate-neon-glow", part.color || "text-accent")}>
-                                {part.text}
-                              </span>
-                            ) : (
-                              <span key={partIndex}>{part.text}</span>
-                            )
-                          )}
-                        </>
-                      )}
-                    </p>
+                <div key={index} className="group [perspective:1000px]">
+                  <div className={cn('relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)]', oracle.shadowColor)}>
+                    <div className="absolute inset-0 shiva-hero-bg rounded-xl"></div>
+                    <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
+                    <div className="relative p-6 h-full flex flex-col items-center text-center">
+                      {React.cloneElement(oracle.icon, { className: cn(oracle.icon.props.className) })}
+                      <h3 className="font-serif text-2xl font-bold mb-3">{t(oracle.titleKey as any)}</h3>
+                      <p className="font-signature text-2xl text-foreground/80">
+                        {oracle.descriptionParts?.map((part, partIndex) => 
+                          part.isHighlighted ? (
+                            <span key={partIndex} className={cn("font-bold", part.color || "text-accent")}>
+                              {part.text}
+                            </span>
+                          ) : (
+                            <span key={partIndex}>{part.text}</span>
+                          )
+                        )}
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -410,8 +410,7 @@ export default function HomePage() {
              <div className="flex gap-4 items-center justify-center">
                 <Link href="/about" className="text-xs hover:underline underline-offset-4">Sobre Nós</Link>
                 <Link href="/terms" className="text-xs hover:underline underline-offset-4">Termos de Serviço</Link>
-                <Link href="/privacy" className="text-xs hover:underline underline-offset-4">Política de Privacidade</Link>
-                <Link href="/contact" className="text-xs hover:underline underline-offset-4">Contato</Link>
+                <Link href="/privacy" className="text-xs hover:underline underline-offset-4">Contato</Link>
             </div>
           </div>
       </footer>
