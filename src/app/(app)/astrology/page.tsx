@@ -529,7 +529,7 @@ export default function AstrologyPage() {
       )}
       
       {showDecanateResults && decanateResult && (
-        <div className="relative">
+        <div className="space-y-8">
            <div className="text-center mb-8 max-w-5xl mx-auto">
               <div className="flex justify-center items-center gap-4">
                 <h2 className="text-5xl font-serif text-foreground">
@@ -591,8 +591,7 @@ export default function AstrologyPage() {
                     <ElementCard elementData={elementResult} isLoading={isLoadingElement} />
                 </div>
 
-                <div className="md:col-span-3 space-y-8 relative">
-                     <FallingGifts />
+                <div className="md:col-span-3 space-y-8">
                      {isLoadingImage ? (
                         <Skeleton className="h-[40rem] w-full rounded-lg" />
                      ) : astralImage?.imageUri && (
