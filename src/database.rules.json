@@ -2,7 +2,7 @@
 {
   "rules": {
     "users": {
-      ".read": true,
+      ".read": false,
       ".indexOn": "profile/email",
       "$uid": {
         ".write": "auth != null && auth.uid == $uid && (newData.child('profile/role').val() === data.child('profile/role').val() || data.child('profile/role').val() == null)",
