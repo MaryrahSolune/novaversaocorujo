@@ -460,7 +460,7 @@ export default function ViewReadingPage() {
                             data-ai-hint="enchanted tree tarot card"
                             width={512}
                             height={512}
-                            className="w-full h-auto object-contain relative z-10 bg-black/10"
+                            className="w-full h-auto object-cover relative z-10 bg-black/10"
                         />
                     </div>
                   </div>
@@ -540,18 +540,18 @@ export default function ViewReadingPage() {
                           "{reading.mandalaCouncil}"
                         </blockquote>
                       )}
-                      <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg">
-                          <Image
-                          src={reading.mandalaImageUri}
-                          alt="Mandala de cura gerada para a leitura"
-                          data-ai-hint="healing energy mandala"
-                          width={1024}
-                          height={1024}
-                          className="w-full h-auto object-contain relative z-10 bg-black/10"
-                          />
-                      </div>
-                  </div>
-                )}
+                      <div className="flex justify-center">
+                                <Image
+                                src={reading.mandalaImageUri}
+                                alt="Mandala de cura gerada para a leitura"
+                                data-ai-hint="healing energy mandala"
+                                width={1024}
+                                height={1024}
+                                className="w-full max-w-full h-auto object-contain"
+                                />
+                            </div>
+                        </div>
+                    )}
 
                 <div className="space-y-4 pt-4">
                     <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Mic2 className="mr-2 h-5 w-5"/>{t('yidamsMantraLabel')}</h3>
