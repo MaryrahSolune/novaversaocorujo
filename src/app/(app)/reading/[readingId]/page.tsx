@@ -460,7 +460,7 @@ export default function ViewReadingPage() {
                             data-ai-hint="enchanted tree tarot card"
                             width={512}
                             height={512}
-                            className="w-full h-auto object-cover relative z-10 bg-black/10"
+                            className="w-full h-full object-cover relative z-10 bg-black/10"
                         />
                     </div>
                   </div>
