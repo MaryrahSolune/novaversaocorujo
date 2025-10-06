@@ -53,13 +53,6 @@ export default function HomePage() {
       reverse: false,
     },
     {
-      titleKey: 'prizeEbooksTitle',
-      descriptionKey: 'prizeEbooksDescription',
-      imgSrc: '/img/livro777.png',
-      imgHint: 'exclusive ebook',
-      reverse: true,
-    },
-    {
       titleKey: 'prizeDigitalTarotTitle',
       descriptionKey: 'prizeDigitalTarotDescription',
       imgSrc: '/img/tar2.png',
