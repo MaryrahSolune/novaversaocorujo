@@ -14,7 +14,7 @@ import { useState } from 'react';
 
 const creditPackagesData = (t: Function) => [
   { id: 4, name: t('freeTrialPack'), credits: 1, priceBRL: 0, description: t('freeTrialPackDescription'), popular: false, icon: <Gift className="h-5 w-5 text-green-500" /> },
-  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 10, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" /> },
+  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" /> },
   { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" /> },
   { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" /> },
 ];
