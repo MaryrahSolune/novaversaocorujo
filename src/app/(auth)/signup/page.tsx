@@ -141,7 +141,7 @@ export default function SignupPage() {
           </p>
         </CardFooter>
       </Card>
-      <Image src="/img/VITROLA COSMOS.gif" alt="Vitrola Cósmica" width={420} height={420} unoptimized className="mx-auto mt-8" data-ai-hint="cosmic record player"/>
+      <Image src="/img/VITROLA COSMOS.gif" alt="Vitrola Cósmica" width={588} height={588} unoptimized className="mx-auto mt-8" data-ai-hint="cosmic record player"/>
     </>
   );
 }
