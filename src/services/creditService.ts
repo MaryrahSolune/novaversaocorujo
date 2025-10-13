@@ -49,13 +49,13 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
 }
 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; }> {
-    const userProfileRef = ref(rtdb, `users/${uid}/profile`);
+    const userRef = ref(rtdb, `users/${uid}`); // Correção: A referência agora é o nó do usuário
 
     try {
-        const result = await runTransaction(userProfileRef, (profile) => {
-            if (profile) {
+        const result = await runTransaction(userRef, (user) => {
+            if (user && user.profile) {
                 const now = Date.now();
-                const lastClaim = profile.lastClaimTimestamp || 0;
+                const lastClaim = user.profile.lastClaimTimestamp || 0;
                 const twentyFourHours = 24 * 60 * 60 * 1000;
 
                 // Check if 24 hours have passed
@@ -66,23 +66,23 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
 
                 // Reset streak if more than 48 hours have passed
                 if (now - lastClaim > 2 * twentyFourHours) {
-                    profile.dailyRewardStreak = 1;
+                    user.profile.dailyRewardStreak = 1;
                 } else {
-                    profile.dailyRewardStreak = (profile.dailyRewardStreak || 0) + 1;
+                    user.profile.dailyRewardStreak = (user.profile.dailyRewardStreak || 0) + 1;
                 }
                 
                 // Cap streak at 30
-                if (profile.dailyRewardStreak > 30) {
-                    profile.dailyRewardStreak = 1;
+                if (user.profile.dailyRewardStreak > 30) {
+                    user.profile.dailyRewardStreak = 1;
                 }
 
-                if (!profile.credits) {
-                    profile.credits = { balance: 0, freeCreditClaimed: false };
+                if (!user.profile.credits) {
+                    user.profile.credits = { balance: 0, freeCreditClaimed: false };
                 }
-                profile.credits.balance = (profile.credits.balance || 0) + 1;
-                profile.lastClaimTimestamp = now;
+                user.profile.credits.balance = (user.profile.credits.balance || 0) + 1;
+                user.profile.lastClaimTimestamp = now;
             }
-            return profile;
+            return user;
         });
 
         if (result.committed) {
@@ -170,4 +170,3 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     return { success: false, message: error.message || "An error occurred while adding credits." };
   }
 }
-
