@@ -1,4 +1,3 @@
-
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -651,8 +650,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     prizeCreditsDescription: "Accumulate stars to unlock tarot and dream interpretations whenever you need them. Your main currency for wisdom.",
     prizeEbooksTitle: "Exclusive E-books",
     prizeEbooksDescription: "Gain access to e-books on esotericism, tarot guides, and spiritual deepening, written by experts.",
-    prizeDigitalTarotTitle: "Reading and Interpretation of your Tarot",
-    prizeDigitalTarotDescription: "Gain access to the Gipsy Deck arranged in a Royal Spread, unveiling all aspects of your life, from love to work, from the spiritual to the material. A complete vision of your destiny.",
+    prizeDigitalTarotTitle: "Tarot Reading",
+    prizeDigitalTarotDescription: "Let the Mystic Owl read your Tarot. Upload the photo of your spread and receive a deep and spiritual interpretation, connecting the archetypes to your personal journey. A holistic vision to illuminate your path.",
     prizePhysicalTarotTitle: "Physical Tarots",
     prizePhysicalTarotDescription: "You can win beautifully illustrated physical tarot decks, sent directly to your home as a special prize.",
     prizeImageAlt: "Prize image: {prizeName}",
@@ -1009,8 +1008,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     prizeCreditsDescription: "Acumule estrelas para desvendar interpretações de tarô e sonhos sempre que precisar. Sua principal moeda para a sabedoria.",
     prizeEbooksTitle: "E-books Exclusivos",
     prizeEbooksDescription: "Ganhe acesso a e-books sobre esoterismo, guias de tarô e aprofundamentos espirituais, escritos por especialistas.",
-    prizeDigitalTarotTitle: "Leitura e Interpretação de seu Tarô",
-    prizeDigitalTarotDescription: "Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.",
+    prizeDigitalTarotTitle: "Leitura de Tarô",
+    prizeDigitalTarotDescription: "Deixe que a Coruja Mística leia o seu Tarô. Suba a foto da sua tiragem e receba uma interpretação profunda e espiritual, conectando os arquétipos a sua jornada pessoal. Uma visão holística para iluminar seu caminho.",
     prizePhysicalTarotTitle: "Tarôs Físicos",
     prizePhysicalTarotDescription: "Você poderá ganhar baralhos de tarô físicos, belamente ilustrados, enviados diretamente para sua casa como um prêmio especial.",
     prizeImageAlt: "Imagem do prêmio: {prizeName}",
