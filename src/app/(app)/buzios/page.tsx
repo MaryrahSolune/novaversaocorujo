@@ -1,4 +1,3 @@
-
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -22,8 +21,6 @@ import { Separator } from '@/components/ui/separator';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { TestimonialForm } from '@/components/TestimonialForm';
-
 
 const READING_COST = 3;
 
@@ -217,9 +214,6 @@ export default function BuziosPage() {
                 </Button>
             </CardFooter>
           </Card>
-        </div>
-        <div className="max-w-3xl mx-auto pt-8">
-            <TestimonialForm readingType="buzios" />
         </div>
         <div className="mt-12 flex justify-center">
             <Image

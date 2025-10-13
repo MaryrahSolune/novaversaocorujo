@@ -15,8 +15,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { OghamIcon, YinYang } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
-import { getLatestTestimonials, type Testimonial } from '@/services/testimonialService';
-import { IconAvatar } from '@/components/IconAvatar';
 
 // Custom Separator Component
 const CustomSeparator = () => (
@@ -26,23 +24,9 @@ const CustomSeparator = () => (
 export default function HomePage() {
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [loadingTestimonials, setLoadingTestimonials] = useState(true);
   
   useEffect(() => {
     setIsClient(true);
-    const fetchTestimonials = async () => {
-      try {
-        setLoadingTestimonials(true);
-        const fetchedTestimonials = await getLatestTestimonials(2);
-        setTestimonials(fetchedTestimonials);
-      } catch (error) {
-        console.error("Failed to fetch testimonials", error);
-      } finally {
-        setLoadingTestimonials(false);
-      }
-    };
-    fetchTestimonials();
   }, []);
 
   const prizes = [
@@ -290,62 +274,6 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <CustomSeparator />
-
-        {/* Testimonials Section */}
-        <section className="py-16 sm:py-24 bg-transparent">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12 animate-fade-in relative" style={{animationDelay: '0.1s'}}>
-              <Users className="h-12 w-12 text-accent mx-auto mb-3" />
-              <p className="text-lg text-muted-foreground mt-1 font-semibold">
-                {t('satisfiedClientsLabel')}
-              </p>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-center mb-4 animate-fade-in" style={{animationDelay: '0.2s'}}>{t('testimonialsTitle')}</h2>
-            <p className="text-lg text-muted-foreground text-center mb-12 max-w-2xl mx-auto font-semibold animate-fade-in" style={{animationDelay: '0.3s'}}>{t('testimonialsSubtitle')}</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {loadingTestimonials ? (
-                [1,2].map(i => (
-                  <div key={i} className="animated-aurora-background rounded-xl">
-                    <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md p-6 min-h-[200px] flex flex-col justify-center">
-                      <CardContent className="text-center">
-                        <Skeleton className="w-20 h-20 rounded-full mx-auto mb-4" />
-                        <Skeleton className="h-4 w-3/4 mx-auto mb-2" />
-                        <Skeleton className="h-4 w-1/2 mx-auto" />
-                      </CardContent>
-                    </Card>
-                  </div>
-                ))
-              ) : (
-                testimonials.map((testimonial) => (
-                  <div
-                    key={testimonial.id}
-                    className="animated-aurora-background rounded-xl overflow-hidden animate-slide-in-up transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-accent/30"
-                  >
-                    <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md p-6 min-h-[200px] flex flex-col justify-center group">
-                      <CardContent className="text-center">
-                         <Avatar className="w-20 h-20 mx-auto mb-4 border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110">
-                          {testimonial.userAvatar ? (
-                             <IconAvatar iconName={testimonial.userAvatar.iconName} gradientName={testimonial.userAvatar.gradient} className="h-full w-full" />
-                          ) : (
-                             <AvatarFallback className="bg-primary/20 text-primary font-semibold">
-                                {testimonial.userName.substring(0, 2).toUpperCase()}
-                            </AvatarFallback>
-                          )}
-                        </Avatar>
-                        <Star className="h-6 w-6 text-yellow-400 mx-auto mb-3" />
-                        <p className="text-lg italic text-foreground/90 mb-4 font-semibold">"{testimonial.comment}"</p>
-                        <p className="font-bold text-primary">{testimonial.userName}</p>
-                      </CardContent>
-                    </Card>
-                  </div>
-                ))
-              )}
             </div>
           </div>
         </section>

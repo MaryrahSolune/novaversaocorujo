@@ -7,8 +7,14 @@
       "$uid": {
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
-            ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+          ".write": "auth != null && auth.uid == $uid",
+          "dailyRewardStreak": {
             ".write": "auth != null && auth.uid == $uid"
+          },
+          "lastClaimTimestamp": {
+            ".write": "auth != null && auth.uid == $uid"
+          }
         },
         "readings": {
           ".indexOn": "interpretationTimestamp",
@@ -42,11 +48,7 @@
     },
     "testimonials": {
         ".read": true,
-        ".indexOn": "createdAt",
-        "$testimonialId": {
-            ".write": "auth != null && newData.child('userId').val() === auth.uid",
-            ".validate": "newData.hasChildren(['userId', 'userName', 'comment', 'readingType', 'createdAt'])"
-        }
+        ".indexOn": "createdAt"
     }
   }
 }

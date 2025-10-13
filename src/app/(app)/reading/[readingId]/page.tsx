@@ -21,7 +21,6 @@ import type { Hexagram } from '@/services/iChingService';
 import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { TestimonialForm } from '@/components/TestimonialForm';
 
 type ReadingWithId = ReadingData & { id: string };
 const AUDIO_GENERATION_COST = 1;
@@ -705,10 +704,6 @@ export default function ViewReadingPage() {
           </CardFooter>
         </Card>
       </div>
-
-       <div className="max-w-3xl mx-auto pt-8">
-            <TestimonialForm readingType={reading.type} />
-       </div>
     </div>
   );
 }

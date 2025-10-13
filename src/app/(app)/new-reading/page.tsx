@@ -21,7 +21,6 @@ import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
-import { TestimonialForm } from '@/components/TestimonialForm';
 
 
 type ReadingType = 'tarot' | 'cigano';
@@ -223,9 +222,6 @@ export default function NewReadingPage() {
                     </CardContent>
                 </Card>
              )}
-            <div className="max-w-xl mx-auto pt-4">
-                <TestimonialForm readingType={readingType} />
-            </div>
             <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4">
                 <Button onClick={resetForm} variant="outline" size="lg">
                     <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
