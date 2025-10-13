@@ -36,13 +36,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
   const { toast } = useToast();
   
-  // Revised useEffect for session initialization
+  // Corrected useEffect for session initialization using localStorage
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
-    const sessionUserStr = sessionStorage.getItem('currentUser');
-    if (sessionUserStr) {
-        try {
+    try {
+        const sessionUserStr = localStorage.getItem('currentUser'); // Use localStorage
+        if (sessionUserStr) {
             const sessionUser: CurrentUserType = JSON.parse(sessionUserStr);
             if (sessionUser && sessionUser.uid && isMounted) {
                 // Set user immediately for faster UI response
@@ -52,13 +52,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 // Then, refresh data in the background to ensure it's up-to-date
                 refreshUserProfile(sessionUser.uid);
             }
-        } catch (error) {
-            console.error("Failed to parse user from sessionStorage:", error);
-            sessionStorage.removeItem('currentUser');
         }
-    }
-     if (isMounted) {
-      setLoading(false);
+    } catch (error) {
+        console.error("Failed to parse user from localStorage:", error);
+        localStorage.removeItem('currentUser'); // Clean up corrupted data
+    } finally {
+        if (isMounted) {
+            setLoading(false);
+        }
     }
     return () => { isMounted = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -75,7 +76,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         
         setCurrentUser(fullProfile);
         setUserCredits(fullProfile.credits || { balance: 0, freeCreditClaimed: false }); 
-        sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
+        localStorage.setItem('currentUser', JSON.stringify(fullProfile)); // Use localStorage
         setCreditsLoading(false);
         setLoading(false);
         return true;
@@ -111,7 +112,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             setCurrentUser(fullProfile);
             // Os créditos são agora parte do 'fullProfile', então podemos definir diretamente.
             setUserCredits(fullProfile.credits || { balance: 3, freeCreditClaimed: false });
-            sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
+            localStorage.setItem('currentUser', JSON.stringify(fullProfile)); // Use localStorage
             setCreditsLoading(false);
             return true;
         }
@@ -136,7 +137,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setUserCredits(null);
     setLoading(false);
     setCreditsLoading(false);
-    sessionStorage.removeItem('currentUser');
+    localStorage.removeItem('currentUser'); // Use localStorage
     router.push('/');
   };
 
@@ -151,7 +152,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 const fullProfile: CurrentUserType = { uid: userId, ...profileData };
                 setCurrentUser(fullProfile);
                 setUserCredits(fullProfile.credits || null);
-                sessionStorage.setItem('currentUser', JSON.stringify(fullProfile));
+                localStorage.setItem('currentUser', JSON.stringify(fullProfile)); // Use localStorage
             } else {
                 console.warn("No profile data found for user, logging out.");
                 await logout();
@@ -160,7 +161,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             console.error("Error refreshing user profile:", error);
             // Do NOT log out here, as it can cause unexpected redirects.
             // Let AuthGuard handle the session state.
-            // await logout(); 
         } finally {
             setLoading(false);
             setCreditsLoading(false);
@@ -182,7 +182,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
              setCurrentUser(prevUser => {
                 if (!prevUser) return null;
                 const updatedProfile = { ...prevUser, credits: snapshot.val() };
-                sessionStorage.setItem('currentUser', JSON.stringify(updatedProfile));
+                localStorage.setItem('currentUser', JSON.stringify(updatedProfile)); // Use localStorage
                 return updatedProfile;
              });
           } else {
