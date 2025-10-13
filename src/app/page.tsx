@@ -48,7 +48,7 @@ export default function HomePage() {
     {
       titleKey: 'prizeCreditsTitle',
       descriptionKey: 'prizeCreditsDescription',
-      imgSrc: '/img/koin.png',
+      imgSrc: '/img/coruja mel.png',
       imgHint: 'mystical credits coin',
       reverse: false,
     },
