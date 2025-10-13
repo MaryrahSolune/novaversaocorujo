@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       // Passamos o email do cliente para o Stripe
       customer_email: userEmail,
       // URLs para redirecionamento após o pagamento
-      success_url: `${origin}/dashboard?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/credits`,
     });
 
