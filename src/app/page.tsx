@@ -57,7 +57,7 @@ export default function HomePage() {
       descriptionKey: 'prizeDigitalTarotDescription',
       imgSrc: '/img/tar2.png',
       imgHint: 'tarot card reading',
-      reverse: false,
+      reverse: true,
     },
     {
       titleKey: 'prizePhysicalTarotTitle',
