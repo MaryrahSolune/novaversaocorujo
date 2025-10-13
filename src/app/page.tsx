@@ -61,7 +61,7 @@ export default function HomePage() {
       reverse: true,
     },
     {
-      titleKey: 'Leitura e Interpretação de seu Tarô',
+      titleKey: 'Mesa Real On Line de Baralho Cigano de 36 cartas Mágicas.',
       descriptionKey: 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.',
       imgSrc: '/img/tar1.png',
       imgHint: 'physical tarot deck',
