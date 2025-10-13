@@ -37,8 +37,8 @@ export async function POST(request: Request) {
       cancel_url: `${origin}/credits`,
     });
 
-    // Retorna o ID da sessão para o frontend
-    return NextResponse.json({ id: session.id });
+    // Retorna a URL da sessão para o frontend
+    return NextResponse.json({ id: session.id, url: session.url });
   } catch (err: any) {
     console.error('Erro ao criar sessão de checkout:', err);
     return NextResponse.json({ error: err.message }, { status: 500 });

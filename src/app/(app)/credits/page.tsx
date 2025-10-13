@@ -12,6 +12,7 @@ import { claimFreeCredit } from '@/services/creditService';
 import { useState } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { stripe } from '@/lib/stripe'; // Importando a instância do servidor para o tipo
 
 // Carregue a chave publicável da Stripe a partir das variáveis de ambiente
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
@@ -66,17 +67,14 @@ export default function CreditsPage() {
       if (!response.ok) {
         throw new Error(session.error || 'Não foi possível iniciar a sessão de pagamento.');
       }
-
-      // 2. Redirecione para o Stripe Checkout
-      const stripe = await stripePromise;
-      if (!stripe) {
-          throw new Error("Stripe.js não foi carregado.");
+      
+      // Correção: Abrir a URL de checkout em uma nova aba
+      if (session.url) {
+        window.open(session.url, '_blank');
+      } else {
+        throw new Error("A URL de checkout não foi retornada pela API.");
       }
-      const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
 
-      if (error) {
-        throw new Error(error.message);
-      }
 
     } catch (error: any) {
       console.error("Erro no processo de compra:", error);
