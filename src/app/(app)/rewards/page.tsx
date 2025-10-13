@@ -8,12 +8,14 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { claimDailyReward } from '@/services/creditService';
-import { ArrowLeft, Gift, Loader2, CheckCircle2, Lock } from 'lucide-react';
+import { ArrowLeft, Gift, Loader2, CheckCircle2, Lock, Construction } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
 
 export default function RewardsPage() {
     const { t } = useLanguage();
@@ -55,7 +57,6 @@ export default function RewardsPage() {
                 if (newTimeRemaining) {
                     setTimeRemaining(newTimeRemaining);
                 } else {
-                    // Time is up, refresh user data to re-enable claim button
                     refreshUserProfile();
                     clearInterval(interval);
                 }
@@ -63,33 +64,11 @@ export default function RewardsPage() {
             return () => clearInterval(interval);
         }
     }, [canClaim, calculateTimeRemaining, refreshUserProfile]);
-
-    const handleClaimReward = async () => {
-        if (!currentUser) {
-            toast({ title: t('rewardClaimErrorTitle'), description: t('mustBeLoggedInToRead'), variant: "destructive" });
-            return;
-        }
-        setIsClaiming(true);
-        try {
-            const result = await claimDailyReward(currentUser.uid);
-            if (result.success) {
-                toast({ title: t('rewardClaimedSuccessTitle'), description: `Você ganhou 1 estrela! Continue sua jornada.` });
-                await refreshUserProfile();
-            } else {
-                throw new Error(result.message);
-            }
-        } catch (error: any) {
-            toast({ title: t('rewardClaimErrorTitle'), description: error.message || t('rewardClaimErrorGeneric'), variant: "destructive" });
-        } finally {
-            setIsClaiming(false);
-        }
-    };
     
     const dailyRewardStreak = userProfile?.dailyRewardStreak || 0;
     
     const dayToClaim = useMemo(() => {
       if (canClaim) {
-        // If last claim was > 48h ago, streak resets to 1. Otherwise, it increments.
         const timeSinceLastClaim = Date.now() - lastClaimTimestamp;
         if (lastClaimTimestamp > 0 && timeSinceLastClaim > 48 * 60 * 60 * 1000) {
             return 1;
@@ -97,7 +76,7 @@ export default function RewardsPage() {
         const nextDay = (dailyRewardStreak % 30) + 1;
         return nextDay;
       }
-      return dailyRewardStreak % 30; // Shows current streak day if cannot claim
+      return dailyRewardStreak % 30;
     }, [canClaim, dailyRewardStreak, lastClaimTimestamp]);
 
 
@@ -120,64 +99,21 @@ export default function RewardsPage() {
             
             <Card className="mt-8 p-4 sm:p-6 shadow-xl animated-aurora-background">
                 <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md rounded-lg p-6">
-                <CardHeader className="p-0 text-center">
-                    <CardTitle className="text-2xl font-serif">{t('rewardTrack')}</CardTitle>
-                    <CardDescription>
-                         {authLoading ? <Skeleton className="h-4 w-48 mx-auto mt-1" /> : `Você está no dia ${dailyRewardStreak} de 30.`}
-                    </CardDescription>
-                     <div className="py-4">
-                        <Progress value={(dailyRewardStreak / 30) * 100} className="w-full h-3" />
-                        <p className="text-xs text-right mt-1 text-muted-foreground">{Math.round((dailyRewardStreak / 30) * 100)}%</p>
-                    </div>
-                </CardHeader>
-                <CardContent className="mt-4">
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4">
-                        {Array.from({ length: 30 }, (_, i) => {
-                            const day = i + 1;
-                            const isClaimed = day <= dailyRewardStreak;
-                            const isTodayToClaim = day === (dailyRewardStreak + 1) && canClaim;
-                             const isFuture = day > (dailyRewardStreak + (canClaim ? 1 : 0));
-
-                            return (
-                                <div
-                                key={day}
-                                className={cn(
-                                    "aspect-square rounded-lg flex flex-col items-center justify-center text-center p-2 transition-all duration-300",
-                                    isClaimed && !isTodayToClaim ? "bg-green-700/50 border border-green-500/70 text-green-300" : "",
-                                    isTodayToClaim ? "bg-primary/30 border-2 border-primary animate-subtle-pulse" : "",
-                                    isFuture ? "bg-muted/30 border border-border/50 text-muted-foreground" : ""
-                                )}
-                                >
-                                {authLoading ? <Skeleton className="h-full w-full" /> : (
-                                    <>
-                                        {(isClaimed && !isTodayToClaim) && <CheckCircle2 className="h-5 w-5 mb-1" />}
-                                        {isTodayToClaim && <Gift className="h-5 w-5 mb-1 animate-bounce" />}
-                                        {isFuture && <Lock className="h-4 w-4 mb-1" />}
-                                        <span className="font-bold text-sm sm:text-base">{t('dayLabel', { day })}</span>
-                                        <span className="text-xs font-semibold mt-1">1 <span className="text-accent">★</span></span>
-                                     </>
-                                )}
-                                </div>
-                            );
-                        })}
-                    </div>
-                </CardContent>
-                 <CardFooter className="flex-col gap-4 pt-6 text-center">
-                    {authLoading ? <Skeleton className="h-10 w-48" /> : canClaim ? (
-                        <Button onClick={handleClaimReward} disabled={isClaiming} size="lg">
-                            {isClaiming ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Gift className="mr-2 h-4 w-4" />}
-                            {isClaiming ? t('claimingButton') : `Resgatar Recompensa do Dia ${dayToClaim}`}
-                        </Button>
-                    ) : (
-                        <div className="text-center">
-                            <p className="font-semibold text-muted-foreground">{t('comeBackIn')}</p>
-                            <p className="text-2xl font-bold font-mono text-primary">{timeRemaining || 'Calculando...'}</p>
-                        </div>
-                    )}
-                    <div className="mt-4 p-3 rounded-lg bg-accent/10 border border-accent/20 text-accent text-sm font-semibold">
-                        <p>{t('specialPrizeNoticeDescription')}</p>
-                    </div>
-                </CardFooter>
+                    <CardHeader className="p-0 text-center">
+                        <CardTitle className="text-2xl font-serif">{t('rewardTrack')}</CardTitle>
+                        <CardDescription>
+                            Estamos aprimorando esta função para você!
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="mt-6">
+                        <Alert className="border-accent/50 bg-accent/10 text-accent-foreground">
+                            <Construction className="h-5 w-5 text-accent" />
+                            <AlertTitle className="font-bold text-accent">Função em Desenvolvimento</AlertTitle>
+                            <AlertDescription>
+                                O calendário de recompensas diárias está sendo reformulado para uma experiência ainda melhor. Agradecemos sua paciência e, em breve, você poderá resgatar seus prêmios aqui.
+                            </AlertDescription>
+                        </Alert>
+                    </CardContent>
                 </div>
             </Card>
         </div>
