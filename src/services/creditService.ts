@@ -67,8 +67,8 @@ export async function claimDailyReward(uid: string): Promise<{ success: boolean;
         }
 
         let newStreak = (profile.dailyRewardStreak || 0) + 1;
-        if (now - lastClaim > 2 * twentyFourHours) {
-            newStreak = 1; // Reset streak
+        if (lastClaim > 0 && now - lastClaim > 48 * 60 * 60 * 1000) {
+            newStreak = 1; // Reset streak if more than 48h have passed
         }
         if (newStreak > 30) {
             newStreak = 1;
