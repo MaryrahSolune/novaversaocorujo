@@ -6,7 +6,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift } from 'lucide-react';
+import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift, Construction } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
@@ -16,6 +16,17 @@ import { cn } from '@/lib/utils';
 import { OghamIcon, YinYang } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 import { FallingGifts } from '@/components/FallingGifts';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
 
 const oracleLinks = [
   { href: '/new-reading', icon: <VenetianMask />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
@@ -120,17 +131,35 @@ export default function DashboardPage() {
        </div>
 
         <div className="my-12 text-center relative">
-          <Link href="/rewards" className="group block">
-            <h2 className="text-2xl font-bold font-serif mb-4 transition-colors duration-300 group-hover:text-primary">{t('dailyTreasuresTitle')}</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-6 font-semibold transition-colors duration-300 group-hover:text-foreground">
-              {t('dailyTreasuresSubtitle')}
-            </p>
-            <div className="relative flex justify-center items-center my-8 h-48">
-              <FallingGifts />
-              <Gift className="h-32 w-32 text-yellow-400 animate-subtle-pulse drop-shadow-[0_0_10px_hsl(var(--accent))] transition-transform duration-300 group-hover:scale-110"/>
-            </div>
-          </Link>
-          <div className="animated-aurora-background rounded-xl inline-block">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <div className="group block cursor-pointer">
+                <h2 className="text-2xl font-bold font-serif mb-4 transition-colors duration-300 group-hover:text-primary">{t('dailyTreasuresTitle')}</h2>
+                <p className="text-muted-foreground max-w-2xl mx-auto mb-6 font-semibold transition-colors duration-300 group-hover:text-foreground">
+                  {t('dailyTreasuresSubtitle')}
+                </p>
+                <div className="relative flex justify-center items-center my-8 h-48">
+                  <FallingGifts />
+                  <Gift className="h-32 w-32 text-yellow-400 animate-subtle-pulse drop-shadow-[0_0_10px_hsl(var(--accent))] transition-transform duration-300 group-hover:scale-110"/>
+                </div>
+              </div>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle className="flex items-center gap-2">
+                  <Construction className="h-6 w-6 text-accent" />
+                  Função em Desenvolvimento
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  O Calendário de Recompensas está sendo aprimorado para uma experiência ainda mais mágica. Agradecemos sua paciência e, em breve, você poderá resgatar seus prêmios e tesouros diários aqui!
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Entendido</AlertDialogCancel>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <div className="animated-aurora-background rounded-xl inline-block mt-8">
             <Image 
               src="/img/cartas.gif" 
               alt={t('discoverYourPathTitle')}
