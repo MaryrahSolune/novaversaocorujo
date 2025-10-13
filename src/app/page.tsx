@@ -386,7 +386,7 @@ export default function HomePage() {
             <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto font-semibold animate-fade-in" style={{animationDelay: '0.6s'}}>
               {t('finalCTASubtitle')}
             </p>
-            <div className="flex items-center justify-center space-x-0 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+            <div className="flex items-center justify-center animate-fade-in" style={{ animationDelay: '0.8s' }}>
                 <Button size="lg" asChild className="text-lg px-10 py-7">
                   <Link href="/signup">
                     {t('finalCTAButton')} <UserPlus className="ml-2 h-5 w-5" />
@@ -398,7 +398,7 @@ export default function HomePage() {
                     width={60}
                     height={60}
                     unoptimized
-                    className="relative -ml-12 z-10" 
+                    className="relative -ml-16 z-10" 
                     data-ai-hint="waving cat paw"
                 />
             </div>
