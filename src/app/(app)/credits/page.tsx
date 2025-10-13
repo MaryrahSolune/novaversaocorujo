@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldCheck, Zap, Gift, Loader2, Star, Info } from 'lucide-react';
+import { ShieldCheck, Zap, Gift, Loader2, Star, Info, TestTube } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
@@ -17,6 +17,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const creditPackagesData = (t: Function) => [
+  { id: 5, name: 'Pacote de Teste', credits: 1, priceBRL: 1.00, description: 'Um pacote para testar o fluxo de pagamento.', popular: false, icon: <TestTube className="h-5 w-5 text-lime-500" />, priceId: 'price_1S1W3qA8O2eise2HZogkfT7d' },
   { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: 'price_1SHr0LARwKU2IUPRiEmM1b89' },
   { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: 'price_1SHr1LARwKU2IUPRGM9U2pGC' },
   { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: 'price_1SHr2vARwKU2IUPR8BK8G4wY' },
@@ -40,6 +41,11 @@ export default function CreditsPage() {
   const handlePurchase = async (pkg: { id: number, priceId?: string }) => {
     if (!currentUser) {
       toast({ title: "Erro de Autenticação", description: "Você precisa estar logado para comprar estrelas.", variant: "destructive" });
+      return;
+    }
+
+    if (!pkg.priceId) {
+      toast({ title: "Erro de Configuração", description: "O ID do preço para este pacote não está configurado.", variant: "destructive" });
       return;
     }
 
