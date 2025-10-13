@@ -4,7 +4,7 @@
 import type { User } from 'firebase/auth'; // Mantido para tipagem, mas não para funcionalidade
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { rtdb } from '@/lib/firebase';
-import { ref, onValue, off, get, set, serverTimestamp, query, orderByChild, equalTo } from 'firebase/database';
+import { ref, get, set, serverTimestamp, update, runTransaction, query, orderByChild, equalTo, push } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
 import { getUserProfileByEmail, type UserProfileData, createUserProfileWithPassword, getUserProfile } from '@/services/userService';
 import { useRouter } from 'next/navigation';
@@ -28,40 +28,49 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
-  const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [creditsLoading, setCreditsLoading] = useState(true);
-  const router = useRouter();
-  const { toast } = useToast();
-  
-  // Corrected useEffect for session initialization using localStorage
-  useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
+// Helper function to safely get user from localStorage
+const getUserFromLocalStorage = (): CurrentUserType | null => {
+    // This check ensures localStorage is only accessed on the client-side
+    if (typeof window === 'undefined') {
+        return null;
+    }
     try {
-        const sessionUserStr = localStorage.getItem('currentUser'); // Use localStorage
+        const sessionUserStr = localStorage.getItem('currentUser');
         if (sessionUserStr) {
-            const sessionUser: CurrentUserType = JSON.parse(sessionUserStr);
-            if (sessionUser && sessionUser.uid && isMounted) {
-                // Set user immediately for faster UI response
-                setCurrentUser(sessionUser);
-                setUserCredits(sessionUser.credits || null);
-                setCreditsLoading(false);
-                // Then, refresh data in the background to ensure it's up-to-date
-                refreshUserProfile(sessionUser.uid);
+            const sessionUser = JSON.parse(sessionUserStr);
+            // Basic validation
+            if (sessionUser && typeof sessionUser.uid === 'string') {
+                return sessionUser;
             }
         }
     } catch (error) {
         console.error("Failed to parse user from localStorage:", error);
         localStorage.removeItem('currentUser'); // Clean up corrupted data
-    } finally {
-        if (isMounted) {
-            setLoading(false);
-        }
     }
-    return () => { isMounted = false; };
+    return null;
+};
+
+
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  // Initialize state directly from localStorage
+  const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(getUserFromLocalStorage);
+  const [userCredits, setUserCredits] = useState<UserCreditsData | null>(() => currentUser?.credits || null);
+  const [loading, setLoading] = useState(true);
+  const [creditsLoading, setCreditsLoading] = useState(true);
+  const router = useRouter();
+  const { toast } = useToast();
+  
+  useEffect(() => {
+    // This effect now primarily serves to verify the session and fetch fresh data.
+    const sessionUser = getUserFromLocalStorage();
+    if (sessionUser) {
+        setCurrentUser(sessionUser);
+        setUserCredits(sessionUser.credits || null);
+        setCreditsLoading(false);
+        // Refresh data in the background to ensure it's up-to-date
+        refreshUserProfile(sessionUser.uid);
+    }
+    setLoading(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
