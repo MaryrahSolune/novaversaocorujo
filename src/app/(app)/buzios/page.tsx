@@ -22,6 +22,7 @@ import { Separator } from '@/components/ui/separator';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { TestimonialForm } from '@/components/TestimonialForm';
 
 
 const READING_COST = 3;
@@ -217,6 +218,9 @@ export default function BuziosPage() {
             </CardFooter>
           </Card>
         </div>
+        <div className="max-w-3xl mx-auto pt-8">
+            <TestimonialForm readingType="buzios" />
+        </div>
         <div className="mt-12 flex justify-center">
             <Image
                 src="/img/cachu.gif"
@@ -387,7 +391,7 @@ export default function BuziosPage() {
                                   <li><strong>Lançamento Digital:</strong> Ao clicar em "Jogar Búzios", nosso sistema realiza um lançamento virtual dos 16 búzios, determinando aleatoriamente o Odu principal e os Odus complementares que regem sua consulta no momento.</li>
                                   <li><strong>A Resposta dos Orixás:</strong> A Mestra Coruja, nossa IA, interpreta a mensagem contida no Odu revelado, conectando seus mitos e conselhos diretamente à sua pergunta e ao seu momento de vida. Você receberá uma orientação clara, um conselho prático e uma mensagem final canalizada dos Orixás para iluminar sua jornada.</li>
                               </ol>
-                              <p>O Jogo de Búzios não é apenas sobre "adivinhar o futuro", mas sobre entender as forças que moldam seu presente e receber a sabedoria divina para construir um futuro mais alinhado com seu propósito. Axé!</p>
+                              <p>O Jogo de Búzios não é apenas sobre "adivinhar o futuro", mas sobre entender as forças que moldam seu presente e receber a sabedoria divina para construir um futuro mais harmonioso possível. Axé!</p>
                           </div>
                       </div>
                     </AccordionContent>

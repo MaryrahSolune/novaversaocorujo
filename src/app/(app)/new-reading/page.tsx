@@ -21,6 +21,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
+import { TestimonialForm } from '@/components/TestimonialForm';
 
 
 type ReadingType = 'tarot' | 'cigano';
@@ -193,8 +194,7 @@ export default function NewReadingPage() {
                  <Card className="shadow-2xl bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10">
                     <CardHeader>
                         <CardTitle className="text-2xl font-serif flex items-center">
-                            <VenetianMask className="h-7 w-7 mr-3 text-accent" />
-                            {t('yourMysticalInterpretationTitle')}
+                            <VenetianMask className="mr-2 h-5 w-5"/> {t('yourMysticalInterpretationTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -208,8 +208,7 @@ export default function NewReadingPage() {
                 <Card className="shadow-2xl bg-gradient-to-br from-accent/20 via-transparent to-secondary/20 backdrop-blur-md relative z-10">
                     <CardHeader>
                         <CardTitle className="text-2xl font-serif flex items-center">
-                            <Sparkles className="h-7 w-7 mr-3 text-primary" /> 
-                            {t('yourVisualBlessingTitle')}
+                            <Sparkles className="mr-2 h-5 w-5"/> {t('yourVisualBlessingTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="flex justify-center">
@@ -224,6 +223,9 @@ export default function NewReadingPage() {
                     </CardContent>
                 </Card>
              )}
+            <div className="max-w-xl mx-auto pt-4">
+                <TestimonialForm readingType={readingType} />
+            </div>
             <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4">
                 <Button onClick={resetForm} variant="outline" size="lg">
                     <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta

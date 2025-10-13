@@ -1,4 +1,3 @@
-
 // src/app/(app)/yidams/page.tsx
 'use client';
 
@@ -21,6 +20,7 @@ import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AdSlot } from '@/components/AdSlot';
+import { TestimonialForm } from '@/components/TestimonialForm';
 
 const READING_COST = 3;
 
@@ -463,7 +463,9 @@ export default function YidamsPage() {
                         )}
                         </blockquote>
                     </div>
-
+                    <div className="pt-4">
+                        <TestimonialForm readingType="yidams" />
+                    </div>
                     </CardContent>
                     <CardFooter className="flex-col sm:flex-row justify-center items-center gap-4">
                         <Button onClick={handleReset} variant="outline" size="lg">

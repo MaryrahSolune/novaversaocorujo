@@ -22,6 +22,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { TestimonialForm } from '@/components/TestimonialForm';
 
 const READING_COST = 3;
 
@@ -400,6 +401,9 @@ export default function IChingPage() {
                                               )}
                                           </div>
                                       )}
+                                      <div className="pt-4">
+                                          <TestimonialForm readingType="i-ching" />
+                                      </div>
                                   </div>
                               )}
                               
