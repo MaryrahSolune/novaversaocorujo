@@ -1,3 +1,4 @@
+
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -366,6 +367,8 @@ export type TranslationKey =
   | 'buziosMenuDescription'
   | 'consultarBuzios'
   | 'buyCreditsButton'
+  | 'Leitura e Interpretação de seu Tarô'
+  | 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.'
   ;
 
 interface LanguageContextType {
@@ -447,8 +450,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyGiftSuccessToastTitle: 'Gift Claimed!',
     dailyGiftSuccessToastDescription: 'You received: {reward}!',
     dailyGiftErrorToastTitle: 'Gift Error',
-    dailyGiftCooldownError: 'You can claim your next gift in {time}.',
-    dailyGiftGenericError: 'Could not claim daily gift. Please try again later.',
+    rewardClaimErrorCooldown: 'You can claim your next gift in {time}.',
+    rewardClaimErrorGeneric: 'Could not claim daily gift. Please try again later.',
     recentReadingsTitle: 'Recent Readings',
     noRecentReadings: 'No recent readings found.',
     noRecentReadingsPrompt_start: 'Start a',
@@ -732,6 +735,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     buziosMenuDescription: 'Consult the sacred cowrie shells and receive guidance from the Orishas.',
     consultarBuzios: 'Consult Búzios',
     buyCreditsButton: 'Get Stars',
+    'Leitura e Interpretação de seu Tarô': 'Reading and Interpretation of your Tarot',
+    'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Gain access to the Gipsy Deck arranged in a Grand Tableau, unveiling all aspects of your life, from love to work, from the spiritual to the material. A complete vision of your destiny.'
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -1090,6 +1095,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
     consultarBuzios: 'Consultar Búzios',
     buyCreditsButton: 'Adquirir Estrelas',
+    'Leitura e Interpretação de seu Tarô': 'Leitura e Interpretação de seu Tarô',
+    'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.'
   }
 };
 

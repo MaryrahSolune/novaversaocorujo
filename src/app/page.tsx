@@ -60,8 +60,8 @@ export default function HomePage() {
       reverse: true,
     },
     {
-      titleKey: 'prizePhysicalTarotTitle',
-      descriptionKey: 'prizePhysicalTarotDescription',
+      titleKey: 'Leitura e Interpretação de seu Tarô',
+      descriptionKey: 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.',
       imgSrc: '/img/tar2.png',
       imgHint: 'tarot card reading',
       reverse: false,
@@ -398,7 +398,7 @@ export default function HomePage() {
                     width={60}
                     height={60}
                     unoptimized
-                    className="relative -ml-16 z-10" 
+                    className="relative -ml-20 z-10" 
                     data-ai-hint="waving cat paw"
                 />
             </div>
