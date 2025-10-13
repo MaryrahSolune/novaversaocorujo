@@ -22,6 +22,7 @@ import type { Hexagram } from '@/services/iChingService';
 import { useToast } from '@/hooks/use-toast';
 import { deductCredit } from '@/services/creditService';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { TestimonialForm } from '@/components/TestimonialForm';
 
 type ReadingWithId = ReadingData & { id: string };
 const AUDIO_GENERATION_COST = 1;
@@ -262,7 +263,7 @@ export default function ViewReadingPage() {
 
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-3xl">
+    <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-3xl space-y-8">
         <Button asChild variant="outline" size="sm" className="mb-6">
           <Link href="/dashboard">
             <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
@@ -705,6 +706,10 @@ export default function ViewReadingPage() {
           </CardFooter>
         </Card>
       </div>
+
+       <div className="max-w-3xl mx-auto pt-8">
+            <TestimonialForm readingType={reading.type} />
+       </div>
     </div>
   );
 }

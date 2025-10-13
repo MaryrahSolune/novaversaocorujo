@@ -15,6 +15,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { OghamIcon, YinYang } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
+import { getLatestTestimonials, type Testimonial } from '@/services/testimonialService';
+import { IconAvatar } from '@/components/IconAvatar';
 
 // Custom Separator Component
 const CustomSeparator = () => (
@@ -24,25 +26,24 @@ const CustomSeparator = () => (
 export default function HomePage() {
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [loadingTestimonials, setLoadingTestimonials] = useState(true);
   
   useEffect(() => {
     setIsClient(true);
+    const fetchTestimonials = async () => {
+      try {
+        setLoadingTestimonials(true);
+        const fetchedTestimonials = await getLatestTestimonials(2);
+        setTestimonials(fetchedTestimonials);
+      } catch (error) {
+        console.error("Failed to fetch testimonials", error);
+      } finally {
+        setLoadingTestimonials(false);
+      }
+    };
+    fetchTestimonials();
   }, []);
-
-  const testimonials = [
-    {
-      quoteKey: "testimonial1Quote",
-      nameKey: "testimonial1Name",
-      roleKey: "testimonial1Role",
-      imageSrc: '/img/rosto-mulher.jpg',
-    },
-    {
-      quoteKey: "testimonial2Quote",
-      nameKey: "testimonial2Name",
-      roleKey: "testimonial2Role",
-      imageSrc: '/img/rosto-homem.jpg',
-    }
-  ];
 
   const prizes = [
     {
@@ -55,15 +56,15 @@ export default function HomePage() {
     {
       titleKey: 'Leitura e Interpretação de seu Tarô',
       descriptionKey: 'prizeDigitalTarotDescription',
-      imgSrc: '/img/tar1.png',
-      imgHint: 'physical tarot deck',
+      imgSrc: '/img/tar2.png',
+      imgHint: 'tarot card reading',
       reverse: true,
     },
     {
       titleKey: 'Leitura e Interpretação de seu Tarô',
       descriptionKey: 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.',
-      imgSrc: '/img/tar2.png',
-      imgHint: 'tarot card reading',
+      imgSrc: '/img/tar1.png',
+      imgHint: 'physical tarot deck',
       reverse: false,
     },
   ];
@@ -220,11 +221,13 @@ export default function HomePage() {
                 <LogIn className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('login')}</span>
               </Link>
             </Button>
-            <Button asChild>
-              <Link href="/signup">
-                <UserPlus className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('signUp')}</span>
-              </Link>
-            </Button>
+            <div className="login-button-aura-wrapper">
+              <Button asChild className="login-btn-custom relative z-[1]">
+                <Link href="/signup">
+                  <UserPlus className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('signUp')}</span>
+                </Link>
+              </Button>
+            </div>
           </nav>
         </div>
       </header>
@@ -239,12 +242,21 @@ export default function HomePage() {
                 </h1>
             </div>
 
-            <div className="space-x-4 animate-fade-in" style={{animationDelay: '0.6s'}}>
+            <div className="flex items-center justify-center animate-fade-in" style={{animationDelay: '0.6s'}}>
               <Button size="lg" asChild className="text-lg px-8 py-6">
                 <Link href="/signup">
                   {t('landingButton')} <UserPlus className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
+               <Image 
+                  src="/img/patinha.gif"
+                  alt="Patinha de gato acenando"
+                  width={60}
+                  height={60}
+                  unoptimized
+                  className="relative -ml-8 z-10" 
+                  data-ai-hint="waving cat paw"
+              />
             </div>
           </div>
         </section>
@@ -297,27 +309,43 @@ export default function HomePage() {
             <h2 className="text-3xl sm:text-4xl font-bold font-serif text-center mb-4 animate-fade-in" style={{animationDelay: '0.2s'}}>{t('testimonialsTitle')}</h2>
             <p className="text-lg text-muted-foreground text-center mb-12 max-w-2xl mx-auto font-semibold animate-fade-in" style={{animationDelay: '0.3s'}}>{t('testimonialsSubtitle')}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {testimonials.map((testimonial, index) => (
-                <div
-                  key={index}
-                  className="animated-aurora-background rounded-xl overflow-hidden animate-slide-in-up transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-accent/30"
-                >
-                  <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md p-6 min-h-[200px] flex flex-col justify-center group">
-                    <CardContent className="text-center">
-                       <Avatar className="w-20 h-20 mx-auto mb-4 border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110">
-                        <AvatarImage src={testimonial.imageSrc} data-ai-hint="person portrait" alt={t(testimonial.nameKey as any)} />
-                        <AvatarFallback className="bg-primary/20 text-primary font-semibold">
-                          {t(testimonial.nameKey as any).split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                      <Star className="h-6 w-6 text-yellow-400 mx-auto mb-3" />
-                      <p className="text-lg italic text-foreground/90 mb-4 font-semibold">"{t(testimonial.quoteKey as any)}"</p>
-                      <p className="font-bold text-primary">{t(testimonial.nameKey as any)}</p>
-                      <p className="text-sm text-muted-foreground font-medium">{t(testimonial.roleKey as any)}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
+              {loadingTestimonials ? (
+                [1,2].map(i => (
+                  <div key={i} className="animated-aurora-background rounded-xl">
+                    <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md p-6 min-h-[200px] flex flex-col justify-center">
+                      <CardContent className="text-center">
+                        <Skeleton className="w-20 h-20 rounded-full mx-auto mb-4" />
+                        <Skeleton className="h-4 w-3/4 mx-auto mb-2" />
+                        <Skeleton className="h-4 w-1/2 mx-auto" />
+                      </CardContent>
+                    </Card>
+                  </div>
+                ))
+              ) : (
+                testimonials.map((testimonial) => (
+                  <div
+                    key={testimonial.id}
+                    className="animated-aurora-background rounded-xl overflow-hidden animate-slide-in-up transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-accent/30"
+                  >
+                    <Card className="shadow-lg relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md p-6 min-h-[200px] flex flex-col justify-center group">
+                      <CardContent className="text-center">
+                         <Avatar className="w-20 h-20 mx-auto mb-4 border-2 border-primary shadow-lg transition-transform duration-300 group-hover:scale-110">
+                          {testimonial.userAvatar ? (
+                             <IconAvatar iconName={testimonial.userAvatar.iconName} gradientName={testimonial.userAvatar.gradient} className="h-full w-full" />
+                          ) : (
+                             <AvatarFallback className="bg-primary/20 text-primary font-semibold">
+                                {testimonial.userName.substring(0, 2).toUpperCase()}
+                            </AvatarFallback>
+                          )}
+                        </Avatar>
+                        <Star className="h-6 w-6 text-yellow-400 mx-auto mb-3" />
+                        <p className="text-lg italic text-foreground/90 mb-4 font-semibold">"{testimonial.comment}"</p>
+                        <p className="font-bold text-primary">{testimonial.userName}</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </section>
@@ -398,7 +426,7 @@ export default function HomePage() {
                     width={60}
                     height={60}
                     unoptimized
-                    className="relative -ml-16 z-10" 
+                    className="relative -ml-8 z-10" 
                     data-ai-hint="waving cat paw"
                 />
             </div>
@@ -414,7 +442,7 @@ export default function HomePage() {
              <div className="flex gap-4 items-center justify-center">
                 <Link href="/about" className="text-xs hover:underline underline-offset-4">Sobre Nós</Link>
                 <Link href="/terms" className="text-xs hover:underline underline-offset-4">Termos de Serviço</Link>
-                <Link href="/privacy" className="text-xs hover:underline underline-offset-4">Contato</Link>
+                <Link href="/contact" className="text-xs hover:underline underline-offset-4">Contato</Link>
             </div>
           </div>
       </footer>

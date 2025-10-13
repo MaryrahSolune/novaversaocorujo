@@ -7,8 +7,8 @@
       ".indexOn": "profile/email",
       "$uid": {
         ".write": "auth != null && auth.uid == $uid && (newData.child('profile/role').val() === data.child('profile/role').val() || data.child('profile/role').val() == null)",
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
         "profile": {
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
           "lastClaimTimestamp": {
             ".write": "auth != null && auth.uid == $uid"
           },
@@ -17,7 +17,6 @@
           }
         },
         "readings": {
-          ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
           ".indexOn": "interpretationTimestamp"
         }
       }
@@ -45,7 +44,16 @@
         ".read": true,
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
+    },
+    "testimonials": {
+        ".read": true,
+        ".indexOn": "createdAt",
+        "$testimonialId": {
+            ".write": "auth != null && newData.child('userId').val() === auth.uid",
+            ".validate": "newData.hasChildren(['userId', 'userName', 'comment', 'readingType', 'createdAt'])"
+        }
     }
   }
 }
+
 
