@@ -6,14 +6,14 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, YinYang, Star as StarIcon, Flower, Gift } from 'lucide-react';
+import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { OghamIcon } from '@/components/MysticIcons';
+import { OghamIcon, YinYang } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 import { FallingGifts } from '@/components/FallingGifts';
 
@@ -21,7 +21,7 @@ const oracleLinks = [
   { href: '/new-reading', icon: <VenetianMask />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
   { href: '/mesa-real', icon: <Grid3x3 />, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
   { href: '/dream-interpretation', icon: <BrainCircuit />, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
-  { href: '/i-ching', icon: <BookCopy />, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
+  { href: '/i-ching', icon: <YinYang />, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
   { href: '/ogham', icon: <OghamIcon />, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
   {
     icon: <Flower />,
