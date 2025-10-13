@@ -1,4 +1,3 @@
-
 // src/services/userService.ts
 'use server';
 
@@ -143,11 +142,13 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
 }
 
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userRef = ref(rtdb, `users/${uid}/profile`); 
+  const userRef = ref(rtdb, `users/${uid}`); 
   try {
     const snapshot = await get(userRef);
     if (snapshot.exists()) {
-      return snapshot.val() as UserProfileData;
+      // O nó de usuário contém um sub-nó 'profile'
+      const userData = snapshot.val();
+      return userData.profile as UserProfileData;
     }
     return null;
   } catch (error) {
@@ -155,4 +156,3 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
     throw error;
   }
 }
-
