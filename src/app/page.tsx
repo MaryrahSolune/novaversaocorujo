@@ -13,7 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import { OghamIcon } from '@/components/MysticIcons';
+import { OghamIcon, YinYang } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 
 // Custom Separator Component
@@ -53,7 +53,7 @@ export default function HomePage() {
       reverse: false,
     },
     {
-      titleKey: 'prizeDigitalTarotTitle',
+      titleKey: 'Leitura e Interpretação de seu Tarô',
       descriptionKey: 'prizeDigitalTarotDescription',
       imgSrc: '/img/tar1.png',
       imgHint: 'physical tarot deck',
@@ -111,7 +111,7 @@ export default function HomePage() {
       shadowColor: 'shadow-red-400/30'
     },
     {
-      icon: <BookCopy className="h-10 w-10 text-green-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <YinYang className="h-10 w-10 text-green-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "iChingOracle",
       descriptionParts: [
         { text: "Consulte o antigo ", isHighlighted: false },
