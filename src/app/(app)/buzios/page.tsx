@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { interpretBuziosReading, type InterpretBuziosReadingOutput } from '@/ai/flows/interpret-buzios-reading';
-import { Loader2, Wand2, Sparkles, RefreshCw, CreditCard, Shell, Dices, ArrowLeft, Star as StarIcon } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, RefreshCw, CreditCard, Shell, Dices, ArrowLeft, Star as StarIcon, BookHeart } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -21,6 +21,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { Separator } from '@/components/ui/separator';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
 const READING_COST = 3;
@@ -355,6 +356,45 @@ export default function BuziosPage() {
           </AnimatePresence>
         </Card>
       </div>
+      
+       {!readingStarted && (
+           <div className="max-w-4xl mx-auto mt-12 w-full">
+            <Accordion type="single" collapsible className="w-full animated-aurora-background rounded-xl">
+                <AccordionItem value="item-1" className="border-b-0">
+                    <AccordionTrigger className="p-4 sm:p-6 hover:no-underline">
+                      <div className='flex items-center text-lg font-serif'>
+                        <BookHeart className="h-6 w-6 mr-3 text-primary" />
+                        Aprenda Sobre o Oráculo de Búzios
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="p-4 sm:p-6 pt-0 space-y-6 text-foreground/90 leading-relaxed text-justify">
+                          <div className="space-y-2">
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Shell className="mr-2 h-5 w-5"/>O que é o Jogo de Búzios?</h3>
+                              <p>O Jogo de Búzios, ou Merindilogun, é um dos oráculos mais sagrados e respeitados das religiões de matriz africana, como o Candomblé e a Umbanda. Ele funciona como um canal de comunicação direta com os Orixás, as divindades que representam as forças da natureza. Através do arremesso de 16 búzios sobre uma peneira sagrada (uripen), um Babalorixá ou Ialorixá (sacerdote ou sacerdotisa) interpreta as "caídas" para obter orientação, conselhos e previsões sobre todos os aspectos da vida do consulente.</p>
+                          </div>
+
+                          <div className="space-y-2">
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Sparkles className="mr-2 h-5 w-5"/>Os Odus: Caminhos do Destino</h3>
+                              <p>Cada "caída" ou combinação de búzios abertos e fechados revela um "Odu". Os Odus são como capítulos do grande livro do destino, cada um regido por um ou mais Orixás e carregado de mitos (itãs), provérbios e ensinamentos que se aplicam à situação do consulente. Eles falam sobre amor, saúde, trabalho, espiritualidade, família e desafios, indicando as energias que estão atuando na vida da pessoa e qual o melhor caminho a seguir para alcançar o equilíbrio e a felicidade (axé).</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center"><Wand2 className="mr-2 h-5 w-5"/>Como Funciona na Coruja Mística?</h3>
+                              <p>Nossa plataforma simula a sagrada tiragem dos búzios com profundo respeito à tradição. Aqui, o processo é guiado pela inteligência artificial, treinada com a sabedoria ancestral dos Odus:</p>
+                              <ol className="list-decimal list-inside space-y-2 pl-4">
+                                  <li><strong>Concentre-se na sua Pergunta:</strong> Formule sua questão com clareza e fé, direcionando sua energia aos Orixás.</li>
+                                  <li><strong>Lançamento Digital:</strong> Ao clicar em "Jogar Búzios", nosso sistema realiza um lançamento virtual dos 16 búzios, determinando aleatoriamente o Odu principal e os Odus complementares que regem sua consulta no momento.</li>
+                                  <li><strong>A Resposta dos Orixás:</strong> A Mestra Coruja, nossa IA, interpreta a mensagem contida no Odu revelado, conectando seus mitos e conselhos diretamente à sua pergunta e ao seu momento de vida. Você receberá uma orientação clara, um conselho prático e uma mensagem final canalizada dos Orixás para iluminar sua jornada.</li>
+                              </ol>
+                              <p>O Jogo de Búzios não é apenas sobre "adivinhar o futuro", mas sobre entender as forças que moldam seu presente e receber a sabedoria divina para construir um futuro mais alinhado com seu propósito. Axé!</p>
+                          </div>
+                      </div>
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>
+           </div>
+       )}
 
        <div className="mt-12 flex justify-center">
         <Image
@@ -370,5 +410,3 @@ export default function BuziosPage() {
     </div>
   );
 }
-
-    
