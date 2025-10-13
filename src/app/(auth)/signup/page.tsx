@@ -17,6 +17,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import Image from 'next/image';
+
 
 const signupSchema = z.object({
   displayName: z.string().min(2, { message: 'O nome deve ter pelo menos 2 caracteres' }).max(50),
@@ -98,46 +100,48 @@ export default function SignupPage() {
   }
 
   return (
-    <Card className="w-full">
-      <CardHeader>
-        <CardTitle className="text-2xl font-serif">{t('createAccountTitle')}</CardTitle>
-        <CardDescription>{t('createAccountDescription')}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="displayName">{t('fullNameLabel')}</Label>
-            <Input id="displayName" type="text" {...register('displayName')} placeholder={t('yourNamePlaceholder')} />
-            {errors.displayName && <p className="text-sm text-destructive">{errors.displayName.message}</p>}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">{t('emailLabel')}</Label>
-            <Input id="email" type="email" {...register('email')} placeholder="email@exemplo.com" />
-            {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">{t('passwordLabel')}</Label>
-            <Input id="password" type="password" {...register('password')} placeholder="••••••••" />
-            {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
-          </div>
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            {t('signUpButton')}
-          </Button>
-        </form>
-      </CardContent>
-      <CardFooter className="flex flex-col items-center space-y-2">
-        <p className="text-sm text-muted-foreground">
-          {t('alreadyHaveAccount')}{' '}
-          <Link 
-            href="/login" 
-            className={cn(buttonVariants({ variant: 'link' }), "p-0 h-auto text-sm")}
-          >
-            {t('loginLink')}
-          </Link>
-        </p>
-      </CardFooter>
-    </Card>
+    <>
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle className="text-2xl font-serif">{t('createAccountTitle')}</CardTitle>
+          <CardDescription>{t('createAccountDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="displayName">{t('fullNameLabel')}</Label>
+              <Input id="displayName" type="text" {...register('displayName')} placeholder={t('yourNamePlaceholder')} />
+              {errors.displayName && <p className="text-sm text-destructive">{errors.displayName.message}</p>}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">{t('emailLabel')}</Label>
+              <Input id="email" type="email" {...register('email')} placeholder="email@exemplo.com" />
+              {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">{t('passwordLabel')}</Label>
+              <Input id="password" type="password" {...register('password')} placeholder="••••••••" />
+              {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
+            </div>
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              {t('signUpButton')}
+            </Button>
+          </form>
+        </CardContent>
+        <CardFooter className="flex flex-col items-center space-y-2">
+          <p className="text-sm text-muted-foreground">
+            {t('alreadyHaveAccount')}{' '}
+            <Link 
+              href="/login" 
+              className={cn(buttonVariants({ variant: 'link' }), "p-0 h-auto text-sm")}
+            >
+              {t('loginLink')}
+            </Link>
+          </p>
+        </CardFooter>
+      </Card>
+      <Image src="/img/VITROLA COSMOS.gif" alt="Vitrola Cósmica" width={420} height={420} unoptimized className="mx-auto mt-8" data-ai-hint="cosmic record player"/>
+    </>
   );
 }
-
