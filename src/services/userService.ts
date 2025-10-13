@@ -80,13 +80,16 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
         const snapshot = await get(emailQuery);
         if (snapshot.exists()) {
             let userData: { uid: string, profile: UserProfileData, password?: string } | null = null;
+            // A consulta retorna um objeto com os UIDs como chaves. Iteramos sobre ele.
             snapshot.forEach((childSnapshot) => {
                 const userVal = childSnapshot.val();
-                userData = {
-                    uid: childSnapshot.key!,
-                    profile: userVal.profile,
-                    password: userVal.profile.password_DO_NOT_USE
-                };
+                if (userVal.profile && userVal.profile.email === email) {
+                  userData = {
+                      uid: childSnapshot.key!,
+                      profile: userVal.profile,
+                      password: userVal.profile.password_DO_NOT_USE
+                  };
+                }
             });
             return userData;
         }
