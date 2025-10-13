@@ -398,7 +398,7 @@ export default function HomePage() {
                     width={60}
                     height={60}
                     unoptimized
-                    className="relative -ml-20 z-10" 
+                    className="relative -ml-16 z-10" 
                     data-ai-hint="waving cat paw"
                 />
             </div>
