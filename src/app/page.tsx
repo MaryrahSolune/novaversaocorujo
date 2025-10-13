@@ -386,11 +386,21 @@ export default function HomePage() {
             <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto font-semibold animate-fade-in" style={{animationDelay: '0.6s'}}>
               {t('finalCTASubtitle')}
             </p>
-            <Button size="lg" asChild className="text-lg px-10 py-7 animate-fade-in" style={{animationDelay: '0.8s'}}>
-              <Link href="/signup">
-                {t('finalCTAButton')} <UserPlus className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            <div className="flex items-center justify-center space-x-4 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+                <Button size="lg" asChild className="text-lg px-10 py-7">
+                  <Link href="/signup">
+                    {t('finalCTAButton')} <UserPlus className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <Image 
+                    src="/img/patinha.gif"
+                    alt="Patinha de gato acenando"
+                    width={60}
+                    height={60}
+                    unoptimized
+                    data-ai-hint="waving cat paw"
+                />
+            </div>
           </div>
         </section>
       </main>
