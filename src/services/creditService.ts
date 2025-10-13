@@ -48,24 +48,53 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
   }
 }
 
-/**
- * Salva o dia do mês em que o usuário resgatou a recompensa.
- * @param uid O ID do usuário.
- * @returns Um objeto indicando o sucesso da operação.
- */
-export async function claimSimpleReward(uid: string): Promise<{ success: boolean; message: string }> {
-  const userProfileRef = ref(rtdb, `users/${uid}/profile`);
-  const dayOfMonth = new Date().getDate(); // Pega o dia atual (ex: 5, 17, 28)
+export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; }> {
+    const userProfileRef = ref(rtdb, `users/${uid}/profile`);
 
-  try {
-    await update(userProfileRef, {
-      lastRewardClaimDay: dayOfMonth,
-    });
-    return { success: true, message: "Dia do resgate registrado com sucesso." };
-  } catch (error: any) {
-    console.error("Error claiming simple reward:", error);
-    return { success: false, message: error.message || "Ocorreu um erro ao registrar o resgate." };
-  }
+    try {
+        const result = await runTransaction(userProfileRef, (profile) => {
+            if (profile) {
+                const now = Date.now();
+                const lastClaim = profile.lastClaimTimestamp || 0;
+                const twentyFourHours = 24 * 60 * 60 * 1000;
+
+                // Check if 24 hours have passed
+                if (now - lastClaim < twentyFourHours) {
+                    // Abort transaction by returning undefined
+                    return; 
+                }
+
+                // Reset streak if more than 48 hours have passed
+                if (now - lastClaim > 2 * twentyFourHours) {
+                    profile.dailyRewardStreak = 1;
+                } else {
+                    profile.dailyRewardStreak = (profile.dailyRewardStreak || 0) + 1;
+                }
+                
+                // Cap streak at 30
+                if (profile.dailyRewardStreak > 30) {
+                    profile.dailyRewardStreak = 1;
+                }
+
+                if (!profile.credits) {
+                    profile.credits = { balance: 0, freeCreditClaimed: false };
+                }
+                profile.credits.balance = (profile.credits.balance || 0) + 1;
+                profile.lastClaimTimestamp = now;
+            }
+            return profile;
+        });
+
+        if (result.committed) {
+            return { success: true, message: 'Recompensa diária resgatada com sucesso!' };
+        } else {
+            // Transaction was aborted
+            return { success: false, message: 'Você já resgatou sua recompensa nas últimas 24 horas.' };
+        }
+    } catch (error: any) {
+        console.error("Erro ao resgatar recompensa diária:", error);
+        return { success: false, message: error.message || "Ocorreu um erro ao tentar resgatar a recompensa." };
+    }
 }
 
 
@@ -141,3 +170,4 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     return { success: false, message: error.message || "An error occurred while adding credits." };
   }
 }
+
