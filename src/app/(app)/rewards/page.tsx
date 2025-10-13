@@ -10,7 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { claimDailyReward } from '@/services/creditService';
 import { ArrowLeft, Gift, Loader2, CheckCircle2, Lock } from 'lucide-react';
 import Link from 'next/link';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Progress } from '@/components/ui/progress';
@@ -20,23 +20,28 @@ export default function RewardsPage() {
     const { currentUser, refreshUserProfile, loading: authLoading } = useAuth();
     const userProfile = currentUser;
     const { toast } = useToast();
-    const [isLoading, setIsLoading] = useState(false);
+    const [isClaiming, setIsClaiming] = useState(false);
     const [timeRemaining, setTimeRemaining] = useState('');
 
-    const lastClaimTimestamp = userProfile?.lastClaimTimestamp as number || 0;
-    const dailyRewardStreak = userProfile?.dailyRewardStreak || 0;
-    const canClaim = new Date().getTime() - lastClaimTimestamp > 24 * 60 * 60 * 1000;
-
+    const lastClaimTimestamp = useMemo(() => userProfile?.lastClaimTimestamp || 0, [userProfile]);
+    
+    const canClaim = useMemo(() => {
+        if (authLoading || !currentUser) return false;
+        return Date.now() - lastClaimTimestamp > 24 * 60 * 60 * 1000;
+    }, [authLoading, currentUser, lastClaimTimestamp]);
+    
     const calculateTimeRemaining = useCallback(() => {
-        const now = new Date().getTime();
+        const now = Date.now();
         const twentyFourHours = 24 * 60 * 60 * 1000;
         const timeSinceLastClaim = now - lastClaimTimestamp;
+
+        if (lastClaimTimestamp === 0) return '';
         
         if (timeSinceLastClaim < twentyFourHours) {
             const remaining = twentyFourHours - timeSinceLastClaim;
-            const hours = Math.floor(remaining / (1000 * 60 * 60));
-            const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+            const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+            const seconds = Math.floor((remaining / 1000) % 60);
             return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
         }
         return '';
@@ -44,19 +49,27 @@ export default function RewardsPage() {
     
     useEffect(() => {
         if (!canClaim) {
+            setTimeRemaining(calculateTimeRemaining());
             const interval = setInterval(() => {
-                setTimeRemaining(calculateTimeRemaining());
+                const newTimeRemaining = calculateTimeRemaining();
+                if (newTimeRemaining) {
+                    setTimeRemaining(newTimeRemaining);
+                } else {
+                    // Time is up, refresh user data to re-enable claim button
+                    refreshUserProfile();
+                    clearInterval(interval);
+                }
             }, 1000);
             return () => clearInterval(interval);
         }
-    }, [canClaim, calculateTimeRemaining]);
+    }, [canClaim, calculateTimeRemaining, refreshUserProfile]);
 
     const handleClaimReward = async () => {
         if (!currentUser) {
             toast({ title: t('rewardClaimErrorTitle'), description: t('mustBeLoggedInToRead'), variant: "destructive" });
             return;
         }
-        setIsLoading(true);
+        setIsClaiming(true);
         try {
             const result = await claimDailyReward(currentUser.uid);
             if (result.success) {
@@ -68,13 +81,25 @@ export default function RewardsPage() {
         } catch (error: any) {
             toast({ title: t('rewardClaimErrorTitle'), description: error.message || t('rewardClaimErrorGeneric'), variant: "destructive" });
         } finally {
-            setIsLoading(false);
+            setIsClaiming(false);
         }
     };
     
-    const dayToClaim = dailyRewardStreak === 30 && canClaim ? 1 :
-                       !canClaim ? dailyRewardStreak :
-                       (dailyRewardStreak % 30) + 1;
+    const dailyRewardStreak = userProfile?.dailyRewardStreak || 0;
+    
+    const dayToClaim = useMemo(() => {
+      if (canClaim) {
+        // If last claim was > 48h ago, streak resets to 1. Otherwise, it increments.
+        const timeSinceLastClaim = Date.now() - lastClaimTimestamp;
+        if (lastClaimTimestamp > 0 && timeSinceLastClaim > 48 * 60 * 60 * 1000) {
+            return 1;
+        }
+        const nextDay = (dailyRewardStreak % 30) + 1;
+        return nextDay;
+      }
+      return dailyRewardStreak % 30; // Shows current streak day if cannot claim
+    }, [canClaim, dailyRewardStreak, lastClaimTimestamp]);
+
 
     return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
@@ -109,23 +134,23 @@ export default function RewardsPage() {
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4">
                         {Array.from({ length: 30 }, (_, i) => {
                             const day = i + 1;
-                            const isClaimed = day <= dailyRewardStreak && !canClaim;
-                            const isTodayToClaim = day === dayToClaim && canClaim;
-                            const isFuture = day > dayToClaim || (day > dailyRewardStreak && !canClaim);
+                            const isClaimed = day <= dailyRewardStreak;
+                            const isTodayToClaim = day === (dailyRewardStreak + 1) && canClaim;
+                             const isFuture = day > (dailyRewardStreak + (canClaim ? 1 : 0));
 
                             return (
                                 <div
                                 key={day}
                                 className={cn(
                                     "aspect-square rounded-lg flex flex-col items-center justify-center text-center p-2 transition-all duration-300",
-                                    isClaimed ? "bg-green-700/50 border border-green-500/70 text-green-300" : "",
+                                    isClaimed && !isTodayToClaim ? "bg-green-700/50 border border-green-500/70 text-green-300" : "",
                                     isTodayToClaim ? "bg-primary/30 border-2 border-primary animate-subtle-pulse" : "",
                                     isFuture ? "bg-muted/30 border border-border/50 text-muted-foreground" : ""
                                 )}
                                 >
                                 {authLoading ? <Skeleton className="h-full w-full" /> : (
                                     <>
-                                        {isClaimed && <CheckCircle2 className="h-5 w-5 mb-1" />}
+                                        {(isClaimed && !isTodayToClaim) && <CheckCircle2 className="h-5 w-5 mb-1" />}
                                         {isTodayToClaim && <Gift className="h-5 w-5 mb-1 animate-bounce" />}
                                         {isFuture && <Lock className="h-4 w-4 mb-1" />}
                                         <span className="font-bold text-sm sm:text-base">{t('dayLabel', { day })}</span>
@@ -139,14 +164,14 @@ export default function RewardsPage() {
                 </CardContent>
                  <CardFooter className="flex-col gap-4 pt-6 text-center">
                     {authLoading ? <Skeleton className="h-10 w-48" /> : canClaim ? (
-                        <Button onClick={handleClaimReward} disabled={isLoading} size="lg">
-                            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Gift className="mr-2 h-4 w-4" />}
-                            {isLoading ? t('claimingButton') : `Resgatar Recompensa do Dia ${dayToClaim}`}
+                        <Button onClick={handleClaimReward} disabled={isClaiming} size="lg">
+                            {isClaiming ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Gift className="mr-2 h-4 w-4" />}
+                            {isClaiming ? t('claimingButton') : `Resgatar Recompensa do Dia ${dayToClaim}`}
                         </Button>
                     ) : (
                         <div className="text-center">
                             <p className="font-semibold text-muted-foreground">{t('comeBackIn')}</p>
-                            <p className="text-2xl font-bold font-mono text-primary">{timeRemaining}</p>
+                            <p className="text-2xl font-bold font-mono text-primary">{timeRemaining || 'Calculando...'}</p>
                         </div>
                     )}
                     <div className="mt-4 p-3 rounded-lg bg-accent/10 border border-accent/20 text-accent text-sm font-semibold">
@@ -158,4 +183,3 @@ export default function RewardsPage() {
         </div>
     );
 }
-

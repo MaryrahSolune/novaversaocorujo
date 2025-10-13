@@ -49,48 +49,43 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
 }
 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; }> {
-    const userRef = ref(rtdb, `users/${uid}`); // Correção: A referência agora é o nó do usuário
+    const userProfileRef = ref(rtdb, `users/${uid}/profile`);
 
     try {
-        const result = await runTransaction(userRef, (user) => {
-            if (user && user.profile) {
-                const now = Date.now();
-                const lastClaim = user.profile.lastClaimTimestamp || 0;
-                const twentyFourHours = 24 * 60 * 60 * 1000;
+        const snapshot = await get(userProfileRef);
+        if (!snapshot.exists()) {
+            return { success: false, message: "Perfil de usuário não encontrado." };
+        }
 
-                // Check if 24 hours have passed
-                if (now - lastClaim < twentyFourHours) {
-                    // Abort transaction by returning undefined
-                    return; 
-                }
+        const profile = snapshot.val();
+        const now = Date.now();
+        const lastClaim = profile.lastClaimTimestamp || 0;
+        const twentyFourHours = 24 * 60 * 60 * 1000;
 
-                // Reset streak if more than 48 hours have passed
-                if (now - lastClaim > 2 * twentyFourHours) {
-                    user.profile.dailyRewardStreak = 1;
-                } else {
-                    user.profile.dailyRewardStreak = (user.profile.dailyRewardStreak || 0) + 1;
-                }
-                
-                // Cap streak at 30
-                if (user.profile.dailyRewardStreak > 30) {
-                    user.profile.dailyRewardStreak = 1;
-                }
-
-                if (!user.profile.credits) {
-                    user.profile.credits = { balance: 0, freeCreditClaimed: false };
-                }
-                user.profile.credits.balance = (user.profile.credits.balance || 0) + 1;
-                user.profile.lastClaimTimestamp = now;
-            }
-            return user;
-        });
-
-        if (result.committed) {
-            return { success: true, message: 'Recompensa diária resgatada com sucesso!' };
-        } else {
-            // Transaction was aborted
+        if (now - lastClaim < twentyFourHours) {
             return { success: false, message: 'Você já resgatou sua recompensa nas últimas 24 horas.' };
         }
+
+        let newStreak = (profile.dailyRewardStreak || 0) + 1;
+        if (now - lastClaim > 2 * twentyFourHours) {
+            newStreak = 1; // Reset streak
+        }
+        if (newStreak > 30) {
+            newStreak = 1;
+        }
+
+        const currentBalance = profile.credits?.balance || 0;
+        const newBalance = currentBalance + 1;
+        
+        const updates: Record<string, any> = {};
+        updates[`users/${uid}/profile/credits/balance`] = newBalance;
+        updates[`users/${uid}/profile/dailyRewardStreak`] = newStreak;
+        updates[`users/${uid}/profile/lastClaimTimestamp`] = now;
+        
+        await update(ref(rtdb), updates);
+
+        return { success: true, message: 'Recompensa diária resgatada com sucesso!' };
+
     } catch (error: any) {
         console.error("Erro ao resgatar recompensa diária:", error);
         return { success: false, message: error.message || "Ocorreu um erro ao tentar resgatar a recompensa." };
