@@ -11,11 +11,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { OghamIcon, YinYang } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 import { FallingGifts } from '@/components/FallingGifts';
+import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -56,12 +57,29 @@ const oracleLinks = [
 
 
 export default function DashboardPage() {
-  const { userProfile, logout } = useAuth();
+  const { userProfile, logout, refreshCredits } = useAuth();
   const { t } = useLanguage();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { toast } = useToast();
 
   const [isClient, setIsClient] = useState(false);
-  useEffect(() => setIsClient(true), []);
+
+  useEffect(() => {
+    setIsClient(true);
+    const sessionId = searchParams.get('session_id');
+    if (sessionId) {
+      toast({
+        title: "Pagamento Bem-Sucedido!",
+        description: "Suas estrelas foram adicionadas. Obrigado por sua compra!",
+      });
+      // Aconselhável chamar refreshCredits para atualizar o saldo imediatamente
+      refreshCredits();
+      // Limpa a URL para que o toast não apareça novamente ao recarregar
+      router.replace('/dashboard', { scroll: false });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, router, toast, refreshCredits]);
   
   const displayName = isClient && userProfile ? (userProfile.displayName || userProfile.email?.split('@')[0] || t('defaultSeekerName')) : '';
 
