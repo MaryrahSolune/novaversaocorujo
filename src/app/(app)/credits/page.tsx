@@ -1,83 +1,128 @@
-
+// src/app/(app)/credits/page.tsx
 'use client';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldCheck, Zap, Gift, Loader2, Star } from 'lucide-react'; // Gift icon added, Loader2
+import { ShieldCheck, Zap, Gift, Loader2, Star, Info } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/contexts/AuthContext'; // Import useAuth
-import { claimFreeCredit } from '@/services/creditService'; // Import claimFreeCredit
+import { useAuth } from '@/contexts/AuthContext';
+import { claimFreeCredit } from '@/services/creditService';
 import { useState } from 'react';
+import { loadStripe } from '@stripe/stripe-js';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
+// Carregue a chave publicável da Stripe a partir das variáveis de ambiente
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const creditPackagesData = (t: Function) => [
-  { id: 4, name: t('freeTrialPack'), credits: 1, priceBRL: 0, description: t('freeTrialPackDescription'), popular: false, icon: <Gift className="h-5 w-5 text-green-500" /> },
-  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" /> },
-  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" /> },
-  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" /> },
+  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: 'price_1PgK6qSJG7KzkCSg9N7zq1T1' },
+  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: 'price_1PgK7CSJG7KzkCSgB1f62L3s' },
+  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: 'price_1PgK7RSJG7KzkCSgW9yTjebK' },
 ];
+
+const freeCreditPackage = (t: Function) => ({
+    id: 4, name: t('freeTrialPack'), credits: 1, priceBRL: 0, description: t('freeTrialPackDescription'), popular: false, icon: <Gift className="h-5 w-5 text-green-500" /> 
+});
 
 export default function CreditsPage() {
   const { t, locale } = useLanguage();
   const { toast } = useToast();
-  const { currentUser, userCredits, refreshCredits } = useAuth(); // Get currentUser and userCredits
-  const creditPackages = creditPackagesData(t);
+  const { currentUser, userCredits, refreshCredits } = useAuth();
   const [claimingFreeCredit, setClaimingFreeCredit] = useState(false);
   const [purchasingPackageId, setPurchasingPackageId] = useState<number | null>(null);
-  const [redirecting, setRedirecting] = useState(false);
+
+  const packages = creditPackagesData(t);
+  const freePackage = freeCreditPackage(t);
 
 
-  const handlePurchase = async (pkgId: number, isFree: boolean, creditsAmount: number) => {
+  const handlePurchase = async (pkg: { id: number, priceId?: string }) => {
     if (!currentUser) {
-      toast({ title: "Authentication Error", description: "You must be logged in.", variant: "destructive" });
+      toast({ title: "Erro de Autenticação", description: "Você precisa estar logado para comprar estrelas.", variant: "destructive" });
       return;
     }
 
-    if (isFree) {
-      if (userCredits?.freeCreditClaimed) {
-        toast({
-          title: t('mysticInsights'),
-          description: t('freeCreditAlreadyClaimedToast'), // Add this translation key
-          variant: 'default'
-        });
-        return;
+    setPurchasingPackageId(pkg.id);
+
+    try {
+      // 1. Chame sua API para criar uma sessão de checkout
+      const response = await fetch('/api/checkout_sessions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ priceId: pkg.priceId, userId: currentUser.uid, userEmail: currentUser.email }),
+      });
+
+      const session = await response.json();
+
+      if (!response.ok) {
+        throw new Error(session.error || 'Não foi possível iniciar a sessão de pagamento.');
       }
-      setClaimingFreeCredit(true);
-      const result = await claimFreeCredit(currentUser.uid);
-      if (result.success) {
-        toast({
-          title: t('mysticInsights'),
-          description: t('freeCreditClaimedToast', { count: String(creditsAmount) })
-        });
-        refreshCredits(); // Refresh credits in AuthContext
-      } else {
-        toast({
-          title: t('errorGenericTitle'),
-          description: result.message || t('freeCreditClaimFailedToast'), // Add this translation key
-          variant: 'destructive'
-        });
+
+      // 2. Redirecione para o Stripe Checkout
+      const stripe = await stripePromise;
+      if (!stripe) {
+          throw new Error("Stripe.js não foi carregado.");
       }
-      setClaimingFreeCredit(false);
-    } else {
-      // In a real app, you'd call a backend function to create a payment session.
-      // The link below is for demonstration purposes using a test Stripe link.
-      setRedirecting(true);
-      setPurchasingPackageId(pkgId);
-      
-      let redirectUrl = 'https://buy.stripe.com/test_28E7sLbgO0VobAg4XO6Na00'; // Default for package 1 (Seeker's Pack)
-      if (pkgId === 2) {
-        redirectUrl = 'https://buy.stripe.com/test_bJecN54Sqg6Na01'; // Link for package 2 (Oracle's Bundle)
+      const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
+
+      if (error) {
+        throw new Error(error.message);
       }
-      if (pkgId === 3) {
-        redirectUrl = 'https://buy.stripe.com/test_00w14n98G6fI47O75W6Na02'; // Link for package 3 (Mystic's Trove)
-      }
-      window.location.href = redirectUrl;
-      // Note: The actual addition of credits should happen via a webhook after a successful payment.
-      // We don't reset the state here because the page will redirect away.
+
+    } catch (error: any) {
+      console.error("Erro no processo de compra:", error);
+      toast({
+        title: "Erro na Compra",
+        description: error.message || "Ocorreu um erro ao tentar processar seu pagamento. Tente novamente.",
+        variant: "destructive",
+      });
+    } finally {
+      setPurchasingPackageId(null);
     }
   };
+
+
+  const handleFreeCreditClaim = async (creditsAmount: number) => {
+    if (!currentUser) {
+      toast({ title: "Erro de Autenticação", description: "Você precisa estar logado.", variant: "destructive" });
+      return;
+    }
+
+    if (userCredits?.freeCreditClaimed) {
+      toast({
+        title: t('mysticInsights'),
+        description: t('freeCreditAlreadyClaimedToast'),
+        variant: 'default'
+      });
+      return;
+    }
+
+    setClaimingFreeCredit(true);
+    try {
+        const result = await claimFreeCredit(currentUser.uid);
+        if (result.success) {
+            toast({
+            title: t('mysticInsights'),
+            description: t('freeCreditClaimedToast', { count: String(creditsAmount) })
+            });
+            await refreshCredits();
+        } else {
+            toast({
+            title: t('errorGenericTitle'),
+            description: result.message || t('freeCreditClaimFailedToast'),
+            variant: 'destructive'
+            });
+        }
+    } catch(error) {
+        toast({ title: t('errorGenericTitle'), description: t('freeCreditClaimFailedToast'), variant: "destructive"});
+    } finally {
+        setClaimingFreeCredit(false);
+    }
+  };
+
 
   const getDisplayPrice = (priceBRL: number) => {
     if (priceBRL === 0) {
@@ -88,14 +133,8 @@ export default function CreditsPage() {
       currency: 'BRL',
     }).format(priceBRL);
   };
-  
-  const handlePixPurchase = () => {
-    toast({
-      title: "Função Futura",
-      description: "O pagamento com Pix estará disponível em breve. Por enquanto, utilize o pagamento com cartão.",
-      variant: 'default'
-    });
-  };
+
+  const isProcessing = purchasingPackageId !== null || claimingFreeCredit;
 
   return (
     <div className="bg-black">
@@ -106,10 +145,53 @@ export default function CreditsPage() {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {t('purchaseCreditsDescription')}
           </p>
+           <Alert className="max-w-2xl mx-auto mt-6 text-left border-sky-400/50 bg-sky-900/20 text-sky-200">
+                <Info className="h-4 w-4 !text-sky-400" />
+                <AlertTitle className="font-bold">Modo de Teste Ativado</AlertTitle>
+                <AlertDescription>
+                   Esta é uma página de demonstração. Você pode usar os cartões de teste da Stripe para simular uma compra sem custo.
+                </AlertDescription>
+            </Alert>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {creditPackages.map((pkg) => (
+           {/* Free Credit Package */}
+          <div className="relative">
+            <div className="animated-aurora-background rounded-lg">
+              <Card className="shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full">
+                <CardHeader className="text-center">
+                  <div className="mx-auto mb-3 p-3 bg-accent/10 rounded-full w-fit">
+                    {freePackage.icon}
+                  </div>
+                  <CardTitle className="text-2xl font-serif">{freePackage.name}</CardTitle>
+                  <CardDescription>{freePackage.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <div className="text-center mb-4">
+                    <span className="text-5xl font-bold text-primary">{freePackage.credits}</span>
+                    <span className="text-muted-foreground"> {t('creditsUnit')}</span>
+                  </div>
+                  <p className="text-center text-3xl font-semibold text-green-600 dark:text-green-500">
+                    {getDisplayPrice(freePackage.priceBRL)}
+                  </p>
+                </CardContent>
+                <CardFooter className="mt-auto">
+                  <Button
+                    onClick={() => handleFreeCreditClaim(freePackage.credits)}
+                    className="w-full text-lg py-3"
+                    variant={'default'}
+                    disabled={isProcessing || !!userCredits?.freeCreditClaimed}
+                  >
+                    {claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                    {userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')}
+                  </Button>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
+
+          {/* Paid Packages */}
+          {packages.map((pkg) => (
             <div key={pkg.id} className="relative">
               <div className={`animated-aurora-background rounded-lg ${pkg.popular ? 'p-0.5' : ''}`}>
                 <Card className={`shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full ${pkg.popular ? 'border-transparent ring-2 ring-primary/70' : ''}`}>
@@ -125,38 +207,21 @@ export default function CreditsPage() {
                       <span className="text-5xl font-bold text-primary">{pkg.credits}</span>
                       <span className="text-muted-foreground"> {t('creditsUnit')}</span>
                     </div>
-                    <p className={`text-center text-3xl font-semibold ${pkg.priceBRL === 0 ? 'text-green-600 dark:text-green-500' : ''}`}>
+                    <p className="text-center text-3xl font-semibold">
                       {getDisplayPrice(pkg.priceBRL)}
                     </p>
                   </CardContent>
                   <CardFooter className="mt-auto">
                     <Button
-                      onClick={() => handlePurchase(pkg.id, pkg.priceBRL === 0, pkg.credits)}
+                      onClick={() => handlePurchase(pkg)}
                       className="w-full text-lg py-3"
                       variant={'default'}
-                      disabled={
-                        (purchasingPackageId !== null || claimingFreeCredit) ||
-                        (pkg.priceBRL === 0 && !!userCredits?.freeCreditClaimed)
-                      }
+                      disabled={isProcessing}
                     >
-                      {claimingFreeCredit && pkg.priceBRL === 0 && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                      {redirecting && purchasingPackageId === pkg.id && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-
-                      {pkg.priceBRL === 0 ? (userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')) : t('purchaseNowButton')}
+                      {purchasingPackageId === pkg.id && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
+                      {t('purchaseNowButton')}
                     </Button>
                   </CardFooter>
-                  {(pkg.id !== 4) && ( 
-                    <CardFooter className="mt-2">
-                      <Button
-                        onClick={handlePixPurchase}
-                        className="w-full text-lg py-3"
-                        variant={'mystic-glow'}
-                        disabled={claimingFreeCredit || redirecting}
-                      >
-                        Pagar com Pix
-                      </Button>
-                    </CardFooter>
-                  )}
                 </Card>
               </div>
               {pkg.popular && (
@@ -172,10 +237,9 @@ export default function CreditsPage() {
           <ShieldCheck className="h-12 w-12 text-green-600 mx-auto mb-4" />
           <h2 className="text-2xl font-bold font-serif mb-2 text-white">{t('securePaymentsTitle')}</h2>
           <p className="text-muted-foreground max-w-md mx-auto">
-            Suas transações são protegidas com os mais altos padrões de segurança. Aceitamos pagamentos via Mercado Pago (Pix) e Stripe (Cartões).
+            Suas transações são protegidas com os mais altos padrões de segurança via Stripe.
           </p>
           <div className="flex justify-center space-x-4 mt-4">
-            <Image src="/img/download (3).png" alt="Mercado Pago (Pix)" width={100} height={40} className="opacity-90" data-ai-hint="mercado pago pix logo" />
             <Image src="/img/download (4).png" alt="Stripe (Cartões)" width={100} height={40} className="opacity-90" data-ai-hint="stripe cards logo" />
           </div>
           <Image src="/img/download.jpeg" alt="Payment Security Logos" width={300} height={100} className="mx-auto mt-4" data-ai-hint="payment security logos" />
