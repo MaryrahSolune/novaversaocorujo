@@ -13,6 +13,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Usuário não autenticado.' }, { status: 401 });
   }
 
+  // Use a URL base do ambiente, ou um fallback para produção
   const origin = request.headers.get('origin') || 'https://corujamistica.com.br';
 
   try {
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
         },
       ],
       mode: 'payment',
-      // Incluimos o UID do Firebase no metadata para identificar o usuário no webhook
+      // Incluímos o UID do Firebase no metadata para identificar o usuário no webhook
       metadata: {
         userId: userId,
       },
@@ -38,9 +39,10 @@ export async function POST(request: Request) {
     });
 
     // Retorna a URL da sessão para o frontend
-    return NextResponse.json({ id: session.id, url: session.url });
+    return NextResponse.json({ url: session.url });
+
   } catch (err: any) {
     console.error('Erro ao criar sessão de checkout:', err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: { message: err.message } }, { status: 500 });
   }
 }

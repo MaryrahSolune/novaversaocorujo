@@ -3,19 +3,22 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldCheck, Zap, Gift, Loader2, Star, Info, TestTube } from 'lucide-react';
+import { ShieldCheck, Zap, Gift, Loader2, Star, Info, TestTube, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { claimFreeCredit } from '@/services/creditService';
 import { useState } from 'react';
-import { loadStripe } from '@stripe/stripe-js';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { stripe } from '@/lib/stripe'; // Importando a instância do servidor para o tipo
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
-// Carregue a chave publicável da Stripe a partir das variáveis de ambiente
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const creditPackagesData = (t: Function) => [
   { id: 5, name: 'Pacote de Teste', credits: 1, priceBRL: 1.00, description: 'Um pacote para testar o fluxo de pagamento.', popular: false, icon: <TestTube className="h-5 w-5 text-lime-500" />, priceId: 'price_1S1W3qA8O2eise2HZogkfT7d' },
@@ -34,6 +37,9 @@ export default function CreditsPage() {
   const { currentUser, userCredits, refreshCredits } = useAuth();
   const [claimingFreeCredit, setClaimingFreeCredit] = useState(false);
   const [purchasingPackageId, setPurchasingPackageId] = useState<number | null>(null);
+
+  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
+  const [isCheckoutDialogOpen, setIsCheckoutDialogOpen] = useState(false);
 
   const packages = creditPackagesData(t);
   const freePackage = freeCreditPackage(t);
@@ -68,13 +74,13 @@ export default function CreditsPage() {
         throw new Error(session.error || 'Não foi possível iniciar a sessão de pagamento.');
       }
       
-      // Correção: Abrir a URL de checkout em uma nova aba
+      // Abre o diálogo com o link de checkout
       if (session.url) {
-        window.open(session.url, '_blank');
+        setCheckoutUrl(session.url);
+        setIsCheckoutDialogOpen(true);
       } else {
         throw new Error("A URL de checkout não foi retornada pela API.");
       }
-
 
     } catch (error: any) {
       console.error("Erro no processo de compra:", error);
@@ -157,6 +163,25 @@ export default function CreditsPage() {
                 </AlertDescription>
             </Alert>
         </div>
+
+        <Dialog open={isCheckoutDialogOpen} onOpenChange={setIsCheckoutDialogOpen}>
+            <DialogContent>
+                <DialogHeader>
+                <DialogTitle>Sessão de Pagamento Criada</DialogTitle>
+                <DialogDescription>
+                    Sua sessão de pagamento seguro foi criada. Clique no botão abaixo para ser redirecionado para a página da Stripe e concluir sua compra.
+                </DialogDescription>
+                </DialogHeader>
+                <div className="flex justify-center py-4">
+                    <Button asChild size="lg">
+                        <a href={checkoutUrl || ''} target="_blank" rel="noopener noreferrer">
+                            Continuar para Pagamento <ExternalLink className="ml-2 h-4 w-4" />
+                        </a>
+                    </Button>
+                </div>
+            </DialogContent>
+        </Dialog>
+
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
            {/* Free Credit Package */}
