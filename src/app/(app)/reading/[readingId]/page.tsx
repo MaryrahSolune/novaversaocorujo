@@ -1,4 +1,3 @@
-
 // src/app/(app)/reading/[readingId]/page.tsx
 'use client';
 
