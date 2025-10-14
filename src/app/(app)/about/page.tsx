@@ -32,12 +32,12 @@ export default function AboutPage() {
 
       <section className="text-center">
           <h2 className="text-3xl font-bold font-serif mb-6 flex items-center justify-center gap-3"><Wand2 className="h-8 w-8 text-accent"/>Nossa Filosofia</h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto text-justify">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto text-center">
             Acreditamos que a tecnologia não precisa ser fria e distante. Ela pode ser uma ferramenta para aprofundar nossa humanidade e nossa espiritualidade. Usamos algoritmos avançados, treinados com um vasto conhecimento de simbologia, tarot, astrologia e psicologia arquetípica, para criar interpretações que sejam ao mesmo tempo precisas e profundamente pessoais. Não substituímos a intuição humana, mas a amplificamos, tornando a sabedoria dos oráculos acessível a todos, a qualquer momento.
           </p>
       </section>
 
-       <div className="grid md:grid-cols-2 gap-8 items-start">
+       <div className="grid md:grid-cols-2 gap-8 items-end">
         <div className="space-y-4">
           <h2 className="text-3xl font-bold font-serif"><Sparkles className="inline-block h-8 w-8 text-primary mr-2"/>Nossos Valores</h2>
           <ul className="list-disc list-inside space-y-2 text-lg text-muted-foreground text-justify">
