@@ -19,7 +19,7 @@ export default function AboutPage() {
 
       <div className="animated-aurora-background rounded-xl">
         <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl p-6 md:p-8">
-          <CardContent className="text-lg leading-relaxed space-y-4">
+          <CardContent className="text-lg leading-relaxed space-y-4 text-justify">
             <p>
               Bem-vindo(a) à Coruja Mística, um santuário digital onde a sabedoria milenar dos oráculos encontra o poder da inteligência artificial. Nossa missão é oferecer uma ponte entre o visível e o invisível, proporcionando clareza, autoconhecimento e orientação espiritual para todos que buscam respostas.
             </p>
