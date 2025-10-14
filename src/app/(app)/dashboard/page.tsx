@@ -40,7 +40,7 @@ const oracleLinks = [
     titleKey: "yidamsPathTitle",
     descriptionParts: [
       { text: "Escolha uma Carta ", isHighlighted: false },
-      { text: "para descobrir a ", isHighlighted: false },
+      { text: "para saber a ", isHighlighted: false },
       { text: "Divindade ", isHighlighted: false },
       { text: "de sua jornada.", isHighlighted: false },
     ],
