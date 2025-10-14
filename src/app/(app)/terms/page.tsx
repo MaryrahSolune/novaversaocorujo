@@ -2,68 +2,81 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText } from 'lucide-react';
+import { FileText, Shield, User, Star } from 'lucide-react';
 import Link from 'next/link';
 
 export default function TermsOfServicePage() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <div className="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary">Termos de Serviço</h1>
-        <p className="mt-2 text-muted-foreground">Última atualização: 24 de Julho de 2024</p>
+        <p className="mt-2 text-muted-foreground">Última atualização: 26 de Julho de {currentYear}</p>
       </header>
 
       <div className="prose prose-lg dark:prose-invert max-w-none space-y-6 text-foreground/90 leading-relaxed text-justify">
-        <h2 className="text-primary">1. Termos:</h2>
         <p>
-          Ao acessar ao site <Link href="/">Coruja Mística</Link>, concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis ​​e concorda que é responsável pelo cumprimento de todas as leis locais aplicáveis. Se você não concordar com algum desses termos, está proibido de usar ou acessar este site. Os materiais contidos neste site são protegidos pelas leis de direitos autorais e marcas comerciais aplicáveis.
+          Ao acessar e utilizar o site <Link href="/">Coruja Mística</Link> ("Plataforma"), você concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis. Se você não concordar com algum destes termos, está proibido de usar ou acessar este site. Os materiais e conteúdos contidos nesta Plataforma são protegidos pelas leis de direitos autorais e marcas comerciais aplicáveis.
         </p>
 
-        <h2 className="text-primary">2. Uso de Licença:</h2>
+        <h2 className="flex items-center gap-2 text-primary"><User className="h-6 w-6"/>1. Contas de Usuário:</h2>
         <p>
-          É concedida permissão para baixar temporariamente uma cópia dos materiais (informações ou software) no site Coruja Mística, apenas para visualização transitória pessoal e não comercial. Esta é a concessão de uma licença, não uma transferência de título e, sob esta licença, você não pode:
-        </p>
-        <ol>
-          <li>modificar ou copiar os materiais;</li>
-          <li>usar os materiais para qualquer finalidade comercial ou para exibição pública (comercial ou não comercial);</li>
-          <li>tentar descompilar ou fazer engenharia reversa de qualquer software contido no site Coruja Mística;</li>
-          <li>remover quaisquer direitos autorais ou outras notações de propriedade dos materiais; ou</li>
-          <li>transferir os materiais para outra pessoa ou 'espelhe' os materiais em qualquer outro servidor.</li>
-        </ol>
-        <p>
-          Esta licença será automaticamente rescindida se você violar alguma dessas restrições e poderá ser rescindida por Coruja Mística a qualquer momento. Ao encerrar a visualização desses materiais ou após o término desta licença, você deve apagar todos os materiais baixados em sua posse, seja em formato eletrônico ou impresso.
+          Para acessar certas funcionalidades da Plataforma, você deve se registrar e criar uma conta. Você é responsável por manter a confidencialidade de sua senha e por todas as atividades que ocorrem em sua conta. Você concorda em nos notificar imediatamente sobre qualquer uso não autorizado de sua conta.
         </p>
         
-        <h2 className="text-primary">3. Isenção de Responsabilidade:</h2>
+        <h2 className="flex items-center gap-2 text-primary"><Star className="h-6 w-6"/>2. Uso de Créditos ("Estrelas"):</h2>
+        <p>
+          A Plataforma utiliza um sistema de créditos, denominados "Estrelas", para acessar serviços de interpretação. As Estrelas podem ser adquiridas através de pacotes pagos ou obtidas gratuitamente através de promoções. As Estrelas adquiridas não são reembolsáveis e não possuem valor monetário fora da Plataforma.
+        </p>
+
+        <h2 className="flex items-center gap-2 text-primary"><FileText className="h-6 w-6"/>3. Licença de Uso:</h2>
+        <p>
+          É concedida permissão para usar os serviços da Plataforma para fins pessoais e não comerciais. Esta é a concessão de uma licença, não uma transferência de título. Sob esta licença, você não pode:
+        </p>
         <ol>
-          <li>Os materiais no site da Coruja Mística são fornecidos 'como estão'. Coruja Mística não oferece garantias, expressas ou implícitas, e, por este meio, isenta e nega todas as outras garantias, incluindo, sem limitação, garantias implícitas ou condições de comercialização, adequação a um fim específico ou não violação de propriedade intelectual ou outra violação de direitos.</li>
-          <li>Além disso, o Coruja Mística não garante ou faz qualquer representação relativa à precisão, aos resultados prováveis ​​ou à confiabilidade do uso dos materiais em seu site ou de outra forma relacionado a esses materiais ou em sites vinculados a este site.</li>
-          <li>As interpretações fornecidas por nossa plataforma são geradas por inteligência artificial e destinam-se a fins de entretenimento, autoconhecimento e orientação espiritual. Elas não substituem o aconselhamento profissional (médico, legal, financeiro, etc.). As decisões tomadas com base nas informações deste site são de sua exclusiva responsabilidade.</li>
+          <li>Modificar, copiar ou criar trabalhos derivados dos materiais ou interpretações;</li>
+          <li>Usar os materiais para qualquer finalidade comercial ou para exibição pública;</li>
+          <li>Tentar descompilar ou fazer engenharia reversa de qualquer software ou algoritmo contido na Plataforma;</li>
+          <li>Utilizar a Plataforma para qualquer propósito ilegal ou para assediar, abusar ou prejudicar outra pessoa;</li>
+          <li>Tentar contornar o sistema de créditos ou acessar funcionalidades pagas sem a devida aquisição de Estrelas;</li>
+          <li>Remover quaisquer direitos autorais ou outras notações de propriedade dos materiais.</li>
+        </ol>
+        <p>
+          Esta licença será automaticamente rescindida se você violar alguma dessas restrições e poderá ser rescindida por Coruja Mística a qualquer momento.
+        </p>
+        
+        <h2 className="flex items-center gap-2 text-primary"><Shield className="h-6 w-6"/>4. Isenção de Responsabilidade:</h2>
+        <ol>
+          <li>
+            Os serviços e materiais na Plataforma Coruja Mística são fornecidos "como estão". As interpretações geradas por nossa inteligência artificial são destinadas exclusivamente para fins de **entretenimento e autoconhecimento**.
+          </li>
+          <li>
+            **As leituras não substituem, e não devem ser usadas como substitutas para, aconselhamento profissional de áreas como medicina, psicologia, direito, finanças ou qualquer outro campo profissional.** As decisões que você toma com base nas informações obtidas em nossa Plataforma são de sua exclusiva responsabilidade.
+          </li>
+          <li>
+            Coruja Mística não garante a precisão, os resultados prováveis ou a confiabilidade das interpretações. A natureza dos oráculos e da IA implica que as leituras são subjetivas e abertas à interpretação pessoal. Não garantimos que a Plataforma estará sempre disponível, ininterrupta ou livre de erros.
+          </li>
         </ol>
 
-        <h2 className="text-primary">4. Limitações:</h2>
+        <h2 className="flex items-center gap-2 text-primary">5. Limitações de Responsabilidade:</h2>
         <p>
-          Em nenhum caso o Coruja Mística ou seus fornecedores serão responsáveis ​​por quaisquer danos (incluindo, sem limitação, danos por perda de dados ou lucro ou devido a interrupção dos negócios) decorrentes do uso ou da incapacidade de usar os materiais em Coruja Mística, mesmo que Coruja Mística ou um representante autorizado da Coruja Mística tenha sido notificado oralmente ou por escrito da possibilidade de tais danos. Como algumas jurisdições não permitem limitações em garantias implícitas, ou limitações de responsabilidade por danos consequentes ou incidentais, essas limitações podem não se aplicar a você.
+          Em nenhum caso o Coruja Mística ou seus fornecedores serão responsáveis por quaisquer danos (incluindo, sem limitação, danos por perda de dados, lucro, ou devido a interrupção dos negócios) decorrentes do uso, ou da incapacidade de usar, os materiais e serviços na Plataforma Coruja Mística, mesmo que um representante autorizado tenha sido notificado da possibilidade de tais danos.
         </p>
 
-        <h2 className="text-primary">5. Precisão dos Materiais:</h2>
+        <h2 className="flex items-center gap-2 text-primary">6. Links Externos:</h2>
         <p>
-          Os materiais exibidos no site da Coruja Mística podem incluir erros técnicos, tipográficos ou fotográficos. Coruja Mística não garante que qualquer material em seu site seja preciso, completo ou atual. Coruja Mística pode fazer alterações nos materiais contidos em seu site a qualquer momento, sem aviso prévio. No entanto, Coruja Mística não se compromete a atualizar os materiais.
+          A Plataforma pode conter links para sites externos que não são operados por nós. Esteja ciente de que não temos controle sobre o conteúdo e práticas desses sites e não podemos aceitar responsabilidade por suas respectivas políticas de privacidade.
         </p>
 
-        <h2 className="text-primary">6. Links:</h2>
+        <h2 className="flex items-center gap-2 text-primary">7. Modificações nos Termos:</h2>
         <p>
-          O Coruja Mística não analisou todos os sites vinculados ao seu site e não é responsável pelo conteúdo de nenhum site vinculado. A inclusão de qualquer link não implica endosso por Coruja Mística do site. O uso de qualquer site vinculado é por conta e risco do usuário.
+          O Coruja Mística pode revisar estes termos de serviço a qualquer momento, sem aviso prévio. Ao usar esta Plataforma, você concorda em ficar vinculado à versão atual destes termos de serviço.
         </p>
 
-        <h3 className="text-primary">Modificações:</h3>
+        <h2 className="flex items-center gap-2 text-primary">8. Lei Aplicável:</h2>
         <p>
-          O Coruja Mística pode revisar estes termos de serviço do site a qualquer momento, sem aviso prévio. Ao usar este site, você concorda em ficar vinculado à versão atual desses termos de serviço.
-        </p>
-
-        <h3 className="text-primary">Lei Aplicável:</h3>
-        <p>
-          Estes termos e condições são regidos e interpretados de acordo com as leis do Brasil e você se submete irrevogavelmente à jurisdição exclusiva dos tribunais naquele estado ou localidade.
+          Estes termos e condições são regidos e interpretados de acordo com as leis do Brasil, e você se submete irrevogavelmente à jurisdição exclusiva dos tribunais naquele estado ou localidade.
         </p>
       </div>
     </div>
