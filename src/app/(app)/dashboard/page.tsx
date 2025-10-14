@@ -50,7 +50,7 @@ const oracleLinks = [
     href: '/astrology', 
     icon: <Sparkles />, 
     titleKey: 'astrology', 
-    specialDescription: true
+    descriptionKey: 'astrologyMenuDescriptionUpdated'
   },
 ]
 
@@ -102,7 +102,7 @@ export default function DashboardPage() {
                     </CardHeader>
                     <CardContent className="flex-grow">
                         <div className="text-lg font-semibold text-foreground/90 mb-4">
-                           {link.specialDescription ? (
+                           {(link as any).specialDescription ? (
                                 <>
                                     <p>{t('astrologyMenuDescription1')}</p>
                                     <p>{t('astrologyMenuDescription2')}</p>

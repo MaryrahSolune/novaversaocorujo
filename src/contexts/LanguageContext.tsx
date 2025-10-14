@@ -340,6 +340,7 @@ export type TranslationKey =
   | 'astrologyMenuDescription1'
   | 'astrologyMenuDescription2'
   | 'astrologyMenuDescription3'
+  | 'astrologyMenuDescriptionUpdated'
   | 'creditsMenuDescription'
   | 'buziosOracle'
   | 'buziosMenuDescription'
@@ -672,7 +673,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     yidamsPath: 'Caminho dos Yidams',
     yidamsPathTitle: 'Path of the Yidams',
     yidamsPathDescription: "Choose a Card TO DISCOVER the Divinity of your journey",
-    discoverYourYidamButton: 'Discover your Yidam',
+    discoverYourYidamButton: 'Saber seu Yidam',
     yidamsPageTitle: 'Path of the Yidams',
     yidamsPageDescription: 'Write your question and choose a sacred symbol to reveal the spiritual deity that resonates with your essence.',
     yidamsBirthDateLabel: 'Your Birth Date',
@@ -704,10 +705,11 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Unveil the hidden messages from your dreams.',
     oghamMenuDescription: 'Connect with the sacred wisdom of the Celtic trees.',
     yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
-    astrologyMenuDescription: 'Receive daily messages from the Cosmos. Consult the Planet of your Decanate. Access your Chinese Oracle.',
+    astrologyMenuDescription: 'Receive daily messages from the Cosmos. Consult the planet ruling your Decanate. Unveil the wisdom of your Chinese Oracle.',
     astrologyMenuDescription1: 'Receive daily messages from the Cosmos.',
     astrologyMenuDescription2: 'Consult the planet ruling your Decanate.',
     astrologyMenuDescription3: 'Unveil the wisdom of your Chinese Oracle.',
+    astrologyMenuDescriptionUpdated: "Daily Astrological Messages. Planetary Transits and Chinese Horoscope.",
     creditsMenuDescription: 'Purchase more stars to continue your journey.',
     buziosOracle: 'Búzios Oracle',
     buziosMenuDescription: 'Consult the sacred cowrie shells and receive guidance from the Orishas.',
@@ -1065,9 +1067,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     oghamMenuDescription: 'Conecte-se com a sabedoria sagrada das árvores celtas.',
     yidamsMenuDescription: 'Encontre a divindade espiritual que ressoa com sua essência.',
     astrologyMenuDescription: 'Receba mensagens diárias dos Cosmos. Consulte o Planeta de seu Decanato. Acesse seu Oráculo Chinês.',
-    astrologyMenuDescription1: 'Receba mensagens diárias do Cosmos.',
+    astrologyMenuDescription1: 'Receba mensagens diárias dos Cosmos.',
     astrologyMenuDescription2: 'Consulte o planeta regente do seu Decanato.',
     astrologyMenuDescription3: 'Desvende a sabedoria do seu Oráculo Chinês.',
+    astrologyMenuDescriptionUpdated: "Mensagens Astrológicas diárias. Trânsitos Planetários e Horoscopo Chinês.",
     creditsMenuDescription: 'Adquira mais estrelas para continuar sua jornada.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
