@@ -37,7 +37,7 @@ export default function AboutPage() {
           </p>
       </section>
 
-       <div className="grid md:grid-cols-2 gap-8 items-center">
+       <div className="grid md:grid-cols-2 gap-8 items-start">
         <div className="space-y-4">
           <h2 className="text-3xl font-bold font-serif"><Sparkles className="inline-block h-8 w-8 text-primary mr-2"/>Nossos Valores</h2>
           <ul className="list-disc list-inside space-y-2 text-lg text-muted-foreground text-justify">
