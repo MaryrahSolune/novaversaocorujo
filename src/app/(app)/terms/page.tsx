@@ -49,10 +49,10 @@ export default function TermsOfServicePage() {
         <h2 className="flex items-center gap-2 text-primary"><Shield className="h-6 w-6"/>4. Isenção de Responsabilidade:</h2>
         <ol>
           <li>
-            Os serviços e materiais na Plataforma Coruja Mística são fornecidos "como estão". As interpretações geradas por nossa inteligência artificial são destinadas exclusivamente para fins de **entretenimento e autoconhecimento**.
+            Os serviços e materiais na Plataforma Coruja Mística são fornecidos "como estão". As interpretações geradas por nossa inteligência artificial são destinadas exclusivamente para fins de <strong>entretenimento e autoconhecimento</strong>.
           </li>
           <li>
-            **As leituras não substituem, e não devem ser usadas como substitutas para, aconselhamento profissional de áreas como medicina, psicologia, direito, finanças ou qualquer outro campo profissional.** As decisões que você toma com base nas informações obtidas em nossa Plataforma são de sua exclusiva responsabilidade.
+            <strong>As leituras não substituem, e não devem ser usadas como substitutas para, aconselhamento profissional de áreas como medicina, psicologia, direito, finanças ou qualquer outro campo profissional.</strong> As decisões que você toma com base nas informações obtidas em nossa Plataforma são de sua exclusiva responsabilidade.
           </li>
           <li>
             Coruja Mística não garante a precisão, os resultados prováveis ou a confiabilidade das interpretações. A natureza dos oráculos e da IA implica que as leituras são subjetivas e abertas à interpretação pessoal. Não garantimos que a Plataforma estará sempre disponível, ininterrupta ou livre de erros.
