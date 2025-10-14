@@ -143,6 +143,17 @@ export default {
             textShadow: '0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px hsl(var(--accent) / 0.7), 0 0 60px hsl(var(--accent) / 0.7), 0 0 80px hsl(var(--accent) / 0.2)'
           },
         },
+        'pearl-glow': {
+          '0%, 100%': {
+            opacity: '0.8',
+            transform: 'scale(1)',
+          },
+          '50%': {
+            opacity: '1',
+            transform: 'scale(1.05)',
+            color: 'hsl(var(--accent))',
+          },
+        },
         'float-up-and-fade': {
           '0%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
           '100%': { opacity: '0', transform: 'translateY(-40px) scale(0.8)' },
@@ -227,6 +238,7 @@ export default {
         'background-pan': 'animate-background-pan 15s linear infinite alternate',
         'subtle-glow': 'subtle-glow 3.5s ease-in-out infinite',
         'neon-glow': 'neon-glow 3s ease-in-out infinite alternate',
+        'pearl-glow': 'pearl-glow 2.5s ease-in-out infinite',
         'float-up': 'float-up-and-fade 1.5s ease-out forwards',
         'icon-flow': 'icon-color-flow 4s linear infinite',
         'text-gradient-flow': 'text-gradient-flow 4s ease infinite',
