@@ -31,7 +31,7 @@ export function ShellButton() {
         "transition-transform duration-300 ease-in-out group-hover:scale-95 group-active:scale-90",
         "shadow-inner shadow-black/30 border border-primary/20"
       )}>
-         <span className="text-lg font-bold text-primary leading-tight animate-pearl-glow uppercase">
+         <span className="text-lg font-bold text-accent leading-tight animate-pearl-glow uppercase">
             OBTER ESTRELAS
          </span>
       </div>
