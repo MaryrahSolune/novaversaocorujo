@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     default: 'Coruja Mística | Interpretação de Tarô, Cartas e Sonhos',
     template: '%s | Coruja Mística',
   },
-  description: 'Desvende o significado das suas cartas de tarô e dos seus sonhos. Obtenha interpretação de leituras de Tarot, Baralho Cigano e mais, com a ajuda de inteligência artificial.',
-  keywords: ['tarot', 'tarô', 'interpretação de tarot', 'significado dos sonhos', 'leitura de cartas', 'baralho cigano', 'cartomancia', 'oráculo', 'sonhos', 'cartas', 'significado', 'interpretação'],
+  description: 'Desvende o significado das suas cartas de tarô e dos seus sonhos. Obtenha interpretação de leituras de Tarô, Baralho Cigano e mais, com a ajuda de inteligência artificial.',
+  keywords: ['tarot', 'tarô', 'interpretação de tarô', 'significado dos sonhos', 'leitura de cartas', 'baralho cigano', 'cartomancia', 'oráculo', 'sonhos', 'cartas', 'significado', 'interpretação'],
   openGraph: {
     title: 'Coruja Mística | Interpretação de Tarô, Cartas e Sonhos',
     description: 'Desvende o significado das suas cartas de tarô e dos seus sonhos.',

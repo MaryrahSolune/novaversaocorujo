@@ -259,28 +259,6 @@ export type TranslationKey =
   | 'claimRewardButton'
   | 'rewardClaimedSuccessTitle'
   | 'rewardClaimedSuccessDescription'
-  | 'rewardClaimErrorTitle'
-  | 'rewardClaimErrorCooldown'
-  | 'rewardClaimErrorGeneric'
-  | 'manageDailyRewardsTitle'
-  | 'manageDailyRewardsDescription'
-  | 'editRewardForDay'
-  | 'rewardTitleLabel'
-  | 'rewardTitlePlaceholder'
-  | 'rewardTypeLabel'
-  | 'rewardTypeCredits'
-  | 'rewardTypeEbook'
-  | 'rewardTypeTarotReading'
-  | 'rewardValueLabel'
-  | 'rewardValuePlaceholder'
-  | 'rewardIconLabel'
-  | 'saveRewardButton'
-  | 'savingButton'
-  | 'rewardUpdateSuccess'
-  | 'rewardUpdateError'
-  | 'loadingRewards'
-  | 'dailyTreasuresTitle'
-  | 'dailyTreasuresSubtitle'
   | 'prizeCreditsTitle'
   | 'prizeCreditsDescription'
   | 'prizeEbooksTitle'
@@ -626,7 +604,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     rewardOf: "Reward of Day {day}",
     claimRewardButton: "Claim Reward",
     rewardClaimedSuccessTitle: "Reward Claimed!",
-    rewardClaimedSuccessDescription: "You received: {reward}!",
+    rewardClaimedSuccessDescription: 'You received: {reward}!',
     rewardClaimErrorTitle: "Claim Error",
     rewardClaimErrorCooldown: 'Daily reward is still on cooldown. Try again in {time}.',
     rewardClaimErrorGeneric: 'Could not claim the reward. Please try again.',
@@ -740,7 +718,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
-    authLayoutSubtitle: 'Desvende os segredos do seu caminho com interpretações de Tarot e Sonhos por IA.',
+    authLayoutSubtitle: 'Desvende os segredos do seu caminho com interpretações de Tarô e Sonhos por IA.',
     loadingMysticalSpace: 'Carregando seu espaço místico...',
     language: 'Idioma',
     toggleTheme: 'Alternar tema',
@@ -818,7 +796,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     noRecentReadingsPrompt_link: 'nova leitura',
     noRecentReadingsPrompt_end: 'ou interprete um sonho para ver seus insights aqui.',
     viewReadingButton: 'Ver',
-    tarotReadingType: 'Leitura de Tarot',
+    tarotReadingType: 'Leitura de Tarô',
     dreamInterpretationType: 'Interpretação de Sonho',
     discoverYourPathTitle: 'Desvende seu Destino',
     discoverYourPathDescription: 'Deixe as cartas e estrelas guiarem sua jornada. Nossas interpretações por IA oferecem uma visão moderna da sabedoria ancestral.',
@@ -867,7 +845,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     imageTooLargeTitle: "Imagem Muito Grande",
     imageTooLargeDescription: "Por favor, envie uma imagem menor que 2MB.",
     changeProfilePictureLabel: 'Alterar foto de perfil',
-    tarotReadingDetailsTitle: "Detalhes da Leitura de Tarot",
+    tarotReadingDetailsTitle: "Detalhes da Leitura de Tarô",
     dreamInterpretationDetailsTitle: "Detalhes da Interpretação de Sonho",
     readingPerformedOn: "Leitura realizada em: {date}",
     cardSpreadImageTitle: "Sua Tiragem de Cartas",
@@ -986,7 +964,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     rewardOf: "Recompensa do Dia {day}",
     claimRewardButton: "Resgatar Recompensa",
     rewardClaimedSuccessTitle: "Recompensa Resgatada!",
-    rewardClaimedSuccessDescription: "Você recebeu: {reward}!",
+    rewardClaimedSuccessDescription: 'Você recebeu: {reward}!',
     rewardClaimErrorTitle: "Erro ao Resgatar",
     rewardClaimErrorCooldown: "A recompensa diária ainda está em tempo de recarga. Tente novamente em {time}.",
     rewardClaimErrorGeneric: "Não foi possível resgatar a recompensa. Tente novamente.",
@@ -1053,8 +1031,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     oghamMysticalTreeAlt: "Árvore mística",
     yidamsPath: 'Caminho dos Yidams',
     yidamsPathTitle: 'Caminho dos Yidams',
-    yidamsPathDescription: 'Escolha uma Carta PARA DESCOBRIR A Divindade de sua jornada.',
-    discoverYourYidamButton: 'Descobrir seu Yidam',
+    yidamsPathDescription: 'Escolha uma Carta PARA SABER A Divindade de sua jornada.',
+    discoverYourYidamButton: 'Saber seu Yidam',
     yidamsPageTitle: 'Caminho dos Yidams',
     yidamsPageDescription: 'Escreva sua pergunta e escolha um símbolo sagrado para revelar a divindade espiritual que ressoa com sua essência.',
     yidamsBirthDateLabel: 'Sua Data de Nascimento',

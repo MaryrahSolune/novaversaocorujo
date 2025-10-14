@@ -156,7 +156,7 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
     });
 
      if (result.committed && result.snapshot.exists()) {
-      return { success: true, message: `${amount} stars added successfully.`, newBalance: result.snapshot.val() };
+      return { success: true, message: `${amount} estrelas adicionadas com sucesso.`, newBalance: result.snapshot.val() };
     } else {
       return { success: false, message: "Failed to add stars." };
     }

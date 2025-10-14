@@ -38,7 +38,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           {isClient ? t('mysticInsights') : "Coruja Mística"}
         </h1>
         <p className="text-muted-foreground mt-2 text-md sm:text-lg">
-          {isClient ? t('authLayoutSubtitle') : "Desvende os segredos do seu caminho com interpretações de Tarot e Sonhos por IA."}
+          {isClient ? t('authLayoutSubtitle') : "Desvende os segredos do seu caminho com interpretações de Tarô e Sonhos por IA."}
         </p>
       </div>
 
