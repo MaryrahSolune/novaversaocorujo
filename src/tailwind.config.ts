@@ -155,6 +155,10 @@ export default {
             color: 'hsl(var(--accent))',
           },
         },
+        'subtle-shine': {
+          '0%': { backgroundPosition: '200% 0' },
+          '100%': { backgroundPosition: '-200% 0' },
+        },
         'float-up-and-fade': {
           '0%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
           '100%': { opacity: '0', transform: 'translateY(-40px) scale(0.8)' },
@@ -240,6 +244,7 @@ export default {
         'subtle-glow': 'subtle-glow 3.5s ease-in-out infinite',
         'neon-glow': 'neon-glow 3s ease-in-out infinite alternate',
         'pearl-glow': 'pearl-glow 2.5s ease-in-out infinite',
+        'subtle-shine': 'subtle-shine 3s linear infinite',
         'float-up': 'float-up-and-fade 1.5s ease-out forwards',
         'icon-flow': 'icon-color-flow 4s linear infinite',
         'text-gradient-flow': 'text-gradient-flow 4s ease infinite',
