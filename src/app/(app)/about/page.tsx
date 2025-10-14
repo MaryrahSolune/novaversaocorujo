@@ -12,7 +12,7 @@ export default function AboutPage() {
     <div className="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8 space-y-12">
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary">Sobre a Coruja Mística</h1>
-        <p className="mt-4 text-lg text-muted-foreground text-justify">
+        <p className="mt-4 text-lg text-muted-foreground text-center">
           Unindo sabedoria ancestral e tecnologia de ponta para iluminar seu caminho.
         </p>
       </header>
