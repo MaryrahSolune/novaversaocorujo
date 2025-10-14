@@ -32,6 +32,7 @@ export default {
         'cyan-400/30': '0 0 25px 5px rgba(34, 211, 238, 0.3)',
         'orange-400/30': '0 0 25px 5px rgba(251, 146, 60, 0.3)',
         'purple-400/30': '0 0 25px 5px rgba(192, 132, 252, 0.3)',
+        'mystic-glow': '0 0 15px 3px hsl(var(--primary) / 0.4), 0 0 25px 8px hsl(var(--accent) / 0.2)',
       },
       colors: {
   			background: 'hsl(var(--background))',
