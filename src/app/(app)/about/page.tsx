@@ -33,7 +33,7 @@ export default function AboutPage() {
       <section className="text-center">
           <h2 className="text-3xl font-bold font-serif mb-6 flex items-center justify-center gap-3"><Wand2 className="h-8 w-8 text-accent"/>Nossa Filosofia</h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto text-justify">
-            Acreditamos que a tecnologia não precisa ser fria e distante. Ela pode ser uma ferramenta para aprofundar nossa humanidade e nossa espiritualidade. Usamos algoritmos avançados, treinados com um vasto conhecimento de simbologia, tarô, astrologia e psicologia arquetípica, para criar interpretações que sejam ao mesmo tempo precisas e profundamente pessoais. Não substituímos a intuição humana, mas a amplificamos, tornando a sabedoria dos oráculos acessível a todos, a qualquer momento.
+            Acreditamos que a tecnologia não precisa ser fria e distante. Na verdade, pode ser uma ferramenta para aprofundar nossa humanidade e nossa espiritualidade. Usamos algoritmos avançados, treinados com um vasto conhecimento de simbologia, tarô, astrologia e psicologia arquetípica, para criar interpretações que sejam ao mesmo tempo precisas e profundamente pessoais. Não substituímos a intuição humana, mas a amplificamos, tornando a sabedoria dos oráculos acessível a todos, a qualquer momento.
           </p>
       </section>
 
