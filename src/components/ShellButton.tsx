@@ -27,11 +27,11 @@ export function ShellButton() {
 
       {/* Pearl in the middle */}
       <div className={cn(
-        "absolute w-16 h-16 rounded-full bg-background/90 flex items-center justify-center text-center",
+        "absolute w-16 h-16 rounded-full bg-white/90 flex items-center justify-center text-center",
         "transition-transform duration-300 ease-in-out group-hover:scale-95 group-active:scale-90",
         "shadow-inner shadow-black/30 border border-primary/20"
       )}>
-         <span className="text-[10px] font-bold text-primary leading-tight animate-pearl-glow uppercase">
+         <span className="text-lg font-bold text-primary leading-tight animate-pearl-glow uppercase">
             OBTER ESTRELAS
          </span>
       </div>
