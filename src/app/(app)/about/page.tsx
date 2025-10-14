@@ -32,7 +32,7 @@ export default function AboutPage() {
 
       <section className="text-center">
           <h2 className="text-3xl font-bold font-serif mb-6 flex items-center justify-center gap-3"><Wand2 className="h-8 w-8 text-accent"/>Nossa Filosofia</h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto text-justify">
             Acreditamos que a tecnologia não precisa ser fria e distante. Ela pode ser uma ferramenta para aprofundar nossa humanidade e nossa espiritualidade. Usamos algoritmos avançados, treinados com um vasto conhecimento de simbologia, tarot, astrologia e psicologia arquetípica, para criar interpretações que sejam ao mesmo tempo precisas e profundamente pessoais. Não substituímos a intuição humana, mas a amplificamos, tornando a sabedoria dos oráculos acessível a todos, a qualquer momento.
           </p>
       </section>
@@ -40,7 +40,7 @@ export default function AboutPage() {
        <div className="grid md:grid-cols-2 gap-8 items-center">
         <div className="space-y-4">
           <h2 className="text-3xl font-bold font-serif"><Sparkles className="inline-block h-8 w-8 text-primary mr-2"/>Nossos Valores</h2>
-          <ul className="list-disc list-inside space-y-2 text-lg text-muted-foreground">
+          <ul className="list-disc list-inside space-y-2 text-lg text-muted-foreground text-justify">
             <li><strong>Acessibilidade:</strong> Levar a orientação espiritual a todos, independentemente de sua localização ou experiência prévia.</li>
             <li><strong>Respeito:</strong> Honrar as tradições e a sabedoria dos oráculos, tratando cada consulta com a seriedade e a profundidade que ela merece.</li>
             <li><strong>Inovação:</strong> Utilizar a tecnologia de forma ética e criativa para aprimorar a experiência mística.</li>
@@ -54,7 +54,7 @@ export default function AboutPage() {
 
        <section className="text-center">
           <h2 className="text-3xl font-bold font-serif mb-6 flex items-center justify-center gap-3"><BrainCircuit className="h-8 w-8 text-accent"/>Nossa Equipe</h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8 text-justify">
             A Coruja Mística é idealizada e mantida por uma equipe apaixonada por esoterismo, tecnologia e desenvolvimento pessoal. Nossa fundadora, com anos de estudo em cartomancia, astrologia e tradições espirituais, uniu-se a especialistas em inteligência artificial para criar uma experiência única e autêntica.
           </p>
           <div className="inline-block">
