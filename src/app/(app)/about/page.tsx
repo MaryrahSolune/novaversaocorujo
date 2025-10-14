@@ -12,7 +12,7 @@ export default function AboutPage() {
     <div className="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8 space-y-12">
       <header className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary">Sobre a Coruja Mística</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
+        <p className="mt-4 text-lg text-muted-foreground text-justify">
           Unindo sabedoria ancestral e tecnologia de ponta para iluminar seu caminho.
         </p>
       </header>
@@ -48,7 +48,7 @@ export default function AboutPage() {
           </ul>
         </div>
         <div className="flex justify-center">
-             <Image src="/img/mulher.gif" alt="Mulher Mística" width={400} height={400} unoptimized className="rounded-lg shadow-xl" data-ai-hint="mystical woman animation"/>
+             <Image src="/img/delicate.gif" alt="Mulher Mística" width={400} height={400} unoptimized className="rounded-lg shadow-xl" data-ai-hint="delicate mystical animation"/>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
       </section>
 
       <div className="text-center">
-        <p className="text-lg text-muted-foreground">
+        <p className="text-lg text-muted-foreground text-justify">
             Dúvidas ou sugestões? <Link href="/contact" className="text-primary hover:underline font-semibold">Entre em contato conosco</Link>.
         </p>
       </div>
