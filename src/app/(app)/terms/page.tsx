@@ -17,14 +17,19 @@ export default function TermsOfServicePage() {
 
       <div className="prose prose-lg dark:prose-invert max-w-none space-y-6 text-foreground/90 leading-relaxed text-justify">
         <p>
-          Ao acessar e utilizar o site <Link href="/">Coruja Mística</Link> ("Plataforma"), você concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis. Se você não concordar com algum destes termos, está proibido de usar ou acessar este site. Os materiais e conteúdos contidos nesta Plataforma são protegidos pelas leis de direitos autorais e marcas comerciais aplicáveis.
-        </p>
-
-        <h2 className="flex items-center gap-2 text-primary"><User className="h-6 w-6"/>1. Contas de Usuário:</h2>
-        <p>
-          Para acessar certas funcionalidades da Plataforma, você deve se registrar e criar uma conta. Você é responsável por manter a confidencialidade de sua senha e por todas as atividades que ocorrem em sua conta. Você concorda em nos notificar imediatamente sobre qualquer uso não autorizado de sua conta.
+          Ao acessar e utilizar a plataforma <Link href="/">Coruja Mística</Link> ("Plataforma"), você concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis. Se você não concordar com algum destes termos, está proibido de usar ou acessar este site.
         </p>
         
+        <h2 className="flex items-center gap-2 text-primary"><User className="h-6 w-6"/>1. Elegibilidade e Contas de Usuário:</h2>
+        <ol>
+          <li>
+            <strong>Você deve ter pelo menos 18 anos de idade para criar uma conta e utilizar nossos serviços.</strong> Ao criar uma conta, você declara e garante que tem a idade legal para formar um contrato vinculativo.
+          </li>
+          <li>
+            Para acessar certas funcionalidades da Plataforma, você deve se registrar. Você é responsável por manter a confidencialidade de sua senha e por todas as atividades que ocorrem em sua conta. Você concorda em nos notificar imediatamente sobre qualquer uso não autorizado.
+          </li>
+        </ol>
+
         <h2 className="flex items-center gap-2 text-primary"><Star className="h-6 w-6"/>2. Uso de Créditos ("Estrelas"):</h2>
         <p>
           A Plataforma utiliza um sistema de créditos, denominados "Estrelas", para acessar serviços de interpretação. As Estrelas podem ser adquiridas através de pacotes pagos ou obtidas gratuitamente através de promoções. As Estrelas adquiridas não são reembolsáveis e não possuem valor monetário fora da Plataforma.
@@ -61,7 +66,7 @@ export default function TermsOfServicePage() {
 
         <h2 className="flex items-center gap-2 text-primary">5. Limitações de Responsabilidade:</h2>
         <p>
-          Em nenhum caso o Coruja Mística ou seus fornecedores serão responsáveis por quaisquer danos (incluindo, sem limitação, danos por perda de dados, lucro, ou devido a interrupção dos negócios) decorrentes do uso, ou da incapacidade de usar, os materiais e serviços na Plataforma Coruja Mística, mesmo que um representante autorizado tenha sido notificado da possibilidade de tais danos.
+          Em nenhum caso o Coruja Mística ou seus fornecedores serão responsáveis por quaisquer danos (incluindo, sem limitação, danos por perda de dados, lucro, ou devido a interrupção dos negócios) decorrentes do uso, ou da incapacidade de usar, os materiais e serviços na Plataforma Coruja Mística.
         </p>
 
         <h2 className="flex items-center gap-2 text-primary">6. Links Externos:</h2>
