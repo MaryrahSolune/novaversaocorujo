@@ -11,18 +11,8 @@ export default {
   ],
   theme: {
   	extend: {
-      fontFamily: {
-        sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
-        serif: ['Georgia', 'Times New Roman', 'serif'], // Explicit system serifs
-        celtic: ['var(--font-celtic)', ...defaultTheme.fontFamily.serif],
-        signature: ['var(--font-signature)', ...defaultTheme.fontFamily.serif],
-      },
-  		backgroundImage: {
-        'shiva-hero-bg': "url('/img/shiva.jpg')",
-        'sacred-geometry-pattern': "url('/img/sacred_geometry_pattern.png')",
-        'mesa-real-bg': "url('/img/toalha-mesa-real.jpeg')",
-      },
       boxShadow: {
+        'inner-strong': 'inset 2px 2px 5px 0px rgba(0,0,0,0.5)',
         'yellow-400/30': '0 0 25px 5px rgba(250, 204, 21, 0.3)',
         'pink-400/30': '0 0 25px 5px rgba(244, 114, 182, 0.3)',
         'blue-400/30': '0 0 25px 5px rgba(96, 165, 250, 0.3)',
@@ -33,6 +23,17 @@ export default {
         'orange-400/30': '0 0 25px 5px rgba(251, 146, 60, 0.3)',
         'purple-400/30': '0 0 25px 5px rgba(192, 132, 252, 0.3)',
         'mystic-glow': '0 0 15px 3px hsl(var(--primary) / 0.4), 0 0 25px 8px hsl(var(--accent) / 0.2)',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
+        serif: ['Georgia', 'Times New Roman', 'serif'], // Explicit system serifs
+        celtic: ['var(--font-celtic)', ...defaultTheme.fontFamily.serif],
+        signature: ['var(--font-signature)', ...defaultTheme.fontFamily.serif],
+      },
+  		backgroundImage: {
+        'shiva-hero-bg': "url('/img/shiva.jpg')",
+        'sacred-geometry-pattern': "url('/img/sacred_geometry_pattern.png')",
+        'mesa-real-bg': "url('/img/toalha-mesa-real.jpeg')",
       },
       colors: {
   			background: 'hsl(var(--background))',
@@ -133,8 +134,8 @@ export default {
           '100%': { backgroundPosition: '100% 100%' },
         },
         'subtle-glow': {
-          '0%, 100%': { opacity: '0.5', filter: 'drop-shadow(0 0 5px currentColor) drop-shadow(0 0 2px currentColor)' },
-          '50%': { opacity: '0.8', filter: 'drop-shadow(0 0 12px currentColor) drop-shadow(0 0 5px currentColor)' },
+          '0%, 100%': { opacity: '0.8', filter: 'drop-shadow(0 0 5px currentColor)' },
+          '50%': { opacity: '1', filter: 'drop-shadow(0 0 12px currentColor)' },
         },
         'neon-glow': {
           '0%, 100%': {
@@ -146,18 +147,19 @@ export default {
         },
         'pearl-glow': {
           '0%, 100%': {
-            opacity: '0.8',
-            transform: 'scale(1)',
+            boxShadow: '0 0 8px 2px rgba(255,255,255,0.4), inset 0 0 5px 1px rgba(255,255,255,0.6)',
           },
           '50%': {
-            opacity: '1',
-            transform: 'scale(1.05)',
-            color: 'hsl(var(--accent))',
+             boxShadow: '0 0 16px 4px rgba(255,255,255,0.5), inset 0 0 8px 2px rgba(255,255,255,0.8)',
           },
         },
         'subtle-shine': {
           '0%': { backgroundPosition: '200% 0' },
           '100%': { backgroundPosition: '-200% 0' },
+        },
+        'button-shine': {
+          '0%': { transform: 'translateX(-100%) skewX(-30deg)' },
+          '100%': { transform: 'translateX(200%) skewX(-30deg)' },
         },
         'float-up-and-fade': {
           '0%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
@@ -242,9 +244,8 @@ export default {
         'pulse_slow': 'pulse_slow 6s infinite ease-in-out',
         'background-pan': 'animate-background-pan 15s linear infinite alternate',
         'subtle-glow': 'subtle-glow 3.5s ease-in-out infinite',
-        'neon-glow': 'neon-glow 3s ease-in-out infinite alternate',
-        'pearl-glow': 'pearl-glow 2.5s ease-in-out infinite',
         'subtle-shine': 'subtle-shine 3s linear infinite',
+        'button-shine': 'button-shine 1.5s infinite linear',
         'float-up': 'float-up-and-fade 1.5s ease-out forwards',
         'icon-flow': 'icon-color-flow 4s linear infinite',
         'text-gradient-flow': 'text-gradient-flow 4s ease infinite',
@@ -258,3 +259,4 @@ export default {
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+
