@@ -93,7 +93,7 @@ export default function DashboardPage() {
            return (
             <div key={link.href} className="group [perspective:1000px]">
              <Link href={link.href} className="block w-full h-full">
-                <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)]">
+                <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)_scale(1.05)]">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse_slow"></div>
                 <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20 text-center">
                     <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2">
