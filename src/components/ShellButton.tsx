@@ -17,7 +17,7 @@ export function ShellButton() {
           "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400",
           "shadow-lg transition-all duration-300 ease-in-out",
           "group-hover:shadow-xl group-hover:shadow-primary/30 group-hover:-translate-y-0.5",
-          "animate-subtle-glow" // Apply the new glowing animation
+          "overflow-hidden" // Added to contain the shine effect
         )}
       >
         {/* Main button text area */}
