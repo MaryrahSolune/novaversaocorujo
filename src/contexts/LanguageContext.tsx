@@ -629,7 +629,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyTreasuresTitle: "Discover the Daily Treasures",
     dailyTreasuresSubtitle: "Every day, a new opportunity to win gifts that enrich your spiritual journey.",
     prizeCreditsTitle: "Mystical Stars",
-    prizeCreditsDescription: "Accumulate stars to unlock tarot and dream interpretations whenever you need them. Your main currency for wisdom.",
+    prizeCreditsDescription: "Accumulate stars to unlock tarot and dream interpretations whenever you need. Your main currency for wisdom.",
     prizeEbooksTitle: "Exclusive E-books",
     prizeEbooksDescription: "Gain access to e-books on esotericism, tarot guides, and spiritual deepening, written by experts.",
     prizeDigitalTarotTitle: "Tarot Reading",
@@ -990,7 +990,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyTreasuresTitle: "Descubra os Tesouros Diários",
     dailyTreasuresSubtitle: "A cada dia, uma nova oportunidade de ganhar presentes que enriquecem sua jornada espiritual.",
     prizeCreditsTitle: "Estrelas Místicas",
-    prizeCreditsDescription: "Acumule estrelas para desvendar interpretações de tarô e sonhos sempre que precisar. Sua principal moeda para a sabedoria.",
+    prizeCreditsDescription: 'Acumule estrelas para desvendar interpretações de tarô e sonhos sempre que precisar, sua principal fonte para a sabedoria.',
     prizeEbooksTitle: "E-books Exclusivos",
     prizeEbooksDescription: "Ganhe acesso a e-books sobre esoterismo, guias de tarô e aprofundamentos espirituais, escritos por especialistas.",
     prizeDigitalTarotTitle: "Leitura de Tarô",
@@ -1075,7 +1075,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
     consultarBuzios: 'Consultar Búzios',
-    buyCreditsButton: 'Adquirir Estrelas',
+    buyCreditsButton: 'Obter Estrelas',
     'Leitura e Interpretação de seu Tarô': 'Leitura e Interpretação de seu Tarô',
     'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.'
   }
