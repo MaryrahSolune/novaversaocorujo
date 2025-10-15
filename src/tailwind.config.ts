@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 import defaultTheme from 'tailwindcss/defaultTheme';
 
@@ -125,10 +124,10 @@ export default {
         },
         'subtle-glow': {
           '0%, 100%': {
-            boxShadow: '0 0 8px 1px hsl(var(--primary) / 0.15), 0 0 12px 3px hsl(var(--accent) / 0.1)',
+            boxShadow: '0 0 8px 1px hsl(var(--primary) / 0.2), 0 0 12px 3px hsl(var(--accent) / 0.15)',
           },
           '50%': {
-            boxShadow: '0 0 12px 3px hsl(var(--primary) / 0.2), 0 0 18px 5px hsl(var(--accent) / 0.15)',
+            boxShadow: '0 0 16px 4px hsl(var(--primary) / 0.3), 0 0 24px 8px hsl(var(--accent) / 0.25)',
           },
         },
         'float-up-and-fade': {
@@ -217,7 +216,7 @@ export default {
         'subtle-pulse': 'subtle-pulse 2s ease-in-out infinite',
         'pulse_slow': 'pulse_slow 6s infinite ease-in-out',
         'background-pan': 'animate-background-pan 15s linear infinite alternate',
-        'subtle-glow': 'subtle-glow 12s ease-in-out infinite alternate',
+        'subtle-glow': 'subtle-glow 12s ease-in-out infinite',
         'float-up': 'float-up-and-fade 1.5s ease-out forwards',
         'icon-flow': 'icon-color-flow 4s linear infinite',
         'text-gradient-flow': 'text-gradient-flow 4s ease infinite',
