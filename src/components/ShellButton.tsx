@@ -13,18 +13,18 @@ export function ShellButton() {
     <Link 
       href="/credits" 
       className={cn(
-        "group relative inline-flex items-center justify-center w-48 h-12 rounded-full overflow-hidden",
+        "group relative inline-flex items-center justify-center w-48 h-12 rounded-xl overflow-hidden",
         "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400",
         "shadow-lg transition-all duration-300 ease-in-out",
         "hover:-translate-y-0.5",
-        "animate-subtle-glow" // Aplica a animação de brilho pulsante
+        "animate-subtle-glow"
       )}
       aria-label={t('purchaseMoreCreditsButton')}
     >
       {/* Content wrapper com relative positioning e z-index para ficar por cima */}
       <div className="relative z-10 flex items-center justify-between w-full h-full">
         <span 
-          className="pl-5 pr-12 text-yellow-300 font-bold text-lg tracking-wide uppercase"
+          className="pl-5 pr-12 text-yellow-300 font-bold text-base tracking-wide uppercase"
           style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.7)' }}
         >
           OBTER ESTRELAS
