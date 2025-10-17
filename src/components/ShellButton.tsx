@@ -17,13 +17,13 @@ export function ShellButton() {
           "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400",
           "shadow-lg transition-all duration-300 ease-in-out",
           "group-hover:-translate-y-0.5",
-          "animate-subtle-glow" // Aplica a nova animação de brilho suave
+          "group-hover:shadow-[0_0_15px_4px_hsl(var(--accent)/0.3)]" // Efeito de brilho no hover
         )}
       >
         {/* Main button text area */}
         <span 
           className="pl-5 pr-12 text-yellow-300 font-bold text-lg tracking-wide uppercase"
-          style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.5)' }} // Text shadow for better readability
+          style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.7)' }} // Sombra mais forte para contraste
         >
           OBTER ESTRELAS
         </span>
