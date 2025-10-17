@@ -214,7 +214,7 @@ export default {
         'fade-out': 'fade-out 0.5s ease-in',
         'slide-in-up': 'slide-in-up 0.5s ease-out',
         'subtle-pulse': 'subtle-pulse 2s ease-in-out infinite',
-        'pulse_slow': 'pulse_slow 6s infinite ease-in-out',
+        'pulse_slow': 'pulse_slow 12s infinite ease-in-out',
         'background-pan': 'animate-background-pan 15s linear infinite alternate',
         'subtle-glow': 'subtle-glow 12s ease-in-out infinite',
         'float-up': 'float-up-and-fade 1.5s ease-out forwards',
@@ -225,7 +225,7 @@ export default {
         'gentle-rotate': 'gentle-rotate 5s ease-out',
         'fall-and-fade-petal': 'fall-and-fade-petal linear infinite',
         'fall-and-fade-gift': 'fall-and-fade-gift linear infinite',
-        'button-shine': 'button-shine 3s infinite linear',
+        'button-shine': 'button-shine 1.5s infinite linear',
   		}
   	}
   },

@@ -16,8 +16,8 @@ export function ShellButton() {
         "group relative inline-flex items-center justify-center w-48 h-12 rounded-full overflow-hidden",
         "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400",
         "shadow-lg transition-all duration-300 ease-in-out",
-        "group-hover:-translate-y-0.5",
-        "group-hover:shadow-[0_0_15px_4px_hsl(var(--accent)/0.3)]"
+        "hover:-translate-y-0.5",
+        "hover:shadow-[0_0_15px_4px_hsl(var(--accent)/0.3)]"
       )}
       aria-label={t('purchaseMoreCreditsButton')}
     >
