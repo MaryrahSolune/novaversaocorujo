@@ -22,7 +22,7 @@ export function ShellButton() {
       aria-label={t('purchaseMoreCreditsButton')}
     >
       {/* The shine/spotlight effect element */}
-      <span className="absolute inset-0 w-full h-full block transform -skew-x-45 bg-white/20 animate-button-shine group-hover:animate-none" />
+      <span className="absolute inset-0 w-full h-full block -translate-x-full transform -skew-x-45 bg-white/20 group-hover:animate-button-shine" />
 
       {/* Content wrapper with relative positioning and z-index to stay on top */}
       <div className="relative z-10 flex items-center justify-between w-full h-full">
