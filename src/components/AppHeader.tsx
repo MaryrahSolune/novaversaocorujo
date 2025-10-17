@@ -79,6 +79,7 @@ export default function AppHeader() {
 
   const [isClient, setIsClient] = React.useState(false);
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [loadingCreditsButton, setLoadingCreditsButton] = React.useState(false);
 
   React.useEffect(() => {
     setIsClient(true);
@@ -134,7 +135,9 @@ export default function AppHeader() {
                    <span className="font-bold text-foreground text-lg">{userCredits?.balance ?? 0}</span>
                  )}
                </div>
-               <ShellButton />
+               <div onClick={() => setLoadingCreditsButton(true)}>
+                <ShellButton isLoading={loadingCreditsButton} />
+               </div>
              </div>
           )}
 

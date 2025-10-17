@@ -4,9 +4,13 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Star } from "lucide-react";
+import { Star, Loader2 } from "lucide-react";
 
-export function ShellButton() {
+interface ShellButtonProps {
+  isLoading?: boolean;
+}
+
+export function ShellButton({ isLoading = false }: ShellButtonProps) {
   const { t } = useLanguage();
 
   return (
@@ -17,21 +21,28 @@ export function ShellButton() {
         "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400",
         "shadow-lg transition-all duration-300 ease-in-out",
         "hover:-translate-y-0.5",
-        "animate-subtle-glow"
+        "animate-subtle-glow",
+        isLoading && "pointer-events-none"
       )}
       aria-label={t('purchaseMoreCreditsButton')}
     >
-      {/* Content wrapper com relative positioning e z-index para ficar por cima */}
       <div className="relative z-10 flex items-center justify-between w-full h-full">
         <span 
-          className="pl-5 pr-12 text-yellow-300 font-bold text-base tracking-wide uppercase"
+          className={cn(
+            "pl-5 pr-12 text-yellow-300 font-bold text-base tracking-wide uppercase transition-opacity duration-300",
+            isLoading && "opacity-0"
+          )}
           style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.7)' }}
         >
           OBTER ESTRELAS
         </span>
         
         <div className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-gradient-to-br from-purple-700 to-purple-900 flex items-center justify-center shadow-inner-strong">
-            <Star className="h-6 w-6 text-yellow-300" style={{filter: 'drop-shadow(0 0 5px rgba(253, 224, 71, 0.9))'}}/>
+            {isLoading ? (
+              <Loader2 className="h-6 w-6 text-yellow-300 animate-spin" />
+            ) : (
+              <Star className="h-6 w-6 text-yellow-300" style={{filter: 'drop-shadow(0 0 5px rgba(253, 224, 71, 0.9))'}}/>
+            )}
         </div>
       </div>
     </Link>
