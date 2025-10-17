@@ -322,7 +322,7 @@ export default function MesaRealPage() {
             <div className="max-w-2xl mx-auto pt-8">
                 <AdSlot id="ad-mesa-real-bottom" />
             </div>
-            <div className="relative mt-12 flex justify-center">
+            <div className="mt-12 flex justify-center">
                 <div className="relative z-10">
                  <Image
                     src="/img/rosa.gif"
