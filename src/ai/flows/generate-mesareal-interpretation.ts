@@ -96,7 +96,9 @@ const mesaRealHouseInterpretationPrompt = ai.definePrompt({
 ---
 
 **Sua Tarefa:**
-Com base em todo o conhecimento acima, crie uma **interpretação detalhada e poética** para a Casa {{houseNumber}}. Explique como a energia da carta **{{cardName}}** se manifesta neste setor da vida do consulente, respondendo de forma clara à pergunta feita. Sua resposta deve ter pelo menos 3 frases bem elaboradas.`
+Com base em todo o conhecimento acima, crie uma **interpretação detalhada e poética** para a Casa {{houseNumber}}. Explique como a energia da carta **{{cardName}}** se manifesta neste setor da vida do consulente, respondendo de forma clara à pergunta feita. Sua resposta deve ter pelo menos 3 frases bem elaboradas.
+
+**IMPORTANTE:** Seja criativa(o) no início de cada interpretação. **Evite começar sempre com "Ah, consulente"**. Use introduções variadas como "Nesta casa...", "Observe como...", "Aqui, a energia de..." para tornar a leitura mais fluida e natural.`
 });
 
 
