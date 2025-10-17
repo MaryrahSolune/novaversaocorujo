@@ -6,7 +6,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift, Construction } from 'lucide-react';
+import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift, Construction, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
@@ -61,6 +61,7 @@ export default function DashboardPage() {
   const router = useRouter();
 
   const [isClient, setIsClient] = useState(false);
+  const [loadingHref, setLoadingHref] = useState<string | null>(null);
 
   useEffect(() => {
     setIsClient(true);
@@ -71,6 +72,10 @@ export default function DashboardPage() {
   const handleLogout = async () => {
     await logout();
     router.push('/login');
+  };
+  
+  const handleLinkClick = (href: string) => {
+    setLoadingHref(href);
   };
 
   return (
@@ -90,9 +95,10 @@ export default function DashboardPage() {
 
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {oracleLinks.map((link) => {
+           const isLoading = loadingHref === link.href;
            return (
             <div key={link.href} className="group [perspective:1000px]">
-             <Link href={link.href} className="block w-full h-full">
+             <Link href={link.href} className="block w-full h-full" onClick={() => handleLinkClick(link.href)}>
                 <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)_scale(1.1)]">
                 <div className="absolute -inset-1 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse_slow"></div>
                 <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20 text-center">
@@ -125,6 +131,11 @@ export default function DashboardPage() {
                             )}
                         </div>
                     </CardContent>
+                    {isLoading && (
+                        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/50 rounded-lg">
+                            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                        </div>
+                    )}
                 </Card>
                 </div>
               </Link>
