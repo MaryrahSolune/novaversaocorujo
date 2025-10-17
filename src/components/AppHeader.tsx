@@ -84,6 +84,14 @@ export default function AppHeader() {
   React.useEffect(() => {
     setIsClient(true);
   }, []);
+  
+  React.useEffect(() => {
+    // Reset loading state when the user navigates away
+    if(loadingCreditsButton) {
+      setLoadingCreditsButton(false);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
 
   const getInitials = (name?: string | null, email?: string | null) => {
