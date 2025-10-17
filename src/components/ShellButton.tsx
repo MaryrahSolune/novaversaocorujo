@@ -17,14 +17,11 @@ export function ShellButton() {
         "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400",
         "shadow-lg transition-all duration-300 ease-in-out",
         "hover:-translate-y-0.5",
-        "hover:shadow-[0_0_15px_4px_hsl(var(--accent)/0.3)]"
+        "animate-subtle-glow" // Aplica a animação de brilho pulsante
       )}
       aria-label={t('purchaseMoreCreditsButton')}
     >
-      {/* The shine/spotlight effect element */}
-      <span className="absolute inset-0 w-full h-full block -translate-x-full transform -skew-x-45 bg-white/20 group-hover:animate-button-shine" />
-
-      {/* Content wrapper with relative positioning and z-index to stay on top */}
+      {/* Content wrapper com relative positioning e z-index para ficar por cima */}
       <div className="relative z-10 flex items-center justify-between w-full h-full">
         <span 
           className="pl-5 pr-12 text-yellow-300 font-bold text-lg tracking-wide uppercase"
