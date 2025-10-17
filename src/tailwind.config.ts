@@ -127,7 +127,7 @@ export default {
             boxShadow: '0 0 8px 1px hsl(var(--primary) / 0.2), 0 0 12px 3px hsl(var(--accent) / 0.15)',
           },
           '50%': {
-            boxShadow: '0 0 16px 4px hsl(var(--primary) / 0.3), 0 0 24px 8px hsl(var(--accent) / 0.25)',
+            boxShadow: '0 0 12px 2px hsl(var(--primary) / 0.3), 0 0 18px 5px hsl(var(--accent) / 0.25)',
           },
         },
         'float-up-and-fade': {
@@ -225,7 +225,7 @@ export default {
         'gentle-rotate': 'gentle-rotate 5s ease-out',
         'fall-and-fade-petal': 'fall-and-fade-petal linear infinite',
         'fall-and-fade-gift': 'fall-and-fade-gift linear infinite',
-        'button-shine': 'button-shine 1.5s infinite linear',
+        'button-shine': 'button-shine 3s infinite linear',
   		}
   	}
   },
