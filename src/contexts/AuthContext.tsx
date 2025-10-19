@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -21,7 +20,7 @@ interface AuthContextType {
   userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean;
-  login: (email: string, password_DO_NOT_USE: string) => Promise<CurrentUserType | null>;
+  login: (email: string, password_DO_NOT_USE: string) => Promise<User | null>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshCredits: () => Promise<void>;
@@ -49,8 +48,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setUserCredits(profile.credits || null);
         return fullProfile;
       } else {
-        // This can happen if DB entry creation fails after auth creation.
-        // We'll log out the user to prevent an inconsistent state.
         console.warn("Usuário autenticado sem perfil no RTDB. Desconectando para segurança.");
         await signOut(auth);
         return null;
@@ -59,7 +56,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       console.error("Erro ao carregar perfil de usuário do RTDB:", error);
       setCurrentUser(null);
       setUserCredits(null);
-      // Don't sign out here, as it might be a temporary network issue.
       return null;
     } finally {
       setCreditsLoading(false);
@@ -82,23 +78,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => unsubscribe();
   }, [loadUserProfile]);
 
-  const login = async (email: string, password_DO_NOT_USE: string): Promise<CurrentUserType | null> => {
-    setLoading(true);
+  const login = async (email: string, password_DO_NOT_USE: string): Promise<User | null> => {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-      const user = userCredential.user;
-      const profile = await loadUserProfile(user);
-      // The onAuthStateChanged listener will also fire, but calling this ensures
-      // the profile is loaded immediately for redirection logic on the login page.
-      if (!profile) {
-        throw new Error("Falha ao carregar perfil do usuário após o login.");
-      }
-      return profile;
+      // O listener onAuthStateChanged vai cuidar do resto.
+      return userCredential.user;
     } catch (error: any) {
       console.error("Erro de login:", error);
       throw error; // Propagate error to the login page UI
-    } finally {
-        setLoading(false);
     }
   };
 
@@ -107,13 +94,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
       const user = userCredential.user;
-
-      // This is the critical step: create the DB profile right after auth creation.
-      // If this fails, the user is left in an inconsistent state.
       await createUserProfile(user.uid, displayName, email);
-      
-      // Let the onAuthStateChanged listener handle the profile loading and redirect
-      // It will call loadUserProfile, which sets currentUser and triggers AuthGuard
       return true;
     } catch (error: any) {
       console.error("Erro no cadastro:", error);
@@ -122,16 +103,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         description = "Este e-mail já está em uso. Por favor, tente outro ou faça login.";
       }
       toast({ title: "Falha no Cadastro", description, variant: "destructive" });
-      setLoading(false);
       return false;
+    } finally {
+      setLoading(false);
     }
   };
 
   const logout = async () => {
     try {
       await signOut(auth);
-      // onAuthStateChanged will clear currentUser and AuthGuard will redirect.
-      router.push('/login'); // Force redirect to ensure clean state
+      router.push('/login'); 
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
       toast({ title: "Erro", description: "Não foi possível fazer logout.", variant: "destructive" });

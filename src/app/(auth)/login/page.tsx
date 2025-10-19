@@ -57,7 +57,7 @@ export default function LoginPage() {
     }
   }, [setValue]);
 
-  // O AuthGuard agora cuida do redirecionamento
+  // AuthGuard now handles redirection
   useEffect(() => {
     if (!authLoading && currentUser) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
@@ -81,10 +81,7 @@ export default function LoginPage() {
           title: t('loginSuccessTitle'),
           description: t('loginSuccessDescription'),
         });
-        
-        // Redirecionamento explícito após o sucesso
-        const destination = loggedInUser.role === 'admin' ? '/admin' : '/dashboard';
-        router.push(destination);
+        // Redirection is now handled by the useEffect and AuthGuard
       } 
     } catch (error: any) {
       console.error('Login page error:', error);
@@ -124,7 +121,7 @@ export default function LoginPage() {
     );
   }
 
-  // AuthGuard já mostra um loader, mas podemos manter um aqui para o estado de 'loading' do form
+  // AuthGuard already shows a loader, but we can keep one here for the form's 'loading' state
   if (authLoading) {
       return (
         <div className="flex flex-col items-center justify-center min-h-[300px] p-4">
