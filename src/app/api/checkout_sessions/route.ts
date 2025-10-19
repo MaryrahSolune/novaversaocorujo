@@ -13,7 +13,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Usuário não autenticado.' }, { status: 401 });
   }
 
-  // Use a URL base do ambiente, ou um fallback para produção
+  // Determina a URL de origem dinamicamente para o redirecionamento.
+  // Isso funciona tanto em desenvolvimento (localhost) quanto em produção.
   const origin = request.headers.get('origin') || 'https://corujamistica.com.br';
 
   try {
