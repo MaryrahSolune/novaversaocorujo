@@ -7,7 +7,7 @@ import { auth, rtdb } from '@/lib/firebase';
 import { ref, get } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
 import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
 // O currentUser agora pode ser o User do Firebase ou o nosso perfil combinado.
@@ -35,6 +35,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const [creditsLoading, setCreditsLoading] = useState(true);
   const router = useRouter();
+  const pathname = usePathname();
   const { toast } = useToast();
 
   const loadUserProfile = useCallback(async (user: User): Promise<CurrentUserType | null> => {
@@ -82,8 +83,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
       const user = userCredential.user;
-      // Força o carregamento do perfil imediatamente após o login
       const profile = await loadUserProfile(user);
+      
+      if (profile) {
+        const destination = profile.role === 'admin' ? '/admin' : '/dashboard';
+        router.push(destination);
+      }
+
       return profile;
     } catch (error: any) {
       console.error("Erro de login:", error);
@@ -91,7 +97,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setLoading(false);
       return null;
     } finally {
-        setLoading(false);
+        // We might not set loading to false here to avoid screen flicker during redirect
     }
   };
 
@@ -102,7 +108,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const user = userCredential.user;
 
       await createUserProfile(user.uid, displayName, email);
-      await loadUserProfile(user);
+      const profile = await loadUserProfile(user);
+      
+       if (profile) {
+        const destination = profile.role === 'admin' ? '/admin' : '/dashboard';
+        router.push(destination);
+      }
+      
       return true;
     } catch (error: any) {
       console.error("Erro no cadastro:", error);
@@ -121,7 +133,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       await signOut(auth);
       setCurrentUser(null);
       setUserCredits(null);
-      router.push('/');
+      router.push('/login');
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
       toast({ title: "Erro", description: "Não foi possível fazer logout.", variant: "destructive" });

@@ -36,7 +36,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
-  const { login, currentUser } = useAuth();
+  const { login, currentUser, loading: authLoading } = useAuth();
 
   const {
     register,
@@ -57,12 +57,12 @@ export default function LoginPage() {
   }, [setValue]);
 
   useEffect(() => {
-    // If the user is already logged in when visiting the page, redirect them.
-    if (currentUser) {
+    // O AuthGuard agora lida com o redirecionamento
+    if (!authLoading && currentUser) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.push(destination);
     }
-  }, [currentUser, router]);
+  }, [currentUser, authLoading, router]);
 
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
@@ -80,13 +80,8 @@ export default function LoginPage() {
           title: t('loginSuccessTitle'),
           description: t('loginSuccessDescription'),
         });
-        
-        // Immediate redirection after successful login
-        const destination = loggedInUser.role === 'admin' ? '/admin' : '/dashboard';
-        router.push(destination);
+        // O redirecionamento agora é tratado pelo AuthContext e pelo useEffect
       } 
-      // The error toast is handled inside the login function in AuthContext
-
     } catch (error: any) {
       console.error('Login page error:', error);
       toast({
@@ -94,8 +89,7 @@ export default function LoginPage() {
         description: error.message || t('genericErrorDescription'),
         variant: 'destructive',
       });
-    } finally {
-      setLoading(false);
+      setLoading(false); // Garante que o loading para em caso de erro
     }
   };
 
@@ -123,6 +117,16 @@ export default function LoginPage() {
         </CardFooter>
       </Card>
     );
+  }
+
+  // Mostra um loader enquanto a autenticação está acontecendo no background
+  if (authLoading || (loading && !currentUser)) {
+      return (
+        <div className="flex flex-col items-center justify-center min-h-[300px] p-4">
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
+          <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
+        </div>
+      )
   }
 
   return (
