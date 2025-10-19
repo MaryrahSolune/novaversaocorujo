@@ -31,9 +31,10 @@ export interface UserProfileData {
 
 
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
-    const userNodeRef = ref(rtdb, `users/${uid}`);
+    const userRef = ref(rtdb, `users/${uid}`);
 
-    const initialData = {
+    // Estrutura de dados que será salva no RTDB
+    const initialUserData = {
         profile: {
             displayName: displayName,
             email: email,
@@ -50,7 +51,8 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
-        await set(userNodeRef, initialData);
+        // Usa `set` para criar o nó completo do usuário de uma vez
+        await set(userRef, initialUserData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;

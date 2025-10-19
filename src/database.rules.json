@@ -6,7 +6,7 @@
       ".indexOn": "profile/email",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-        ".write": "auth != null && auth.uid == $uid",
+        ".write": "newData.hasChildren(['profile', 'credits']) && auth != null && auth.uid == $uid && !data.exists()",
         "profile": {
           ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
