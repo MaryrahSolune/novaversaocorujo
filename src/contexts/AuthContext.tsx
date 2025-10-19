@@ -1,3 +1,4 @@
+
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -136,7 +137,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (user) {
       setCreditsLoading(true);
       try {
-        const creditsRef = ref(rtdb, `users/${user.uid}/profile/credits`);
+        const creditsRef = ref(rtdb, `users/${uid}/profile/credits`);
         const snapshot = await get(creditsRef);
         if (snapshot.exists()) {
           setUserCredits(snapshot.val());
