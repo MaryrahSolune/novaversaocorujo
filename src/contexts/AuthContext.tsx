@@ -34,21 +34,32 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const loadUserProfile = useCallback(async (user: User): Promise<void> => {
     try {
-      const profile = await getUserProfile(user.uid);
+      let profile = await getUserProfile(user.uid);
+      
+      // Se o perfil não existir (caso de falha na criação inicial), cria um novo.
+      // Isso torna o sistema mais resiliente.
+      if (!profile) {
+        console.warn(`Profile not found for authenticated user ${user.uid}. Creating one now.`);
+        await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
+        profile = await getUserProfile(user.uid); // Recarrega o perfil recém-criado
+      }
+
       if (profile) {
         const fullProfile: CurrentUserType = { uid: user.uid, ...profile };
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
       } else {
-        console.warn(`Profile not found for authenticated user ${user.uid}. A new profile might be in the process of being created.`);
-        // Don't log out here, as it can happen during signup race conditions.
-        // Instead, we let the UI show a loading state until the profile is available.
+         // Se mesmo após a tentativa de criação o perfil não existir, há um problema sério.
+         throw new Error("Failed to load or create user profile.");
       }
     } catch (error) {
-      console.error("Erro ao carregar perfil de usuário do RTDB:", error);
-      // It's safer not to log out automatically here, as it could be a temporary network issue.
-      // Let the UI handle the state where a user is authenticated but the profile is missing.
+      console.error("Error loading user profile from RTDB:", error);
+      // Em caso de erro, desloga o usuário para evitar um estado inconsistente.
+      await signOut(auth);
+      setCurrentUser(null);
+      setUserCredits(null);
     } finally {
+      // Garante que o loading seja finalizado em todos os cenários.
       setLoading(false);
       setCreditsLoading(false);
     }
@@ -57,6 +68,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setLoading(true);
+      setCreditsLoading(true);
       if (user) {
         await loadUserProfile(user);
       } else {
@@ -71,15 +83,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged will handle the rest.
+    // onAuthStateChanged cuidará do resto do fluxo de carregamento de forma centralizada.
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
-        // This will create the user profile in RTDB.
-        // The onAuthStateChanged listener will then pick up the new user and load the profile.
+        // A criação do perfil agora é robusta e acontece em userService.
+        // O onAuthStateChanged vai detectar o novo usuário e chamar `loadUserProfile`,
+        // que agora também tem a lógica para criar o perfil se ele não existir.
         await createUserProfile(user.uid, displayName, email);
     } else {
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");

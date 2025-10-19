@@ -33,25 +33,26 @@ export interface UserProfileData {
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Estrutura de dados que será salva no RTDB
+    // Estrutura de dados completa que será salva no RTDB
     const initialUserData = {
         profile: {
             displayName: displayName,
             email: email,
             createdAt: serverTimestamp(),
-            role: 'user',
-            avatar: null, // Assegura que o campo avatar existe
+            role: 'user' as 'user' | 'admin',
+            avatar: null,
             dailyRewardStreak: 0,
             lastClaimTimestamp: 0,
         },
         credits: {
           balance: 3,
-          freeCreditClaimed: false
+          freeCreditClaimed: false,
+          lastFreeCreditClaimTimestamp: null
         }
     };
 
     try {
-        // Usa `set` para criar o nó completo do usuário de uma vez
+        // Usa `set` para criar o nó completo do usuário de uma vez, garantindo a atomicidade da operação inicial.
         await set(userRef, initialUserData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
@@ -98,12 +99,12 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData & { ui
     if (snapshot.exists()) {
       snapshot.forEach((childSnapshot) => {
         const userVal = childSnapshot.val();
-        const profileData = userVal.profile;
-        if (profileData) {
+        // Garante que ambos `profile` e `uid` existam antes de adicionar à lista
+        if (userVal && userVal.profile && childSnapshot.key) {
           profiles.push({ 
-            uid: childSnapshot.key!, 
-            ...profileData,
-            credits: userVal.credits 
+            uid: childSnapshot.key, 
+            ...userVal.profile,
+            credits: userVal.credits || { balance: 0, freeCreditClaimed: false }
           });
         }
       });
@@ -156,3 +157,4 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
     throw error;
   }
 }
+
