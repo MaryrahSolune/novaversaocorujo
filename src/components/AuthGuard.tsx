@@ -19,42 +19,33 @@ export default function AuthGuard({ children }: AuthGuardProps) {
 
   useEffect(() => {
     if (loading) {
-      return; // Aguarda o fim do carregamento do estado de autenticação
+      return; // Still authenticating, wait.
     }
 
     const isAuthPage = pathname === '/login' || pathname === '/signup';
 
     if (!currentUser && !isAuthPage) {
-      // Se não há usuário e não estamos numa página de autenticação, redireciona para o login
+      // Not logged in and not on an auth page, redirect to login.
       router.push('/login');
     } else if (currentUser && isAuthPage) {
-      // Se há um usuário e ele está tentando acessar login/signup, redireciona para o dashboard
+      // Logged in and on an auth page, redirect to the correct dashboard.
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.push(destination);
     }
   }, [currentUser, loading, router, pathname]);
 
-  // Enquanto carrega, mostra o loading em qualquer página.
-  if (loading) {
+  const isAuthPage = pathname === '/login' || pathname === '/signup';
+
+  // While loading, or during the redirect flicker, show a full-page loader.
+  if (loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage)) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen p-4">
+      <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
         <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
       </div>
     );
   }
 
-  // Se não estiver carregando, e a rota está correta para o estado de autenticação, mostra o conteúdo.
-  const isAuthPage = pathname === '/login' || pathname === '/signup';
-  if ((!currentUser && isAuthPage) || (currentUser && !isAuthPage)) {
-    return <>{children}</>;
-  }
-
-  // Em outros casos (ex: usuário logado em página de auth), mostra a tela de loading enquanto redireciona.
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
-      <Loader2 className="h-12 w-12 animate-spin text-primary" />
-      <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
-    </div>
-  );
+  // If everything is correct, render the children.
+  return <>{children}</>;
 }
