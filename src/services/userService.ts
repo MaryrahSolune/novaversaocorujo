@@ -34,26 +34,31 @@ export async function createUserProfile(uid: string, displayName: string, email:
     const userRef = ref(rtdb, `users/${uid}`);
 
     // Estrutura de dados completa que será salva no RTDB
-    const initialUserData = {
-        profile: {
-            displayName: displayName,
-            email: email,
-            createdAt: serverTimestamp(),
-            role: 'user' as 'user' | 'admin',
-            avatar: null,
-            dailyRewardStreak: 0,
-            lastClaimTimestamp: 0,
-        },
-        credits: {
-          balance: 3,
-          freeCreditClaimed: false,
-          lastFreeCreditClaimTimestamp: null
-        }
+    // A escrita é feita em dois nós separados ('profile' e 'credits') para alinhar com as regras de segurança
+    const initialProfileData = {
+        displayName: displayName,
+        email: email,
+        createdAt: serverTimestamp(),
+        role: 'user' as 'user' | 'admin',
+        avatar: null,
+        dailyRewardStreak: 0,
+        lastClaimTimestamp: 0,
+    };
+    
+    const initialCreditsData = {
+        balance: 3,
+        freeCreditClaimed: false,
+        lastFreeCreditClaimTimestamp: null
     };
 
     try {
-        // Usa `set` para criar o nó completo do usuário de uma vez, garantindo a atomicidade da operação inicial.
-        await set(userRef, initialUserData);
+        // Usa `update` para escrever em múltiplos caminhos de uma vez de forma atômica
+        const updates: Record<string, any> = {};
+        updates[`users/${uid}/profile`] = initialProfileData;
+        updates[`users/${uid}/credits`] = initialCreditsData;
+        
+        await update(ref(rtdb), updates);
+
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;
@@ -157,4 +162,3 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
     throw error;
   }
 }
-
