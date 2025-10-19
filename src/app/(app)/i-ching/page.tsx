@@ -1,3 +1,4 @@
+
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -13,7 +14,7 @@ import { Loader2, Wand2, BookOpenText, Sparkles, RefreshCw, Dices, CreditCard, B
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type IChingReadingData } from '@/services/readingService';
+import { saveReading } from '@/services/readingService';
 import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -133,19 +134,19 @@ export default function IChingPage() {
           const iChingResult = await interpretIChingReading({ query, hexagram: hexagramData.hexagram, changingLines: hexagramData.changingLines });
           setResult(iChingResult);
           
-          const readingToSave: Omit<IChingReadingData, 'interpretationTimestamp'> = {
-            type: 'i-ching',
-            query,
-            hexagram: hexagramData.hexagram,
-            futureHexagram: hexagramData.futureHexagram,
-            changingLines: hexagramData.changingLines,
-            interpretation: iChingResult.interpretation,
-            advice: iChingResult.advice,
-            changingLinesInterpretation: iChingResult.changingLinesInterpretation,
-            imageUri: iChingResult.imageUri,
-            meditationVerse: iChingResult.meditationVerse,
-          };
-          await saveReading(currentUser.uid, readingToSave);
+          // const readingToSave: Omit<IChingReadingData, 'interpretationTimestamp'> = {
+          //   type: 'i-ching',
+          //   query,
+          //   hexagram: hexagramData.hexagram,
+          //   futureHexagram: hexagramData.futureHexagram,
+          //   changingLines: hexagramData.changingLines,
+          //   interpretation: iChingResult.interpretation,
+          //   advice: iChingResult.advice,
+          //   changingLinesInterpretation: iChingResult.changingLinesInterpretation,
+          //   imageUri: iChingResult.imageUri,
+          //   meditationVerse: iChingResult.meditationVerse,
+          // };
+          // await saveReading(currentUser.uid, readingToSave);
           toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
 
         } catch (err: any) {

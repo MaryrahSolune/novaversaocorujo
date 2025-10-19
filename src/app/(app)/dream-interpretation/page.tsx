@@ -14,7 +14,7 @@ import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Se
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type DreamInterpretationData } from '@/services/readingService';
+import { saveReading } from '@/services/readingService';
 import { getDictionaryLetterContent } from '@/services/dictionaryService';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -145,15 +145,15 @@ export default function DreamInterpretationPage() {
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
 
-      if (result && (result.storySegments.length > 0 || result.dictionaryInterpretation)) {
-        const dreamToSave: Omit<DreamInterpretationData, 'interpretationTimestamp'> = {
-          type: 'dream',
-          dreamDescription: dreamDescription,
-          interpretationSegments: result.storySegments,
-          dictionaryInterpretation: result.dictionaryInterpretation,
-        };
-        await saveReading(currentUser.uid, dreamToSave);
-      }
+      // if (result && (result.storySegments.length > 0 || result.dictionaryInterpretation)) {
+      //   const dreamToSave: Omit<DreamInterpretationData, 'interpretationTimestamp'> = {
+      //     type: 'dream',
+      //     dreamDescription: dreamDescription,
+      //     interpretationSegments: result.storySegments,
+      //     dictionaryInterpretation: result.dictionaryInterpretation,
+      //   };
+      //   await saveReading(currentUser.uid, dreamToSave);
+      // }
       
       toast({ title: t('dreamInterpretationReadyTitle'), description: t('dreamInterpretationReadyDescription') });
     } catch (err: any) {

@@ -1,3 +1,4 @@
+
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -104,20 +105,18 @@ export default function BuziosPage() {
             const buziosResult = await interpretBuziosReading({ query });
             setResult(buziosResult);
             
-            if (buziosResult.interpretation) {
-              const readingToSave: Omit<any, 'interpretationTimestamp'> = {
-                  type: 'buzios',
-                  query: query,
-                  mainOdu: buziosResult.mainOdu,
-                  complementaryOdus: buziosResult.complementaryOdus,
-                  interpretation: buziosResult.interpretation,
-                  complementaryInterpretation: buziosResult.complementaryInterpretation,
-                  finalMessage: buziosResult.finalMessage,
-                  imageUri: buziosResult.imageUri,
-              };
-              await saveReading(currentUser.uid, readingToSave);
-            }
-
+            // if (buziosResult.interpretation) {
+            //   await saveReading(currentUser.uid, {
+            //       type: 'buzios',
+            //       query: query,
+            //       mainOdu: buziosResult.mainOdu,
+            //       complementaryOdus: buziosResult.complementaryOdus,
+            //       interpretation: buziosResult.interpretation,
+            //       complementaryInterpretation: buziosResult.complementaryInterpretation,
+            //       finalMessage: buziosResult.finalMessage,
+            //       imageUri: buziosResult.imageUri,
+            //   });
+            // }
 
             toast({ title: "Tiragem Realizada!", description: "Os búzios revelaram sua mensagem." });
 

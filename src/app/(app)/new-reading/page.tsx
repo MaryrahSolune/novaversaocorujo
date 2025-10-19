@@ -1,3 +1,4 @@
+
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
@@ -14,7 +15,7 @@ import Image from 'next/image';
 import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type TarotReadingData, type CiganoReadingData } from '@/services/readingService';
+import { saveReading } from '@/services/readingService';
 import { deductCredit } from '@/services/creditService';
 import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
@@ -116,16 +117,17 @@ export default function NewReadingPage() {
       
       setInterpretationResult(result);
 
-      if (result.interpretation) {
-        const readingToSave: Omit<TarotReadingData | CiganoReadingData, 'interpretationTimestamp'> = {
-          type: readingType,
-          query: query,
-          cardSpreadImageUri: imageDataUri,
-          interpretationText: result.interpretation,
-          mandalaImageUri: result.mandalaImageUri,
-        };
-        await saveReading(currentUser.uid, readingToSave);
-      }
+      // A funcionalidade de salvar leituras foi removida para reduzir custos.
+      // if (result.interpretation) {
+      //   const readingToSave: Omit<TarotReadingData | CiganoReadingData, 'interpretationTimestamp'> = {
+      //     type: readingType,
+      //     query: query,
+      //     cardSpreadImageUri: imageDataUri,
+      //     interpretationText: result.interpretation,
+      //     mandalaImageUri: result.mandalaImageUri,
+      //   };
+      //   await saveReading(currentUser.uid, readingToSave);
+      // }
 
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
     } catch (err: any) {

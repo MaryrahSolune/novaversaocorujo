@@ -14,7 +14,7 @@ import { Loader2, BookOpenText, Leaf, Sparkles, BookHeart, TreeDeciduous, Refres
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type ReadingData } from '@/services/readingService';
+import { saveReading } from '@/services/readingService';
 import { OghamIcon } from '@/components/MysticIcons';
 import { AdSlot } from '@/components/AdSlot';
 import { cn } from '@/lib/utils';
@@ -141,18 +141,18 @@ export default function OghamPage() {
       const result = await interpretOghamReading({ query, chosenLetter: selectedStick, locale });
       setInterpretationResult(result);
 
-      if (result && result.interpretation) {
-        const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
-          type: 'ogham',
-          query: query,
-          interpretationText: result.interpretation,
-          oghamLetter: result.oghamLetter,
-          oghamSymbol: result.oghamSymbol,
-          treeImageUri: result.treeImageUri,
-          adviceImageUri: result.adviceImageUri,
-        };
-        await saveReading(currentUser.uid, readingToSave);
-      }
+      // if (result && result.interpretation) {
+      //   const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
+      //     type: 'ogham',
+      //     query: query,
+      //     interpretationText: result.interpretation,
+      //     oghamLetter: result.oghamLetter,
+      //     oghamSymbol: result.oghamSymbol,
+      //     treeImageUri: result.treeImageUri,
+      //     adviceImageUri: result.adviceImageUri,
+      //   };
+      //   await saveReading(currentUser.uid, readingToSave);
+      // }
       
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
     } catch (err: any) {
@@ -281,7 +281,7 @@ export default function OghamPage() {
                         );
                         })}
                     </div>
-                    <div className="absolute bottom-4 left-4 flex flex-col items-center gap-1">
+                    <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
                         <Button 
                             variant="ghost" 
                             size="icon" 

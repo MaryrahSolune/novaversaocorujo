@@ -1,3 +1,4 @@
+
 // src/app/(app)/mesa-real/page.tsx
 'use client';
 
@@ -12,7 +13,7 @@ import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard, Ar
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type ReadingData, type MesaRealReadingData } from '@/services/readingService';
+import { saveReading } from '@/services/readingService';
 import { AdSlot } from '@/components/AdSlot';
 import { FallingPetals } from '@/components/FallingPetals';
 import { cn } from '@/lib/utils';
@@ -110,15 +111,14 @@ export default function MesaRealPage() {
       });
       setInterpretationResult(result);
 
-      if (result) {
-        const readingToSave: Omit<MesaRealReadingData, 'interpretationTimestamp'> = {
-          type: 'mesa_real',
-          query: query,
-          shuffledCardIds: shuffledCards.map(c => c.id),
-          interpretations: result.interpretations,
-        };
-        await saveReading(currentUser.uid, readingToSave);
-      }
+      // if (result) {
+      //   await saveReading(currentUser.uid, {
+      //     type: 'mesa_real',
+      //     query: query,
+      //     shuffledCardIds: shuffledCards.map(c => c.id),
+      //     interpretations: result.interpretations,
+      //   });
+      // }
       
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
 
@@ -323,7 +323,7 @@ export default function MesaRealPage() {
                 <AdSlot id="ad-mesa-real-bottom" />
             </div>
             <div className="mt-12 flex justify-center">
-                <div className="relative z-10">
+                <div className="z-10">
                  <Image
                     src="/img/rosa.gif"
                     alt="Animação Mística Decorativa de Fogueira"
@@ -333,9 +333,6 @@ export default function MesaRealPage() {
                     unoptimized={true}
                     className="rounded-lg shadow-lg"
                  />
-                </div>
-                 <div className="absolute inset-0 pointer-events-none">
-                    <FallingPetals colorClass="text-pink-400/80" shadowColor="#f472b6" />
                 </div>
             </div>
         </div>

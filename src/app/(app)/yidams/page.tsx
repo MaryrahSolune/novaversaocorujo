@@ -1,3 +1,4 @@
+
 // src/app/(app)/yidams/page.tsx
 'use client';
 
@@ -13,7 +14,7 @@ import { Loader2, Sparkles, Hand, BrainCircuit, Flower, Book, Mic2, Pyramid, Boo
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading, type ReadingData } from '@/services/readingService';
+import { saveReading } from '@/services/readingService';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { deductCredit } from '@/services/creditService';
@@ -125,25 +126,25 @@ export default function YidamsPage() {
       const yidamResult = await generateYidam({ query, chosenYidam: selectedSymbol });
       setResult(yidamResult);
 
-      if (yidamResult) {
-        const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
-            type: 'yidams',
-            query,
-            deityName: yidamResult.deityName,
-            introduction: yidamResult.introduction,
-            storyAndElement: yidamResult.storyAndElement,
-            connectionToQuery: yidamResult.connectionToQuery,
-            adviceAndMudra: yidamResult.adviceAndMudra,
-            mantra: yidamResult.mantra,
-            mantraTranslation: yidamResult.mantraTranslation,
-            mantraPronunciation: yidamResult.mantraPronunciation,
-            yidamImageUri: yidamResult.imageUri || undefined, // handle null case
-            mandalaCouncil: yidamResult.mandalaCouncil,
-            mandalaImageUri: yidamResult.mandalaImageUri,
-            legendOfAwakening: (yidamResult as any).legendOfAwakening, // Add new field
-        };
-        await saveReading(currentUser.uid, readingToSave);
-      }
+      // if (yidamResult) {
+      //   const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
+      //       type: 'yidams',
+      //       query,
+      //       deityName: yidamResult.deityName,
+      //       introduction: yidamResult.introduction,
+      //       storyAndElement: yidamResult.storyAndElement,
+      //       connectionToQuery: yidamResult.connectionToQuery,
+      //       adviceAndMudra: yidamResult.adviceAndMudra,
+      //       mantra: yidamResult.mantra,
+      //       mantraTranslation: yidamResult.mantraTranslation,
+      //       mantraPronunciation: yidamResult.mantraPronunciation,
+      //       yidamImageUri: yidamResult.imageUri || undefined, // handle null case
+      //       mandalaCouncil: yidamResult.mandalaCouncil,
+      //       mandalaImageUri: yidamResult.mandalaImageUri,
+      //       legendOfAwakening: (yidamResult as any).legendOfAwakening, // Add new field
+      //   };
+      //   await saveReading(currentUser.uid, readingToSave);
+      // }
       
       toast({ title: t('yidamsSuccessToast') });
     } catch (err: any) {
