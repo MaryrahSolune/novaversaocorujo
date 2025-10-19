@@ -48,6 +48,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setUserCredits(profile.credits || null);
         return fullProfile;
       } else {
+        // This case can happen if DB entry creation fails after auth creation.
+        // We'll log out the user to prevent an inconsistent state.
         console.warn("Usuário autenticado sem perfil no RTDB. Desconectando.");
         await signOut(auth);
         return null;
@@ -79,23 +81,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [loadUserProfile]);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<CurrentUserType | null> => {
-    setLoading(true);
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-      const user = userCredential.user;
-      // Re-fetch profile data to trigger state update for redirection
-      const profile = await getUserProfile(user.uid);
-      if (!profile) {
-          throw new Error("Perfil de usuário não encontrado após o login.");
-      }
-      return { uid: user.uid, ...profile };
+      // O onAuthStateChanged listener irá agora lidar com o carregamento do perfil e atualização de estado.
+      return await loadUserProfile(userCredential.user);
     } catch (error: any) {
       console.error("Erro de login:", error);
-      toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive" });
-      setLoading(false);
-      return null;
+      throw error; // Lança o erro para a página de login lidar com a UI
     }
-    // Loading will be set to false by the onAuthStateChanged listener
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<boolean> => {
@@ -122,9 +115,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const logout = async () => {
     try {
       await signOut(auth);
-      setCurrentUser(null);
-      setUserCredits(null);
-      router.push('/login');
+      // O onAuthStateChanged vai limpar o currentUser e o AuthGuard redirecionará.
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
       toast({ title: "Erro", description: "Não foi possível fazer logout.", variant: "destructive" });

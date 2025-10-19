@@ -18,20 +18,24 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const { t } = useLanguage();
 
   useEffect(() => {
-    // Se não estiver carregando, e não houver usuário, redirecione para o login
-    if (!loading && !currentUser) {
-      router.push('/login');
+    if (loading) {
+      return; // Aguarda o fim do carregamento do estado de autenticação
     }
 
-    // Se o usuário estiver logado e tentar acessar as páginas de login/signup, redirecione para o dashboard
-    if (!loading && currentUser && (pathname === '/login' || pathname === '/signup')) {
+    const isAuthPage = pathname === '/login' || pathname === '/signup';
+
+    if (!currentUser && !isAuthPage) {
+      // Se não há usuário e não estamos numa página de autenticação, redireciona para o login
+      router.push('/login');
+    } else if (currentUser && isAuthPage) {
+      // Se há um usuário e ele está tentando acessar login/signup, redireciona para o dashboard
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.push(destination);
     }
-
   }, [currentUser, loading, router, pathname]);
 
-  if (loading || (!currentUser && pathname !== '/login' && pathname !== '/signup')) {
+  // Enquanto carrega, mostra o loading em qualquer página.
+  if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -40,11 +44,17 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // Se o usuário está logado e tentando acessar uma página de autenticação, não renderize nada
-  if (currentUser && (pathname === '/login' || pathname === '/signup')) {
-    return null;
+  // Se não estiver carregando, e a rota está correta para o estado de autenticação, mostra o conteúdo.
+  const isAuthPage = pathname === '/login' || pathname === '/signup';
+  if ((!currentUser && isAuthPage) || (currentUser && !isAuthPage)) {
+    return <>{children}</>;
   }
 
-  // Se há um usuário e não é uma página de autenticação, mostre o conteúdo protegido.
-  return <>{children}</>;
+  // Em outros casos (ex: usuário logado em página de auth), mostra a tela de loading enquanto redireciona.
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen p-4">
+      <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
+    </div>
+  );
 }
