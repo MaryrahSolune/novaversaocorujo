@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -33,6 +33,7 @@ export default function LoginPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
   const { login, currentUser } = useAuth();
@@ -58,11 +59,8 @@ export default function LoginPage() {
   useEffect(() => {
     // Se o usuário já estiver logado, redirecione
     if (currentUser) {
-      if (currentUser.role === 'admin') {
-        router.push('/admin');
-      } else {
-        router.push('/dashboard');
-      }
+      const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
+      router.push(destination);
     }
   }, [currentUser, router]);
 
@@ -84,7 +82,6 @@ export default function LoginPage() {
         });
         
         // O useEffect acima cuidará do redirecionamento após o estado do usuário ser atualizado.
-
       } 
       // O 'else' foi removido porque o AuthContext agora lida com o toast de erro.
 
@@ -143,7 +140,23 @@ export default function LoginPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">{t('passwordLabel')}</Label>
-              <Input id="password" type="password" {...register('password')} placeholder="••••••••" />
+              <div className="relative">
+                <Input 
+                  id="password" 
+                  type={showPassword ? 'text' : 'password'} 
+                  {...register('password')} 
+                  placeholder="••••••••" 
+                  className="pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
+                  aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5"/> : <Eye className="h-5 w-5"/>}
+                </button>
+              </div>
               {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
             </div>
             
