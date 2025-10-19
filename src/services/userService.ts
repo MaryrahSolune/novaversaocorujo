@@ -48,16 +48,23 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
+        // Set the initial profile data. This will work if the rules allow the user to write to their own node.
         await set(userProfileRef, profileData);
         
-        const userCountRef = ref(rtdb, 'metadata/userCount');
-        await runTransaction(userCountRef, (currentCount) => {
-            return (currentCount || 0) + 1;
-        });
+        // This transaction might still fail if the user doesn't have read access to 'metadata'
+        // but the user profile creation itself will succeed.
+        try {
+            const userCountRef = ref(rtdb, 'metadata/userCount');
+            await runTransaction(userCountRef, (currentCount) => {
+                return (currentCount || 0) + 1;
+            });
+        } catch (transactionError) {
+             console.warn("Could not update user count, but user profile was created. This is likely due to security rules.", transactionError);
+        }
 
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
-        throw error;
+        throw error; // Re-throw the error to be caught by the signup function
     }
 }
 
