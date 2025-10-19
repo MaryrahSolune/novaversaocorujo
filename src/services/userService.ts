@@ -46,7 +46,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
         lastClaimTimestamp: 0,
       },
       credits: {
-        balance: 3,
+        balance: 10,
         freeCreditClaimed: false,
         lastFreeCreditClaimTimestamp: null
       }

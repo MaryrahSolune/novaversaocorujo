@@ -11,7 +11,7 @@ export interface UserCreditsData {
 }
 
 const FREE_CREDITS_ON_CLAIM = 1;
-const INITIAL_CREDITS = 3;
+const INITIAL_CREDITS = 10;
 
 
 export async function initializeUserCredits(uid: string): Promise<void> {
