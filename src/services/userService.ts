@@ -40,7 +40,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
             email: email,
             createdAt: serverTimestamp(),
             role: 'user',
-            avatar: null,
+            avatar: null, // Assegura que o campo avatar existe
             dailyRewardStreak: 0,
             lastClaimTimestamp: 0,
         },
