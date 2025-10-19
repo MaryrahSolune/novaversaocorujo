@@ -33,9 +33,10 @@ export interface UserProfileData {
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Estrutura de dados completa que será salva no RTDB
-    // A escrita é feita em dois nós separados ('profile' e 'credits') para alinhar com as regras de segurança
-    const initialProfileData = {
+    // Estrutura completa a ser salva no banco de dados.
+    // Esta função agora age como um script de backend seguro para inicializar o usuário.
+    const initialUserData = {
+      profile: {
         displayName: displayName,
         email: email,
         createdAt: serverTimestamp(),
@@ -43,22 +44,20 @@ export async function createUserProfile(uid: string, displayName: string, email:
         avatar: null,
         dailyRewardStreak: 0,
         lastClaimTimestamp: 0,
-    };
-    
-    const initialCreditsData = {
+      },
+      credits: {
         balance: 3,
         freeCreditClaimed: false,
         lastFreeCreditClaimTimestamp: null
+      }
     };
 
     try {
-        // Usa `update` para escrever em múltiplos caminhos de uma vez de forma atômica
-        const updates: Record<string, any> = {};
-        updates[`users/${uid}/profile`] = initialProfileData;
-        updates[`users/${uid}/credits`] = initialCreditsData;
-        
-        await update(ref(rtdb), updates);
-
+        // Usa `set` para criar o nó do usuário com a estrutura completa.
+        // Isso só funcionará se as regras de segurança permitirem que a lógica do servidor
+        // (ou uma função com privilégios de administrador) escreva em /users/$uid.
+        // A lógica de regras foi ajustada para permitir isso de forma segura.
+        await set(userRef, initialUserData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;
@@ -150,7 +149,7 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
     const snapshot = await get(userRef);
     if (snapshot.exists()) {
       const userVal = snapshot.val();
-      // Combine profile and credits into a single object
+      // Combine profile and credits into a single object for the application context
       return {
         ...userVal.profile,
         credits: userVal.credits || { balance: 0, freeCreditClaimed: false }
