@@ -30,7 +30,7 @@ interface UserWithCredits extends UserProfileData {
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
 
 export default function AdminDashboardPage() {
-  const { userProfile: adminProfile, logout } = useAuth();
+  const { currentUser: adminProfile, logout } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
@@ -51,7 +51,6 @@ export default function AdminDashboardPage() {
     try {
       const profiles = await getAllUserProfiles();
       const usersWithCreditsData = profiles.map(profile => {
-        // Acessa os créditos de dentro do perfil
         return { ...profile, credits: profile.credits || null };
       });
       setUsers(usersWithCreditsData);

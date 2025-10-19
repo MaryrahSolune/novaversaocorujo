@@ -35,7 +35,7 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
-  const { login } = useAuth();
+  const { login, currentUser } = useAuth();
 
   const {
     register,
@@ -55,6 +55,17 @@ export default function LoginPage() {
     }
   }, [setValue]);
 
+  useEffect(() => {
+    // Se o usuário já estiver logado, redirecione
+    if (currentUser) {
+      if (currentUser.role === 'admin') {
+        router.push('/admin');
+      } else {
+        router.push('/dashboard');
+      }
+    }
+  }, [currentUser, router]);
+
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
@@ -66,31 +77,20 @@ export default function LoginPage() {
           } else {
             localStorage.removeItem('rememberedEmail');
           }
-        // A lógica de redirecionamento agora está dentro do AuthContext ou em um guardião que usa o novo estado.
-        // Vamos buscar o perfil após o login para decidir para onde ir.
-        const userProfile = await (await import('@/services/userService')).getUserProfileByEmail(data.email);
         
         toast({
           title: t('loginSuccessTitle'),
           description: t('loginSuccessDescription'),
         });
         
-        if (userProfile?.profile.role === 'admin') {
-            router.push('/admin');
-        } else {
-            router.push('/dashboard');
-        }
+        // O useEffect acima cuidará do redirecionamento após o estado do usuário ser atualizado.
 
-      } else {
-         toast({
-          title: t('loginFailedTitle'),
-          description: "E-mail ou senha inválidos.",
-          variant: 'destructive',
-        });
-      }
+      } 
+      // O 'else' foi removido porque o AuthContext agora lida com o toast de erro.
 
     } catch (error: any) {
-      console.error('Login error:', error);
+      // Este bloco de catch ainda é útil para erros de rede ou outros problemas inesperados.
+      console.error('Login page error:', error);
       toast({
         title: t('loginFailedTitle'),
         description: error.message || t('genericErrorDescription'),

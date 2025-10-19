@@ -33,12 +33,19 @@ export default function SignupPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const { t } = useLanguage();
-  const { signup } = useAuth();
+  const { signup, currentUser } = useAuth();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    // Se o usuário já estiver logado, redirecione
+    if (currentUser) {
+        router.push('/dashboard');
+    }
+  }, [currentUser, router]);
 
   const {
     register,
@@ -54,11 +61,10 @@ export default function SignupPage() {
         const signupSuccess = await signup(data.displayName, data.email, data.password);
         if(signupSuccess) {
             toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
-            router.push('/dashboard'); // New users are always 'user' role.
-        } else {
-            // Error toast is handled within the signup function in AuthContext
+            // O redirecionamento será tratado pelo useEffect após o estado do usuário ser atualizado
         }
     } catch (error: any) {
+        // A lógica de erro já está no AuthContext, mas este catch pode pegar outros erros.
         console.error('Signup page error:', error);
         toast({
             title: t('signupFailedTitle'),

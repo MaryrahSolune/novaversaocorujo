@@ -14,10 +14,8 @@ export interface BirthChartData {
 }
 
 export interface UserProfileData {
-  uid: string;
   displayName: string | null;
   email: string | null;
-  password_DO_NOT_USE?: string; // Campo para a senha
   createdAt: number | object;
   photoURL?: string | null;
   avatar?: {
@@ -32,19 +30,12 @@ export interface UserProfileData {
 }
 
 
-export async function createUserProfileWithPassword(displayName: string, email: string, password_DO_NOT_USE: string): Promise<{uid: string, profile: UserProfileData} | null> {
-    const usersRef = ref(rtdb, 'users');
-    const newUserRef = push(usersRef); // Gera um UID único
-    const uid = newUserRef.key;
+export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
+    const userProfileRef = ref(rtdb, `users/${uid}/profile`);
 
-    if (!uid) {
-        throw new Error("Failed to generate a unique user ID.");
-    }
-
-    const profileData: Omit<UserProfileData, 'uid'> = {
+    const profileData: UserProfileData = {
         displayName: displayName,
         email: email,
-        password_DO_NOT_USE: password_DO_NOT_USE, // **RISCO DE SEGURANÇA**
         createdAt: serverTimestamp(),
         role: 'user',
         avatar: null,
@@ -57,15 +48,13 @@ export async function createUserProfileWithPassword(displayName: string, email: 
     };
 
     try {
-        await set(newUserRef, { profile: profileData });
+        await set(userProfileRef, profileData);
         
-        // Incrementa contador de usuários
         const userCountRef = ref(rtdb, 'metadata/userCount');
         await runTransaction(userCountRef, (currentCount) => {
             return (currentCount || 0) + 1;
         });
 
-        return { uid, profile: { uid, ...profileData } };
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;
@@ -73,21 +62,19 @@ export async function createUserProfileWithPassword(displayName: string, email: 
 }
 
 
-export async function getUserProfileByEmail(email: string): Promise<{ uid: string, profile: UserProfileData, password?: string } | null> {
+export async function getUserProfileByEmail(email: string): Promise<{ uid: string, profile: UserProfileData } | null> {
     const usersRef = ref(rtdb, 'users');
     const emailQuery = query(usersRef, orderByChild('profile/email'), equalTo(email));
     try {
         const snapshot = await get(emailQuery);
         if (snapshot.exists()) {
-            let userData: { uid: string, profile: UserProfileData, password?: string } | null = null;
-            // A consulta retorna um objeto com os UIDs como chaves. Iteramos sobre ele.
+            let userData: { uid: string, profile: UserProfileData } | null = null;
             snapshot.forEach((childSnapshot) => {
                 const userVal = childSnapshot.val();
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
                       profile: userVal.profile,
-                      password: userVal.profile.password_DO_NOT_USE
                   };
                 }
             });
@@ -102,16 +89,16 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
 
 
 // Admin function to get all user profiles
-export async function getAllUserProfiles(): Promise<Array<UserProfileData>> {
+export async function getAllUserProfiles(): Promise<Array<UserProfileData & { uid: string }>> {
   const usersRef = ref(rtdb, 'users');
   try {
     const snapshot = await get(usersRef);
-    const profiles: UserProfileData[] = [];
+    const profiles: (UserProfileData & { uid: string })[] = [];
     if (snapshot.exists()) {
       snapshot.forEach((childSnapshot) => {
         const profileData = childSnapshot.child('profile').val();
         if (profileData) {
-          profiles.push({ uid: childSnapshot.key!, ...profileData } as UserProfileData);
+          profiles.push({ uid: childSnapshot.key!, ...profileData });
         }
       });
     }
@@ -135,7 +122,7 @@ export async function deleteUserRtdbData(uid: string): Promise<void> {
 
 
 // Update User Profile
-export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt' | 'password_DO_NOT_USE'>>): Promise<void> {
+export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt'>>): Promise<void> {
   const userProfileRef = ref(rtdb, `users/${uid}/profile`);
   try {
     await update(userProfileRef, data);

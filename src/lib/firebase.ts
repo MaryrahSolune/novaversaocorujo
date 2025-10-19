@@ -1,7 +1,7 @@
-
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import { getDatabase, type Database } from 'firebase/database';
+import { getAuth, type Auth } from 'firebase/auth'; // Importa o serviço de Autenticação
 
 // Your web app's Firebase configuration from environment variables
 const firebaseConfig = {
@@ -22,6 +22,7 @@ if (!getApps().length) {
   app = getApp();
 }
 
-const rtdb: Database = getDatabase(app); // Inicializa o Realtime Database
+const rtdb: Database = getDatabase(app);
+const auth: Auth = getAuth(app); // Inicializa o Firebase Authentication
 
-export { app, rtdb };
+export { app, rtdb, auth };
