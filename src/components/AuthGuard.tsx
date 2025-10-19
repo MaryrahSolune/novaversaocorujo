@@ -17,25 +17,32 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const { t } = useLanguage();
 
   useEffect(() => {
+    // Wait until the authentication status is determined
     if (loading) {
-      return; // Still authenticating, wait.
+      return;
     }
 
     const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
+    const isAdminPage = pathname.startsWith('/admin');
 
     if (!currentUser && !isAuthPage) {
-      // Not logged in and not on an auth page, redirect to login.
+      // If user is not logged in and not on an auth page, redirect to login.
       router.replace('/login');
-    } else if (currentUser && isAuthPage) {
-      // Logged in and on an auth page, redirect to the correct dashboard.
-      const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
-      router.replace(destination);
+    } else if (currentUser) {
+      if (isAuthPage) {
+        // If user is logged in and on an auth page, redirect to the correct dashboard.
+        const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
+        router.replace(destination);
+      } else if (isAdminPage && currentUser.role !== 'admin') {
+        // If a non-admin user tries to access an admin page, redirect to user dashboard.
+        router.replace('/dashboard');
+      }
     }
   }, [currentUser, loading, router, pathname]);
 
+  // Show a loading screen while authentication is in progress,
+  // or if a redirect is imminent to prevent content flashing.
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
-
-  // While loading, or during the redirect flicker, show a full-page loader.
   if (loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage && pathname !== '/')) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -45,6 +52,5 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // If everything is correct, render the children.
   return <>{children}</>;
 }

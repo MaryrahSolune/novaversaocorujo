@@ -16,10 +16,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/AuthContext';
 import Image from 'next/image';
-
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Endereço de e-mail inválido' }),
@@ -28,7 +26,6 @@ const loginSchema = z.object({
 
 type LoginFormInputs = z.infer<typeof loginSchema>;
 
-
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
@@ -36,8 +33,7 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useLanguage();
-  const [isClient, setIsClient] = useState(false);
-  const { login, currentUser, loading: authLoading } = useAuth();
+  const { login } = useAuth();
 
   const {
     register,
@@ -49,7 +45,6 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    setIsClient(true);
     const rememberedEmail = localStorage.getItem('rememberedEmail');
     if (rememberedEmail) {
       setValue('email', rememberedEmail);
@@ -60,24 +55,22 @@ export default function LoginPage() {
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
-      const loggedInUser = await login(data.email, data.password);
+      const userProfile = await login(data.email, data.password);
 
-      if (loggedInUser) {
-         if (rememberMe) {
-            localStorage.setItem('rememberedEmail', data.email);
-          } else {
-            localStorage.removeItem('rememberedEmail');
-          }
-        
-        toast({
-          title: t('loginSuccessTitle'),
-          description: t('loginSuccessDescription'),
-        });
-        
-        // Redirecionamento direto e imediato
-        const destination = loggedInUser.role === 'admin' ? '/admin' : '/dashboard';
-        router.push(destination);
-      } 
+      if (rememberMe) {
+        localStorage.setItem('rememberedEmail', data.email);
+      } else {
+        localStorage.removeItem('rememberedEmail');
+      }
+      
+      toast({
+        title: t('loginSuccessTitle'),
+        description: t('loginSuccessDescription'),
+      });
+      
+      // O AuthGuard agora cuidará do redirecionamento
+      // A página só precisa esperar o estado de autenticação ser resolvido
+      
     } catch (error: any) {
       console.error('Login page error:', error);
       toast({
@@ -85,21 +78,10 @@ export default function LoginPage() {
         description: error.message || t('genericErrorDescription'),
         variant: 'destructive',
       });
-      setLoading(false); // Garante que o loading para em caso de erro
+    } finally {
+        setLoading(false);
     }
-    // Não precisa de finally(setLoading(false)) aqui, pois o redirecionamento desmontará o componente
   };
-
-
-  if (!isClient || authLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[300px] p-4">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
-      </div>
-    );
-  }
-
 
   return (
     <>

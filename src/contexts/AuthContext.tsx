@@ -20,7 +20,7 @@ interface AuthContextType {
   userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean;
-  login: (email: string, password_DO_NOT_USE: string) => Promise<User | null>;
+  login: (email: string, password_DO_NOT_USE: string) => Promise<CurrentUserType | null>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshCredits: () => Promise<void>;
@@ -34,12 +34,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [creditsLoading, setCreditsLoading] = useState(true);
-  const router = useRouter();
-  const pathname = usePathname();
-  const { toast } = useToast();
 
   const loadUserProfile = useCallback(async (user: User): Promise<CurrentUserType | null> => {
-    setCreditsLoading(true);
     try {
       const profile = await getUserProfile(user.uid);
       if (profile) {
@@ -47,13 +43,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
         return fullProfile;
-      } else {
-        console.warn("Usuário autenticado sem perfil no RTDB. Desconectando para segurança.");
-        await signOut(auth);
-        return null;
       }
+      return null;
     } catch (error) {
       console.error("Erro ao carregar perfil de usuário do RTDB:", error);
+      // Don't sign out here, just return null. AuthGuard will handle redirection.
       setCurrentUser(null);
       setUserCredits(null);
       return null;
@@ -64,7 +58,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setLoading(true);
       if (user) {
         await loadUserProfile(user);
       } else {
@@ -78,45 +71,30 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => unsubscribe();
   }, [loadUserProfile]);
 
-  const login = async (email: string, password_DO_NOT_USE: string): Promise<User | null> => {
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-      // O listener onAuthStateChanged vai cuidar do resto.
-      return userCredential.user;
-    } catch (error: any) {
-      console.error("Erro de login:", error);
-      throw error; // Propagate error to the login page UI
+  const login = async (email: string, password_DO_NOT_USE: string): Promise<CurrentUserType | null> => {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+    if (userCredential.user) {
+      const userProfile = await loadUserProfile(userCredential.user);
+      return userProfile;
     }
+    return null;
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<boolean> => {
-    setLoading(true);
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-      const user = userCredential.user;
-      await createUserProfile(user.uid, displayName, email);
-      return true;
-    } catch (error: any) {
-      console.error("Erro no cadastro:", error);
-      let description = "Ocorreu um erro desconhecido.";
-      if (error.code === 'auth/email-already-in-use') {
-        description = "Este e-mail já está em uso. Por favor, tente outro ou faça login.";
-      }
-      toast({ title: "Falha no Cadastro", description, variant: "destructive" });
-      return false;
-    } finally {
-      setLoading(false);
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+    const user = userCredential.user;
+    if (user) {
+        await createUserProfile(user.uid, displayName, email);
+        // The onAuthStateChanged listener will handle setting the user state.
+        return true;
     }
+    return false;
   };
 
   const logout = async () => {
-    try {
-      await signOut(auth);
-      router.push('/login'); 
-    } catch (error) {
-      console.error("Erro ao fazer logout:", error);
-      toast({ title: "Erro", description: "Não foi possível fazer logout.", variant: "destructive" });
-    }
+    await signOut(auth);
+    setCurrentUser(null);
+    setUserCredits(null);
   };
 
   const refreshUserProfile = useCallback(async () => {
