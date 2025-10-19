@@ -1,4 +1,4 @@
-
+// src/app/(auth)/login/page.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -57,14 +57,6 @@ export default function LoginPage() {
     }
   }, [setValue]);
 
-  // AuthGuard now handles redirection
-  useEffect(() => {
-    if (!authLoading && currentUser) {
-      const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
-      router.push(destination);
-    }
-  }, [currentUser, authLoading, router]);
-
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
@@ -81,7 +73,10 @@ export default function LoginPage() {
           title: t('loginSuccessTitle'),
           description: t('loginSuccessDescription'),
         });
-        // Redirection is now handled by the useEffect and AuthGuard
+        
+        // Redirecionamento direto e imediato
+        const destination = loggedInUser.role === 'admin' ? '/admin' : '/dashboard';
+        router.push(destination);
       } 
     } catch (error: any) {
       console.error('Login page error:', error);
@@ -90,46 +85,21 @@ export default function LoginPage() {
         description: error.message || t('genericErrorDescription'),
         variant: 'destructive',
       });
-    } finally {
-      setLoading(false);
+      setLoading(false); // Garante que o loading para em caso de erro
     }
+    // Não precisa de finally(setLoading(false)) aqui, pois o redirecionamento desmontará o componente
   };
 
 
-  if (!isClient) {
+  if (!isClient || authLoading) {
     return (
-      <Card className="w-full">
-        <CardHeader>
-          <Skeleton className="h-7 w-20 mb-2" />
-          <Skeleton className="h-4 w-48" />
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Skeleton className="h-5 w-12" />
-            <Skeleton className="h-10 w-full" />
-          </div>
-          <div className="space-y-2">
-            <Skeleton className="h-5 w-12" />
-            <Skeleton className="h-10 w-full" />
-          </div>
-          <Skeleton className="h-10 w-full" />
-        </CardContent>
-        <CardFooter className="flex flex-col items-center space-y-2">
-          <Skeleton className="h-5 w-56" />
-        </CardFooter>
-      </Card>
+      <div className="flex flex-col items-center justify-center min-h-[300px] p-4">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
+      </div>
     );
   }
 
-  // AuthGuard already shows a loader, but we can keep one here for the form's 'loading' state
-  if (authLoading) {
-      return (
-        <div className="flex flex-col items-center justify-center min-h-[300px] p-4">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
-        </div>
-      )
-  }
 
   return (
     <>
@@ -202,7 +172,7 @@ export default function LoginPage() {
           </p>
         </CardFooter>
       </Card>
-      <Image src="/img/mulher fumaça.gif" alt="Mystic Smoke Woman GIF" width={420} height={420} unoptimized className="mx-auto mt-8" />
+      <Image src="/img/mulher fumaça.gif" alt="Mystic Smoke Woman GIF" width={420} height={420} unoptimized className="mx-auto mt-8" data-ai-hint="mystical woman smoke"/>
     </>
   );
 }
