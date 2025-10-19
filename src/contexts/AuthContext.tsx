@@ -40,14 +40,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
       } else {
-        // This case can happen if the RTDB profile creation failed after auth succeeded.
-        // We log out the user to force a clean state.
-        console.warn(`Profile not found for authenticated user ${user.uid}. Logging out.`);
-        await signOut(auth);
+        console.warn(`Profile not found for authenticated user ${user.uid}. A new profile might be in the process of being created.`);
+        // Don't log out here, as it can happen during signup race conditions.
+        // Instead, we let the UI show a loading state until the profile is available.
       }
     } catch (error) {
-      console.error("Erro ao carregar perfil de usuário do RTDB, deslogando:", error);
-      await signOut(auth);
+      console.error("Erro ao carregar perfil de usuário do RTDB:", error);
+      // It's safer not to log out automatically here, as it could be a temporary network issue.
+      // Let the UI handle the state where a user is authenticated but the profile is missing.
     } finally {
       setLoading(false);
       setCreditsLoading(false);
