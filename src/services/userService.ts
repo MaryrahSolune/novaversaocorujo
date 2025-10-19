@@ -31,30 +31,29 @@ export interface UserProfileData {
 
 
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
-    const userProfileRef = ref(rtdb, `users/${uid}/profile`);
+    const userNodeRef = ref(rtdb, `users/${uid}`);
 
-    const profileData: UserProfileData = {
-        displayName: displayName,
-        email: email,
-        createdAt: serverTimestamp(),
-        role: 'user',
-        avatar: null,
+    const initialData = {
+        profile: {
+            displayName: displayName,
+            email: email,
+            createdAt: serverTimestamp(),
+            role: 'user',
+            avatar: null,
+            dailyRewardStreak: 0,
+            lastClaimTimestamp: 0,
+        },
         credits: {
           balance: 3,
           freeCreditClaimed: false
-        },
-        dailyRewardStreak: 0,
-        lastClaimTimestamp: 0,
+        }
     };
 
     try {
-        // Set the initial profile data directly.
-        // This operation is allowed by the rule ".write": "auth != null && auth.uid == $uid"
-        await set(userProfileRef, profileData);
-
+        await set(userNodeRef, initialData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
-        throw error; // Re-throw the error to be caught by the signup function
+        throw error;
     }
 }
 
@@ -71,7 +70,10 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
-                      profile: userVal.profile,
+                      profile: {
+                        ...userVal.profile,
+                        credits: userVal.credits || { balance: 0, freeCreditClaimed: true } // Combine credits
+                      }
                   };
                 }
             });
@@ -93,9 +95,14 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData & { ui
     const profiles: (UserProfileData & { uid: string })[] = [];
     if (snapshot.exists()) {
       snapshot.forEach((childSnapshot) => {
-        const profileData = childSnapshot.child('profile').val();
+        const userVal = childSnapshot.val();
+        const profileData = userVal.profile;
         if (profileData) {
-          profiles.push({ uid: childSnapshot.key!, ...profileData });
+          profiles.push({ 
+            uid: childSnapshot.key!, 
+            ...profileData,
+            credits: userVal.credits 
+          });
         }
       });
     }
@@ -130,11 +137,16 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
 }
 
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userRef = ref(rtdb, `users/${uid}/profile`); 
+  const userRef = ref(rtdb, `users/${uid}`); 
   try {
     const snapshot = await get(userRef);
     if (snapshot.exists()) {
-      return snapshot.val() as UserProfileData;
+      const userVal = snapshot.val();
+      // Combine profile and credits into a single object
+      return {
+        ...userVal.profile,
+        credits: userVal.credits || { balance: 0, freeCreditClaimed: false }
+      };
     }
     return null;
   } catch (error) {
