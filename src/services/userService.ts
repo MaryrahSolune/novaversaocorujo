@@ -33,8 +33,7 @@ export interface UserProfileData {
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Estrutura completa a ser salva no banco de dados.
-    // Esta função agora age como um script de backend seguro para inicializar o usuário.
+    // Estrutura completa a ser salva no banco de dados, alinhada com as regras de segurança.
     const initialUserData = {
       profile: {
         displayName: displayName,
@@ -53,10 +52,6 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
-        // Usa `set` para criar o nó do usuário com a estrutura completa.
-        // Isso só funcionará se as regras de segurança permitirem que a lógica do servidor
-        // (ou uma função com privilégios de administrador) escreva em /users/$uid.
-        // A lógica de regras foi ajustada para permitir isso de forma segura.
         await set(userRef, initialUserData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);

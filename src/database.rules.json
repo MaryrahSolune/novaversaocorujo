@@ -5,25 +5,18 @@
       ".indexOn": "profile/email",
       "$uid": {
         ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
-        // A permissão de escrita geral é removida. As permissões agora são granulares.
-        // Permitir a escrita inicial (quando não há dados) por um usuário autenticado, o que acontece logo após o cadastro.
-        ".write": "auth != null && auth.uid == $uid && !data.exists()", 
+        ".write": "auth != null && auth.uid == $uid && !data.exists()",
         "profile": {
-          // Permite que o usuário modifique seu próprio perfil depois de criado.
+          ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
           "role": {
-            // Regra mais restrita para o 'role': só pode ser 'user' na criação, e só um admin pode alterar depois.
             ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile/role').val() === 'admin')"
           }
         },
         "credits": {
           ".read": "auth != null && auth.uid == $uid",
           "balance": {
-            // Regra para o saldo:
-            // 1. Permite a criação com valor inicial 3.
-            // 2. Permite que o usuário atualize seu saldo (gastar/comprar), desde que seja >= 0.
-            // 3. Permite que um admin altere o saldo.
-            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 3) || (data.exists() && newData.val() >= 0))) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
+            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 10) || (data.exists() && newData.val() >= 0))) || (auth != null && root.child('users').child(auth.uid).child('profile/role').val() === 'admin')",
             ".validate": "newData.isNumber()"
           },
           "freeCreditClaimed": {
@@ -36,7 +29,6 @@
           }
         },
         "readings": {
-          // Acesso total às próprias leituras.
           ".read": "auth != null && auth.uid == $uid",
           ".write": "auth != null && auth.uid == $uid",
           ".indexOn": "interpretationTimestamp",
