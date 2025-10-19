@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -84,22 +83,19 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
       const user = userCredential.user;
-      const profile = await loadUserProfile(user);
-      
-      if (profile) {
-        const destination = profile.role === 'admin' ? '/admin' : '/dashboard';
-        router.push(destination);
+      // Re-fetch profile data to trigger state update for redirection
+      const profile = await getUserProfile(user.uid);
+      if (!profile) {
+          throw new Error("Perfil de usuário não encontrado após o login.");
       }
-
-      return profile;
+      return { uid: user.uid, ...profile };
     } catch (error: any) {
       console.error("Erro de login:", error);
       toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive" });
       setLoading(false);
       return null;
-    } finally {
-        // We might not set loading to false here to avoid screen flicker during redirect
     }
+    // Loading will be set to false by the onAuthStateChanged listener
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<boolean> => {
@@ -109,13 +105,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const user = userCredential.user;
 
       await createUserProfile(user.uid, displayName, email);
-      const profile = await loadUserProfile(user);
-      
-       if (profile) {
-        const destination = profile.role === 'admin' ? '/admin' : '/dashboard';
-        router.push(destination);
-      }
-      
+      // Let the onAuthStateChanged listener handle the profile loading and redirect
       return true;
     } catch (error: any) {
       console.error("Erro no cadastro:", error);
