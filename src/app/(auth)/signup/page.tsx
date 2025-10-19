@@ -33,20 +33,8 @@ export default function SignupPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const { t } = useLanguage();
-  const { signup, currentUser, loading: authLoading } = useAuth();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    // O AuthGuard agora lida com o redirecionamento
-    if (!authLoading && currentUser) {
-        router.push('/dashboard');
-    }
-  }, [currentUser, authLoading, router]);
-
+  const { signup } = useAuth();
+  
   const {
     register,
     handleSubmit,
@@ -58,13 +46,9 @@ export default function SignupPage() {
   const onSubmit: SubmitHandler<SignupFormInputs> = async (data) => {
     setLoading(true);
     try {
-        const signupSuccess = await signup(data.displayName, data.email, data.password);
-        if(signupSuccess) {
-            toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
-            // O redirecionamento é tratado no AuthContext agora
-        } else {
-            setLoading(false); // Para o loading se o signup falhar mas não lançar erro
-        }
+        await signup(data.displayName, data.email, data.password);
+        toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
+        // O AuthGuard agora cuidará do redirecionamento
     } catch (error: any) {
         console.error('Signup page error:', error);
         toast({
@@ -75,45 +59,6 @@ export default function SignupPage() {
         setLoading(false);
     }
   };
-
-  if (!isClient) {
-    return (
-      <Card className="w-full">
-        <CardHeader>
-          <Skeleton className="h-7 w-24 mb-2" />
-          <Skeleton className="h-4 w-52" />
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Skeleton className="h-5 w-16" />
-            <Skeleton className="h-10 w-full" />
-          </div>
-          <div className="space-y-2">
-            <Skeleton className="h-5 w-12" />
-            <Skeleton className="h-10 w-full" />
-          </div>
-          <div className="space-y-2">
-            <Skeleton className="h-5 w-12" />
-            <Skeleton className="h-10 w-full" />
-          </div>
-          <Skeleton className="h-10 w-full" />
-        </CardContent>
-        <CardFooter className="flex flex-col items-center space-y-2">
-          <Skeleton className="h-5 w-60" />
-        </CardFooter>
-      </Card>
-    );
-  }
-
-  // Mostra um loader enquanto a autenticação está acontecendo no background
-  if (authLoading || (loading && !currentUser)) {
-      return (
-        <div className="flex flex-col items-center justify-center min-h-[300px] p-4">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
-        </div>
-      )
-  }
 
   return (
     <>
@@ -126,17 +71,17 @@ export default function SignupPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="displayName">{t('fullNameLabel')}</Label>
-              <Input id="displayName" type="text" {...register('displayName')} placeholder={t('yourNamePlaceholder')} />
+              <Input id="displayName" type="text" {...register('displayName')} placeholder={t('yourNamePlaceholder')} disabled={loading} />
               {errors.displayName && <p className="text-sm text-destructive">{errors.displayName.message}</p>}
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">{t('emailLabel')}</Label>
-              <Input id="email" type="email" {...register('email')} placeholder="email@exemplo.com" />
+              <Input id="email" type="email" {...register('email')} placeholder="email@exemplo.com" disabled={loading} />
               {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">{t('passwordLabel')}</Label>
-              <Input id="password" type="password" {...register('password')} placeholder="••••••••" />
+              <Input id="password" type="password" {...register('password')} placeholder="••••••••" disabled={loading} />
               {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
             </div>
             <Button type="submit" className="w-full" disabled={loading}>

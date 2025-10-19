@@ -55,7 +55,7 @@ export default function LoginPage() {
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
-      const userProfile = await login(data.email, data.password);
+      await login(data.email, data.password);
 
       if (rememberMe) {
         localStorage.setItem('rememberedEmail', data.email);
@@ -67,9 +67,7 @@ export default function LoginPage() {
         title: t('loginSuccessTitle'),
         description: t('loginSuccessDescription'),
       });
-      
       // O AuthGuard agora cuidará do redirecionamento
-      // A página só precisa esperar o estado de autenticação ser resolvido
       
     } catch (error: any) {
       console.error('Login page error:', error);
@@ -78,9 +76,10 @@ export default function LoginPage() {
         description: error.message || t('genericErrorDescription'),
         variant: 'destructive',
       });
-    } finally {
-        setLoading(false);
+       setLoading(false);
     }
+    // Não é mais necessário setLoading(false) aqui, pois o redirecionamento
+    // ou uma falha de autenticação cuidarão do estado da página.
   };
 
   return (
@@ -94,7 +93,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">{t('emailLabel')}</Label>
-              <Input id="email" type="email" {...register('email')} placeholder="email@exemplo.com" />
+              <Input id="email" type="email" {...register('email')} placeholder="email@exemplo.com" disabled={loading} />
               {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
             </div>
             <div className="space-y-2">
@@ -106,6 +105,7 @@ export default function LoginPage() {
                   {...register('password')} 
                   placeholder="••••••••" 
                   className="pr-10"
+                  disabled={loading}
                 />
                 <button
                   type="button"
@@ -126,8 +126,9 @@ export default function LoginPage() {
                 onCheckedChange={(checkedState) => {
                   setRememberMe(checkedState === true);
                 }}
+                disabled={loading}
               />
-              <Label htmlFor="remember-me">
+              <Label htmlFor="remember-me" className="cursor-pointer">
                 {t('rememberMeLabel')}
               </Label>
             </div>

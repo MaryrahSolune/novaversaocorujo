@@ -7,21 +7,17 @@ import { auth, rtdb } from '@/lib/firebase';
 import { ref, get } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
 import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
-import { useRouter, usePathname } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
 
-// O currentUser agora pode ser o User do Firebase ou o nosso perfil combinado.
-// Para simplicidade e consistência, usaremos o nosso perfil enriquecido com o UID.
 type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
   currentUser: CurrentUserType | null;
-  userProfile: UserProfileData | null; // Mantido para consistência, mas é o mesmo que currentUser
+  userProfile: UserProfileData | null;
   userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean;
-  login: (email: string, password_DO_NOT_USE: string) => Promise<CurrentUserType | null>;
-  signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
+  login: (email: string, password_DO_NOT_USE: string) => Promise<void>;
+  signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshCredits: () => Promise<void>;
   refreshUserProfile: () => Promise<void>;
@@ -35,66 +31,68 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const [creditsLoading, setCreditsLoading] = useState(true);
 
-  const loadUserProfile = useCallback(async (user: User): Promise<CurrentUserType | null> => {
+  const loadUserProfile = useCallback(async (user: User): Promise<void> => {
     try {
       const profile = await getUserProfile(user.uid);
       if (profile) {
         const fullProfile: CurrentUserType = { uid: user.uid, ...profile };
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
-        return fullProfile;
+      } else {
+        // This case might happen if RTDB profile creation fails after auth creation.
+        // We sign out to prevent a broken state.
+        await signOut(auth);
+        setCurrentUser(null);
+        setUserCredits(null);
       }
-      return null;
     } catch (error) {
-      console.error("Erro ao carregar perfil de usuário do RTDB:", error);
-      // Don't sign out here, just return null. AuthGuard will handle redirection.
+      console.error("Erro ao carregar perfil de usuário do RTDB, deslogando:", error);
+      await signOut(auth);
       setCurrentUser(null);
       setUserCredits(null);
-      return null;
     } finally {
       setCreditsLoading(false);
+      setLoading(false); // Mark loading as complete only after profile fetch attempt.
     }
   }, []);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
+        // Profile and user data will be loaded, but set loading to false AFTER that.
         await loadUserProfile(user);
       } else {
+        // No user, so we are done loading.
         setCurrentUser(null);
         setUserCredits(null);
         setCreditsLoading(false);
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return () => unsubscribe();
   }, [loadUserProfile]);
 
-  const login = async (email: string, password_DO_NOT_USE: string): Promise<CurrentUserType | null> => {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    if (userCredential.user) {
-      const userProfile = await loadUserProfile(userCredential.user);
-      return userProfile;
-    }
-    return null;
+  const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
+    // signInWithEmailAndPassword will trigger onAuthStateChanged,
+    // which will then handle loading the profile and setting the loading state.
+    await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
   };
 
-  const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<boolean> => {
+  const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
+        // Create the profile in RTDB. onAuthStateChanged will handle the rest.
         await createUserProfile(user.uid, displayName, email);
-        // The onAuthStateChanged listener will handle setting the user state.
-        return true;
+    } else {
+        throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
     }
-    return false;
   };
 
   const logout = async () => {
     await signOut(auth);
-    setCurrentUser(null);
-    setUserCredits(null);
+    // onAuthStateChanged will handle setting state to null.
   };
 
   const refreshUserProfile = useCallback(async () => {
@@ -102,7 +100,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (user) {
       setLoading(true);
       await loadUserProfile(user);
-      setLoading(false);
     }
   }, [loadUserProfile]);
   
@@ -137,7 +134,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     refreshUserProfile,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  // Do not render children until the initial loading is complete
+  return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
 };
 
 export const useAuth = (): AuthContextType => {
