@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
@@ -17,7 +18,6 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const { t } = useLanguage();
 
   useEffect(() => {
-    // Wait until the initial authentication check is complete.
     if (loading) {
       return;
     }
@@ -25,18 +25,13 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
 
     if (!currentUser && !isAuthPage) {
-      // If not logged in and trying to access a protected page, redirect to login.
       router.replace('/login');
     } else if (currentUser && isAuthPage) {
-      // If logged in and on an auth page, redirect to the appropriate dashboard.
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.replace(destination);
     }
-    
   }, [currentUser, loading, router, pathname]);
 
-  // While the initial authentication is loading, show a spinner.
-  // This prevents flashing content and race conditions.
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -46,8 +41,16 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // If a redirect is about to happen, we can also show the loading screen.
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
+  if (!currentUser && !isAuthPage) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
+      </div>
+    );
+  }
+  
   if (currentUser && isAuthPage) {
      return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -57,16 +60,5 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // If not logged in and not on an auth page, AuthGuard is redirecting. Show loader.
-  if (!currentUser && !isAuthPage) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
-      </div>
-    );
-  }
-
-  // Otherwise, render the requested page.
   return <>{children}</>;
 }
