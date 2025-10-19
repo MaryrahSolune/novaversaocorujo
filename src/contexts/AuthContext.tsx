@@ -40,6 +40,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
       } else {
+        // This case can happen if the RTDB profile creation failed after auth succeeded.
+        // We log out the user to force a clean state.
+        console.warn(`Profile not found for authenticated user ${user.uid}. Logging out.`);
         await signOut(auth);
       }
     } catch (error) {
@@ -53,7 +56,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setLoading(true); // Always set loading to true when auth state changes
+      setLoading(true);
       if (user) {
         await loadUserProfile(user);
       } else {
@@ -68,12 +71,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+    // onAuthStateChanged will handle the rest.
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
+        // This will create the user profile in RTDB.
+        // The onAuthStateChanged listener will then pick up the new user and load the profile.
         await createUserProfile(user.uid, displayName, email);
     } else {
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
