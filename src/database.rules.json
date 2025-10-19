@@ -5,7 +5,7 @@
       ".indexOn": "profile/email",
       "$uid": {
         ".read": "auth != null && auth.uid == $uid",
-        ".write": "auth != null && auth.uid == $uid && !data.exists()",
+        ".write": "auth != null && auth.uid == $uid",
         "profile": {
           ".read": "auth != null",
           ".write": "auth != null && auth.uid == $uid",
@@ -16,7 +16,7 @@
         "credits": {
           ".read": "auth != null && auth.uid == $uid",
           "balance": {
-            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 3) || (data.exists() && newData.val() >= 0))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
+            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 10) || (data.exists() && newData.val() >= 0))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
             ".validate": "newData.isNumber()"
           },
           "freeCreditClaimed": {

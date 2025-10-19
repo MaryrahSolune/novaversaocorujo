@@ -3,7 +3,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, serverTimestamp, update, remove, runTransaction, query, orderByChild, equalTo, push } from 'firebase/database';
+import { ref, set, get, serverTimestamp, update, remove, query, orderByChild, equalTo } from 'firebase/database';
 import type { UserCreditsData } from './creditService';
 
 export interface BirthChartData {
