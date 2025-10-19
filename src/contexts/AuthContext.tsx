@@ -20,7 +20,7 @@ interface AuthContextType {
   userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean;
-  login: (email: string, password_DO_NOT_USE: string) => Promise<boolean>;
+  login: (email: string, password_DO_NOT_USE: string) => Promise<CurrentUserType | null>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshCredits: () => Promise<void>;
@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
   const { toast } = useToast();
 
-  const loadUserProfile = useCallback(async (user: User) => {
+  const loadUserProfile = useCallback(async (user: User): Promise<CurrentUserType | null> => {
     setCreditsLoading(true);
     try {
       const profile = await getUserProfile(user.uid);
@@ -45,15 +45,17 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const fullProfile: CurrentUserType = { uid: user.uid, ...profile };
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
+        return fullProfile;
       } else {
-         // Se o perfil não existe no RTDB (caso raro), desconectamos o usuário.
         console.warn("Usuário autenticado sem perfil no RTDB. Desconectando.");
         await signOut(auth);
+        return null;
       }
     } catch (error) {
       console.error("Erro ao carregar perfil de usuário do RTDB:", error);
       setCurrentUser(null);
       setUserCredits(null);
+      return null;
     } finally {
       setCreditsLoading(false);
     }
@@ -61,11 +63,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      setLoading(true);
       if (user) {
-        // Usuário está logado, busca o perfil no RTDB.
         await loadUserProfile(user);
       } else {
-        // Usuário não está logado.
         setCurrentUser(null);
         setUserCredits(null);
         setCreditsLoading(false);
@@ -76,17 +77,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => unsubscribe();
   }, [loadUserProfile]);
 
-  const login = async (email: string, password_DO_NOT_USE: string): Promise<boolean> => {
+  const login = async (email: string, password_DO_NOT_USE: string): Promise<CurrentUserType | null> => {
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-      // O onAuthStateChanged vai lidar com a atualização do estado.
-      return true;
+      const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+      const user = userCredential.user;
+      // Força o carregamento do perfil imediatamente após o login
+      const profile = await loadUserProfile(user);
+      return profile;
     } catch (error: any) {
       console.error("Erro de login:", error);
       toast({ title: "Falha no Login", description: "E-mail ou senha inválidos.", variant: "destructive" });
       setLoading(false);
-      return false;
+      return null;
+    } finally {
+        setLoading(false);
     }
   };
 
@@ -96,10 +101,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
       const user = userCredential.user;
 
-      // Agora cria o perfil no Realtime Database
       await createUserProfile(user.uid, displayName, email);
-      
-      // O onAuthStateChanged vai pegar o novo usuário e carregar o perfil.
+      await loadUserProfile(user);
       return true;
     } catch (error: any) {
       console.error("Erro no cadastro:", error);
@@ -116,7 +119,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const logout = async () => {
     try {
       await signOut(auth);
-      // O onAuthStateChanged vai limpar o estado.
+      setCurrentUser(null);
+      setUserCredits(null);
       router.push('/');
     } catch (error) {
       console.error("Erro ao fazer logout:", error);

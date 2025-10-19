@@ -57,7 +57,7 @@ export default function LoginPage() {
   }, [setValue]);
 
   useEffect(() => {
-    // Se o usuário já estiver logado, redirecione
+    // If the user is already logged in when visiting the page, redirect them.
     if (currentUser) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.push(destination);
@@ -67,9 +67,9 @@ export default function LoginPage() {
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
-      const loginSuccess = await login(data.email, data.password);
+      const loggedInUser = await login(data.email, data.password);
 
-      if (loginSuccess) {
+      if (loggedInUser) {
          if (rememberMe) {
             localStorage.setItem('rememberedEmail', data.email);
           } else {
@@ -81,12 +81,13 @@ export default function LoginPage() {
           description: t('loginSuccessDescription'),
         });
         
-        // O useEffect acima cuidará do redirecionamento após o estado do usuário ser atualizado.
+        // Immediate redirection after successful login
+        const destination = loggedInUser.role === 'admin' ? '/admin' : '/dashboard';
+        router.push(destination);
       } 
-      // O 'else' foi removido porque o AuthContext agora lida com o toast de erro.
+      // The error toast is handled inside the login function in AuthContext
 
     } catch (error: any) {
-      // Este bloco de catch ainda é útil para erros de rede ou outros problemas inesperados.
       console.error('Login page error:', error);
       toast({
         title: t('loginFailedTitle'),
