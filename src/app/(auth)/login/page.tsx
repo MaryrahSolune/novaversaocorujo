@@ -55,6 +55,7 @@ export default function LoginPage() {
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
     setLoading(true);
     try {
+      // A função de login agora sinaliza o início do processo.
       await login(data.email, data.password);
 
       if (rememberMe) {
@@ -63,11 +64,13 @@ export default function LoginPage() {
         localStorage.removeItem('rememberedEmail');
       }
       
+      // Não há mais redirecionamento aqui. O AuthGuard irá lidar com isso
+      // assim que o estado de autenticação for atualizado.
+      // O toast pode ser mantido para feedback imediato.
       toast({
         title: t('loginSuccessTitle'),
         description: t('loginSuccessDescription'),
       });
-      // O AuthGuard agora cuidará do redirecionamento
       
     } catch (error: any) {
       console.error('Login page error:', error);
@@ -76,10 +79,8 @@ export default function LoginPage() {
         description: error.message || t('genericErrorDescription'),
         variant: 'destructive',
       });
-       setLoading(false);
+       setLoading(false); // Só paramos o loading se der erro. Se der certo, a tela mudará.
     }
-    // Não é mais necessário setLoading(false) aqui, pois o redirecionamento
-    // ou uma falha de autenticação cuidarão do estado da página.
   };
 
   return (

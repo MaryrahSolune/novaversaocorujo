@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -36,12 +35,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       let profile = await getUserProfile(user.uid);
       
-      // Se o perfil não existir (caso de falha na criação inicial), cria um novo.
-      // Isso torna o sistema mais resiliente.
       if (!profile) {
         console.warn(`Profile not found for authenticated user ${user.uid}. Creating one now.`);
         await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
-        profile = await getUserProfile(user.uid); // Recarrega o perfil recém-criado
+        profile = await getUserProfile(user.uid); 
       }
 
       if (profile) {
@@ -49,17 +46,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setCurrentUser(fullProfile);
         setUserCredits(profile.credits || null);
       } else {
-         // Se mesmo após a tentativa de criação o perfil não existir, há um problema sério.
          throw new Error("Failed to load or create user profile.");
       }
     } catch (error) {
       console.error("Error loading user profile from RTDB:", error);
-      // Em caso de erro, desloga o usuário para evitar um estado inconsistente.
       await signOut(auth);
       setCurrentUser(null);
       setUserCredits(null);
     } finally {
-      // Garante que o loading seja finalizado em todos os cenários.
+      // Garante que o loading principal só termine após o perfil estar resolvido.
       setLoading(false);
       setCreditsLoading(false);
     }
@@ -67,10 +62,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setLoading(true);
-      setCreditsLoading(true);
       if (user) {
-        await loadUserProfile(user);
+        if (!currentUser || currentUser.uid !== user.uid) { // Carrega perfil apenas se o usuário mudou
+            setLoading(true);
+            setCreditsLoading(true);
+            await loadUserProfile(user);
+        }
       } else {
         setCurrentUser(null);
         setUserCredits(null);
@@ -79,24 +76,27 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     });
     return () => unsubscribe();
-  }, [loadUserProfile]);
+  // A dependência foi ajustada para evitar re-execuções desnecessárias.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
+    setLoading(true);
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged cuidará do resto do fluxo de carregamento de forma centralizada.
+    // onAuthStateChanged cuidará do resto do fluxo de carregamento.
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
+    setLoading(true);
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
-        // A criação do perfil agora é robusta e acontece em userService.
-        // O onAuthStateChanged vai detectar o novo usuário e chamar `loadUserProfile`,
-        // que agora também tem a lógica para criar o perfil se ele não existir.
         await createUserProfile(user.uid, displayName, email);
     } else {
+        setLoading(false);
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
     }
+    // onAuthStateChanged cuidará do carregamento do perfil.
   };
 
   const logout = async () => {
@@ -116,7 +116,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (user) {
       setCreditsLoading(true);
       try {
-        const creditsRef = ref(rtdb, `users/${user.uid}/credits`);
+        const creditsRef = ref(rtdb, `users/${user.uid}/profile/credits`);
         const snapshot = await get(creditsRef);
         if (snapshot.exists()) {
           setUserCredits(snapshot.val());
