@@ -2,61 +2,28 @@
 {
   "rules": {
     "users": {
-      ".indexOn": "profile/email",
       "$uid": {
         ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && auth.uid == $uid",
         "profile": {
-          ".read": "auth != null",
-          "role": {
-            ".write": "auth != null && ((auth.uid == $uid && newData.val() === 'user' && (!data.exists() || data.child('role').val() === 'user')) || root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')"
-          }
+          ".validate": "newData.hasChildren(['displayName', 'email', 'createdAt', 'role'])"
         },
         "credits": {
-          "balance": {
-            ".write": "(auth != null && auth.uid == $uid && ((!data.exists() && newData.val() === 10) || (data.exists() && newData.val() >= 0))) || (auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin')",
-            ".validate": "newData.isNumber()"
-          },
-          "freeCreditClaimed": {
-            ".write": "auth != null && auth.uid == $uid",
-            ".validate": "newData.isBoolean()"
-          },
-          "lastFreeCreditClaimTimestamp": {
-            ".write": "auth != null && auth.uid == $uid",
-            ".validate": "newData.isNumber() || (newData.hasChild('.sv') && newData.child('.sv').val() === 'timestamp')"
-          }
-        },
-        "readings": {
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid",
-          ".indexOn": "interpretationTimestamp",
-          "$readingId": {
-            ".validate": "newData.hasChildren(['type', 'interpretationTimestamp']) && (newData.child('type').val() == 'tarot' || newData.child('type').val() == 'dream' || newData.child('type').val() == 'ogham' || newData.child('type').val() == 'yidams' || newData.child('type').val() == 'mesa_real' || newData.child('type').val() == 'cigano' || newData.child('type').val() == 'i-ching') && (newData.child('interpretationTimestamp').isNumber() || (newData.child('interpretationTimestamp').hasChild('.sv') && newData.child('interpretationTimestamp').child('.sv').val() === 'timestamp'))"
-          }
+          ".validate": "newData.hasChildren(['balance', 'freeCreditClaimed'])"
         }
       }
     },
-    "ipFreeCreditClaims": {
-      "$hashedIp": {
-        ".read": false,
-        ".write": false
-      }
+    "dreamDictionary": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
     },
     "dailyRewards": {
-      "cycle": {
-        ".read": "auth != null",
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
-      }
-    },
-     "dreamDictionary": {
       ".read": "auth != null",
-      "$letter": {
-        ".write": "auth != null && root.child('users').child(auth.uid).child('profile').child('role').val() === 'admin'"
-      }
+      ".write": "root.child('users').child(auth.uid).child('profile/role').val() === 'admin'"
     },
     "metadata": {
+      ".read": true,
       "userCount": {
-        ".read": true,
         ".write": "newData.val() === data.val() + 1 || (data.val() === null && newData.val() === 1)"
       }
     }
