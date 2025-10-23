@@ -1,3 +1,4 @@
+
 // src/services/userService.ts
 'use server';
 
@@ -28,11 +29,14 @@ export interface UserProfileData {
   lastClaimTimestamp?: number; // Guarda o timestamp do último resgate
 }
 
-
+/**
+ * Cria o nó de perfil e créditos para um novo usuário no Realtime Database.
+ * Esta função é chamada logo após a criação bem-sucedida do usuário no Firebase Auth.
+ */
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Estrutura completa a ser salva no banco de dados, alinhada com as regras de segurança.
+    // Estrutura inicial completa do usuário, incluindo perfil e créditos.
     const initialUserData = {
       profile: {
         displayName: displayName,
@@ -51,7 +55,11 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
-        await set(userRef, initialUserData);
+        // Garante que não estamos sobrescrevendo dados existentes.
+        const snapshot = await get(userRef);
+        if (!snapshot.exists()) {
+            await set(userRef, initialUserData);
+        }
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;
@@ -59,6 +67,11 @@ export async function createUserProfile(uid: string, displayName: string, email:
 }
 
 
+/**
+ * Busca um perfil de usuário no banco de dados usando o e-mail como chave de busca.
+ * Esta é a função primária para carregar dados de usuário após o login.
+ * Requer uma regra de índice no `database.rules.json` para funcionar.
+ */
 export async function getUserProfileByEmail(email: string): Promise<{ uid: string, profile: UserProfileData } | null> {
     const usersRef = ref(rtdb, 'users');
     const emailQuery = query(usersRef, orderByChild('profile/email'), equalTo(email));
@@ -66,14 +79,17 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
         const snapshot = await get(emailQuery);
         if (snapshot.exists()) {
             let userData: { uid: string, profile: UserProfileData } | null = null;
+            // O snapshot retorna um objeto com os UIDs que correspondem à consulta.
             snapshot.forEach((childSnapshot) => {
                 const userVal = childSnapshot.val();
+                // Confirmação dupla de que o e-mail corresponde.
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
                       profile: {
                         ...userVal.profile,
-                        credits: userVal.credits || { balance: 0, freeCreditClaimed: true } // Combine credits
+                        // Inclui os créditos no objeto de perfil para consistência.
+                        credits: userVal.credits || { balance: 0, freeCreditClaimed: true } 
                       }
                   };
                 }
@@ -97,7 +113,6 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData & { ui
     if (snapshot.exists()) {
       snapshot.forEach((childSnapshot) => {
         const userVal = childSnapshot.val();
-        // Garante que ambos `profile` e `uid` existam antes de adicionar à lista
         if (userVal && userVal.profile && childSnapshot.key) {
           profiles.push({ 
             uid: childSnapshot.key, 
@@ -137,13 +152,13 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
   }
 }
 
+// Esta função agora é secundária, usada quando o UID já é conhecido.
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
   const userRef = ref(rtdb, `users/${uid}`); 
   try {
     const snapshot = await get(userRef);
     if (snapshot.exists()) {
       const userVal = snapshot.val();
-      // Combine profile and credits into a single object for the application context
       return {
         ...userVal.profile,
         credits: userVal.credits || { balance: 0, freeCreditClaimed: false }
@@ -155,4 +170,3 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
     throw error;
   }
 }
-
