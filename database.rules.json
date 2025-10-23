@@ -1,7 +1,17 @@
-
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    "users": {
+      ".indexOn": "profile/email",
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "dailyRewards": {
+      ".read": "auth != null"
+    },
+    "dreamDictionary": {
+      ".read": "auth != null"
+    }
   }
 }
