@@ -1,28 +1,7 @@
+
 {
   "rules": {
-    "users": {
-      ".indexOn": "profile/email",
-      ".read": "auth != null",
-      "$uid": {
-        ".write": "auth != null && auth.uid == $uid",
-        "profile": {
-          "role": {
-            // Garante que o campo 'role' só pode ser 'user' na criação
-            // e não pode ser alterado por um usuário comum.
-            ".validate": "newData.val() === 'user' || (data.exists() && newData.val() === data.val())"
-          },
-          "credits": {
-            // Usuários não podem alterar seu próprio saldo de créditos.
-            ".validate": "!newData.exists() || (data.exists() && newData.child('balance').val() === data.child('balance').val())"
-          }
-        }
-      }
-    },
-    "dailyRewards": {
-      ".read": "auth != null"
-    },
-    "dreamDictionary": {
-      ".read": "auth != null"
-    }
+    ".read": true,
+    ".write": true
   }
 }
