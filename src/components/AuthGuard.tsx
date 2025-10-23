@@ -18,32 +18,30 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const { t } = useLanguage();
 
   useEffect(() => {
-    // Não tome nenhuma decisão enquanto a autenticação estiver carregando.
+    // Não faça nada enquanto o estado de autenticação está carregando.
     if (loading) {
       return;
     }
 
     const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
 
-    // Se o usuário não estiver logado e tentar acessar uma página protegida,
-    // redirecione para o login.
-    if (!currentUser && !isAuthPage) {
-      router.replace('/login');
-      return;
-    }
-    
-    // Se o usuário estiver logado e tentar acessar uma página de autenticação,
-    // redirecione para o dashboard apropriado. Esta é a correção principal.
+    // Se o usuário ESTIVER LOGADO e estiver tentando acessar uma página de autenticação (login/signup)
     if (currentUser && isAuthPage) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.replace(destination);
-      return;
+      return; // Ação de redirecionamento tomada, encerra o efeito.
     }
-    
+
+    // Se o usuário NÃO ESTIVER LOGADO e estiver tentando acessar qualquer página que NÃO SEJA de autenticação
+    if (!currentUser && !isAuthPage) {
+      router.replace('/login');
+      return; // Ação de redirecionamento tomada, encerra o efeito.
+    }
+
   }, [currentUser, loading, router, pathname]);
-  
-  // Mostra um loader enquanto o estado de autenticação está sendo verificado.
-  // Isso evita o "flash" de conteúdo protegido para usuários não autenticados.
+
+  // Se o estado de autenticação ainda estiver carregando, mostre um loader global.
+  // Isso previne o "flash" de conteúdo inadequado.
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -54,17 +52,20 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   }
 
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
-  // Se estivermos em um estado de transição (logado mas na pág de login, ou deslogado e fora dela),
-  // mostramos o loader para aguardar o redirecionamento do useEffect.
-  if ((currentUser && isAuthPage) || (!currentUser && !isAuthPage)) {
-     return (
+
+  // Se a lógica de redirecionamento do useEffect ainda não terminou
+  // (por exemplo, um usuário logado está na página de login), continue mostrando o loader
+  // para evitar exibir a página de login desnecessariamente.
+  if (currentUser && isAuthPage) {
+    return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
         <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
       </div>
     );
   }
-  
-  // Se o estado for consistente (logado em pág protegida, ou deslogado em pág pública), renderiza o conteúdo.
+
+  // Se o estado estiver consistente (usuário logado em página protegida, ou usuário deslogado em página de auth),
+  // renderiza o conteúdo da página solicitada.
   return <>{children}</>;
 }

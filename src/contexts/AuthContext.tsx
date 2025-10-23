@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -36,8 +35,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       let profile = await getUserProfile(user.uid);
       
-      // Se o perfil não existir no banco de dados (caso raro, falha de rede na criação),
-      // o sistema cria um perfil básico para garantir que o usuário não fique bloqueado.
       if (!profile) {
         console.warn(`Profile not found for authenticated user ${user.uid}. Creating one now.`);
         await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
@@ -53,12 +50,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     } catch (error) {
       console.error("Error loading user profile from RTDB:", error);
-      // Em caso de erro ao carregar o perfil, deslogamos o usuário para evitar um estado inconsistente.
       await signOut(auth);
       setCurrentUser(null);
       setUserCredits(null);
     } finally {
-      // Garante que o loading principal só termine após o perfil estar resolvido.
       setLoading(false);
       setCreditsLoading(false);
     }
@@ -67,11 +62,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        // Apenas carrega o perfil se for um usuário diferente do que já está no estado.
+        // Apenas recarrega se for um usuário diferente ou se não houver usuário carregado
         if (!currentUser || currentUser.uid !== user.uid) {
             setLoading(true);
             setCreditsLoading(true);
             await loadUserProfile(user);
+        } else {
+            setLoading(false); // Se o usuário já está correto, apenas pare de carregar
         }
       } else {
         // Se o usuário deslogou, limpa todos os estados.
@@ -94,17 +91,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
     setLoading(true);
-    // 1. Cria o usuário apenas no serviço de autenticação.
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
-        // 2. Chama a função de serviço (que age como um script de backend) para criar o perfil no banco de dados.
         await createUserProfile(user.uid, displayName, email);
     } else {
         setLoading(false);
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
     }
-    // 3. onAuthStateChanged detectará o novo usuário logado e carregará o perfil recém-criado.
+    // onAuthStateChanged detectará o novo usuário logado e carregará o perfil.
   };
 
   const logout = async () => {
