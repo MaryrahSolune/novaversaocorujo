@@ -6,7 +6,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndP
 import { auth, rtdb } from '@/lib/firebase';
 import { ref, get } from 'firebase/database';
 import type { UserCreditsData } from '@/services/creditService';
-import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
+import { createUserProfile, getUserProfileByEmail, type UserProfileData } from '@/services/userService';
 
 type CurrentUserType = UserProfileData & { uid: string };
 
@@ -33,20 +33,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const loadUserProfile = useCallback(async (user: User): Promise<void> => {
     try {
-      let profile = await getUserProfile(user.uid);
+      const userProfileWithUid = await getUserProfileByEmail(user.email!);
       
-      if (!profile) {
-        console.warn(`Profile not found for authenticated user ${user.uid}. Creating one now.`);
-        await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
-        profile = await getUserProfile(user.uid); 
-      }
-
-      if (profile) {
-        const fullProfile: CurrentUserType = { uid: user.uid, ...profile };
-        setCurrentUser(fullProfile);
-        setUserCredits(profile.credits || null);
+      if (userProfileWithUid) {
+        setCurrentUser(userProfileWithUid as CurrentUserType);
+        setUserCredits(userProfileWithUid.profile.credits || null);
       } else {
-         throw new Error("Failed to load or create user profile.");
+         console.warn(`Profile not found for authenticated user ${user.uid} with email ${user.email}. Trying to create one.`);
+         await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
+         const newUserProfileWithUid = await getUserProfileByEmail(user.email!);
+         if(newUserProfileWithUid) {
+           setCurrentUser(newUserProfileWithUid as CurrentUserType);
+           setUserCredits(newUserProfileWithUid.profile.credits || null);
+         } else {
+           throw new Error("Failed to load or create user profile after second attempt.");
+         }
       }
     } catch (error) {
       console.error("Error loading user profile from RTDB:", error);
@@ -62,16 +63,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        // Apenas recarrega se for um usuário diferente ou se não houver usuário carregado
         if (!currentUser || currentUser.uid !== user.uid) {
             setLoading(true);
             setCreditsLoading(true);
             await loadUserProfile(user);
         } else {
-            setLoading(false); // Se o usuário já está correto, apenas pare de carregar
+            setLoading(false);
         }
       } else {
-        // Se o usuário deslogou, limpa todos os estados.
         setCurrentUser(null);
         setUserCredits(null);
         setLoading(false);
@@ -79,14 +78,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     });
     return () => unsubscribe();
-  // A dependência foi ajustada para evitar re-execuções desnecessárias.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
     setLoading(true);
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged cuidará do resto do fluxo de carregamento.
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
@@ -99,7 +96,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setLoading(false);
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
     }
-    // onAuthStateChanged detectará o novo usuário logado e carregará o perfil.
   };
 
   const logout = async () => {

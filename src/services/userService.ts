@@ -1,4 +1,3 @@
-
 // src/services/userService.ts
 'use server';
 
@@ -156,3 +155,4 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
     throw error;
   }
 }
+
