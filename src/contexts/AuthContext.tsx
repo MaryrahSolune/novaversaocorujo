@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -39,7 +38,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setCurrentUser({ uid: userProfileData.uid, ...userProfileData.profile });
         } else {
           // This case is for when a user exists in Auth but not in RTDB.
-          // This might happen if RTDB data was manually deleted. We re-create it.
           await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
           const newUserProfileData = await getUserProfileByEmail(user.email);
           if (newUserProfileData) {
@@ -92,14 +90,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const refreshCredits = useCallback(async () => {
-    // This function can be simplified, as the user profile is the single source of truth now.
-    // We just need to re-trigger the load.
+    // Re-triggers the profile load which includes credits
     const user = auth.currentUser;
     if (user) {
       setLoading(true);
       await loadUserProfile(user);
     }
   }, [loadUserProfile]);
+
 
   const value = {
     currentUser,
