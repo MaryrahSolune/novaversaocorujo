@@ -34,16 +34,14 @@ export interface UserProfileData {
  * Esta função é chamada logo após a criação bem-sucedida do usuário no Firebase Auth.
  */
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
-    // A referência agora é para o nó do usuário, não para o sub-nó 'profile'
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Estrutura completa do dado que será salvo sob o UID
     const initialUserData = {
       profile: {
         displayName: displayName,
         email: email,
         createdAt: serverTimestamp(),
-        role: 'user',
+        role: 'user' as 'user' | 'admin',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
         lastClaimTimestamp: 0,
@@ -55,11 +53,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
-        const snapshot = await get(userRef);
-        // Se o nó do usuário não existir, cria-o com a estrutura completa
-        if (!snapshot.exists()) {
-            await set(userRef, initialUserData);
-        }
+        await set(userRef, initialUserData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;
