@@ -82,8 +82,7 @@ export default function CreditsPage() {
       
       // Abre o diálogo com o link de checkout
       if (session.url) {
-        setCheckoutUrl(session.url);
-        setIsCheckoutDialogOpen(true);
+        window.location.href = session.url;
       } else {
         throw new Error("A URL de checkout não foi retornada pela API.");
       }
@@ -248,7 +247,10 @@ export default function CreditsPage() {
                   </CardContent>
                   <CardFooter className="mt-auto">
                     {isClient ? (
-                      <ShellButton onClick={() => handlePurchase(pkg)} isLoading={purchasingPackageId === pkg.id} />
+                       <Button onClick={() => handlePurchase(pkg)} disabled={purchasingPackageId === pkg.id} className="w-full text-lg py-3">
+                        {purchasingPackageId === pkg.id ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Star className="mr-2 h-5 w-5"/>}
+                        {t('purchaseNowButton')}
+                      </Button>
                     ) : (
                       <Button className="w-full" disabled>
                         <Loader2 className="mr-2 h-5 w-5 animate-spin" />

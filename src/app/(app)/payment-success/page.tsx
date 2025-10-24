@@ -1,140 +1,179 @@
 // src/app/(app)/payment-success/page.tsx
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2, ArrowLeft, PartyPopper, Loader2 } from 'lucide-react';
+import { CheckCircle2, ArrowLeft, PartyPopper, Loader2, AlertTriangle } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { FallingGifts } from '@/components/FallingGifts';
 import Image from 'next/image';
 
-export default function PaymentSuccessPage() {
-  const { currentUser, refreshUserProfile } = useAuth();
+function PaymentSuccessContent() {
+  const { refreshUserProfile } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [isProcessing, setIsProcessing] = useState(true);
-  const initialCreditsRef = useRef<number | null>(null);
+  const [status, setStatus] = useState<'processing' | 'success' | 'error'>('processing');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const sessionId = searchParams.get('session_id');
 
     if (!sessionId) {
-      // Se não houver session_id, pode ser um acesso direto à URL, então mostramos a tela de sucesso padrão, mas sem processamento.
-      setIsProcessing(false);
+      // Se não houver session_id, é um acesso direto à URL, então mostramos um erro.
+      setStatus('error');
+      setErrorMessage("Sessão de pagamento não encontrada. Se você completou um pagamento, o sistema pode levar alguns instantes para confirmar.");
       return;
     }
 
-    if (currentUser && initialCreditsRef.current === null) {
-      initialCreditsRef.current = currentUser.credits?.balance ?? 0;
-    }
-
-    // Tenta verificar a atualização do saldo por até 30 segundos.
+    let attempts = 0;
+    const maxAttempts = 10;
     const interval = setInterval(async () => {
-      if (currentUser) {
-        await refreshUserProfile();
-        // A verificação da mudança de saldo será feita pelo useEffect abaixo
-      }
-    }, 2500); // Verifica a cada 2.5 segundos
-
-    const timeout = setTimeout(() => {
-      clearInterval(interval);
-      if (isProcessing) {
-        toast({
-          title: "Atraso na Confirmação",
-          description: "Ainda estamos confirmando seu pagamento. Suas estrelas podem levar alguns instantes para aparecer.",
-          variant: "default",
+      attempts++;
+      try {
+        const response = await fetch('/api/verify_session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId }),
         });
-        setIsProcessing(false); // Para de processar após o timeout
-      }
-    }, 30000); // Timeout de 30 segundos
 
-    // Limpeza ao desmontar o componente
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
-  // A dependência de `isProcessing` garante que o timeout seja limpo corretamente quando o processamento termina.
-  }, [searchParams, refreshUserProfile, toast, currentUser, isProcessing]);
-  
-  useEffect(() => {
-    // Este efeito reage à mudança no `currentUser` (após `refreshUserProfile`)
-    if (initialCreditsRef.current !== null && currentUser && (currentUser.credits?.balance ?? 0) > initialCreditsRef.current) {
-        if(isProcessing) {
-            setIsProcessing(false); // Para o processamento
-            toast({
-                title: "Pagamento Confirmado!",
-                description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
-            });
-            // Limpa a URL para evitar reprocessamento ao recarregar a página
-            router.replace('/payment-success', { scroll: false });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          clearInterval(interval);
+          setStatus('success');
+          toast({
+            title: "Pagamento Confirmado!",
+            description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
+          });
+          await refreshUserProfile(); // Força a atualização do saldo de créditos no header
+           // Limpa a URL para evitar reprocessamento ao recarregar a página
+          router.replace('/payment-success', { scroll: false });
+        } else if (attempts >= maxAttempts) {
+          clearInterval(interval);
+          setStatus('error');
+          setErrorMessage(data.error || "Não foi possível confirmar seu pagamento após várias tentativas. Por favor, verifique seu saldo de estrelas mais tarde ou entre em contato com o suporte.");
+          toast({
+            title: "Atraso na Confirmação",
+            description: "Ainda estamos confirmando seu pagamento. Suas estrelas podem levar alguns instantes para aparecer.",
+            variant: "default",
+          });
         }
-    }
-  }, [currentUser, isProcessing, router, toast]);
+        // Se a resposta não for 'ok' e ainda não atingiu o máximo de tentativas, o loop continua.
+      } catch (error) {
+        console.error("Verification error:", error);
+        if (attempts >= maxAttempts) {
+          clearInterval(interval);
+          setStatus('error');
+          setErrorMessage("Ocorreu um erro de comunicação ao tentar verificar seu pagamento. Por favor, contate o suporte se os créditos não aparecerem.");
+        }
+      }
+    }, 3000); // Tenta a cada 3 segundos
 
+    return () => clearInterval(interval);
+  }, [searchParams, refreshUserProfile, toast, router]);
 
-  if (isProcessing) {
+  if (status === 'processing') {
+    return (
+      <Card className="text-center p-8 animated-aurora-background">
+        <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
+          <CardHeader>
+            <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
+            <CardTitle className="text-3xl font-serif mt-4">Processando seu Pagamento</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground">
+              Estamos confirmando a sua compra com o universo... Suas novas estrelas estão a caminho! Por favor, aguarde um momento.
+            </p>
+          </CardContent>
+        </div>
+      </Card>
+    );
+  }
+  
+  if (status === 'error') {
      return (
-       <div className="container mx-auto max-w-2xl p-4 sm:p-6 lg:p-8 flex items-center justify-center min-h-[80vh]">
-          <Card className="text-center p-8">
+       <Card className="text-center p-8 animated-aurora-background">
+         <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
             <CardHeader>
-              <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
-              <CardTitle className="text-3xl font-serif mt-4">Processando seu Pagamento</CardTitle>
+              <AlertTriangle className="h-12 w-12 text-destructive mx-auto" />
+              <CardTitle className="text-3xl font-serif mt-4 text-destructive">Ocorreu um Problema</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                Estamos confirmando a sua compra com o universo... Suas novas estrelas estão a caminho! Por favor, aguarde um momento.
+                {errorMessage || "Não foi possível confirmar seu pagamento. Por favor, verifique seu saldo de estrelas e, se necessário, entre em contato com o suporte."}
               </p>
+               <Button asChild size="lg" className="w-full sm:w-auto mt-6">
+                  <Link href="/dashboard">
+                      <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                  </Link>
+              </Button>
             </CardContent>
-          </Card>
-       </div>
+         </div>
+       </Card>
      )
   }
 
   return (
-    <div className="container mx-auto max-w-2xl p-4 sm:p-6 lg:p-8 flex items-center justify-center min-h-[80vh]">
-        <div className="relative w-full">
-            <FallingGifts colorClass="text-accent/80" shadowColor="#f59e0b" />
-            <div className="animated-aurora-background rounded-xl">
-                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl text-center">
-                <CardHeader>
-                    <div className="w-24 h-24 mx-auto p-4 flex items-center justify-center bg-green-500/20 rounded-full border-2 border-green-500">
-                        <PartyPopper className="h-12 w-12 text-green-400" />
-                    </div>
-                    <CardTitle className="text-4xl font-serif mt-4">Pagamento Realizado!</CardTitle>
-                    <CardDescription className="text-lg">
-                        Sua jornada mística acaba de receber um novo impulso.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <p className="text-muted-foreground">
-                        Agradecemos pela sua confiança! Suas novas estrelas já estão brilhando em sua conta, prontas para desvendar os próximos segredos que o universo reserva para você.
-                    </p>
-                    <Image 
-                        src="/img/gato com livro.gif"
-                        alt="Gato místico lendo um livro"
-                        data-ai-hint="mystical cat reading book"
-                        width={200}
-                        height={200}
-                        unoptimized
-                        className="mx-auto rounded-lg"
-                    />
-                </CardContent>
-                <CardContent>
-                    <Button asChild size="lg" className="w-full sm:w-auto">
-                        <Link href="/dashboard">
-                            <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel Principal
-                        </Link>
-                    </Button>
-                </CardContent>
-                </Card>
+    <div className="relative w-full">
+      <FallingGifts colorClass="text-accent/80" shadowColor="#f59e0b" />
+      <div className="animated-aurora-background rounded-xl">
+        <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl text-center">
+          <CardHeader>
+            <div className="w-24 h-24 mx-auto p-4 flex items-center justify-center bg-green-500/20 rounded-full border-2 border-green-500">
+              <PartyPopper className="h-12 w-12 text-green-400" />
             </div>
-        </div>
+            <CardTitle className="text-4xl font-serif mt-4">Pagamento Realizado!</CardTitle>
+            <CardDescription className="text-lg">
+              Sua jornada mística acaba de receber um novo impulso.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-muted-foreground">
+              Agradecemos pela sua confiança! Suas novas estrelas já estão brilhando em sua conta, prontas para desvendar os próximos segredos que o universo reserva para você.
+            </p>
+            <Image
+              src="/img/gato com livro.gif"
+              alt="Gato místico lendo um livro"
+              data-ai-hint="mystical cat reading book"
+              width={200}
+              height={200}
+              unoptimized
+              className="mx-auto rounded-lg"
+            />
+          </CardContent>
+          <CardContent>
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link href="/dashboard">
+                <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel Principal
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+
+export default function PaymentSuccessPage() {
+  return (
+    <div className="container mx-auto max-w-2xl p-4 sm:p-6 lg:p-8 flex items-center justify-center min-h-[80vh]">
+        <Suspense fallback={
+            <Card className="text-center p-8">
+                <CardHeader>
+                    <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
+                    <CardTitle className="text-3xl font-serif mt-4">Carregando...</CardTitle>
+                </CardHeader>
+            </Card>
+        }>
+            <PaymentSuccessContent />
+        </Suspense>
     </div>
   );
 }
