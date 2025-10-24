@@ -4,7 +4,7 @@
       ".indexOn": "profile/email",
       ".read": "auth != null",
       "$uid": {
-        ".write": "auth != null && (!data.exists() || auth.uid == $uid)"
+        ".write": "auth != null && (auth.uid == $uid || !data.exists())"
       }
     },
     "dailyRewards": {
