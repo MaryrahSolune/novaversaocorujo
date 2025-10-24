@@ -1,8 +1,9 @@
+
 // src/components/AppHeader.tsx
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import * as React from 'react';
 import { Button, buttonVariants } from '@/components/ui/button'; 
 import {
@@ -77,7 +78,7 @@ export default function AppHeader() {
   const userProfile = currentUser; // Simplificação
   const { t } = useLanguage();
   const pathname = usePathname();
-  const router = React.useRef(useRouter());
+  const router = useRouter();
 
   const [isClient, setIsClient] = React.useState(false);
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -137,9 +138,11 @@ export default function AppHeader() {
                     )}
                 </Link>
                 </Button>
-                <Link href="/credits" passHref>
-                  <ShellButton />
-                </Link>
+                <div className="login-button-aura-wrapper">
+                    <Link href="/credits" passHref>
+                        <ShellButton />
+                    </Link>
+                </div>
             </div>
           )}
 
