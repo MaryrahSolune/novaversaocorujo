@@ -6,6 +6,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndP
 import { auth } from '@/lib/firebase';
 import { getUserProfile, createUserProfile, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
+import { useRouter } from 'next/navigation'; // Importa o useRouter
 
 // A estrutura do usuário que será usada em toda a aplicação.
 // O UID é adicionado para fácil acesso.
@@ -27,6 +28,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter(); // Inicializa o router
 
   // Função para carregar o perfil do usuário usando o UID.
   const loadUserProfile = useCallback(async (user: User) => {
@@ -63,10 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Função de login.
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged cuidará de carregar o perfil.
+    // onAuthStateChanged cuidará de carregar o perfil e o AuthGuard fará o redirecionamento.
   };
   
-  // Função de cadastro (signup) com fluxo síncrono para garantir o redirecionamento.
+  // Função de cadastro (signup) com redirecionamento explícito.
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
@@ -74,17 +76,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("Falha ao criar usuário na autenticação.");
     }
     
-    // Passo 2: Cria o perfil no Realtime Database e aguarda a conclusão.
-    const newUserProfile = await createUserProfile(user.uid, displayName, user.email);
+    // Cria o perfil no Realtime Database e aguarda a conclusão.
+    await createUserProfile(user.uid, displayName, user.email);
 
-    // Passo 3: Atualiza o estado local imediatamente. Isso é CRUCIAL para o AuthGuard funcionar.
-    setCurrentUser({ ...newUserProfile, uid: user.uid });
+    // Força o redirecionamento para o dashboard após o sucesso.
+    // Isso garante que o usuário saia da página de signup.
+    router.replace('/dashboard');
   };
 
   // Função de logout.
   const logout = async () => {
     await signOut(auth);
     setCurrentUser(null);
+    router.push('/login'); // Garante que o usuário seja levado para a página de login
   };
 
   // Função para forçar a atualização do perfil.

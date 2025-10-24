@@ -1,25 +1,16 @@
+
 {
   "rules": {
     "users": {
       "$uid": {
-        // PERMISSÃO DE LEITURA:
-        // Apenas o dono do perfil pode ler seus próprios dados.
         ".read": "auth != null && auth.uid === $uid",
-        
-        // PERMISSÃO DE ESCRITA (CORRIGIDA):
-        // Permite a escrita em duas situações:
-        // 1. (!data.exists()): Se o perfil do usuário ainda não existe (permitindo a criação inicial).
-        // 2. (auth.uid === $uid): Se o perfil já existe, apenas o próprio dono pode alterá-lo.
-        // Isso resolve o erro de permissão que ocorria no momento do cadastro.
-        ".write": "auth != null && (auth.uid === $uid || !data.exists())"
+        ".write": "auth != null && auth.uid === $uid"
       }
     },
     "dailyRewards": {
-      // Qualquer usuário autenticado pode ler as recompensas.
       ".read": "auth != null"
     },
     "dreamDictionary": {
-      // Qualquer usuário autenticado pode ler o dicionário.
       ".read": "auth != null"
     }
   }

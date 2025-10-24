@@ -1,7 +1,7 @@
-
+// src/app/(auth)/signup/page.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useForm, type SubmitHandler } from 'react-hook-form';
@@ -16,7 +16,6 @@ import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
-import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 
 
@@ -48,7 +47,7 @@ export default function SignupPage() {
     try {
         await signup(data.displayName, data.email, data.password);
         toast({ title: t('signupSuccessTitle'), description: t('signupSuccessDescription') });
-        // O AuthGuard agora cuidará do redirecionamento
+        // O redirecionamento agora é tratado dentro da função signup no AuthContext.
     } catch (error: any) {
         console.error('Signup page error:', error);
         toast({
