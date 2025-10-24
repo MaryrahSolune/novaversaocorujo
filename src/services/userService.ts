@@ -80,6 +80,7 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
+                      // Retorna o objeto 'profile' completo
                       profile: userVal.profile
                   };
                 }

@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -13,12 +12,12 @@ type CurrentUserType = UserProfileData & { uid: string };
 interface AuthContextType {
   currentUser: CurrentUserType | null;
   loading: boolean;
-  creditsLoading: boolean; // Maintained for compatibility
+  creditsLoading: boolean; 
   login: (email: string, password_DO_NOT_USE: string) => Promise<void>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
-  userCredits: UserCreditsData | null; // For direct access
-  refreshCredits: () => Promise<void>; // Kept for manual refresh if needed
+  userCredits: UserCreditsData | null;
+  refreshCredits: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -32,26 +31,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const userProfileData = await getUserProfileByEmail(user.email);
         if (userProfileData) {
+          // A função agora retorna { uid, profile }, então montamos o currentUser corretamente
           setCurrentUser({ uid: userProfileData.uid, ...userProfileData.profile });
         } else {
-          // This case should ideally be handled by signup, but as a fallback:
+          // Fallback: Se não encontrou, cria o perfil e tenta carregar de novo.
           await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
           const newUserProfileData = await getUserProfileByEmail(user.email);
           if (newUserProfileData) {
             setCurrentUser({ uid: newUserProfileData.uid, ...newUserProfileData.profile });
           } else {
-            throw new Error("Failed to create or fetch user profile after login.");
+             throw new Error("Falha ao criar ou buscar o perfil do usuário após o login.");
           }
         }
       } catch (error) {
-        console.error("Error loading user profile:", error);
+        console.error("Erro ao carregar o perfil do usuário:", error);
         setCurrentUser(null);
+      } finally {
+        setLoading(false);
       }
     } else {
       setCurrentUser(null);
+      setLoading(false);
     }
-    // Set loading to false only after all user-related state changes are done.
-    setLoading(false);
   }, []);
 
 
@@ -65,25 +66,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged will handle the rest.
+    // onAuthStateChanged irá lidar com o resto.
   };
   
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // After Firebase Auth creation, immediately create the RTDB profile.
+    // Após a criação do Firebase Auth, crie imediatamente o perfil do RTDB.
     if(userCredential.user) {
         await createUserProfile(userCredential.user.uid, displayName, email);
-        // onAuthStateChanged will fire and load the new profile.
+        // onAuthStateChanged será acionado e carregará o novo perfil.
     }
   };
 
   const logout = async () => {
     await signOut(auth);
-    // onAuthStateChanged will set currentUser to null and trigger re-route.
+    // onAuthStateChanged definirá currentUser como nulo e acionará o re-roteamento.
   };
 
   const refreshCredits = useCallback(async () => {
-    // Re-triggers the profile load which includes credits
+    // Re-aciona o carregamento do perfil que inclui os créditos
     const user = auth.currentUser;
     if (user) {
       setLoading(true);
@@ -94,7 +95,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = {
     currentUser,
-    userProfile: currentUser, // Legacy for components that might still use it
     userCredits: currentUser?.credits || null,
     loading,
     creditsLoading: loading,
