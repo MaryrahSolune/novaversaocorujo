@@ -38,8 +38,7 @@ export default function PaymentSuccessPage() {
     const interval = setInterval(async () => {
       if (currentUser) {
         await refreshUserProfile();
-        // Após o refresh, o hook `useAuth` terá o `currentUser` atualizado.
-        // A comparação será feita no próximo ciclo do `useEffect` que depende de `currentUser`.
+        // A verificação da mudança de saldo será feita pelo useEffect abaixo
       }
     }, 2500); // Verifica a cada 2.5 segundos
 
