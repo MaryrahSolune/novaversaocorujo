@@ -2,7 +2,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, update, remove, query, orderByChild, equalTo } from 'firebase/database';
+import { ref, set, get, update, remove } from 'firebase/database';
 import type { UserCreditsData } from './creditService';
 
 export interface BirthChartData {
@@ -12,7 +12,7 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// Estrutura simplificada, sem o nó 'profile'
+// Estrutura do perfil do usuário no Realtime Database
 export interface UserProfileData {
   displayName: string | null;
   email: string | null;
@@ -36,11 +36,11 @@ export interface UserProfileData {
 export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Nova estrutura simplificada
+    // Nova estrutura simplificada, sem o nó 'profile' aninhado
     const initialUserData: UserProfileData = {
         displayName: displayName,
         email: email,
-        createdAt: Date.now(),
+        createdAt: Date.now(), // Usa o timestamp do cliente para evitar conflitos com regras de segurança
         role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
@@ -124,30 +124,7 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
   }
 }
 
+// REMOVIDO: A busca por e-mail não é mais necessária, pois o fluxo principal usará o UID,
+// que é mais seguro e eficiente com as novas regras.
+// export async function getUserProfileByEmail...
 
-// Função para buscar por email, pode ser usada para checagens do lado do admin
-// ou em cenários onde o UID não é conhecido, mas as regras precisam permitir a leitura.
-export async function getUserProfileByEmail(email: string): Promise<(UserProfileData & { uid: string }) | null> {
-    const usersRef = ref(rtdb, 'users');
-    // NOTE: Esta query só funciona se a regra '.read' em '/users' for 'auth != null'
-    // e se houver um '.indexOn' para 'email'.
-    const emailQuery = query(usersRef, orderByChild('email'), equalTo(email));
-    
-    try {
-        const snapshot = await get(emailQuery);
-        if (snapshot.exists()) {
-            let userData: (UserProfileData & { uid: string }) | null = null;
-            snapshot.forEach((childSnapshot) => {
-                userData = {
-                    uid: childSnapshot.key!,
-                    ...childSnapshot.val()
-                };
-            });
-            return userData;
-        }
-        return null;
-    } catch (error) {
-        console.error("Error fetching user by email from RTDB:", error);
-        throw new Error("Falha ao buscar dados do usuário por e-mail.");
-    }
-}

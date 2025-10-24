@@ -7,6 +7,7 @@ import { auth } from '@/lib/firebase';
 import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
 
+// A estrutura do usuário que será usada em toda a aplicação.
 type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
@@ -26,15 +27,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Função para carregar o perfil do banco de dados usando o UID.
   const loadUserProfile = useCallback(async (user: User | null) => {
     if (user) {
       try {
+        // Busca o perfil diretamente pelo UID.
         const userProfileData = await getUserProfile(user.uid);
         if (userProfileData) {
           setCurrentUser({ ...userProfileData, uid: user.uid });
         } else {
-           // Isso acontece se a escrita do perfil falhar ou se o usuário foi deletado do DB
+           // Isso pode acontecer se a criação do perfil falhar.
+           console.error(`Perfil não encontrado no banco de dados para o uid: ${user.uid}`);
            setCurrentUser(null);
+           // Força o logout se o perfil não for encontrado, para evitar um estado inconsistente.
+           await signOut(auth);
         }
       } catch (error) {
         console.error("Erro ao carregar o perfil do usuário:", error);
@@ -46,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(false);
   }, []);
 
-
+  // Monitora o estado de autenticação do Firebase.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setLoading(true);
@@ -55,34 +61,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => unsubscribe();
   }, [loadUserProfile]);
 
+  // Função de login.
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged irá lidar com o carregamento do perfil.
+    // onAuthStateChanged cuidará de carregar o perfil.
   };
   
+  // Função de cadastro (signup).
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
+    // 1. Cria o usuário no Firebase Authentication.
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
+
+    // 2. Se a criação no autenticador for bem-sucedida, cria o perfil no banco de dados.
     if (user) {
-        // Primeiro, cria o perfil no banco de dados e ESPERA a conclusão.
+        // Espera a função de criação do perfil terminar. Isso é crucial.
         await createUserProfile(user.uid, displayName, user.email || email);
-        // Depois, força o recarregamento dos dados do usuário já com o perfil criado.
+        
+        // 3. Força o recarregamento dos dados do usuário já com o perfil criado no banco.
+        // Isso garante que o estado da aplicação seja atualizado imediatamente.
         await loadUserProfile(user);
     }
   };
 
+  // Função de logout.
   const logout = async () => {
     await signOut(auth);
     setCurrentUser(null);
   };
 
+  // Função para forçar a atualização do perfil.
   const refreshUserProfile = useCallback(async () => {
     if (auth.currentUser) {
       setLoading(true);
       await loadUserProfile(auth.currentUser);
     }
   }, [loadUserProfile]);
-
 
   const value = {
     currentUser,

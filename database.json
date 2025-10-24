@@ -3,13 +3,12 @@
     "user1_uid": {
       "displayName": "Juliana S.",
       "email": "juliana.s@exemplo.com",
-      "password_DO_NOT_USE": "123456",
-      "createdAt": { ".sv": "timestamp" },
+      "createdAt": 1722019200000,
       "role": "user",
       "dailyRewardStreak": 0,
       "lastClaimTimestamp": null,
       "credits": {
-        "balance": 10,
+        "balance": 1000,
         "freeCreditClaimed": false
       },
       "avatar": {
@@ -20,8 +19,7 @@
     "new_admin_uid": {
       "displayName": "Admin User",
       "email": "admin@corujamistica.com",
-      "password_DO_NOT_USE": "admin123",
-      "createdAt": { ".sv": "timestamp" },
+      "createdAt": 1722019200000,
       "role": "admin",
       "dailyRewardStreak": 0,
       "lastClaimTimestamp": null,
