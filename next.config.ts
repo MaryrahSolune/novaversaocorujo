@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+   webpack: (config, { isServer }) => {
+    // Desativar o cache do compilador para forçar a reconstrução dos chunks
+    config.cache = false;
+    return config;
+  },
 };
 
 export default nextConfig;
