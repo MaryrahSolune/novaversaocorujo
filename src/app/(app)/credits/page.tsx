@@ -35,7 +35,7 @@ const freeCreditPackage = (t: Function) => ({
 export default function CreditsPage() {
   const { t, locale } = useLanguage();
   const { toast } = useToast();
-  const { currentUser, userCredits, refreshCredits } = useAuth();
+  const { currentUser, userCredits, refreshUserProfile } = useAuth();
   const [claimingFreeCredit, setClaimingFreeCredit] = useState(false);
   const [purchasingPackageId, setPurchasingPackageId] = useState<number | null>(null);
 
@@ -124,7 +124,7 @@ export default function CreditsPage() {
             title: t('mysticInsights'),
             description: t('freeCreditClaimedToast', { count: String(creditsAmount) })
             });
-            await refreshCredits();
+            await refreshUserProfile();
         } else {
             toast({
             title: t('errorGenericTitle'),

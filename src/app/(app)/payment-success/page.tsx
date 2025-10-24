@@ -1,43 +1,95 @@
 // src/app/(app)/payment-success/page.tsx
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2, ArrowLeft, PartyPopper } from 'lucide-react';
+import { CheckCircle2, ArrowLeft, PartyPopper, Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { FallingGifts } from '@/components/FallingGifts';
 import Image from 'next/image';
 
 export default function PaymentSuccessPage() {
-  const { refreshCredits } = useAuth();
+  const { userCredits, refreshUserProfile } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  const [isProcessing, setIsProcessing] = useState(true);
+  const [initialCredits, setInitialCredits] = useState<number | null>(null);
+
   useEffect(() => {
-    // A presença do session_id confirma que o usuário veio da Stripe.
-    const sessionId = searchParams.get('session_id');
-    if (sessionId) {
-      // Atualiza os créditos do usuário em segundo plano.
-      // O webhook já deve ter feito isso, mas uma atualização aqui garante que a UI
-      // do header (se visível) também reflita o novo saldo.
-      refreshCredits();
-
-      // Exibe uma notificação de sucesso.
-      toast({
-        title: "Pagamento Concluído com Sucesso!",
-        description: "Suas estrelas foram adicionadas à sua conta. Obrigado!",
-      });
-
-      // Limpa a URL para evitar que a notificação apareça novamente ao recarregar.
-      router.replace('/payment-success', { scroll: false });
+    // Armazena o saldo inicial assim que a página carrega e temos o valor.
+    if (userCredits !== null && initialCredits === null) {
+      setInitialCredits(userCredits.balance);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams, router]);
+  }, [userCredits, initialCredits]);
+
+  useEffect(() => {
+    const sessionId = searchParams.get('session_id');
+    if (!sessionId || initialCredits === null) {
+      // Se não houver session_id ou o saldo inicial ainda não foi definido, não faz nada.
+      // Se não houver session_id, pode ser um acesso direto à URL, então mostramos a tela de sucesso padrão.
+      if (!sessionId) setIsProcessing(false);
+      return;
+    }
+
+    // Tenta verificar a atualização do saldo por até 30 segundos.
+    const interval = setInterval(async () => {
+      await refreshUserProfile();
+    }, 2000); // Verifica a cada 2 segundos
+
+    const timeout = setTimeout(() => {
+      clearInterval(interval);
+      toast({
+        title: "Atraso na Confirmação",
+        description: "Ainda estamos confirmando seu pagamento. Suas estrelas podem levar alguns instantes para aparecer.",
+        variant: "default",
+      });
+      setIsProcessing(false); // Para de processar após o timeout
+    }, 30000); // Timeout de 30 segundos
+
+    // Limpeza ao desmontar o componente
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [searchParams, refreshUserProfile, toast, initialCredits]);
+  
+  useEffect(() => {
+    // Este efeito separado reage à mudança no saldo de créditos.
+    if (initialCredits !== null && userCredits && userCredits.balance > initialCredits) {
+        setIsProcessing(false); // Para o processamento
+        toast({
+            title: "Pagamento Confirmado!",
+            description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
+        });
+        // Limpa a URL para evitar reprocessamento ao recarregar a página
+        router.replace('/payment-success', { scroll: false });
+    }
+  }, [userCredits, initialCredits, toast, router]);
+
+
+  if (isProcessing) {
+     return (
+       <div className="container mx-auto max-w-2xl p-4 sm:p-6 lg:p-8 flex items-center justify-center min-h-[80vh]">
+          <Card className="text-center p-8">
+            <CardHeader>
+              <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
+              <CardTitle className="text-3xl font-serif mt-4">Processando seu Pagamento</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">
+                Estamos confirmando a sua compra com o universo... Suas novas estrelas estão a caminho! Por favor, aguarde um momento.
+              </p>
+            </CardContent>
+          </Card>
+       </div>
+     )
+  }
 
   return (
     <div className="container mx-auto max-w-2xl p-4 sm:p-6 lg:p-8 flex items-center justify-center min-h-[80vh]">
