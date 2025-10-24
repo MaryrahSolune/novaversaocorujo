@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { getUserProfile, createUserProfile as createProfileInDb, type UserProfileData } from '@/services/userService';
+import { getUserProfile, createUserProfile, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
 
 // A estrutura do usuário que será usada em toda a aplicação.
@@ -78,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     
     // Passo 2: Após a criação no Auth, cria o perfil no Realtime Database.
-    const newUserProfile = await createProfileInDb(user.uid, displayName, user.email);
+    const newUserProfile = await createUserProfile(user.uid, displayName, user.email);
 
     // Passo 3: Atualiza o estado localmente para refletir o novo usuário imediatamente.
     setCurrentUser({ ...newUserProfile, uid: user.uid });

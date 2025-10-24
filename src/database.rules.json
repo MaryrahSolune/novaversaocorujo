@@ -4,8 +4,7 @@
       "$uid": {
         // Apenas o dono do perfil pode ler seus próprios dados.
         ".read": "auth != null && auth.uid === $uid",
-        // Apenas o dono do perfil pode escrever em seus próprios dados.
-        // Isso funciona tanto para criar quanto para atualizar.
+        // Apenas o dono do perfil pode escrever em seus próprios dados (criar e atualizar).
         ".write": "auth != null && auth.uid === $uid"
       }
     },

@@ -125,9 +125,9 @@ export async function updateUserProfile(uid: string, data: Partial<Omit<UserProf
   }
 }
 
-// Esta função não é mais o método principal para carregar perfis.
+// Esta função não deve ser o método principal para carregar perfis, mas pode ser útil para admins.
 export async function getUserProfileByEmail(email: string): Promise<(UserProfileData & { uid: string }) | null> {
-    console.warn("Buscando usuário por e-mail, o que é menos eficiente. Prefira a busca por UID.");
+    if (!email) return null;
     const usersRef = ref(rtdb, 'users');
     try {
         const snapshot = await get(usersRef);
