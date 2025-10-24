@@ -73,10 +73,11 @@ export async function getUserProfileByEmail(email: string): Promise<(UserProfile
             let userData: (UserProfileData & { uid: string }) | null = null;
             snapshot.forEach((childSnapshot) => {
                 const userVal = childSnapshot.val();
+                // Esta verificação garante que estamos pegando o usuário correto
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
-                      ...userVal.profile
+                      ...userVal.profile // Retorna a estrutura completa do perfil
                   };
                 }
             });

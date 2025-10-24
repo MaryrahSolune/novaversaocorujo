@@ -2,9 +2,17 @@
   "rules": {
     "users": {
       ".indexOn": "profile/email",
-      ".read": "auth != null",
       "$uid": {
-        ".write": "auth != null && (auth.uid == $uid || !data.exists())"
+        // PERMISSÃO DE LEITURA:
+        // Permite que um usuário leia os dados deste nó (/users/$uid)
+        // APENAS SE o e-mail do usuário logado for o mesmo do perfil armazenado.
+        ".read": "auth != null && data.child('profile/email').val() == auth.token.email",
+
+        // PERMISSÃO DE ESCRITA:
+        // Permite a escrita SE o usuário estiver logado E uma das duas condições for verdadeira:
+        // 1. O perfil ainda não existe E o e-mail que está sendo gravado é o do usuário logado (criação).
+        // 2. O perfil já existe E o e-mail do usuário logado é o mesmo do perfil existente (atualização).
+        ".write": "auth != null && ((!data.exists() && newData.child('profile/email').val() == auth.token.email) || (data.child('profile/email').val() == auth.token.email))"
       }
     },
     "dailyRewards": {
