@@ -1,19 +1,17 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
-import { auth, rtdb } from '@/lib/firebase';
-import { ref, get } from 'firebase/database';
-import type { UserCreditsData } from '@/services/creditService';
+import { auth } from '@/lib/firebase';
 import { createUserProfile, getUserProfileByEmail, type UserProfileData } from '@/services/userService';
+import type { UserCreditsData } from '@/services/creditService';
 
 type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
   currentUser: CurrentUserType | null;
-  userProfile: UserProfileData | null;
+  userProfile: UserProfileData | null; // For legacy compatibility in components
   userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean;
@@ -26,109 +24,68 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
-  const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [creditsLoading, setCreditsLoading] = useState(true);
 
-  const loadUserProfile = useCallback(async (user: User): Promise<void> => {
-    try {
-      const userProfileWithUid = await getUserProfileByEmail(user.email!);
-      
-      if (userProfileWithUid) {
-        const fullProfile: CurrentUserType = {
-          uid: userProfileWithUid.uid,
-          ...userProfileWithUid.profile
-        };
-        setCurrentUser(fullProfile);
-        setUserCredits(userProfileWithUid.profile.credits || { balance: 0, freeCreditClaimed: false });
+  const userCredits = currentUser?.credits || null;
+  const creditsLoading = loading;
+
+  const handleUser = useCallback(async (user: User | null) => {
+    if (user && user.email) {
+      const userProfileData = await getUserProfileByEmail(user.email);
+      if (userProfileData) {
+        setCurrentUser({ uid: userProfileData.uid, ...userProfileData.profile });
       } else {
-         console.warn(`Profile not found for authenticated user with email ${user.email}. Creating one.`);
-         await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
-         const newUserProfileWithUid = await getUserProfileByEmail(user.email!);
-         if(newUserProfileWithUid) {
-           const newFullProfile: CurrentUserType = {
-              uid: newUserProfileWithUid.uid,
-              ...newUserProfileWithUid.profile
-            };
-           setCurrentUser(newFullProfile);
-           setUserCredits(newUserProfileWithUid.profile.credits || { balance: 0, freeCreditClaimed: false });
+         console.warn(`Profile for ${user.email} not found. Creating one.`);
+         await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
+         const newUserProfile = await getUserProfileByEmail(user.email);
+         if (newUserProfile) {
+           setCurrentUser({ uid: newUserProfile.uid, ...newUserProfile.profile });
          } else {
-           throw new Error("Failed to load or create user profile after second attempt.");
+           console.error("CRITICAL: Failed to create or fetch user profile after signup.");
+           setCurrentUser(null);
          }
       }
-    } catch (error) {
-      console.error("Error loading user profile from RTDB:", error);
-      await signOut(auth);
+    } else {
       setCurrentUser(null);
-      setUserCredits(null);
-    } finally {
-      setLoading(false);
-      setCreditsLoading(false);
     }
+    setLoading(false);
   }, []);
-
+  
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        setLoading(true);
-        setCreditsLoading(true);
-        await loadUserProfile(user);
-      } else {
-        setCurrentUser(null);
-        setUserCredits(null);
-        setLoading(false);
-        setCreditsLoading(false);
-      }
-    });
+    const unsubscribe = onAuthStateChanged(auth, handleUser);
     return () => unsubscribe();
-  }, [loadUserProfile]);
-
-  const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
+  }, [handleUser]);
+  
+  const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
   };
-
-  const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    const user = userCredential.user;
-    if (user) {
-        await createUserProfile(user.uid, displayName, email);
-    } else {
-        throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
-    }
+  
+  const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
+    await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+    // The onAuthStateChanged listener will handle profile creation.
   };
 
   const logout = async () => {
     await signOut(auth);
+    setCurrentUser(null);
   };
 
   const refreshUserProfile = useCallback(async () => {
     const user = auth.currentUser;
     if (user) {
       setLoading(true);
-      await loadUserProfile(user);
+      await handleUser(user);
     }
-  }, [loadUserProfile]);
-  
-  const refreshCredits = useCallback(async () => {
-    if (currentUser) {
-      setCreditsLoading(true);
-      try {
-        const creditsRef = ref(rtdb, `users/${currentUser.uid}/profile/credits`);
-        const snapshot = await get(creditsRef);
-        if (snapshot.exists()) {
-          setUserCredits(snapshot.val());
-        }
-      } catch (error) {
-        console.error("Erro ao atualizar créditos:", error);
-      } finally {
-        setCreditsLoading(false);
-      }
-    }
-  }, [currentUser]);
+  }, [handleUser]);
 
-  const value: AuthContextType = {
+  const refreshCredits = useCallback(async () => {
+    // This is now handled by refreshUserProfile which re-fetches the entire profile
+    await refreshUserProfile();
+  }, [refreshUserProfile]);
+
+  const value = {
     currentUser,
     userProfile: currentUser,
     userCredits,
@@ -142,12 +99,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
+}
 
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth deve ser usado dentro de um AuthProvider');
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 };

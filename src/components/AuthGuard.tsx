@@ -1,4 +1,3 @@
-
 // src/components/AuthGuard.tsx
 'use client';
 
@@ -20,28 +19,30 @@ export default function AuthGuard({ children }: AuthGuardProps) {
 
   useEffect(() => {
     if (loading) {
-      return; // Não faça nada enquanto carrega
+      return; // Do nothing while loading
     }
 
     const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
 
-    // Se o usuário está logado e tenta acessar uma página de autenticação
+    // If there is a user, and they are on an auth page, redirect them.
     if (currentUser && isAuthPage) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.replace(destination);
+      return;
     }
 
-    // Se o usuário não está logado e tenta acessar uma página protegida
+    // If there is NO user, and they are on a protected page, redirect them.
     if (!currentUser && !isAuthPage) {
       router.replace('/login');
+      return;
     }
   }, [currentUser, loading, router, pathname]);
 
+  // Determine if a redirect is imminent to show the loader
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
-  
-  // Mostra a tela de carregamento se a autenticação estiver em andamento,
-  // ou se um redirecionamento estiver prestes a acontecer para evitar piscar de tela.
-  if (loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage)) {
+  const showLoader = loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage);
+
+  if (showLoader) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -50,6 +51,6 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // Se o estado é consistente (logado em página de app, deslogado em página de auth), mostra o conteúdo.
+  // If the state is consistent (e.g., user is logged in and on an app page), render children.
   return <>{children}</>;
 }
