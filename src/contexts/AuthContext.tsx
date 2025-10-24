@@ -37,14 +37,22 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const userProfileWithUid = await getUserProfileByEmail(user.email!);
       
       if (userProfileWithUid) {
-        setCurrentUser(userProfileWithUid as CurrentUserType);
+        const fullProfile: CurrentUserType = {
+          uid: userProfileWithUid.uid,
+          ...userProfileWithUid.profile
+        };
+        setCurrentUser(fullProfile);
         setUserCredits(userProfileWithUid.profile.credits || { balance: 0, freeCreditClaimed: false });
       } else {
          console.warn(`Profile not found for authenticated user with email ${user.email}. Creating one.`);
          await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
          const newUserProfileWithUid = await getUserProfileByEmail(user.email!);
          if(newUserProfileWithUid) {
-           setCurrentUser(newUserProfileWithUid as CurrentUserType);
+           const newFullProfile: CurrentUserType = {
+              uid: newUserProfileWithUid.uid,
+              ...newUserProfileWithUid.profile
+            };
+           setCurrentUser(newFullProfile);
            setUserCredits(newUserProfileWithUid.profile.credits || { balance: 0, freeCreditClaimed: false });
          } else {
            throw new Error("Failed to load or create user profile after second attempt.");

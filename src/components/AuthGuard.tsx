@@ -29,34 +29,20 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     if (currentUser && isAuthPage) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.replace(destination);
-      return; // Ação de redirecionamento tomada, encerra o efeito.
     }
 
     // Se o usuário NÃO ESTIVER LOGADO e estiver tentando acessar qualquer página que NÃO SEJA de autenticação
     if (!currentUser && !isAuthPage) {
       router.replace('/login');
-      return; // Ação de redirecionamento tomada, encerra o efeito.
     }
 
   }, [currentUser, loading, router, pathname]);
-
-  // Se o estado de autenticação ainda estiver carregando, mostre um loader global.
-  // Isso previne o "flash" de conteúdo inadequado.
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 text-muted-foreground">{t('loadingMysticalSpace')}</p>
-      </div>
-    );
-  }
-
+  
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
 
-  // Se a lógica de redirecionamento do useEffect ainda não terminou
-  // (por exemplo, um usuário logado está na página de login), continue mostrando o loader
-  // para evitar exibir a página de login desnecessariamente.
-  if (currentUser && isAuthPage) {
+  // Se o estado estiver carregando OU se a lógica de redirecionamento ainda não ocorreu
+  // (ex: usuário logado na página de login), mostre o loader para evitar exibir a página errada.
+  if (loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage)) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />

@@ -36,29 +36,33 @@ export interface UserProfileData {
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Estrutura inicial completa do usuário, incluindo perfil e créditos.
-    const initialUserData = {
-      profile: {
+    // Estrutura inicial do perfil do usuário
+    const initialProfile: UserProfileData = {
         displayName: displayName,
         email: email,
         createdAt: serverTimestamp(),
         role: 'user' as 'user' | 'admin',
-        avatar: null,
+        avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
         lastClaimTimestamp: 0,
-      },
-      credits: {
+    };
+
+    // Estrutura inicial dos créditos do usuário
+    const initialCredits: UserCreditsData = {
         balance: 10,
         freeCreditClaimed: false,
         lastFreeCreditClaimTimestamp: null
-      }
     };
 
     try {
-        // Garante que não estamos sobrescrevendo dados existentes.
         const snapshot = await get(userRef);
         if (!snapshot.exists()) {
-            await set(userRef, initialUserData);
+            // Usa 'update' em vez de 'set' para criar os nós 'profile' e 'credits' separadamente.
+            // Isso evita a necessidade de um objeto-pai que una os dois.
+            await update(ref(rtdb), {
+                [`users/${uid}/profile`]: initialProfile,
+                [`users/${uid}/credits`]: initialCredits
+            });
         }
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
@@ -88,7 +92,7 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
                       uid: childSnapshot.key!,
                       profile: {
                         ...userVal.profile,
-                        // Inclui os créditos no objeto de perfil para consistência.
+                        // Adiciona os créditos ao objeto de perfil para consistência.
                         credits: userVal.credits || { balance: 0, freeCreditClaimed: true } 
                       }
                   };
