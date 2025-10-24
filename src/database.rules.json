@@ -5,14 +5,14 @@
       ".indexOn": "profile/email",
       ".read": "auth != null",
       "$uid": {
-        ".write": "auth != null && (auth.uid == $uid || !data.exists())"
+        ".write": "auth != null"
       }
     },
     "dailyRewards": {
-      ".read": "auth != null"
+      ".read": true
     },
     "dreamDictionary": {
-      ".read": "auth != null"
+      ".read": true
     }
   }
 }
