@@ -12,7 +12,7 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// Estrutura do perfil do usuário no Realtime Database (simplificada)
+// Estrutura do perfil do usuário no Realtime Database
 export interface UserProfileData {
   displayName: string | null;
   email: string | null;
@@ -31,7 +31,7 @@ export interface UserProfileData {
 
 /**
  * Cria o perfil para um novo usuário no Realtime Database.
- * Esta função agora será chamada principalmente pela Cloud Function, mas pode ser mantida para outros usos.
+ * Esta função é chamada explicitamente após a criação do usuário no Auth.
  */
 export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<UserProfileData> {
     const userRef = ref(rtdb, `users/${uid}`);
@@ -61,7 +61,6 @@ export async function createUserProfile(uid: string, displayName: string, email:
 
 /**
  * Busca um perfil de usuário no banco de dados usando o UID.
- * Esta é a forma mais direta e segura de obter os dados de um usuário logado.
  */
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
   if (!uid) return null;
@@ -126,10 +125,8 @@ export async function updateUserProfile(uid: string, data: Partial<Omit<UserProf
   }
 }
 
-// Esta função não é mais o método principal para carregar perfis, mas é mantida caso seja necessária.
+// Esta função não é mais o método principal para carregar perfis.
 export async function getUserProfileByEmail(email: string): Promise<(UserProfileData & { uid: string }) | null> {
-    // Para um desempenho otimizado, esta função exigiria um índice em 'email'.
-    // Como estamos priorizando a busca por UID, esta função seria menos eficiente.
     console.warn("Buscando usuário por e-mail, o que é menos eficiente. Prefira a busca por UID.");
     const usersRef = ref(rtdb, 'users');
     try {

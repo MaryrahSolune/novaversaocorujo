@@ -4,12 +4,12 @@
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { getUserProfile, type UserProfileData } from '@/services/userService';
+import { getUserProfile, createUserProfile as createProfileInDb, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
 
 // A estrutura do usuário que será usada em toda a aplicação.
 // O UID é adicionado para fácil acesso.
-type CurrentUserType = UserProfileData & { uid: string };
+export type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
   currentUser: CurrentUserType | null;
@@ -29,25 +29,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   // Função para carregar o perfil do usuário usando o UID.
-  // Esta é a abordagem mais direta e segura após o login.
   const loadUserProfile = useCallback(async (user: User) => {
     try {
       const userProfileData = await getUserProfile(user.uid);
       if (userProfileData) {
         setCurrentUser({ ...userProfileData, uid: user.uid });
       } else {
-        // Se o perfil não for encontrado, pode haver um atraso na criação pela Cloud Function.
-        // Vamos tentar novamente após um breve período.
-        console.warn("Perfil não encontrado, tentando novamente em 3 segundos...");
-        await new Promise(resolve => setTimeout(resolve, 3000));
-        const retryProfileData = await getUserProfile(user.uid);
-        if (retryProfileData) {
-          setCurrentUser({ ...retryProfileData, uid: user.uid });
-        } else {
-          console.error("Erro crítico: Perfil de usuário não encontrado no banco de dados mesmo após a tentativa.");
-          await signOut(auth); // Desloga para evitar estado inconsistente.
-          setCurrentUser(null);
-        }
+        // Isso pode acontecer se houver um atraso na criação do perfil após o signup.
+        // O fluxo de signup agora cria o perfil explicitamente.
+        console.warn(`Perfil para o UID ${user.uid} não encontrado.`);
+        // Forçar logout para evitar estado inconsistente.
+        await signOut(auth);
+        setCurrentUser(null);
       }
     } catch (error) {
       console.error("Erro ao carregar o perfil do usuário:", error);
@@ -73,15 +66,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Função de login.
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged cuidará do resto.
+    // onAuthStateChanged cuidará do resto, carregando o perfil existente.
   };
   
-  // Função de cadastro (signup).
-  // AGORA, ela APENAS cria o usuário no Firebase Auth. A Cloud Function cuidará da criação do perfil no DB.
+  // Função de cadastro (signup) com fluxo corrigido.
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
-    await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // Não é mais necessário criar o perfil aqui. O onAuthStateChanged será acionado
-    // e o `loadUserProfile` encontrará o perfil criado pela Cloud Function.
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+    const user = userCredential.user;
+    if (!user) {
+        throw new Error("Falha ao criar usuário na autenticação.");
+    }
+    
+    // Passo 2: Após a criação no Auth, cria o perfil no Realtime Database.
+    const newUserProfile = await createProfileInDb(user.uid, displayName, user.email);
+
+    // Passo 3: Atualiza o estado localmente para refletir o novo usuário imediatamente.
+    setCurrentUser({ ...newUserProfile, uid: user.uid });
   };
 
   // Função de logout.
