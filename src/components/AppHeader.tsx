@@ -24,6 +24,7 @@ import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from './ui/skeleton';
+import { ShellButton } from './ShellButton';
 
 
 const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: TranslationKey; icon: React.ReactNode }[] = [
@@ -76,6 +77,7 @@ export default function AppHeader() {
   const userProfile = currentUser; // Simplificação
   const { t } = useLanguage();
   const pathname = usePathname();
+  const router = React.useRef(useRouter());
 
   const [isClient, setIsClient] = React.useState(false);
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -124,16 +126,21 @@ export default function AppHeader() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           {isClient && currentUser && !isAdmin && (
-             <Button variant="outline" asChild>
-                <Link href="/credits" className="flex items-center gap-2">
-                 <StarIcon className="h-5 w-5 text-accent"/>
-                 {creditsLoading ? (
-                   <Skeleton className="h-5 w-8" />
-                 ) : (
-                   <span className="font-bold text-foreground text-lg">{userCredits?.balance ?? 0}</span>
-                 )}
-               </Link>
-             </Button>
+            <div className="hidden sm:flex items-center gap-2">
+                <Button variant="outline" asChild>
+                    <Link href="/credits" className="flex items-center gap-2">
+                    <StarIcon className="h-5 w-5 text-accent"/>
+                    {creditsLoading ? (
+                    <Skeleton className="h-5 w-8" />
+                    ) : (
+                    <span className="font-bold text-foreground text-lg">{userCredits?.balance ?? 0}</span>
+                    )}
+                </Link>
+                </Button>
+                <Link href="/credits" passHref>
+                  <ShellButton />
+                </Link>
+            </div>
           )}
 
           <LanguageSwitcher />
@@ -176,6 +183,23 @@ export default function AppHeader() {
                           ))}
                       </div>
                     </ScrollArea>
+                     <div className="p-4 border-t border-border/20">
+                      <Button variant="outline" asChild className="w-full">
+                        <Link href="/credits" onClick={() => setIsMenuOpen(false)}>
+                            <div className="flex items-center justify-between w-full">
+                                <div className="flex items-center gap-2">
+                                <StarIcon className="h-5 w-5 text-accent"/>
+                                <span className="font-bold">Créditos:</span>
+                                </div>
+                                {creditsLoading ? (
+                                <Skeleton className="h-5 w-8" />
+                                ) : (
+                                <span className="font-bold text-lg">{userCredits?.balance ?? 0}</span>
+                                )}
+                            </div>
+                        </Link>
+                        </Button>
+                    </div>
                 </SheetContent>
                 </Sheet>
              </div>
