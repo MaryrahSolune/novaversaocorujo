@@ -1,3 +1,4 @@
+
 // src/components/AuthGuard.tsx
 'use client';
 
@@ -18,30 +19,28 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const { t } = useLanguage();
 
   useEffect(() => {
-    // Não faça nada enquanto o estado de autenticação está carregando.
     if (loading) {
-      return;
+      return; // Não faça nada enquanto carrega
     }
 
     const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
 
-    // Se o usuário ESTIVER LOGADO e estiver tentando acessar uma página de autenticação (login/signup)
+    // Se o usuário está logado e tenta acessar uma página de autenticação
     if (currentUser && isAuthPage) {
       const destination = currentUser.role === 'admin' ? '/admin' : '/dashboard';
       router.replace(destination);
     }
 
-    // Se o usuário NÃO ESTIVER LOGADO e estiver tentando acessar qualquer página que NÃO SEJA de autenticação
+    // Se o usuário não está logado e tenta acessar uma página protegida
     if (!currentUser && !isAuthPage) {
       router.replace('/login');
     }
-
   }, [currentUser, loading, router, pathname]);
-  
-  const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
 
-  // Se o estado estiver carregando OU se a lógica de redirecionamento ainda não ocorreu
-  // (ex: usuário logado na página de login), mostre o loader para evitar exibir a página errada.
+  const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
+  
+  // Mostra a tela de carregamento se a autenticação estiver em andamento,
+  // ou se um redirecionamento estiver prestes a acontecer para evitar piscar de tela.
   if (loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage)) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -51,7 +50,6 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // Se o estado estiver consistente (usuário logado em página protegida, ou usuário deslogado em página de auth),
-  // renderiza o conteúdo da página solicitada.
+  // Se o estado é consistente (logado em página de app, deslogado em página de auth), mostra o conteúdo.
   return <>{children}</>;
 }

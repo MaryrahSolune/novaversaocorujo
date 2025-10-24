@@ -34,35 +34,27 @@ export interface UserProfileData {
  * Esta função é chamada logo após a criação bem-sucedida do usuário no Firebase Auth.
  */
 export async function createUserProfile(uid: string, displayName: string, email: string): Promise<void> {
-    const userRef = ref(rtdb, `users/${uid}`);
+    const userProfileRef = ref(rtdb, `users/${uid}/profile`);
 
     // Estrutura inicial do perfil do usuário
     const initialProfile: UserProfileData = {
         displayName: displayName,
         email: email,
         createdAt: serverTimestamp(),
-        role: 'user' as 'user' | 'admin',
+        role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
         lastClaimTimestamp: 0,
-    };
-
-    // Estrutura inicial dos créditos do usuário
-    const initialCredits: UserCreditsData = {
-        balance: 10,
-        freeCreditClaimed: false,
-        lastFreeCreditClaimTimestamp: null
+        credits: {
+          balance: 10,
+          freeCreditClaimed: false,
+        }
     };
 
     try {
-        const snapshot = await get(userRef);
+        const snapshot = await get(userProfileRef);
         if (!snapshot.exists()) {
-            // Usa 'update' em vez de 'set' para criar os nós 'profile' e 'credits' separadamente.
-            // Isso evita a necessidade de um objeto-pai que una os dois.
-            await update(ref(rtdb), {
-                [`users/${uid}/profile`]: initialProfile,
-                [`users/${uid}/credits`]: initialCredits
-            });
+            await set(userProfileRef, initialProfile);
         }
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
@@ -90,11 +82,7 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
-                      profile: {
-                        ...userVal.profile,
-                        // Adiciona os créditos ao objeto de perfil para consistência.
-                        credits: userVal.credits || { balance: 0, freeCreditClaimed: true } 
-                      }
+                      profile: userVal.profile
                   };
                 }
             });
@@ -120,8 +108,7 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData & { ui
         if (userVal && userVal.profile && childSnapshot.key) {
           profiles.push({ 
             uid: childSnapshot.key, 
-            ...userVal.profile,
-            credits: userVal.credits || { balance: 0, freeCreditClaimed: false }
+            ...userVal.profile
           });
         }
       });
@@ -158,15 +145,11 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
 
 // Esta função agora é secundária, usada quando o UID já é conhecido.
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userRef = ref(rtdb, `users/${uid}`); 
+  const userProfileRef = ref(rtdb, `users/${uid}/profile`); 
   try {
-    const snapshot = await get(userRef);
+    const snapshot = await get(userProfileRef);
     if (snapshot.exists()) {
-      const userVal = snapshot.val();
-      return {
-        ...userVal.profile,
-        credits: userVal.credits || { balance: 0, freeCreditClaimed: false }
-      };
+      return snapshot.val() as UserProfileData;
     }
     return null;
   } catch (error) {
