@@ -63,11 +63,11 @@ export default function LoginPage() {
         localStorage.removeItem('rememberedEmail');
       }
       
-      // O AuthGuard agora lida com o redirecionamento.
       toast({
         title: t('loginSuccessTitle'),
         description: t('loginSuccessDescription'),
       });
+      // O redirecionamento agora é tratado dentro da função `login` no AuthContext
       
     } catch (error: any) {
       console.error('Login page error:', error);
