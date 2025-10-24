@@ -1,3 +1,4 @@
+
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -37,14 +38,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       
       if (userProfileWithUid) {
         setCurrentUser(userProfileWithUid as CurrentUserType);
-        setUserCredits(userProfileWithUid.profile.credits || null);
+        setUserCredits(userProfileWithUid.profile.credits || { balance: 0, freeCreditClaimed: false });
       } else {
          console.warn(`Profile not found for authenticated user with email ${user.email}. Creating one.`);
          await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
          const newUserProfileWithUid = await getUserProfileByEmail(user.email!);
          if(newUserProfileWithUid) {
            setCurrentUser(newUserProfileWithUid as CurrentUserType);
-           setUserCredits(newUserProfileWithUid.profile.credits || null);
+           setUserCredits(newUserProfileWithUid.profile.credits || { balance: 0, freeCreditClaimed: false });
          } else {
            throw new Error("Failed to load or create user profile after second attempt.");
          }
@@ -63,7 +64,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        // Sempre carrega o perfil ao detectar um usuário, para garantir que os dados estão frescos.
         setLoading(true);
         setCreditsLoading(true);
         await loadUserProfile(user);
@@ -78,7 +78,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [loadUserProfile]);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
-    // Apenas realiza o login. O onAuthStateChanged cuidará do resto.
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
   };
 
@@ -86,8 +85,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
-        // Cria o perfil imediatamente após o registro.
-        // O onAuthStateChanged também será acionado, mas isso garante que o perfil exista na primeira carga.
         await createUserProfile(user.uid, displayName, email);
     } else {
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
