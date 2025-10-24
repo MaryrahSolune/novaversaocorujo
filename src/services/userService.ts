@@ -1,4 +1,3 @@
-
 // src/services/userService.ts
 'use server';
 
@@ -60,28 +59,24 @@ export async function createUserProfile(uid: string, displayName: string, email:
     }
 }
 
-
 /**
  * Busca um perfil de usuário no banco de dados usando o e-mail como chave de busca.
- * Esta é a função primária para carregar dados de usuário após o login.
  * Requer uma regra de índice no `database.rules.json` para funcionar.
  */
-export async function getUserProfileByEmail(email: string): Promise<{ uid: string, profile: UserProfileData } | null> {
+export async function getUserProfileByEmail(email: string): Promise<(UserProfileData & { uid: string }) | null> {
     const usersRef = ref(rtdb, 'users');
     const emailQuery = query(usersRef, orderByChild('profile/email'), equalTo(email));
+    
     try {
         const snapshot = await get(emailQuery);
         if (snapshot.exists()) {
-            let userData: { uid: string, profile: UserProfileData } | null = null;
-            // O snapshot retorna um objeto com os UIDs que correspondem à consulta.
+            let userData: (UserProfileData & { uid: string }) | null = null;
             snapshot.forEach((childSnapshot) => {
                 const userVal = childSnapshot.val();
-                // Confirmação dupla de que o e-mail corresponde.
                 if (userVal.profile && userVal.profile.email === email) {
                   userData = {
                       uid: childSnapshot.key!,
-                      // Retorna o objeto 'profile' completo
-                      profile: userVal.profile
+                      ...userVal.profile
                   };
                 }
             });
@@ -90,7 +85,8 @@ export async function getUserProfileByEmail(email: string): Promise<{ uid: strin
         return null;
     } catch (error) {
         console.error("Error fetching user by email from RTDB:", error);
-        throw error;
+        // O erro "Permission denied" provavelmente acontecerá aqui se as regras não estiverem corretas.
+        throw new Error("Falha ao buscar dados do usuário. Verifique as permissões do banco de dados.");
     }
 }
 

@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
+import { createUserProfile, getUserProfileByEmail, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
 
 type CurrentUserType = UserProfileData & { uid: string };
@@ -27,14 +27,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const loadUserProfile = useCallback(async (user: User | null) => {
-    if (user) {
+    if (user && user.email) {
       try {
-        const userProfileData = await getUserProfile(user.uid);
+        const userProfileData = await getUserProfileByEmail(user.email);
         if (userProfileData) {
-          setCurrentUser({ uid: user.uid, ...userProfileData });
+          setCurrentUser(userProfileData);
         } else {
            // This case can happen if profile creation failed or is in progress.
-           // Setting to null ensures AuthGuard redirects to login if profile is not found.
+           // For signup, the profile will be loaded again after creation.
            setCurrentUser(null);
         }
       } catch (error) {
@@ -78,10 +78,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const refreshCredits = useCallback(async () => {
-    const user = auth.currentUser;
-    if (user) {
+    // This function can now be simplified as loadUserProfile is the source of truth
+    if (auth.currentUser) {
       setLoading(true);
-      await loadUserProfile(user);
+      await loadUserProfile(auth.currentUser);
     }
   }, [loadUserProfile]);
 
