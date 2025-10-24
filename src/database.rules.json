@@ -2,8 +2,8 @@
   "rules": {
     "users": {
       ".indexOn": "profile/email",
-      ".read": "auth != null",
       "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && (!data.exists() || auth.uid == $uid)"
       }
     },
