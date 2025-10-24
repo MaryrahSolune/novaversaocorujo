@@ -31,28 +31,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const userProfileData = await getUserProfileByEmail(user.email);
         if (userProfileData) {
-          // A função agora retorna { uid, profile }, então montamos o currentUser corretamente
           setCurrentUser({ uid: userProfileData.uid, ...userProfileData.profile });
         } else {
-          // Fallback: Se não encontrou, cria o perfil e tenta carregar de novo.
-          await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
-          const newUserProfileData = await getUserProfileByEmail(user.email);
-          if (newUserProfileData) {
-            setCurrentUser({ uid: newUserProfileData.uid, ...newUserProfileData.profile });
-          } else {
-             throw new Error("Falha ao criar ou buscar o perfil do usuário após o login.");
-          }
+           setCurrentUser(null);
         }
       } catch (error) {
         console.error("Erro ao carregar o perfil do usuário:", error);
         setCurrentUser(null);
-      } finally {
-        setLoading(false);
       }
     } else {
       setCurrentUser(null);
-      setLoading(false);
     }
+    setLoading(false);
   }, []);
 
 
@@ -71,10 +61,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // Após a criação do Firebase Auth, crie imediatamente o perfil do RTDB.
-    if(userCredential.user) {
-        await createUserProfile(userCredential.user.uid, displayName, email);
-        // onAuthStateChanged será acionado e carregará o novo perfil.
+    const user = userCredential.user;
+    if (user) {
+        // **A CORREÇÃO ESTÁ AQUI**: Espera a criação do perfil ser concluída
+        await createUserProfile(user.uid, displayName, email);
+        // Agora que o perfil está garantido no DB, o onAuthStateChanged pode lê-lo sem erro.
+        // Para acelerar a UI, podemos até carregar o perfil manualmente aqui.
+        setLoading(true);
+        await loadUserProfile(user);
     }
   };
 
@@ -84,7 +78,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const refreshCredits = useCallback(async () => {
-    // Re-aciona o carregamento do perfil que inclui os créditos
     const user = auth.currentUser;
     if (user) {
       setLoading(true);
