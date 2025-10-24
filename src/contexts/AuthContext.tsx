@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { createUserProfile, getUserProfileByEmail, type UserProfileData } from '@/services/userService';
+import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
 
 type CurrentUserType = UserProfileData & { uid: string };
@@ -17,7 +17,7 @@ interface AuthContextType {
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
   userCredits: UserCreditsData | null;
-  refreshCredits: () => Promise<void>;
+  refreshUserProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -27,14 +27,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const loadUserProfile = useCallback(async (user: User | null) => {
-    if (user && user.email) {
+    if (user) {
       try {
-        const userProfileData = await getUserProfileByEmail(user.email);
+        const userProfileData = await getUserProfile(user.uid);
         if (userProfileData) {
-          setCurrentUser(userProfileData);
+          setCurrentUser({ ...userProfileData, uid: user.uid });
         } else {
-           // This case can happen if profile creation failed or is in progress.
-           // For signup, the profile will be loaded again after creation.
+           // Isso acontece se a escrita do perfil falhar ou se o usuário foi deletado do DB
            setCurrentUser(null);
         }
       } catch (error) {
@@ -58,27 +57,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged will handle the rest.
+    // onAuthStateChanged irá lidar com o carregamento do perfil.
   };
   
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
-        // Wait for profile creation to complete before proceeding.
-        await createUserProfile(user.uid, displayName, email);
-        // Force a reload of the profile to ensure UI consistency.
+        // Primeiro, cria o perfil no banco de dados e ESPERA a conclusão.
+        await createUserProfile(user.uid, displayName, user.email || email);
+        // Depois, força o recarregamento dos dados do usuário já com o perfil criado.
         await loadUserProfile(user);
     }
   };
 
   const logout = async () => {
     await signOut(auth);
-    // onAuthStateChanged will set currentUser to null.
+    setCurrentUser(null);
   };
 
-  const refreshCredits = useCallback(async () => {
-    // This function can now be simplified as loadUserProfile is the source of truth
+  const refreshUserProfile = useCallback(async () => {
     if (auth.currentUser) {
       setLoading(true);
       await loadUserProfile(auth.currentUser);
@@ -94,7 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     signup,
     logout,
-    refreshCredits,
+    refreshUserProfile,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

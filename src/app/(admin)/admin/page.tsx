@@ -24,7 +24,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import Link from 'next/link';
 
 interface UserWithCredits extends UserProfileData {
-  credits?: UserCreditsData | null;
+  uid: string;
 }
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
@@ -50,10 +50,7 @@ export default function AdminDashboardPage() {
     setIsLoadingUsers(true);
     try {
       const profiles = await getAllUserProfiles();
-      const usersWithCreditsData = profiles.map(profile => {
-        return { ...profile, credits: profile.credits || null };
-      });
-      setUsers(usersWithCreditsData);
+      setUsers(profiles);
     } catch (error) {
       console.error("Error fetching users:", error);
       toast({ title: t('errorGenericTitle'), description: String(error) || t('genericErrorDescription'), variant: 'destructive' });

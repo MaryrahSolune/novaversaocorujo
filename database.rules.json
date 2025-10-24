@@ -1,16 +1,21 @@
 {
   "rules": {
     "users": {
-      ".indexOn": "profile/email",
       "$uid": {
+        // Um usuário só pode ler seus próprios dados
         ".read": "auth != null && auth.uid == $uid",
+        // Permite a escrita se:
+        // 1. O perfil ainda não existe (criação de conta)
+        // 2. O usuário logado é o dono dos dados (atualização de perfil)
         ".write": "auth != null && (!data.exists() || auth.uid == $uid)"
       }
     },
     "dailyRewards": {
+      // Qualquer usuário autenticado pode ler as recompensas diárias
       ".read": "auth != null"
     },
     "dreamDictionary": {
+      // Qualquer usuário autenticado pode ler o dicionário
       ".read": "auth != null"
     }
   }

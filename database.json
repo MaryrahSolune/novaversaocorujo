@@ -1,33 +1,37 @@
 {
   "users": {
     "user1_uid": {
-      "profile": {
-        "displayName": "Juliana S.",
-        "email": "juliana.s@exemplo.com",
-        "password_DO_NOT_USE": "123456",
-        "createdAt": { ".sv": "timestamp" },
-        "role": "user",
-        "dailyRewardStreak": 0,
-        "lastClaimTimestamp": null,
-        "credits": {
-          "balance": 3,
-          "freeCreditClaimed": false
-        }
+      "displayName": "Juliana S.",
+      "email": "juliana.s@exemplo.com",
+      "password_DO_NOT_USE": "123456",
+      "createdAt": { ".sv": "timestamp" },
+      "role": "user",
+      "dailyRewardStreak": 0,
+      "lastClaimTimestamp": null,
+      "credits": {
+        "balance": 10,
+        "freeCreditClaimed": false
+      },
+      "avatar": {
+        "iconName": "UserCircle2",
+        "gradient": "aurora"
       }
     },
     "new_admin_uid": {
-       "profile": {
-        "displayName": "Admin User",
-        "email": "admin@corujamistica.com",
-        "password_DO_NOT_USE": "admin123",
-        "createdAt": { ".sv": "timestamp" },
-        "role": "admin",
-        "dailyRewardStreak": 0,
-        "lastClaimTimestamp": null,
-        "credits": {
-          "balance": 999,
-          "freeCreditClaimed": true
-        }
+      "displayName": "Admin User",
+      "email": "admin@corujamistica.com",
+      "password_DO_NOT_USE": "admin123",
+      "createdAt": { ".sv": "timestamp" },
+      "role": "admin",
+      "dailyRewardStreak": 0,
+      "lastClaimTimestamp": null,
+      "credits": {
+        "balance": 999,
+        "freeCreditClaimed": true
+      },
+      "avatar": {
+        "iconName": "ShieldCheck",
+        "gradient": "sunset"
       }
     }
   },
