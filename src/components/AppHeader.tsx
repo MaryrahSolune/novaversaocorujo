@@ -24,7 +24,7 @@ import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from './ui/skeleton';
-import { ShellButton } from './ShellButton';
+
 
 const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: TranslationKey; icon: React.ReactNode }[] = [
   { href: '/dashboard', labelKey: 'dashboard', descriptionKey: 'dashboardMenuDescription', icon: <LayoutDashboard className="h-6 w-6 text-primary" /> },
@@ -79,21 +79,11 @@ export default function AppHeader() {
 
   const [isClient, setIsClient] = React.useState(false);
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-  const [loadingCreditsButton, setLoadingCreditsButton] = React.useState(false);
 
   React.useEffect(() => {
     setIsClient(true);
   }, []);
   
-  React.useEffect(() => {
-    // Reset loading state when the user navigates away
-    if(loadingCreditsButton) {
-      setLoadingCreditsButton(false);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
-
-
   const getInitials = (name?: string | null, email?: string | null) => {
     if (name && name.trim()) {
         const parts = name.split(' ');
@@ -134,19 +124,16 @@ export default function AppHeader() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           {isClient && currentUser && !isAdmin && (
-             <div className="hidden sm:flex items-center gap-3 bg-card/70 p-2 rounded-lg border border-border/50">
-               <div className="flex items-center gap-2">
+             <Button variant="outline" asChild>
+                <Link href="/credits" className="flex items-center gap-2">
                  <StarIcon className="h-5 w-5 text-accent"/>
                  {creditsLoading ? (
                    <Skeleton className="h-5 w-8" />
                  ) : (
                    <span className="font-bold text-foreground text-lg">{userCredits?.balance ?? 0}</span>
                  )}
-               </div>
-               <div onClick={() => setLoadingCreditsButton(true)}>
-                <ShellButton isLoading={loadingCreditsButton} />
-               </div>
-             </div>
+               </Link>
+             </Button>
           )}
 
           <LanguageSwitcher />

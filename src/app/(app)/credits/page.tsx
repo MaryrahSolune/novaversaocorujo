@@ -9,7 +9,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { claimFreeCredit } from '@/services/creditService';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Dialog,
@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { ShellButton } from '@/components/ShellButton'; // Importa o ShellButton
 
 
 const creditPackagesData = (t: Function) => [
@@ -40,6 +41,11 @@ export default function CreditsPage() {
 
   const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
   const [isCheckoutDialogOpen, setIsCheckoutDialogOpen] = useState(false);
+  
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const packages = creditPackagesData(t);
   const freePackage = freeCreditPackage(t);
@@ -209,10 +215,10 @@ export default function CreditsPage() {
                     onClick={() => handleFreeCreditClaim(freePackage.credits)}
                     className="w-full text-lg py-3"
                     variant={'default'}
-                    disabled={isProcessing || !!userCredits?.freeCreditClaimed}
+                    disabled={isProcessing || !isClient || !!userCredits?.freeCreditClaimed}
                   >
                     {claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                    {userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')}
+                    {isClient && userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')}
                   </Button>
                 </CardFooter>
               </Card>
@@ -241,15 +247,14 @@ export default function CreditsPage() {
                     </p>
                   </CardContent>
                   <CardFooter className="mt-auto">
-                    <Button
-                      onClick={() => handlePurchase(pkg)}
-                      className="w-full text-lg py-3"
-                      variant={'default'}
-                      disabled={isProcessing}
-                    >
-                      {purchasingPackageId === pkg.id && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                      {t('purchaseNowButton')}
-                    </Button>
+                    {isClient ? (
+                      <ShellButton onClick={() => handlePurchase(pkg)} isLoading={purchasingPackageId === pkg.id} />
+                    ) : (
+                      <Button className="w-full" disabled>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Carregando...
+                      </Button>
+                    )}
                   </CardFooter>
                 </Card>
               </div>
