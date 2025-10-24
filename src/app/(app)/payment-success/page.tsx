@@ -1,7 +1,7 @@
 // src/app/(app)/payment-success/page.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -13,43 +13,46 @@ import { FallingGifts } from '@/components/FallingGifts';
 import Image from 'next/image';
 
 export default function PaymentSuccessPage() {
-  const { userCredits, refreshUserProfile } = useAuth();
+  const { currentUser, refreshUserProfile } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const [isProcessing, setIsProcessing] = useState(true);
-  const [initialCredits, setInitialCredits] = useState<number | null>(null);
-
-  useEffect(() => {
-    // Armazena o saldo inicial assim que a página carrega e temos o valor.
-    if (userCredits !== null && initialCredits === null) {
-      setInitialCredits(userCredits.balance);
-    }
-  }, [userCredits, initialCredits]);
+  const initialCreditsRef = useRef<number | null>(null);
 
   useEffect(() => {
     const sessionId = searchParams.get('session_id');
-    if (!sessionId || initialCredits === null) {
-      // Se não houver session_id ou o saldo inicial ainda não foi definido, não faz nada.
-      // Se não houver session_id, pode ser um acesso direto à URL, então mostramos a tela de sucesso padrão.
-      if (!sessionId) setIsProcessing(false);
+
+    if (!sessionId) {
+      // Se não houver session_id, pode ser um acesso direto à URL, então mostramos a tela de sucesso padrão, mas sem processamento.
+      setIsProcessing(false);
       return;
+    }
+
+    if (currentUser && initialCreditsRef.current === null) {
+      initialCreditsRef.current = currentUser.credits?.balance ?? 0;
     }
 
     // Tenta verificar a atualização do saldo por até 30 segundos.
     const interval = setInterval(async () => {
-      await refreshUserProfile();
-    }, 2000); // Verifica a cada 2 segundos
+      if (currentUser) {
+        await refreshUserProfile();
+        // Após o refresh, o hook `useAuth` terá o `currentUser` atualizado.
+        // A comparação será feita no próximo ciclo do `useEffect` que depende de `currentUser`.
+      }
+    }, 2500); // Verifica a cada 2.5 segundos
 
     const timeout = setTimeout(() => {
       clearInterval(interval);
-      toast({
-        title: "Atraso na Confirmação",
-        description: "Ainda estamos confirmando seu pagamento. Suas estrelas podem levar alguns instantes para aparecer.",
-        variant: "default",
-      });
-      setIsProcessing(false); // Para de processar após o timeout
+      if (isProcessing) {
+        toast({
+          title: "Atraso na Confirmação",
+          description: "Ainda estamos confirmando seu pagamento. Suas estrelas podem levar alguns instantes para aparecer.",
+          variant: "default",
+        });
+        setIsProcessing(false); // Para de processar após o timeout
+      }
     }, 30000); // Timeout de 30 segundos
 
     // Limpeza ao desmontar o componente
@@ -57,20 +60,23 @@ export default function PaymentSuccessPage() {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [searchParams, refreshUserProfile, toast, initialCredits]);
+  // A dependência de `isProcessing` garante que o timeout seja limpo corretamente quando o processamento termina.
+  }, [searchParams, refreshUserProfile, toast, currentUser, isProcessing]);
   
   useEffect(() => {
-    // Este efeito separado reage à mudança no saldo de créditos.
-    if (initialCredits !== null && userCredits && userCredits.balance > initialCredits) {
-        setIsProcessing(false); // Para o processamento
-        toast({
-            title: "Pagamento Confirmado!",
-            description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
-        });
-        // Limpa a URL para evitar reprocessamento ao recarregar a página
-        router.replace('/payment-success', { scroll: false });
+    // Este efeito reage à mudança no `currentUser` (após `refreshUserProfile`)
+    if (initialCreditsRef.current !== null && currentUser && (currentUser.credits?.balance ?? 0) > initialCreditsRef.current) {
+        if(isProcessing) {
+            setIsProcessing(false); // Para o processamento
+            toast({
+                title: "Pagamento Confirmado!",
+                description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
+            });
+            // Limpa a URL para evitar reprocessamento ao recarregar a página
+            router.replace('/payment-success', { scroll: false });
+        }
     }
-  }, [userCredits, initialCredits, toast, router]);
+  }, [currentUser, isProcessing, router, toast]);
 
 
   if (isProcessing) {
