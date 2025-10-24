@@ -36,10 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setCurrentUser({ ...userProfileData, uid: user.uid });
       } else {
         // Isso pode acontecer se houver um atraso na criação do perfil após o signup.
-        // O fluxo de signup agora cria o perfil explicitamente.
-        console.warn(`Perfil para o UID ${user.uid} não encontrado.`);
-        // Forçar logout para evitar estado inconsistente.
-        await signOut(auth);
+        console.warn(`Perfil para o UID ${user.uid} não encontrado. O usuário pode ter sido recém-criado.`);
         setCurrentUser(null);
       }
     } catch (error) {
@@ -66,10 +63,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Função de login.
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged cuidará do resto, carregando o perfil existente.
+    // onAuthStateChanged cuidará de carregar o perfil.
   };
   
-  // Função de cadastro (signup) com fluxo corrigido.
+  // Função de cadastro (signup) com fluxo síncrono para garantir o redirecionamento.
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
@@ -77,10 +74,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("Falha ao criar usuário na autenticação.");
     }
     
-    // Passo 2: Após a criação no Auth, cria o perfil no Realtime Database.
+    // Passo 2: Cria o perfil no Realtime Database e aguarda a conclusão.
     const newUserProfile = await createUserProfile(user.uid, displayName, user.email);
 
-    // Passo 3: Atualiza o estado localmente para refletir o novo usuário imediatamente.
+    // Passo 3: Atualiza o estado local imediatamente. Isso é CRUCIAL para o AuthGuard funcionar.
     setCurrentUser({ ...newUserProfile, uid: user.uid });
   };
 
