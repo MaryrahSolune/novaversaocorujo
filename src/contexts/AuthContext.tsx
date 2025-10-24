@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { createUserProfile, getUserProfile, type UserProfileData } from '@/services/userService';
+import { createUserProfile, getUserProfileByEmail, type UserProfileData } from '@/services/userService';
 import type { UserCreditsData } from '@/services/creditService';
 
 // A estrutura do usuário que será usada em toda a aplicação.
@@ -27,52 +27,61 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Função para carregar o perfil do usuário usando o e-mail.
+  const loadUserProfile = useCallback(async (user: User) => {
+    if (user.email) {
+      try {
+        const userProfileData = await getUserProfileByEmail(user.email);
+        if (userProfileData) {
+          setCurrentUser({ ...userProfileData, uid: user.uid });
+        } else {
+          // O perfil pode não existir imediatamente após o cadastro, então tentamos criá-lo.
+          // Isso serve como uma salvaguarda.
+          console.warn("Perfil não encontrado, tentando criar um perfil de backup...");
+          const newProfile = await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
+          setCurrentUser({ ...newProfile, uid: user.uid });
+        }
+      } catch (error) {
+        console.error("Erro ao carregar o perfil do usuário pelo e-mail:", error);
+        await signOut(auth); // Desloga em caso de erro crítico para evitar estado inconsistente.
+        setCurrentUser(null);
+      }
+    } else {
+        console.error("Usuário autenticado sem e-mail.");
+        await signOut(auth);
+        setCurrentUser(null);
+    }
+  }, []);
+
   // Monitora o estado de autenticação do Firebase.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setLoading(true);
       if (user) {
-        try {
-          const userProfileData = await getUserProfile(user.uid);
-          if (userProfileData) {
-            setCurrentUser({ ...userProfileData, uid: user.uid });
-          } else {
-            // Este caso pode acontecer se a criação do perfil falhar por algum motivo.
-            // Deslogar garante que não ficamos em um estado inconsistente.
-            await signOut(auth);
-            setCurrentUser(null);
-          }
-        } catch (error) {
-          console.error("Erro ao carregar o perfil do usuário:", error);
-          setCurrentUser(null);
-        }
+        await loadUserProfile(user);
       } else {
         setCurrentUser(null);
       }
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [loadUserProfile]);
 
   // Função de login.
   const login = async (email: string, password_DO_NOT_USE: string) => {
-    await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged cuidará de carregar o perfil e atualizar o estado.
+    const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+    // onAuthStateChanged cuidará do resto.
   };
   
-  // Função de cadastro (signup) com fluxo síncrono para evitar race conditions.
+  // Função de cadastro (signup).
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
-    // 1. Cria o usuário no Firebase Authentication.
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
 
-    // 2. Se a criação no autenticador for bem-sucedida, cria o perfil no banco de dados.
     if (user) {
-      // Esta função agora retorna o perfil criado
+      // Cria o perfil imediatamente após a criação no autenticador.
       const newUserProfile = await createUserProfile(user.uid, displayName, user.email || email);
-      
-      // 3. Atualiza o estado local imediatamente com o novo perfil,
-      //    evitando a necessidade de esperar pelo onAuthStateChanged.
+      // Atualiza o estado local imediatamente para evitar condições de corrida.
       setCurrentUser({
         ...newUserProfile,
         uid: user.uid,
@@ -93,18 +102,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const user = auth.currentUser;
     if (user) {
       setLoading(true);
-      try {
-        const userProfileData = await getUserProfile(user.uid);
-        if (userProfileData) {
-          setCurrentUser({ ...userProfileData, uid: user.uid });
-        }
-      } catch (error) {
-        console.error("Erro ao forçar a atualização do perfil:", error);
-      } finally {
-        setLoading(false);
-      }
+      await loadUserProfile(user);
+      setLoading(false);
     }
-  }, []);
+  }, [loadUserProfile]);
 
   const value = {
     currentUser,

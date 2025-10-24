@@ -2,7 +2,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, update, remove } from 'firebase/database';
+import { ref, set, get, update, query, orderByChild, equalTo } from 'firebase/database';
 import type { UserCreditsData } from './creditService';
 
 export interface BirthChartData {
@@ -12,7 +12,7 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// Estrutura do perfil do usuário no Realtime Database (simplificada)
+// Estrutura do perfil do usuário no Realtime Database
 export interface UserProfileData {
   displayName: string | null;
   email: string | null;
@@ -30,8 +30,7 @@ export interface UserProfileData {
 }
 
 /**
- * Cria o perfil para um novo usuário no Realtime Database e retorna o perfil criado.
- * Esta função é chamada logo após a criação bem-sucedida do usuário no Firebase Auth.
+ * Cria o perfil para um novo usuário no Realtime Database.
  */
 export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<UserProfileData> {
     const userRef = ref(rtdb, `users/${uid}`);
@@ -39,7 +38,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
     const initialUserData: UserProfileData = {
         displayName: displayName,
         email: email,
-        createdAt: Date.now(),
+        createdAt: Date.now(), // Usando Date.now() para evitar problemas com serverTimestamp
         role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
@@ -52,27 +51,34 @@ export async function createUserProfile(uid: string, displayName: string, email:
 
     try {
         await set(userRef, initialUserData);
-        return initialUserData; // Retorna os dados que foram gravados
+        return initialUserData;
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;
     }
 }
 
-
 /**
- * Busca um perfil de usuário no banco de dados usando o UID.
+ * Busca um perfil de usuário no banco de dados usando o e-mail.
+ * Requer uma regra de índice no `database.rules.json` em "users": { ".indexOn": "email" }
  */
-export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
-  const userProfileRef = ref(rtdb, `users/${uid}`); 
+export async function getUserProfileByEmail(email: string): Promise<UserProfileData | null> {
+  if (!email) return null;
+  
+  const usersRef = ref(rtdb, 'users');
+  const userQuery = query(usersRef, orderByChild('email'), equalTo(email));
+  
   try {
-    const snapshot = await get(userProfileRef);
+    const snapshot = await get(userQuery);
     if (snapshot.exists()) {
-      return snapshot.val() as UserProfileData;
+      // A query retorna um objeto com UIDs como chaves. Pegamos o primeiro.
+      const userData = snapshot.val();
+      const uid = Object.keys(userData)[0];
+      return userData[uid] as UserProfileData;
     }
     return null;
   } catch (error) {
-    console.error("Error fetching user profile from RTDB:", error);
+    console.error("Error fetching user profile by email from RTDB:", error);
     throw error;
   }
 }
