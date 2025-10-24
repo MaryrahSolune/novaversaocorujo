@@ -9,11 +9,10 @@
       }
     },
     "dailyRewards": {
-      ".read": true
+      ".read": "auth != null"
     },
     "dreamDictionary": {
-      ".read": true
+      ".read": "auth != null"
     }
   }
 }
-
