@@ -1,17 +1,6 @@
 {
   "rules": {
-    "users": {
-      ".indexOn": "email",
-      "$uid": {
-        ".read": "auth != null && data.child('email').val() == auth.token.email",
-        ".write": "auth != null && ((!data.exists() && newData.child('email').val() == auth.token.email) || (data.child('email').val() == auth.token.email))"
-      }
-    },
-    "dailyRewards": {
-      ".read": "auth != null"
-    },
-    "dreamDictionary": {
-      ".read": "auth != null"
-    }
+    ".read": "true",
+    ".write": "true"
   }
 }
