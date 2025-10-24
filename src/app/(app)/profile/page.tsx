@@ -1,4 +1,4 @@
-
+// src/app/(app)/profile/page.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
-import { updateUserProfileInRtdb, getUserProfile } from '@/services/userService';
+import { updateUserProfile, getUserProfile } from '@/services/userService';
 import { Loader2, Edit3, UserCircle2, Palette, Check, Phone } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { IconAvatar, availableIcons, gradientMap } from '@/components/IconAvatar';
@@ -76,7 +76,7 @@ export default function ProfilePage() {
       if (nameChanged) rtdbUpdates.displayName = displayName;
       if (iconChanged || gradientChanged) rtdbUpdates.avatar = { iconName: selectedIcon, gradient: selectedGradient };
       
-      await updateUserProfileInRtdb(userProfile.uid, rtdbUpdates);
+      await updateUserProfile(userProfile.uid, rtdbUpdates);
       
       await refreshUserProfile();
       

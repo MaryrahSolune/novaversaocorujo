@@ -12,7 +12,7 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// Estrutura do perfil do usuário no Realtime Database
+// Estrutura do perfil do usuário no Realtime Database (simplificada)
 export interface UserProfileData {
   displayName: string | null;
   email: string | null;
@@ -40,7 +40,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
     const initialUserData: UserProfileData = {
         displayName: displayName,
         email: email,
-        createdAt: Date.now(), // Usa o timestamp do cliente para evitar conflitos com regras de segurança
+        createdAt: Date.now(),
         role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
@@ -52,6 +52,8 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
+        // A regra ".write": "auth.uid == $uid" permite esta operação porque o uid do usuário autenticado
+        // é o mesmo que está sendo usado para definir o caminho no banco.
         await set(userRef, initialUserData);
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
@@ -62,7 +64,6 @@ export async function createUserProfile(uid: string, displayName: string, email:
 
 /**
  * Busca um perfil de usuário no banco de dados usando o UID.
- * Este é o método primário e mais seguro de buscar dados do usuário após o login.
  */
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
   const userProfileRef = ref(rtdb, `users/${uid}`); 
@@ -114,7 +115,7 @@ export async function deleteUserRtdbData(uid: string): Promise<void> {
 }
 
 // Update User Profile
-export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt'>>): Promise<void> {
+export async function updateUserProfile(uid: string, data: Partial<Omit<UserProfileData, 'uid' | 'email' | 'createdAt'>>): Promise<void> {
   const userProfileRef = ref(rtdb, `users/${uid}`);
   try {
     await update(userProfileRef, data);
@@ -123,8 +124,3 @@ export async function updateUserProfileInRtdb(uid: string, data: Partial<Omit<Us
     throw error;
   }
 }
-
-// REMOVIDO: A busca por e-mail não é mais necessária, pois o fluxo principal usará o UID,
-// que é mais seguro e eficiente com as novas regras.
-// export async function getUserProfileByEmail...
-

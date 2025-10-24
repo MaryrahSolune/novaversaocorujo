@@ -36,11 +36,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (userProfileData) {
           setCurrentUser({ ...userProfileData, uid: user.uid });
         } else {
-           // Isso pode acontecer se a criação do perfil falhar.
-           console.error(`Perfil não encontrado no banco de dados para o uid: ${user.uid}`);
-           setCurrentUser(null);
-           // Força o logout se o perfil não for encontrado, para evitar um estado inconsistente.
+           // Se o perfil não existe (pode acontecer em um fluxo de erro),
+           // desloga o usuário para evitar um estado inconsistente.
+           console.error(`Perfil não encontrado para uid: ${user.uid}. Deslogando.`);
            await signOut(auth);
+           setCurrentUser(null);
         }
       } catch (error) {
         console.error("Erro ao carregar o perfil do usuário:", error);
@@ -67,7 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // onAuthStateChanged cuidará de carregar o perfil.
   };
   
-  // Função de cadastro (signup).
+  // Função de cadastro (signup) com fluxo síncrono correto.
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     // 1. Cria o usuário no Firebase Authentication.
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
