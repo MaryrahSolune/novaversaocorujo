@@ -30,13 +30,12 @@ export interface UserProfileData {
 }
 
 /**
- * Cria o perfil para um novo usuário no Realtime Database.
+ * Cria o perfil para um novo usuário no Realtime Database e retorna o perfil criado.
  * Esta função é chamada logo após a criação bem-sucedida do usuário no Firebase Auth.
  */
-export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<void> {
+export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<UserProfileData> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Nova estrutura simplificada, sem o nó 'profile' aninhado
     const initialUserData: UserProfileData = {
         displayName: displayName,
         email: email,
@@ -52,9 +51,8 @@ export async function createUserProfile(uid: string, displayName: string, email:
     };
 
     try {
-        // A regra ".write": "auth.uid == $uid" permite esta operação porque o uid do usuário autenticado
-        // é o mesmo que está sendo usado para definir o caminho no banco.
         await set(userRef, initialUserData);
+        return initialUserData; // Retorna os dados que foram gravados
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;

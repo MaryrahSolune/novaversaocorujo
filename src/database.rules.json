@@ -2,14 +2,19 @@
   "rules": {
     "users": {
       "$uid": {
+        // Apenas o dono do perfil pode ler seus próprios dados.
         ".read": "auth != null && auth.uid === $uid",
+        // Apenas o dono do perfil pode escrever em seus próprios dados.
+        // Isso funciona tanto para criar (pois o uid do auth será o mesmo do $uid no caminho) quanto para atualizar.
         ".write": "auth != null && auth.uid === $uid"
       }
     },
     "dailyRewards": {
+      // Qualquer usuário autenticado pode ler as recompensas.
       ".read": "auth != null"
     },
     "dreamDictionary": {
+      // Qualquer usuário autenticado pode ler o dicionário.
       ".read": "auth != null"
     }
   }
