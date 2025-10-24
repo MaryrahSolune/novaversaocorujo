@@ -55,7 +55,7 @@ export const LanguageSwitcher = () => {
 
   if (!mounted) {
     return (
-        <Button variant="ghost" aria-label={t('language')} className="p-2" disabled>
+        <Button variant="ghost" aria-label="Language" className="p-2" disabled>
             <Globe className="h-5 w-5 mr-1" />
             <span className="text-xs">--</span>
         </Button>
