@@ -1,4 +1,3 @@
-
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -34,14 +33,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const loadUserProfile = useCallback(async (user: User): Promise<void> => {
     try {
-      // Prioriza a busca por e-mail, conforme a nova lógica.
       const userProfileWithUid = await getUserProfileByEmail(user.email!);
       
       if (userProfileWithUid) {
         setCurrentUser(userProfileWithUid as CurrentUserType);
         setUserCredits(userProfileWithUid.profile.credits || null);
       } else {
-         // Se não encontrar, tenta criar um novo perfil.
          console.warn(`Profile not found for authenticated user with email ${user.email}. Creating one.`);
          await createUserProfile(user.uid, user.displayName || user.email!, user.email!);
          const newUserProfileWithUid = await getUserProfileByEmail(user.email!);
@@ -54,7 +51,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     } catch (error) {
       console.error("Error loading user profile from RTDB:", error);
-      await signOut(auth); // Desloga o usuário em caso de erro de perfil.
+      await signOut(auth);
       setCurrentUser(null);
       setUserCredits(null);
     } finally {
@@ -66,13 +63,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        if (!currentUser || currentUser.email !== user.email) { // Verifica pelo e-mail
-            setLoading(true);
-            setCreditsLoading(true);
-            await loadUserProfile(user);
-        } else {
-            setLoading(false);
-        }
+        // Sempre carrega o perfil ao detectar um usuário, para garantir que os dados estão frescos.
+        setLoading(true);
+        setCreditsLoading(true);
+        await loadUserProfile(user);
       } else {
         setCurrentUser(null);
         setUserCredits(null);
@@ -81,25 +75,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     });
     return () => unsubscribe();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadUserProfile]);
 
   const login = async (email: string, password_DO_NOT_USE: string): Promise<void> => {
-    setLoading(true);
+    // Apenas realiza o login. O onAuthStateChanged cuidará do resto.
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // A lógica de carregamento do perfil agora está centralizada no onAuthStateChanged
   };
 
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string): Promise<void> => {
-    setLoading(true);
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
-        // A criação do perfil no DB acontece após o onAuthStateChanged detectar o novo usuário.
-        // Isso centraliza e simplifica o fluxo de carregamento/criação.
+        // Cria o perfil imediatamente após o registro.
+        // O onAuthStateChanged também será acionado, mas isso garante que o perfil exista na primeira carga.
         await createUserProfile(user.uid, displayName, email);
     } else {
-        setLoading(false);
         throw new Error("A criação do usuário falhou, nenhum usuário retornado.");
     }
   };
@@ -117,8 +107,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [loadUserProfile]);
   
   const refreshCredits = useCallback(async () => {
-    const user = auth.currentUser;
-    if (user && currentUser) { // Garante que temos o UID do usuário atual
+    if (currentUser) {
       setCreditsLoading(true);
       try {
         const creditsRef = ref(rtdb, `users/${currentUser.uid}/profile/credits`);
@@ -136,7 +125,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const value: AuthContextType = {
     currentUser,
-    userProfile: currentUser, // userProfile é agora o mesmo que currentUser
+    userProfile: currentUser,
     userCredits,
     loading,
     creditsLoading,
