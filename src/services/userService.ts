@@ -39,7 +39,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
       profile: {
         displayName: displayName,
         email: email,
-        createdAt: serverTimestamp(),
+        createdAt: Date.now(), // CORRIGIDO: Usando Date.now() em vez de serverTimestamp()
         role: 'user' as 'user' | 'admin',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
