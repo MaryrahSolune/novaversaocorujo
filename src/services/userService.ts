@@ -2,7 +2,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, update, query, orderByChild, equalTo } from 'firebase/database';
+import { ref, set, get, update, remove } from 'firebase/database';
 import type { UserCreditsData } from './creditService';
 
 export interface BirthChartData {
@@ -12,7 +12,7 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// Estrutura do perfil do usuário no Realtime Database
+// Estrutura do perfil do usuário no Realtime Database (simplificada)
 export interface UserProfileData {
   displayName: string | null;
   email: string | null;
@@ -31,6 +31,7 @@ export interface UserProfileData {
 
 /**
  * Cria o perfil para um novo usuário no Realtime Database.
+ * Esta função agora será chamada principalmente pela Cloud Function, mas pode ser mantida para outros usos.
  */
 export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<UserProfileData> {
     const userRef = ref(rtdb, `users/${uid}`);
@@ -38,7 +39,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
     const initialUserData: UserProfileData = {
         displayName: displayName,
         email: email,
-        createdAt: Date.now(), // Usando Date.now() para evitar problemas com serverTimestamp
+        createdAt: Date.now(),
         role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
@@ -59,31 +60,27 @@ export async function createUserProfile(uid: string, displayName: string, email:
 }
 
 /**
- * Busca um perfil de usuário no banco de dados usando o e-mail.
- * Requer uma regra de índice no `database.rules.json` em "users": { ".indexOn": "email" }
+ * Busca um perfil de usuário no banco de dados usando o UID.
+ * Esta é a forma mais direta e segura de obter os dados de um usuário logado.
  */
-export async function getUserProfileByEmail(email: string): Promise<UserProfileData | null> {
-  if (!email) return null;
+export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
+  if (!uid) return null;
   
-  const usersRef = ref(rtdb, 'users');
-  const userQuery = query(usersRef, orderByChild('email'), equalTo(email));
+  const userRef = ref(rtdb, `users/${uid}`);
   
   try {
-    const snapshot = await get(userQuery);
+    const snapshot = await get(userRef);
     if (snapshot.exists()) {
-      // A query retorna um objeto com UIDs como chaves. Pegamos o primeiro.
-      const userData = snapshot.val();
-      const uid = Object.keys(userData)[0];
-      return userData[uid] as UserProfileData;
+      return snapshot.val() as UserProfileData;
     }
     return null;
   } catch (error) {
-    console.error("Error fetching user profile by email from RTDB:", error);
+    console.error("Error fetching user profile by UID from RTDB:", error);
     throw error;
   }
 }
 
-// Admin function to get all user profiles (requer regras de admin)
+// Admin function to get all user profiles
 export async function getAllUserProfiles(): Promise<Array<UserProfileData & { uid: string }>> {
   const usersRef = ref(rtdb, 'users');
   try {
@@ -127,4 +124,27 @@ export async function updateUserProfile(uid: string, data: Partial<Omit<UserProf
     console.error("Error updating user profile in RTDB:", error);
     throw error;
   }
+}
+
+// Esta função não é mais o método principal para carregar perfis, mas é mantida caso seja necessária.
+export async function getUserProfileByEmail(email: string): Promise<(UserProfileData & { uid: string }) | null> {
+    // Para um desempenho otimizado, esta função exigiria um índice em 'email'.
+    // Como estamos priorizando a busca por UID, esta função seria menos eficiente.
+    console.warn("Buscando usuário por e-mail, o que é menos eficiente. Prefira a busca por UID.");
+    const usersRef = ref(rtdb, 'users');
+    try {
+        const snapshot = await get(usersRef);
+        if (snapshot.exists()) {
+            const usersData = snapshot.val();
+            for (const uid in usersData) {
+                if (usersData[uid].email === email) {
+                    return { uid, ...usersData[uid] };
+                }
+            }
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching user profile by email from RTDB:", error);
+        throw error;
+    }
 }
