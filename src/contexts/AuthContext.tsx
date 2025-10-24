@@ -1,3 +1,4 @@
+
 // src/contexts/AuthContext.tsx
 'use client';
 
@@ -19,7 +20,6 @@ interface AuthContextType {
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshCredits: () => Promise<void>;
-  refreshUserProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -31,41 +31,50 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userCredits = currentUser?.credits || null;
   const creditsLoading = loading;
 
-   const loadUserProfile = useCallback(async (user: User) => {
-    if (user.email) {
-      const userProfileData = await getUserProfileByEmail(user.email);
-      if (userProfileData) {
-        setCurrentUser({ uid: userProfileData.uid, ...userProfileData.profile });
-      } else {
-        // This case is for when a user exists in Auth but not in RTDB.
-        await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
-        const newUserProfileData = await getUserProfileByEmail(user.email);
-        if (newUserProfileData) {
-          setCurrentUser({ uid: newUserProfileData.uid, ...newUserProfileData.profile });
+  const loadUserProfile = useCallback(async (user: User | null) => {
+    if (user && user.email) {
+      try {
+        const userProfileData = await getUserProfileByEmail(user.email);
+        if (userProfileData) {
+          setCurrentUser({ uid: userProfileData.uid, ...userProfileData.profile });
         } else {
-           console.error("CRITICAL: Failed to create or fetch user profile after signup.");
-           setCurrentUser(null);
+          // This case is for when a user exists in Auth but not in RTDB.
+          // This might happen if RTDB data was manually deleted. We re-create it.
+          await createUserProfile(user.uid, user.displayName || user.email.split('@')[0], user.email);
+          const newUserProfileData = await getUserProfileByEmail(user.email);
+          if (newUserProfileData) {
+            setCurrentUser({ uid: newUserProfileData.uid, ...newUserProfileData.profile });
+          } else {
+             console.error("CRITICAL: Failed to create or fetch user profile after login.");
+             setCurrentUser(null);
+          }
         }
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        await loadUserProfile(user);
-      } else {
+      } catch (error) {
+        console.error("Error loading user profile:", error);
         setCurrentUser(null);
       }
-      setLoading(false);
+    } else {
+      setCurrentUser(null);
+    }
+    // Set loading to false only after all user-related state changes are done.
+    setLoading(false);
+  }, []);
+
+
+  useEffect(() => {
+    // onAuthStateChanged returns an unsubscribe function
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setLoading(true); // Set loading to true when auth state is changing
+      loadUserProfile(user);
     });
 
+    // Cleanup subscription on unmount
     return () => unsubscribe();
   }, [loadUserProfile]);
 
   const login = async (email: string, password_DO_NOT_USE: string) => {
     await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // onAuthStateChanged will handle the rest
+    // onAuthStateChanged will handle loading the profile
   };
   
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
@@ -73,32 +82,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Create profile immediately after signup is confirmed.
     if(userCredential.user) {
         await createUserProfile(userCredential.user.uid, displayName, email);
-        // Manually trigger profile load as onAuthStateChanged might be slow.
-        await loadUserProfile(userCredential.user);
+        // onAuthStateChanged will handle loading the profile
     }
   };
 
   const logout = async () => {
     await signOut(auth);
-    setCurrentUser(null);
+    // onAuthStateChanged will set currentUser to null
   };
 
-  const refreshUserProfile = useCallback(async () => {
+  const refreshCredits = useCallback(async () => {
+    // This function can be simplified, as the user profile is the single source of truth now.
+    // We just need to re-trigger the load.
     const user = auth.currentUser;
     if (user) {
       setLoading(true);
       await loadUserProfile(user);
-      setLoading(false);
     }
   }, [loadUserProfile]);
 
-  const refreshCredits = useCallback(async () => {
-    await refreshUserProfile();
-  }, [refreshUserProfile]);
-
   const value = {
     currentUser,
-    userProfile: currentUser,
+    userProfile: currentUser, // Keep for backward compatibility if used elsewhere
     userCredits,
     loading,
     creditsLoading,
@@ -106,7 +111,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signup,
     logout,
     refreshCredits,
-    refreshUserProfile,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
