@@ -29,7 +29,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import Link from 'next/link';
-import { deductCredit } from '@/services/creditService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
 
@@ -49,14 +48,15 @@ export default function MesaRealPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
+  const userProfile = currentUser; // Use o perfil completo do AuthContext
 
   const [shuffledCards, setShuffledCards] = useState<CiganoCard[]>([]);
   const [readingStarted, setReadingStarted] = useState(false);
   const [shuffleCount, setShuffleCount] = useState(0);
   const [isShuffling, setIsShuffling] = useState(false);
 
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = userProfile?.credits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
 
   const handleShuffle = () => {
@@ -81,7 +81,7 @@ export default function MesaRealPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
       return;
     }
-    if (creditsLoading) return;
+    if (authLoading) return;
 
     if (!hasSufficientCredits) {
       toast({
@@ -99,34 +99,15 @@ export default function MesaRealPage() {
     setError(null);
 
     try {
-      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
-      if (!deductionResult.success) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: deductionResult.message || t('creditDeductionFailedError'),
-            variant: "destructive",
-        });
-        setIsLoading(false);
-        setReadingStarted(false);
-        return;
-      }
-      await refreshUserProfile();
-
+      // A lógica de dedução de crédito foi movida para o fluxo de back-end.
       const result = await generateMesaRealInterpretation({ 
         query, 
         shuffledCardIds: shuffledCards.map(c => c.id) 
       });
-      setInterpretationResult(result);
-
-      // if (result) {
-      //   await saveReading(currentUser.uid, {
-      //     type: 'mesa_real',
-      //     query: query,
-      //     shuffledCardIds: shuffledCards.map(c => c.id),
-      //     interpretations: result.interpretations,
-      //   });
-      // }
       
+      setInterpretationResult(result);
+      await refreshUserProfile(); // Atualiza o saldo no frontend após o sucesso.
+
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
 
     } catch (err: any) {
@@ -211,7 +192,7 @@ export default function MesaRealPage() {
                   </div>
               </div>
               <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                {creditsLoading ? (
+                {authLoading ? (
                   <Skeleton className="h-5 w-40 mx-auto" />
                 ) : (
                   t('creditsAvailable', { count: creditsBalance })
@@ -238,7 +219,7 @@ export default function MesaRealPage() {
               {isShuffling ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Shuffle className="mr-2 h-4 w-4" />}
                Embaralhar Novamente
             </Button>
-            <Button onClick={handleInterpretation} className="w-full sm:flex-1 text-lg py-6" disabled={isLoading || readingStarted || creditsLoading || !query.trim() || !hasSufficientCredits}>
+            <Button onClick={handleInterpretation} className="w-full sm:flex-1 text-lg py-6" disabled={isLoading || readingStarted || authLoading || !query.trim() || !hasSufficientCredits}>
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
               Ver Interpretação (-{READING_COST} {t('creditsUnit')})
             </Button>
