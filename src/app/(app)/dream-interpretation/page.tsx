@@ -260,6 +260,15 @@ export default function DreamInterpretationPage() {
         </div>
       )}
       
+      {isLoading && (
+         <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] max-w-2xl mx-auto">
+            <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+            <p className="font-semibold text-muted-foreground text-center">
+                O Profeta está decifrando as visões do seu sonho...
+            </p>
+        </div>
+      )}
+
       {interpretationResult && !isLoading && (
           <div className='space-y-8'>
               {/* Card for the Prophetic Story Interpretation */}
@@ -283,7 +292,7 @@ export default function DreamInterpretationPage() {
                           <div className="my-4 rounded-lg overflow-hidden shadow-lg animated-aurora-background">
                               <Image
                               src={segment.dataUri}
-                              alt={t('dreamIllustrationAlt', { number: index + 1 })+`: ${segment.alt || 'Dream illustration'}`}
+                              alt={`${t('dreamIllustrationAlt', { number: index + 1 })}: ${segment.alt || 'Dream illustration'}`}
                               width={500} 
                               height={300}
                               className="w-full h-auto object-contain relative z-10 bg-black/10"
