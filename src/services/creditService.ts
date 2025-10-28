@@ -14,6 +14,11 @@ const FREE_CREDITS_ON_CLAIM = 1;
 const INITIAL_CREDITS = 10;
 
 
+/**
+ * Etapa 0: Inicializa os créditos para um novo usuário.
+ * Cria o nó de créditos com um saldo inicial se ele não existir.
+ * @param uid - O ID do usuário.
+ */
 export async function initializeUserCredits(uid: string): Promise<void> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   
@@ -32,6 +37,12 @@ export async function initializeUserCredits(uid: string): Promise<void> {
   }
 }
 
+/**
+ * Etapa 1: Pega o total de créditos.
+ * Busca e retorna os dados de crédito de um usuário no banco de dados.
+ * @param uid - O ID do usuário.
+ * @returns Um objeto com os dados de crédito ou null se não encontrado.
+ */
 export async function getUserCredits(uid: string): Promise<UserCreditsData | null> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
@@ -47,6 +58,46 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
     return { balance: 0, freeCreditClaimed: false };
   }
 }
+
+
+/**
+ * Etapa 2 e 4 (combinadas de forma segura): Subtrai a quantidade e atualiza o total.
+ * Deduz um valor do saldo de créditos de um usuário de forma segura usando uma transação.
+ * Uma transação garante que a operação de leitura e escrita do saldo seja atômica,
+ * prevenindo que múltiplas cobranças ocorram antes que o saldo seja atualizado.
+ * @param uid - O ID do usuário.
+ * @param amount - A quantidade de créditos a ser deduzida.
+ * @returns Um objeto indicando o sucesso ou falha da operação.
+ */
+export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
+  const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
+  try {
+    const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
+      // A transação pode ser chamada com 'null' na primeira vez se o nó não existir.
+      const balance = Number(currentBalance) || 0;
+      if (balance >= amount) {
+        // Se houver saldo, retorna o novo valor para ser escrito no banco de dados.
+        return balance - amount;
+      }
+      // Retornar 'undefined' aborta a transação, pois o saldo é insuficiente.
+      return undefined;
+    });
+
+    if (result.committed) {
+      // A transação foi bem-sucedida.
+      return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
+    } else {
+      // A transação foi abortada, o que significa que o saldo era insuficiente.
+      return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
+    }
+
+  } catch (error: any) {
+    console.error("Erro ao deduzir crédito:", error);
+    return { success: false, message: error.message || "Ocorreu um erro ao deduzir o crédito." };
+  }
+}
+
+// ---- Funções Auxiliares ----
 
 export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; }> {
     const userRef = ref(rtdb, `users/${uid}`);
@@ -121,43 +172,6 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
       return { success: false, message: error.message || "An error occurred while claiming free credit." };
     }
 }
-
-/**
- * Deduz um valor do saldo de créditos de um usuário de forma segura usando uma transação.
- * Uma transação garante que a operação de leitura e escrita do saldo seja atômica,
- * prevenindo condições de corrida (várias cobranças simultâneas antes que o saldo seja atualizado).
- * @param uid - O ID do usuário.
- * @param amount - A quantidade de créditos a ser deduzida.
- * @returns Um objeto indicando o sucesso ou falha da operação.
- */
-export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
-  const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
-  try {
-    const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
-      // A transação pode ser chamada com 'null' na primeira vez se o nó não existir.
-      const balance = Number(currentBalance) || 0;
-      if (balance >= amount) {
-        // Se houver saldo, retorna o novo valor para ser escrito no banco de dados.
-        return balance - amount;
-      }
-      // Retornar 'undefined' aborta a transação, pois o saldo é insuficiente.
-      return undefined;
-    });
-
-    if (result.committed) {
-      // A transação foi bem-sucedida.
-      return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
-    } else {
-      // A transação foi abortada, o que significa que o saldo era insuficiente.
-      return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
-    }
-
-  } catch (error: any) {
-    console.error("Erro ao deduzir crédito:", error);
-    return { success: false, message: error.message || "Ocorreu um erro ao deduzir o crédito." };
-  }
-}
-
 
 export async function adminAddCredits(uid: string, amount: number): Promise<{ success: boolean, message: string, newBalance?: number }> {
   if (amount <= 0) {
