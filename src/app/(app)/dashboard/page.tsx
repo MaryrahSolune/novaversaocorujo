@@ -56,7 +56,7 @@ const oracleLinks = [
 
 
 export default function DashboardPage() {
-  const { userProfile, logout } = useAuth();
+  const { currentUser, logout, loading: authLoading } = useAuth();
   const { t } = useLanguage();
   const router = useRouter();
 
@@ -67,7 +67,7 @@ export default function DashboardPage() {
     setIsClient(true);
   }, []);
   
-  const displayName = isClient && userProfile ? (userProfile.displayName || userProfile.email?.split('@')[0] || t('defaultSeekerName')) : '';
+  const displayName = isClient && currentUser ? (currentUser.displayName || currentUser.email?.split('@')[0] || t('defaultSeekerName')) : '';
 
   const handleLogout = async () => {
     await logout();
@@ -82,10 +82,10 @@ export default function DashboardPage() {
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold font-serif mb-2">
-          {displayName ? (
-            <span>{t('welcomeMessage', { name: displayName })}</span>
-          ) : (
+          {authLoading ? (
             <Skeleton className="h-10 w-3/4" />
+          ) : (
+            <span>{t('welcomeMessage', { name: displayName })}</span>
           )}
         </h1>
         <p className="text-lg text-muted-foreground font-semibold">
