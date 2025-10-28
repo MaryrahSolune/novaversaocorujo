@@ -29,15 +29,14 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
         const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
             // A transação "bloqueia" este nó para evitar condições de corrida.
             
-            // Se o nó de créditos não existe ou está malformado, trata o saldo como 0.
-            if (!currentCredits) {
-                // This case should ideally not happen for an existing user.
-                // Abort transaction.
-                return;
+            // GARANTIA: Se o nó não existe, inicializa com saldo 0.
+            if (currentCredits === null) {
+                return { balance: 0, freeCreditClaimed: false, lastClaimTimestamp: 0 };
             }
+            
             const currentBalance = currentCredits.balance ?? 0;
 
-            // Verifica se há saldo suficiente.
+            // LÓGICA CORRETA: Compara o saldo atual com o custo.
             if (currentBalance >= amount) {
                 // Se houver, retorna o novo estado para ser escrito no banco de dados.
                 const newCredits: UserCreditsData = {
@@ -46,9 +45,9 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
                 };
                 return newCredits;
             } else {
-                // Retornar 'undefined' aborta a transação se o saldo for insuficiente.
-                // Isso é crucial para a segurança.
-                return;
+                // SALDO INSUFICIENTE: Retornar 'undefined' aborta a transação.
+                // Isso é crucial para a segurança e evita a cobrança.
+                return; 
             }
         });
 
@@ -57,7 +56,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
             return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val()?.balance };
         } else {
             // A transação foi abortada (saldo insuficiente).
-            // Ler o valor atual para a mensagem de erro.
+            // Ler o valor atual para a mensagem de erro correta.
             const currentSnapshot = await get(creditsRef);
             const currentBalance = currentSnapshot.exists() ? currentSnapshot.val().balance : 0;
             return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas, mas possui apenas ${currentBalance}.` };
