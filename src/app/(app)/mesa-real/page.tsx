@@ -9,25 +9,12 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { generateMesaRealInterpretation, type GenerateMesaRealInterpretationOutput } from '@/ai/flows/generate-mesareal-interpretation';
-import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard, ArrowLeft, RefreshCw, BookHeart } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard, ArrowLeft, RefreshCw, BookHeart, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading } from '@/services/readingService';
 import { AdSlot } from '@/components/AdSlot';
-import { FallingPetals } from '@/components/FallingPetals';
 import { cn } from '@/lib/utils';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
@@ -49,7 +36,7 @@ export default function MesaRealPage() {
   const { toast } = useToast();
   const { t } = useLanguage();
   const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
-  const userProfile = currentUser; // Use o perfil completo do AuthContext
+  const userProfile = currentUser;
 
   const [shuffledCards, setShuffledCards] = useState<CiganoCard[]>([]);
   const [readingStarted, setReadingStarted] = useState(false);
@@ -99,14 +86,14 @@ export default function MesaRealPage() {
     setError(null);
 
     try {
-      // A lógica de dedução de crédito foi movida para o fluxo de back-end.
       const result = await generateMesaRealInterpretation({ 
+        userId: currentUser.uid,
         query, 
         shuffledCardIds: shuffledCards.map(c => c.id) 
       });
       
       setInterpretationResult(result);
-      await refreshUserProfile(); // Atualiza o saldo no frontend após o sucesso.
+      await refreshUserProfile(); 
 
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
 
@@ -114,7 +101,7 @@ export default function MesaRealPage() {
       console.error('Error interpreting Mesa Real:', err);
       const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
       setError(errorMessage);
-      setReadingStarted(false); // Permite tentar novamente
+      setReadingStarted(false);
     } finally {
       setIsLoading(false);
     }

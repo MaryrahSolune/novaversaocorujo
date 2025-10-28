@@ -15,8 +15,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'zod';
 import { GRANDE_TOMO_CIGANO } from '@/lib/cigano-cards-data'; // Importa a base de conhecimento
 import { CIGANO_CARDS } from '@/lib/cigano-constants'; // Importa a lista de cartas
+import { deductCredit } from '@/services/creditService';
+
+const READING_COST = 7;
 
 const GenerateMesaRealInterpretationInputSchema = z.object({
+  userId: z.string().describe("The user's unique ID for credit deduction."),
   query: z.string().describe('The user query or context for the reading.'),
   shuffledCardIds: z.array(z.number()).length(36).describe('An array of 36 card IDs, shuffled randomly to represent the spread.'),
 });
@@ -158,14 +162,22 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     inputSchema: GenerateMesaRealInterpretationInputSchema,
     outputSchema: GenerateMesaRealInterpretationOutputSchema,
   },
-  async (input) => {
+  async ({ userId, ...input }) => {
     const maxRetries = 3;
 
+    // Etapa 1: DEDUÇÃO DE CRÉDITO
+    const deductionResult = await deductCredit(userId, READING_COST);
+    if (!deductionResult.success) {
+      throw new Error(deductionResult.message);
+    }
+    
+    // Etapa 2: GERAÇÃO DE CONTEÚDO (só executa se a cobrança foi bem-sucedida)
+    
     // Localizar as cartas do consulente e parceiro(a) para contexto direcional
     const homemPosition = findCardPosition(input.shuffledCardIds, 28);
     const mulherPosition = findCardPosition(input.shuffledCardIds, 29);
 
-    // 1. Gerar as 36 interpretações em paralelo
+    // 2.1 Gerar as 36 interpretações em paralelo
     const interpretationPromises = input.shuffledCardIds.map(async (cardId, index) => {
         const houseNumber = index + 1;
         const cardData = getCardById(cardId);
@@ -175,7 +187,6 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
             throw new Error(`Dados não encontrados para a carta ID ${cardId}`);
         }
         
-        // Adicionar contexto direcional
         let specificContext = '';
         if (homemPosition) {
             if (houseNumber === homemPosition - 1) specificContext += 'À esquerda do consulente (passado). ';
@@ -212,7 +223,6 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
                 attempt++;
                 if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
                     console.error(`Falha ao gerar interpretação para a casa ${houseNumber} após ${attempt} tentativas.`, error);
-                    // Retornar um objeto de erro para não quebrar a Promise.all
                      return {
                         position: houseNumber,
                         house: { name: houses[index].name, description: houses[index].description },
@@ -234,12 +244,12 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
 
     const interpretations = await Promise.all(interpretationPromises);
 
-    // 2. Gerar prompts de imagem com base nas interpretações
+    // 2.2 Gerar prompts de imagem com base nas interpretações
     const mainThemes = interpretations.slice(0, 5).map(i => `${i.card.name} na casa de ${i.house.name}`).join(', ');
     const mandalaPrompt = `Uma mandala de poder cósmica, com geometria sagrada, capturando a essência da jornada da vida revelada na Mesa Real. Incluir símbolos sutis de ${mainThemes}. Estilo de arte visionária digital.`;
     const imagePrompt = `Uma pintura digital mística, onírica e simbólica, capturando os temas principais da leitura: ${input.query}. Incluir os símbolos: ${mainThemes}. Estilo de realismo mágico.`;
 
-    // 3. Gerar imagens em paralelo (com retry)
+    // 2.3 Gerar imagens em paralelo (com retry)
     const generateImageWithRetry = async (prompt: string | undefined, type: string) => {
         if (!prompt) return null;
         let imageAttempt = 0;
@@ -268,7 +278,7 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
       generateImageWithRetry(imagePrompt, 'artistic')
     ]);
     
-    // 4. Combinar resultados e retornar.
+    // 3. Combinar resultados e retornar.
     return {
       interpretations,
       mandalaImageUri: mandalaMedia?.url,
@@ -276,5 +286,3 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     };
   }
 );
-
-    
