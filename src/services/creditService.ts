@@ -2,36 +2,30 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, runTransaction } from 'firebase/database';
+import { ref, runTransaction, get } from 'firebase/database';
 import type { UserCreditsData } from './userService'; // Import a estrutura
 
 const INITIAL_CREDITS = 10;
 
 /**
- * Cria a estrutura inicial de créditos para um novo usuário.
- * Esta função é chamada internamente por `createUserProfile`.
+ * Busca os dados de crédito de um usuário.
  * @param uid - O ID do usuário.
- * @returns Uma promessa que resolve quando os créditos são inicializados.
+ * @returns Os dados de crédito ou nulo se não encontrado.
  */
-export async function initializeUserCredits(uid: string): Promise<void> {
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
-  try {
-    // Usando uma transação para garantir que não sobrescrevemos dados existentes.
-    await runTransaction(creditsRef, (currentData) => {
-      if (currentData === null) {
-        return {
-          balance: INITIAL_CREDITS,
-          freeCreditClaimed: false,
-          lastClaimTimestamp: 0,
-        };
-      }
-      return currentData; // Se já existe, não faz nada
-    });
-  } catch (error) {
-    console.error("Error initializing user credits in RTDB:", error);
-    throw new Error("Failed to initialize user credits.");
-  }
+export async function getUserCredits(uid: string): Promise<UserCreditsData | null> {
+    const creditsRef = ref(rtdb, `users/${uid}/credits`);
+    try {
+        const snapshot = await get(creditsRef);
+        if (snapshot.exists()) {
+            return snapshot.val() as UserCreditsData;
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching user credits:", error);
+        return null;
+    }
 }
+
 
 /**
  * Deduz um valor do saldo de créditos de um usuário de forma segura usando uma transação.
@@ -45,16 +39,19 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
 
     try {
         const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
+            // A transação "bloqueia" este nó para evitar condições de corrida.
+            
             // Se o nó de créditos não existe, o usuário não tem saldo.
+            // Aborta a transação retornando undefined.
             if (currentCredits === null) {
-                // Aborta a transação retornando undefined.
                 return; 
             }
 
             const currentBalance = currentCredits.balance || 0;
 
+            // Verifica se há saldo suficiente.
             if (currentBalance >= amount) {
-                // Se houver saldo, retorna o novo estado para ser escrito no banco de dados.
+                // Se houver, retorna o novo estado para ser escrito no banco de dados.
                 currentCredits.balance -= amount;
                 return currentCredits;
             } else {
@@ -78,60 +75,6 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
 }
 
 
-// Funções de ADMIN e resgate de bônus permanecem, mas não são o foco da correção principal.
-
-/**
- * Permite que um usuário resgate sua recompensa diária.
- * @param uid - O ID do usuário.
- */
-export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; }> {
-    const userRef = ref(rtdb, `users/${uid}`);
-
-    try {
-        const result = await runTransaction(userRef, (profile) => {
-            if (profile) {
-                const now = Date.now();
-                const lastClaim = profile.lastClaimTimestamp || 0;
-                const twentyFourHours = 24 * 60 * 60 * 1000;
-
-                if (now - lastClaim < twentyFourHours) {
-                    // Não pode resgatar ainda. Aborta a transação.
-                    return;
-                }
-
-                // Lógica para streak
-                let newStreak = (profile.dailyRewardStreak || 0) + 1;
-                if (lastClaim > 0 && now - lastClaim > 48 * 60 * 60 * 1000) {
-                    newStreak = 1; // Reseta
-                }
-                if (newStreak > 30) newStreak = 1;
-
-                // Inicializa créditos se não existirem
-                if (!profile.credits) {
-                    profile.credits = { balance: 0, freeCreditClaimed: false };
-                }
-                
-                profile.credits.balance = (profile.credits.balance || 0) + 1;
-                profile.dailyRewardStreak = newStreak;
-                profile.lastClaimTimestamp = now;
-
-                return profile;
-            }
-            return profile;
-        });
-
-        if (result.committed) {
-            return { success: true, message: 'Recompensa diária resgatada com sucesso!' };
-        } else {
-            return { success: false, message: 'Você já resgatou sua recompensa nas últimas 24 horas.' };
-        }
-
-    } catch (error: any) {
-        console.error("Erro ao resgatar recompensa diária:", error);
-        return { success: false, message: error.message || "Ocorreu um erro ao tentar resgatar a recompensa." };
-    }
-}
-
 /**
  * Permite que um usuário resgate seu crédito gratuito inicial.
  * @param uid - O ID do usuário.
@@ -142,7 +85,7 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
       const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
         if (currentData === null) {
           // Se não existe, cria com o crédito gratuito já resgatado
-          return { balance: 1, freeCreditClaimed: true };
+          return { balance: 1, freeCreditClaimed: true, lastClaimTimestamp: 0 };
         }
         if (currentData.freeCreditClaimed) {
           return; // Aborta a transação
