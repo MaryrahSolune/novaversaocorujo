@@ -122,24 +122,34 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
     }
 }
 
+/**
+ * Deduz um valor do saldo de créditos de um usuário de forma segura usando uma transação.
+ * Uma transação garante que a operação de leitura e escrita do saldo seja atômica,
+ * prevenindo condições de corrida (várias cobranças simultâneas antes que o saldo seja atualizado).
+ * @param uid - O ID do usuário.
+ * @param amount - A quantidade de créditos a ser deduzida.
+ * @returns Um objeto indicando o sucesso ou falha da operação.
+ */
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
   const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
   try {
     const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
-      // A transação pode ser chamada com 'null' na primeira vez.
+      // A transação pode ser chamada com 'null' na primeira vez se o nó não existir.
       const balance = Number(currentBalance) || 0;
       if (balance >= amount) {
+        // Se houver saldo, retorna o novo valor para ser escrito no banco de dados.
         return balance - amount;
       }
-      // Retornar 'undefined' aborta a transação.
+      // Retornar 'undefined' aborta a transação, pois o saldo é insuficiente.
       return undefined;
     });
 
     if (result.committed) {
-       return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
+      // A transação foi bem-sucedida.
+      return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
     } else {
-       // A transação foi abortada, o que significa que o saldo era insuficiente.
-      return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas, mas só tem o que parece ser um saldo insuficiente.` };
+      // A transação foi abortada, o que significa que o saldo era insuficiente.
+      return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
     }
 
   } catch (error: any) {
