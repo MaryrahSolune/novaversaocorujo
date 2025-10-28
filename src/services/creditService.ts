@@ -125,17 +125,21 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
   const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
   try {
-    const snapshot = await get(creditsBalanceRef);
-    const currentBalance = Number(snapshot.val()) || 0;
+    const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
+      const balance = Number(currentBalance) || 0;
+      if (balance < amount) {
+        // Abortar a transação retornando undefined
+        return undefined;
+      }
+      return balance - amount;
+    });
 
-    if (currentBalance < amount) {
-      return { success: false, message: `Créditos insuficientes. Saldo atual: ${currentBalance}. Necessário: ${amount}.`, newBalance: currentBalance };
+    if (result.committed) {
+       return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
+    } else {
+       // A transação foi abortada por falta de créditos
+      return { success: false, message: `Créditos insuficientes. Necessário: ${amount}.` };
     }
-
-    const newBalance = currentBalance - amount;
-    await set(creditsBalanceRef, newBalance);
-
-    return { success: true, message: "Credit deducted successfully.", newBalance: newBalance };
 
   } catch (error: any) {
     console.error("Error deducting credit:", error);
