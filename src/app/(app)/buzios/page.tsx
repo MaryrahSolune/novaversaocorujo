@@ -1,4 +1,3 @@
-
 // src/app/(app)/buzios/page.tsx
 'use client';
 
@@ -14,7 +13,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading } from '@/services/readingService';
-import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AdSlot } from '@/components/AdSlot';
@@ -60,13 +58,14 @@ export default function BuziosPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, refreshUserProfile, loading: authLoading } = useAuth();
+  const userProfile = currentUser;
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = userProfile?.credits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
 
   const handleStartReading = async () => {
-    if (!currentUser) {
+    if (!userProfile) {
         toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
         return;
     }
@@ -74,7 +73,7 @@ export default function BuziosPage() {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
-    if (creditsLoading) return;
+    if (authLoading) return;
     if (!hasSufficientCredits) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -96,45 +95,21 @@ export default function BuziosPage() {
         setError(null);
         
         try {
-            const deductionResult = await deductCredit(currentUser.uid, READING_COST);
-            if (!deductionResult.success) {
-                toast({
-                    title: t('insufficientCreditsTitle'),
-                    description: deductionResult.message || t('creditDeductionFailedError'),
-                    variant: "destructive",
-                });
-                setIsLoading(false);
-                setReadingStarted(false);
-                return;
-            }
-            await refreshUserProfile();
-
-            const buziosResult = await interpretBuziosReading({ query });
-            setResult(buziosResult);
+            const buziosResult = await interpretBuziosReading({ query, userId: userProfile.uid });
             
-            // if (buziosResult.interpretation) {
-            //   await saveReading(currentUser.uid, {
-            //       type: 'buzios',
-            //       query: query,
-            //       mainOdu: buziosResult.mainOdu,
-            //       complementaryOdus: buziosResult.complementaryOdus,
-            //       interpretation: buziosResult.interpretation,
-            //       complementaryInterpretation: buziosResult.complementaryInterpretation,
-            //       finalMessage: buziosResult.finalMessage,
-            //       imageUri: buziosResult.imageUri,
-            //   });
-            // }
-
+            await refreshUserProfile();
+            setResult(buziosResult);
             toast({ title: "Tiragem Realizada!", description: "Os búzios revelaram sua mensagem." });
 
         } catch (err: any) {
             console.error("Error in Búzios reading process:", err);
             const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
             setError(errorMessage);
+            setReadingStarted(false); // allow re-try
         } finally {
             setIsLoading(false);
         }
-    }, 4000); // Animation duration increased from 2500ms to 4000ms
+    }, 4000); // Animation duration
   };
 
   const handleReset = () => {
@@ -280,7 +255,7 @@ export default function BuziosPage() {
                       />
                     </div>
                     <div className="text-center text-sm font-semibold text-muted-foreground">
-                      {creditsLoading ? (
+                      {authLoading ? (
                         <Skeleton className="h-5 w-40 mx-auto" />
                       ) : (
                         t('creditsAvailable', { count: creditsBalance })
@@ -291,7 +266,7 @@ export default function BuziosPage() {
                     <Button 
                       type="submit"
                       className="w-full text-lg py-6" 
-                      disabled={isLoading || isCasting || creditsLoading || !query.trim() || !hasSufficientCredits}
+                      disabled={isLoading || isCasting || authLoading || !query.trim() || !hasSufficientCredits}
                     >
                       <Dices className="mr-2 h-5 w-5" />
                       Jogar Búzios (-{READING_COST} {t('creditsUnit')})

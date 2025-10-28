@@ -11,8 +11,12 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
+import { deductCredit } from '@/services/creditService';
+
+const READING_COST = 3;
 
 const InterpretBuziosReadingInputSchema = z.object({
+  userId: z.string().describe("The user's unique ID."),
   query: z.string().describe('The user query or context for the Búzios reading.'),
 });
 export type InterpretBuziosReadingInput = z.infer<typeof InterpretBuziosReadingInputSchema>;
@@ -111,14 +115,19 @@ const interpretBuziosReadingFlow = ai.defineFlow(
     inputSchema: InterpretBuziosReadingInputSchema,
     outputSchema: InterpretBuziosReadingOutputSchema,
   },
-  async (input) => {
-    const maxRetries = 3;
-    // 1. Simulate the cast
+  async ({ userId, query }) => {
+    // 1. Deduct credits
+    const deductionResult = await deductCredit(userId, READING_COST);
+    if (!deductionResult.success) {
+      throw new Error(deductionResult.message);
+    }
+    
+    // 2. Simulate the cast
     const { mainOdu, complementaryOdus } = getRandomOdus();
     
-    // 2. Generate the interpretation based on the cast
+    // 3. Generate the interpretation based on the cast
     const { output } = await buziosInterpretationPrompt({
-      query: input.query,
+      query: query,
       mainOdu,
       complementaryOdus,
     });
@@ -127,7 +136,8 @@ const interpretBuziosReadingFlow = ai.defineFlow(
       throw new Error("Failed to generate Búzios interpretation text.");
     }
     
-    // 3. Generate the image with retry logic
+    // 4. Generate the image with retry logic
+    const maxRetries = 3;
     let media;
     let imageAttempt = 0;
     while (imageAttempt < maxRetries) {
@@ -159,7 +169,7 @@ const interpretBuziosReadingFlow = ai.defineFlow(
       }
     }
     
-    // 4. Return combined results
+    // 5. Return combined results
     return {
       mainOdu,
       complementaryOdus,
@@ -170,7 +180,3 @@ const interpretBuziosReadingFlow = ai.defineFlow(
     };
   }
 );
-
-    
-
-

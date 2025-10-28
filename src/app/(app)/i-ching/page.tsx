@@ -1,4 +1,3 @@
-
 // src/app/(app)/i-ching/page.tsx
 'use client';
 
@@ -15,7 +14,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading } from '@/services/readingService';
-import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AdSlot } from '@/components/AdSlot';
@@ -99,9 +97,10 @@ export default function IChingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, refreshUserProfile, loading: authLoading } = useAuth();
+  const userProfile = currentUser;
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = userProfile?.credits?.balance ?? 0;
   
   const hexagramInfo = useMemo(() => {
     if (lines.length < 6) return null;
@@ -123,36 +122,17 @@ export default function IChingPage() {
         }
 
         try {
-          if (!currentUser) throw new Error(t('mustBeLoggedInToRead'));
+          if (!userProfile) throw new Error(t('mustBeLoggedInToRead'));
           
-          const deductionResult = await deductCredit(currentUser.uid, READING_COST);
-          if (!deductionResult.success) {
-            toast({
-                title: t('insufficientCreditsTitle'),
-                description: deductionResult.message || t('creditDeductionFailedError'),
-                variant: "destructive",
-            });
-            setIsLoading(false);
-            return;
-          }
-          await refreshUserProfile();
+          const iChingResult = await interpretIChingReading({ 
+            userId: userProfile.uid,
+            query, 
+            hexagram: hexagramData.hexagram, 
+            changingLines: hexagramData.changingLines 
+          });
 
-          const iChingResult = await interpretIChingReading({ query, hexagram: hexagramData.hexagram, changingLines: hexagramData.changingLines });
+          await refreshUserProfile();
           setResult(iChingResult);
-          
-          // const readingToSave: Omit<IChingReadingData, 'interpretationTimestamp'> = {
-          //   type: 'i-ching',
-          //   query,
-          //   hexagram: hexagramData.hexagram,
-          //   futureHexagram: hexagramData.futureHexagram,
-          //   changingLines: hexagramData.changingLines,
-          //   interpretation: iChingResult.interpretation,
-          //   advice: iChingResult.advice,
-          //   changingLinesInterpretation: iChingResult.changingLinesInterpretation,
-          //   imageUri: iChingResult.imageUri,
-          //   meditationVerse: iChingResult.meditationVerse,
-          // };
-          // await saveReading(currentUser.uid, readingToSave);
           toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
 
         } catch (err: any) {
@@ -192,7 +172,7 @@ export default function IChingPage() {
   };
 
   const handleStartReading = () => {
-    if (!currentUser) {
+    if (!userProfile) {
         toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
         return;
     }
@@ -201,7 +181,7 @@ export default function IChingPage() {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
-    if (creditsLoading) return;
+    if (authLoading) return;
     if (creditsBalance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
@@ -266,7 +246,7 @@ export default function IChingPage() {
                                         />
                                     </div>
                                     <div className="text-center text-sm font-semibold text-muted-foreground">
-                                        {creditsLoading ? (
+                                        {authLoading ? (
                                             <Skeleton className="h-5 w-40 mx-auto" />
                                         ) : (
                                             t('creditsAvailable', { count: creditsBalance })
@@ -274,7 +254,7 @@ export default function IChingPage() {
                                     </div>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button type="submit" className="w-full text-lg py-6" disabled={creditsLoading || !query.trim()}>
+                                    <Button type="submit" className="w-full text-lg py-6" disabled={authLoading || !query.trim()}>
                                         <Dices className="mr-2 h-5 w-5" />
                                         Iniciar Leitura (-{READING_COST} {t('creditsUnit')})
                                     </Button>

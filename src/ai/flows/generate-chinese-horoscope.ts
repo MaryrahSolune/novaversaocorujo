@@ -15,6 +15,9 @@ import {
     ChineseHoroscopeOutputSchema 
 } from '@/lib/horoscope-types';
 import { z } from 'zod';
+import { deductCredit } from '@/services/creditService';
+
+const CHINESE_HOROSCOPE_COST = 4;
 
 export type { GenerateChineseHoroscopeInput, ChineseHoroscopeOutput };
 
@@ -24,7 +27,7 @@ export async function generateChineseHoroscope(input: GenerateChineseHoroscopeIn
 }
 
 // Internal schema to include the current year's zodiac animal
-const InternalPromptInputSchema = GenerateChineseHoroscopeInputSchema.extend({
+const InternalPromptInputSchema = GenerateChineseHoroscopeInputSchema.omit({ userId: true }).extend({
   currentYearZodiac: z.object({
       animal: z.string(),
       element: z.string(),
@@ -72,8 +75,14 @@ const generateChineseHoroscopeFlow = ai.defineFlow(
     inputSchema: GenerateChineseHoroscopeInputSchema,
     outputSchema: ChineseHoroscopeOutputSchema,
   },
-  async (input) => {
-    // Get the current year's zodiac information
+  async ({ userId, ...input }) => {
+    // 1. Deduct credits first
+    const deductionResult = await deductCredit(userId, CHINESE_HOROSCOPE_COST);
+    if (!deductionResult.success) {
+      throw new Error(deductionResult.message);
+    }
+
+    // 2. Get the current year's zodiac information
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
     const currentMonth = String(currentDate.getMonth() + 1).padStart(2, '0');
@@ -82,6 +91,7 @@ const generateChineseHoroscopeFlow = ai.defineFlow(
     
     const currentYearZodiac = await getChineseZodiac(todayDateString);
 
+    // 3. Generate content
     let output;
     const maxRetries = 3;
     let attempt = 0;

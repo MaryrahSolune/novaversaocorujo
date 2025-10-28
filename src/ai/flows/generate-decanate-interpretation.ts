@@ -12,8 +12,12 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { getZodiacSignAndDecanate } from '@/services/astrologyService';
+import { deductCredit } from '@/services/creditService';
+
+const DECANATE_READING_COST = 4;
 
 const GenerateDecanateInterpretationInputSchema = z.object({
+  userId: z.string().describe("The user's unique ID."),
   birthDate: z.string().describe("The user's birth date in YYYY-MM-DD format."),
 });
 export type GenerateDecanateInterpretationInput = z.infer<typeof GenerateDecanateInterpretationInputSchema>;
@@ -71,21 +75,27 @@ const generateDecanateFlow = ai.defineFlow(
     inputSchema: GenerateDecanateInterpretationInputSchema,
     outputSchema: DecanateInterpretationOutputSchema,
   },
-  async (input) => {
-    // 1. Determine the decanate from the birth date.
-    const decanateInfo = await getZodiacSignAndDecanate(input.birthDate);
+  async ({ userId, birthDate }) => {
+    // 1. Deduct credits first
+    const deductionResult = await deductCredit(userId, DECANATE_READING_COST);
+    if (!deductionResult.success) {
+      throw new Error(deductionResult.message);
+    }
+    
+    // 2. Determine the decanate from the birth date.
+    const decanateInfo = await getZodiacSignAndDecanate(birthDate);
     if (!decanateInfo) {
       throw new Error("Could not determine the zodiac sign and decanate for the provided date.");
     }
     
-    // 2. Generate the interpretation using the decanate info.
+    // 3. Generate the interpretation using the decanate info.
     const { output } = await decanateInterpretationPrompt(decanateInfo);
 
     if (!output) {
       throw new Error("The AI failed to generate a decanate interpretation.");
     }
 
-    // 3. Return the combined result.
+    // 4. Return the combined result.
     return {
       sign: decanateInfo.sign,
       decanate: decanateInfo.decanate,

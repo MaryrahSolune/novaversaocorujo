@@ -12,8 +12,12 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import type { Hexagram } from '@/lib/i-ching-data';
+import { deductCredit } from '@/services/creditService';
+
+const READING_COST = 3;
 
 const InterpretIChingReadingInputSchema = z.object({
+  userId: z.string().describe("The user's unique ID."),
   query: z.string().describe('The user query or context for the reading.'),
   hexagram: z.object({
     number: z.number(),
@@ -54,7 +58,7 @@ export async function interpretIChingReading(input: InterpretIChingReadingInput)
 
 const iChingInterpretationPrompt = ai.definePrompt({
     name: 'iChingInterpretationPrompt',
-    input: { schema: InterpretIChingReadingInputSchema },
+    input: { schema: InterpretIChingReadingInputSchema.omit({ userId: true }) },
     output: { schema: z.object({
       interpretation: z.string().describe("A interpretação geral do hexagrama, conectando seu simbolismo à situação do consulente."),
       advice: z.string().describe("Um conselho espiritual/prático sobre como aplicar a sabedoria do hexagrama na vida, focado em atitudes e virtudes."),
@@ -102,10 +106,16 @@ const interpretIChingReadingFlow = ai.defineFlow(
     inputSchema: InterpretIChingReadingInputSchema,
     outputSchema: InterpretIChingReadingOutputSchema,
   },
-  async (input) => {
+  async ({ userId, ...input }) => {
+    // 1. Deduct credits
+    const deductionResult = await deductCredit(userId, READING_COST);
+    if (!deductionResult.success) {
+      throw new Error(deductionResult.message);
+    }
+    
     const maxRetries = 3;
 
-    // 1. Generate text interpretation with retry logic
+    // 2. Generate text interpretation with retry logic
     let promptOutput;
     let textAttempt = 0;
     while (textAttempt < maxRetries) {
@@ -128,7 +138,7 @@ const interpretIChingReadingFlow = ai.defineFlow(
         throw new Error('Failed to generate I Ching interpretation after multiple retries.');
     }
 
-    // 2. Generate the image with retry logic
+    // 3. Generate the image with retry logic
     let media;
     let imageAttempt = 0;
     while (imageAttempt < maxRetries) {
@@ -160,7 +170,7 @@ const interpretIChingReadingFlow = ai.defineFlow(
         }
     }
 
-    // 3. Return combined results
+    // 4. Return combined results
     return {
       interpretation: promptOutput.interpretation,
       advice: promptOutput.advice,

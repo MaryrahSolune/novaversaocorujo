@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 // Input for the main flow
 export const GenerateChineseHoroscopeInputSchema = z.object({
+  userId: z.string().describe("The user's unique ID."),
   birthYear: z.number().describe("The user's year of birth."), // This is kept for the prompt but calculation now uses birthDate
   zodiacInfo: z.object({
       animal: z.string(),
