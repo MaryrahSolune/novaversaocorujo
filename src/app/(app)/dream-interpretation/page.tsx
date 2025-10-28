@@ -104,7 +104,6 @@ export default function DreamInterpretationPage() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     
-    // Validations first
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToInterpret'), variant: 'destructive' });
       return;
@@ -114,6 +113,19 @@ export default function DreamInterpretationPage() {
       toast({ title: t('noDreamErrorTitle'), description: t('dreamDescriptionTooShortError'), variant: 'destructive' });
       return;
     }
+
+    // A verificação de crédito agora é feita implicitamente pelo fluxo de backend
+    // A verificação no frontend é apenas para feedback visual
+    if (creditsBalance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsForDreamDescription'),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>
+        });
+        return;
+    }
+
 
     setIsLoading(true);
     setError(null);

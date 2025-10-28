@@ -1,4 +1,3 @@
-
 // src/components/AppHeader.tsx
 'use client';
 
@@ -73,7 +72,7 @@ export const LanguageSwitcher = () => {
 
 
 export default function AppHeader() {
-  const { currentUser, logout, loading: authLoading, userCredits, creditsLoading } = useAuth();
+  const { currentUser, logout, loading: authLoading } = useAuth();
   const { t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
@@ -111,7 +110,8 @@ export default function AppHeader() {
   const showAuthLinks = !currentUser;
   const showAppMenu = currentUser && !isAdmin && !onAuthPage;
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
+  const creditsLoading = authLoading || !isClient;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">

@@ -34,7 +34,7 @@ const freeCreditPackage = (t: Function) => ({
 export default function CreditsPage() {
   const { t, locale } = useLanguage();
   const { toast } = useToast();
-  const { currentUser, userCredits, refreshUserProfile } = useAuth();
+  const { currentUser, refreshUserProfile } = useAuth();
   const [claimingFreeCredit, setClaimingFreeCredit] = useState(false);
   const [purchasingPackageId, setPurchasingPackageId] = useState<number | null>(null);
 
@@ -48,6 +48,7 @@ export default function CreditsPage() {
 
   const packages = creditPackagesData(t);
   const freePackage = freeCreditPackage(t);
+  const freeCreditClaimed = currentUser?.credits?.freeCreditClaimed ?? false;
 
 
   const handlePurchase = async (pkg: { id: number, priceId?: string }) => {
@@ -105,7 +106,7 @@ export default function CreditsPage() {
       return;
     }
 
-    if (userCredits?.freeCreditClaimed) {
+    if (freeCreditClaimed) {
       toast({
         title: t('mysticInsights'),
         description: t('freeCreditAlreadyClaimedToast'),
@@ -213,10 +214,10 @@ export default function CreditsPage() {
                     onClick={() => handleFreeCreditClaim(freePackage.credits)}
                     className="w-full text-lg py-3"
                     variant={'default'}
-                    disabled={isProcessing || !isClient || !!userCredits?.freeCreditClaimed}
+                    disabled={isProcessing || !isClient || freeCreditClaimed}
                   >
                     {claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                    {isClient && userCredits?.freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')}
+                    {isClient && freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')}
                   </Button>
                 </CardFooter>
               </Card>
