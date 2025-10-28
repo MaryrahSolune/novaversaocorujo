@@ -1,10 +1,9 @@
-
 // src/services/creditService.ts
 'use server';
 
 import { rtdb } from '@/lib/firebase';
 import { ref, runTransaction, get } from 'firebase/database';
-import type { UserProfileData } from './userService';
+import { getUserProfile, type UserProfileData } from './userService';
 
 // Re-exporta o tipo para uso em outros serviços
 export type UserCreditsData = UserProfileData['credits'];
@@ -37,7 +36,6 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
             if (currentBalance >= amount) {
                 // Se houver, retorna o novo estado para ser escrito no banco de dados.
                 const newCredits: UserCreditsData = {
-                    ...currentCredits,
                     balance: currentBalance - amount,
                     freeCreditClaimed: currentCredits?.freeCreditClaimed ?? false, // Mantém o estado anterior
                 };
@@ -143,5 +141,3 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
         throw error;
     }
 }
-
-    

@@ -35,7 +35,7 @@ export default function DreamInterpretationPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -44,7 +44,7 @@ export default function DreamInterpretationPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredContent, setFilteredContent] = useState('');
 
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
 
   const normalizeText = (text: string) => {
     if (!text) return '';
@@ -109,7 +109,7 @@ export default function DreamInterpretationPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToInterpret'), variant: 'destructive' });
       return;
     }
-    if (isLoading || creditsLoading) return;
+    if (isLoading || authLoading) return;
     if (!dreamDescription.trim() || dreamDescription.trim().length < 10) {
       toast({ title: t('noDreamErrorTitle'), description: t('dreamDescriptionTooShortError'), variant: 'destructive' });
       return;
@@ -195,7 +195,7 @@ export default function DreamInterpretationPage() {
                 />
               </div>
               <div className="text-center text-sm font-semibold text-muted-foreground">
-                {creditsLoading ? (
+                {authLoading ? (
                   <Skeleton className="h-5 w-40 mx-auto" />
                 ) : (
                   t('creditsAvailable', { count: creditsBalance })
@@ -206,9 +206,9 @@ export default function DreamInterpretationPage() {
               <Button 
                 type="submit"
                 className="w-full text-lg py-6"
-                disabled={isLoading || creditsLoading || !dreamDescription.trim() || creditsBalance < READING_COST}
+                disabled={isLoading || authLoading || !dreamDescription.trim() || creditsBalance < READING_COST}
               >
-                {isLoading || creditsLoading ? (
+                {isLoading || authLoading ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     {t('generatingDreamInterpretationButton')}
@@ -282,7 +282,7 @@ export default function DreamInterpretationPage() {
                 </AccordionItem>
               </Accordion>
           </div>
-          <img src="/img/olho.gif" alt="Olho místico" className="mt-8 mx-auto block w-full max-w-2xl h-auto" />
+          <img src="/img/olho.gif" alt="Olho místico" className="mt-8 mx-auto block w-full max-w-2xl h-auto" data-ai-hint="mystical eye gif"/>
     </>
   );
 

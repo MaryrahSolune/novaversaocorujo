@@ -2,7 +2,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, update, remove, runTransaction } from 'firebase/database';
+import { ref, set, get, update, remove } from 'firebase/database';
 
 // Define as interfaces aqui para serem usadas por outros serviços se necessário
 export interface UserCreditsData {
@@ -29,41 +29,11 @@ export interface UserProfileData {
   } | null;
   role: 'user' | 'admin';
   birthChart?: BirthChartData;
-  credits?: UserCreditsData;
-  dailyRewardStreak?: number;
-  lastClaimTimestamp?: number;
+  credits: UserCreditsData;
+  dailyRewardStreak: number;
+  lastClaimTimestamp: number;
 }
 
-
-/**
- * ETAPA DE CRIAÇÃO DO USUÁRIO - Inicialização de Créditos
- * Cria a estrutura inicial de créditos para um novo usuário.
- * Esta função é chamada internamente por `createUserProfile` e garante que todo novo usuário
- * tenha a sub-estrutura `/credits` corretamente configurada em seu perfil no banco de dados.
- * @param uid - O ID do usuário.
- * @returns Uma promessa que resolve quando os créditos são inicializados.
- */
-async function initializeUserCredits(uid: string): Promise<void> {
-  const creditsRef = ref(rtdb, `users/${uid}/credits`);
-  try {
-    // Usando uma transação para garantir que não sobrescrevemos dados existentes.
-    await runTransaction(creditsRef, (currentData) => {
-      if (currentData === null) {
-        // Se o nó de créditos não existe, cria a estrutura completa.
-        return {
-          balance: 10, // Saldo inicial
-          freeCreditClaimed: false,
-          lastClaimTimestamp: 0,
-        };
-      }
-      // Se já existe, não faz nada para não sobrescrever o saldo atual.
-      return; 
-    });
-  } catch (error) {
-    console.error("Erro ao inicializar créditos do usuário:", error);
-    throw new Error("Falha ao inicializar créditos do usuário.");
-  }
-}
 
 /**
  * Cria o perfil completo para um novo usuário no Realtime Database, incluindo a estrutura de créditos.
@@ -72,8 +42,7 @@ async function initializeUserCredits(uid: string): Promise<void> {
 export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // Perfil sem os créditos, que serão criados em uma função separada e segura.
-    const initialUserData: Omit<UserProfileData, 'credits'> = { 
+    const initialUserData: UserProfileData = { 
         displayName: displayName,
         email: email,
         createdAt: Date.now(),
@@ -81,15 +50,17 @@ export async function createUserProfile(uid: string, displayName: string, email:
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
         dailyRewardStreak: 0,
         lastClaimTimestamp: 0,
+        credits: {
+          balance: 10,
+          freeCreditClaimed: false,
+          lastClaimTimestamp: 0
+        }
     };
 
     try {
-        // Primeiro, cria o perfil básico do usuário.
         await set(userRef, initialUserData);
-        // Em seguida, chama a função para inicializar os créditos de forma segura.
-        await initializeUserCredits(uid);
     } catch (error) {
-        console.error("Erro ao criar perfil de usuário e inicializar créditos:", error);
+        console.error("Erro ao criar perfil de usuário:", error);
         throw new Error("Falha ao criar o perfil do usuário.");
     }
 }
