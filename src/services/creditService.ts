@@ -126,24 +126,25 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
   const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
   try {
     const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
+      // A transação pode ser chamada com 'null' na primeira vez.
       const balance = Number(currentBalance) || 0;
-      if (balance < amount) {
-        // Abortar a transação retornando undefined
-        return undefined;
+      if (balance >= amount) {
+        return balance - amount;
       }
-      return balance - amount;
+      // Retornar 'undefined' aborta a transação.
+      return undefined;
     });
 
     if (result.committed) {
-       return { success: true, message: "Credit deducted successfully.", newBalance: result.snapshot.val() };
+       return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
     } else {
-       // A transação foi abortada por falta de créditos
-      return { success: false, message: `Créditos insuficientes. Necessário: ${amount}.` };
+       // A transação foi abortada, o que significa que o saldo era insuficiente.
+      return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas, mas só tem o que parece ser um saldo insuficiente.` };
     }
 
   } catch (error: any) {
-    console.error("Error deducting credit:", error);
-    return { success: false, message: error.message || "An error occurred while deducting credit." };
+    console.error("Erro ao deduzir crédito:", error);
+    return { success: false, message: error.message || "Ocorreu um erro ao deduzir o crédito." };
   }
 }
 
