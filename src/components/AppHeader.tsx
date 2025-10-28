@@ -73,8 +73,7 @@ export const LanguageSwitcher = () => {
 
 
 export default function AppHeader() {
-  const { currentUser, logout, loading: authLoading } = useAuth();
-  const userProfile = currentUser; // Simplificação
+  const { currentUser, logout, loading: authLoading, userCredits, creditsLoading } = useAuth();
   const { t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
@@ -98,7 +97,7 @@ export default function AppHeader() {
     return 'MI';
   };
 
-  const isAdmin = userProfile?.role === 'admin';
+  const isAdmin = currentUser?.role === 'admin';
   
   // Dynamic logo link logic
   let logoLink = "/"; // Default for logged-out users
@@ -112,8 +111,7 @@ export default function AppHeader() {
   const showAuthLinks = !currentUser;
   const showAppMenu = currentUser && !isAdmin && !onAuthPage;
   
-  const creditsBalance = currentUser?.credits?.balance ?? 0;
-  const creditsLoading = authLoading;
+  const creditsBalance = userCredits?.balance ?? 0;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -140,16 +138,12 @@ export default function AppHeader() {
                     )}
                 </Link>
                 </Button>
-                <Button asChild variant="default" size="lg" className="relative overflow-hidden group">
-                  <Link href="/credits" className="w-48 h-12">
-                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary/80 via-secondary to-accent/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary/80 via-secondary to-accent/70 animate-button-shine"></span>
-                    <div className="relative z-10 flex items-center justify-center w-full h-full">
-                       <span className="font-bold text-primary-foreground text-base tracking-wide uppercase mr-4">
-                        {t('buyCreditsButton')}
-                       </span>
-                       <StarIcon className="h-6 w-6 text-yellow-300" style={{filter: 'drop-shadow(0 0 5px rgba(253, 224, 71, 0.7))'}}/>
-                    </div>
+                <Button asChild>
+                  <Link href="/credits">
+                    <span className="font-bold text-primary-foreground text-base tracking-wide uppercase mr-2">
+                      {t('buyCreditsButton')}
+                    </span>
+                    <StarIcon className="h-5 w-5 text-yellow-300"/>
                   </Link>
                 </Button>
             </div>
@@ -232,12 +226,12 @@ export default function AppHeader() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                     <Avatar className="h-8 w-8">
-                      {userProfile?.avatar ? (
-                        <IconAvatar iconName={userProfile.avatar.iconName} gradientName={userProfile.avatar.gradient} className="h-full w-full" />
+                      {currentUser.avatar ? (
+                        <IconAvatar iconName={currentUser.avatar.iconName} gradientName={currentUser.avatar.gradient} className="h-full w-full" />
                       ) : (
                         <>
-                          <AvatarImage src={userProfile?.photoURL || undefined} alt={userProfile?.displayName || userProfile?.email || 'User'} />
-                          <AvatarFallback>{getInitials(userProfile?.displayName, userProfile?.email)}</AvatarFallback>
+                          <AvatarImage src={currentUser?.photoURL || undefined} alt={currentUser?.displayName || currentUser?.email || 'User'} />
+                          <AvatarFallback>{getInitials(currentUser?.displayName, currentUser?.email)}</AvatarFallback>
                         </>
                       )}
                     </Avatar>
@@ -247,10 +241,10 @@ export default function AppHeader() {
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-medium leading-none">
-                        {userProfile?.displayName || userProfile?.email?.split('@')[0]}
+                        {currentUser?.displayName || currentUser?.email?.split('@')[0]}
                       </p>
                       <p className="text-xs leading-none text-muted-foreground">
-                        {userProfile?.email}
+                        {currentUser?.email}
                       </p>
                     </div>
                   </DropdownMenuLabel>

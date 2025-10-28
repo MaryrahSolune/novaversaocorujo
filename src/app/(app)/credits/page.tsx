@@ -18,7 +18,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { ShellButton } from '@/components/ShellButton'; // Importa o ShellButton
 
 
 const creditPackagesData = (t: Function) => [
