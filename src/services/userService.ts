@@ -3,7 +3,7 @@
 
 import { rtdb } from '@/lib/firebase';
 import { ref, set, get, update, remove } from 'firebase/database';
-import type { UserCreditsData } from './creditService';
+import { initializeUserCredits, type UserCreditsData } from './creditService';
 
 export interface BirthChartData {
   name: string;
@@ -42,17 +42,18 @@ export async function createUserProfile(uid: string, displayName: string, email:
         createdAt: Date.now(),
         role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
-        dailyRewardStreak: 0,
-        lastClaimTimestamp: 0,
-        credits: {
-          balance: 10,
-          freeCreditClaimed: false,
-        }
     };
 
     try {
         await set(userRef, initialUserData);
-        return initialUserData;
+        // Após criar o perfil básico, inicializa os créditos
+        await initializeUserCredits(uid);
+        
+        // Retorna o perfil completo com os créditos iniciais
+        const fullProfile = await getUserProfile(uid);
+        if (!fullProfile) throw new Error("Failed to retrieve newly created profile");
+        return fullProfile;
+
     } catch (error) {
         console.error("Error creating user profile in RTDB:", error);
         throw error;

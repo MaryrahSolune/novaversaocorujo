@@ -143,7 +143,7 @@ export default function DreamInterpretationPage() {
               description: deductionResult.message || t('creditDeductionFailedError'),
               variant: "destructive",
           });
-          setIsLoading(false);
+          setIsLoading(false); // Stop loading if deduction fails
           return;
       }
       await refreshUserProfile();

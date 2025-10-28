@@ -70,31 +70,33 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
  * @returns Um objeto indicando o sucesso ou falha da operação.
  */
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
-  const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
-  try {
-    const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
-      // A transação pode ser chamada com 'null' na primeira vez se o nó não existir.
-      const balance = Number(currentBalance) || 0;
-      if (balance >= amount) {
-        // Se houver saldo, retorna o novo valor para ser escrito no banco de dados.
-        return balance - amount;
-      }
-      // Retornar 'undefined' aborta a transação, pois o saldo é insuficiente.
-      return undefined;
-    });
+    const creditsBalanceRef = ref(rtdb, `users/${uid}/credits/balance`);
+    try {
+        const result = await runTransaction(creditsBalanceRef, (currentBalance) => {
+            // A transação pode ser chamada com 'null' na primeira vez se o nó não existir.
+            // Tratamos 'null' como 0.
+            const balance = currentBalance === null ? 0 : Number(currentBalance);
+            
+            if (balance >= amount) {
+                // Se houver saldo, retorna o novo valor para ser escrito no banco de dados.
+                return balance - amount;
+            }
+            // Retornar 'undefined' aborta a transação, pois o saldo é insuficiente.
+            return;
+        });
 
-    if (result.committed) {
-      // A transação foi bem-sucedida.
-      return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
-    } else {
-      // A transação foi abortada, o que significa que o saldo era insuficiente.
-      return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
+        if (result.committed) {
+            // A transação foi bem-sucedida.
+            return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val() };
+        } else {
+            // A transação foi abortada, o que significa que o saldo era insuficiente.
+            return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
+        }
+
+    } catch (error: any) {
+        console.error("Erro ao deduzir crédito:", error);
+        return { success: false, message: error.message || "Ocorreu um erro ao deduzir o crédito." };
     }
-
-  } catch (error: any) {
-    console.error("Erro ao deduzir crédito:", error);
-    return { success: false, message: error.message || "Ocorreu um erro ao deduzir o crédito." };
-  }
 }
 
 // ---- Funções Auxiliares ----

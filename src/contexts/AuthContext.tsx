@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useState, useCallback, ReactNode 
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { getUserProfile, createUserProfile, type UserProfileData } from '@/services/userService';
-import type { UserCreditsData } from '@/services/creditService';
+import { getUserCredits, type UserCreditsData } from '@/services/creditService';
 import { useRouter } from 'next/navigation';
 
 // A estrutura do usuário que será usada em toda a aplicação.
@@ -14,12 +14,12 @@ export type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
   currentUser: CurrentUserType | null;
+  userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean; 
   login: (email: string, password_DO_NOT_USE: string) => Promise<void>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
-  userCredits: UserCreditsData | null;
   refreshUserProfile: () => Promise<void>;
 }
 
@@ -27,54 +27,64 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
+  const [userCredits, setUserCredits] = useState<UserCreditsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [creditsLoading, setCreditsLoading] = useState(true);
   const router = useRouter();
 
-  // Função para carregar o perfil do usuário usando o UID.
-  const loadUserProfile = useCallback(async (user: User) => {
+  // Função para carregar o perfil completo do usuário e seus créditos.
+  const loadUserData = useCallback(async (user: User) => {
+    setLoading(true);
+    setCreditsLoading(true);
     try {
-      const userProfileData = await getUserProfile(user.uid);
-      if (userProfileData) {
-        setCurrentUser({ ...userProfileData, uid: user.uid });
+      const profile = await getUserProfile(user.uid);
+      if (profile) {
+        setCurrentUser({ ...profile, uid: user.uid });
+        // O perfil do RTDB já contém os créditos, então podemos usá-los diretamente
+        // e, se necessário, buscar separadamente como fallback.
+        const credits = profile.credits || await getUserCredits(user.uid);
+        setUserCredits(credits);
       } else {
-        console.warn(`Perfil para o UID ${user.uid} não encontrado. O usuário pode ter sido recém-criado.`);
+        // Isso pode acontecer se o perfil ainda não foi criado no RTDB.
+        console.warn(`Perfil para o UID ${user.uid} não encontrado.`);
         setCurrentUser(null);
+        setUserCredits(null);
       }
     } catch (error) {
-      console.error("Erro ao carregar o perfil do usuário:", error);
-      await signOut(auth);
+      console.error("Erro ao carregar dados do usuário:", error);
+      await signOut(auth); // Desloga em caso de erro para evitar estado inconsistente
       setCurrentUser(null);
+      setUserCredits(null);
+    } finally {
+      setLoading(false);
+      setCreditsLoading(false);
     }
   }, []);
 
   // Monitora o estado de autenticação do Firebase.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setLoading(true);
       if (user) {
-        await loadUserProfile(user);
+        await loadUserData(user);
       } else {
         setCurrentUser(null);
+        setUserCredits(null);
+        setLoading(false);
+        setCreditsLoading(false);
       }
-      setLoading(false);
     });
     return () => unsubscribe();
-  }, [loadUserProfile]);
+  }, [loadUserData]);
 
   const login = async (email: string, password_DO_NOT_USE: string) => {
     const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
     const user = userCredential.user;
     if (user) {
+        await loadUserData(user); // Carrega todos os dados após o login
+        // O redirecionamento pode ser feito após o carregamento dos dados
         const userProfile = await getUserProfile(user.uid);
-        if (userProfile) {
-            setCurrentUser({ ...userProfile, uid: user.uid });
-            const destination = userProfile.role === 'admin' ? '/admin' : '/dashboard';
-            router.replace(destination);
-        } else {
-             // Se o perfil não for encontrado, ainda desloga para evitar estado inconsistente
-            await signOut(auth);
-            throw new Error("Perfil de usuário não encontrado após o login.");
-        }
+        const destination = userProfile?.role === 'admin' ? '/admin' : '/dashboard';
+        router.replace(destination);
     }
   };
   
@@ -85,35 +95,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("Falha ao criar usuário na autenticação.");
     }
     
+    // Cria o perfil e depois carrega todos os dados
     await createUserProfile(user.uid, displayName, user.email);
-    // Após criar o perfil, carrega os dados e redireciona
-    const newUserProfile = await getUserProfile(user.uid);
-    if(newUserProfile) {
-      setCurrentUser({ ...newUserProfile, uid: user.uid });
-    }
+    await loadUserData(user);
     router.replace('/dashboard');
   };
 
   const logout = async () => {
     await signOut(auth);
     setCurrentUser(null);
+    setUserCredits(null);
     router.push('/login'); 
   };
 
   const refreshUserProfile = useCallback(async () => {
     const user = auth.currentUser;
     if (user) {
-      setLoading(true);
-      await loadUserProfile(user);
-      setLoading(false);
+      await loadUserData(user);
     }
-  }, [loadUserProfile]);
+  }, [loadUserData]);
 
   const value = {
     currentUser,
-    userCredits: currentUser?.credits || null,
+    userCredits,
     loading,
-    creditsLoading: loading,
+    creditsLoading,
     login,
     signup,
     logout,
