@@ -211,7 +211,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
 }
 
 export default function AstrologyPage() {
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
@@ -269,16 +269,7 @@ export default function AstrologyPage() {
         toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToRead'), variant: 'destructive' });
         return;
     }
-     if (creditsLoading) return;
-    if (creditsBalance < DECANATE_READING_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: DECANATE_READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
+    if (creditsLoading) return;
 
     setAnalysisType('decanate');
     setIsLoading(true);
@@ -292,22 +283,24 @@ export default function AstrologyPage() {
     setAstralImage(null);
 
     try {
-        const zodiacInfo = await getZodiacSignAndDecanate(dateString);
-        if (!zodiacInfo) {
-            throw new Error("Não foi possível determinar o signo para a data fornecida.");
-        }
-
         const deductionResult = await deductCredit(currentUser.uid, DECANATE_READING_COST);
         if (!deductionResult.success) {
             toast({
                 title: t('insufficientCreditsTitle'),
-                description: deductionResult.message || t('creditDeductionFailedError'),
+                description: deductionResult.message,
                 variant: "destructive",
+                action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
             });
             setIsLoading(false);
+            setAnalysisType(null); // Reset analysis type on failure
             return;
         }
-        await refreshUserProfile();
+        await refreshCredits();
+
+        const zodiacInfo = await getZodiacSignAndDecanate(dateString);
+        if (!zodiacInfo) {
+            throw new Error("Não foi possível determinar o signo para a data fornecida.");
+        }
 
         // Dispara todas as gerações em paralelo
         const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes, blessingRes] = await Promise.all([
@@ -326,7 +319,6 @@ export default function AstrologyPage() {
         setIsLoadingElement(false);
         setIsLoadingImage(false);
 
-
         toast({ title: "Análise Gerada!", description: "A sabedoria dos astros foi revelada." });
 
     } catch (err: any) {
@@ -339,7 +331,7 @@ export default function AstrologyPage() {
       setIsLoadingElement(false);
       setIsLoadingImage(false);
     }
-  }, [birthDate, currentUser, creditsLoading, creditsBalance, dailyTransits, toast, refreshUserProfile, t]);
+  }, [birthDate, currentUser, creditsLoading, dailyTransits, toast, refreshCredits, t]);
 
   const handleGenerateChineseHoroscope = useCallback(async () => {
     const dateString = birthDate;
@@ -352,15 +344,7 @@ export default function AstrologyPage() {
       return;
     }
     
-    if (creditsBalance < CHINESE_HOROSCOPE_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: CHINESE_HOROSCOPE_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
+    if (creditsLoading) return;
     
     setAnalysisType('chinese');
     setIsLoadingChineseHoroscope(true);
@@ -373,13 +357,15 @@ export default function AstrologyPage() {
         if (!deductionResult.success) {
             toast({
                 title: t('insufficientCreditsTitle'),
-                description: deductionResult.message || t('creditDeductionFailedError'),
+                description: deductionResult.message,
                 variant: "destructive",
+                action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
             });
             setIsLoadingChineseHoroscope(false);
+            setAnalysisType(null); // Reset analysis type on failure
             return;
         }
-        await refreshUserProfile();
+        await refreshCredits();
 
         const zodiacInfo = await getChineseZodiac(dateString);
 
@@ -404,7 +390,7 @@ export default function AstrologyPage() {
     } finally {
         setIsLoadingChineseHoroscope(false);
     }
-  }, [birthDate, currentUser, creditsBalance, refreshUserProfile, toast, t]);
+  }, [birthDate, currentUser, creditsLoading, refreshCredits, toast, t]);
 
   const handleReset = () => {
     setBirthDate('');

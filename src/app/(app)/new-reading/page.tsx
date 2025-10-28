@@ -1,4 +1,3 @@
-
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
@@ -43,7 +42,7 @@ export default function NewReadingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
 
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
@@ -77,16 +76,6 @@ export default function NewReadingPage() {
         return;
     }
 
-    if (creditsBalance < READING_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
-
     if (!imageDataUri || !imageContentType) {
       toast({ title: t('noImageErrorTitle'), description: t('noImageErrorDescription'), variant: 'destructive' });
       return;
@@ -104,13 +93,14 @@ export default function NewReadingPage() {
       if (!deductionResult.success) {
           toast({
               title: t('insufficientCreditsTitle'),
-              description: deductionResult.message || t('creditDeductionFailedError'),
+              description: deductionResult.message,
               variant: "destructive",
+              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
           return;
       }
-      await refreshUserProfile();
+      await refreshCredits();
 
       const input = { cardSpreadImage: imageDataUri, cardSpreadImageContentType: imageContentType, query };
       let result: InterpretationResult;
@@ -122,18 +112,6 @@ export default function NewReadingPage() {
       }
       
       setInterpretationResult(result);
-
-      // A funcionalidade de salvar leituras foi removida para reduzir custos.
-      // if (result.interpretation) {
-      //   const readingToSave: Omit<TarotReadingData | CiganoReadingData, 'interpretationTimestamp'> = {
-      //     type: readingType,
-      //     query: query,
-      //     cardSpreadImageUri: imageDataUri,
-      //     interpretationText: result.interpretation,
-      //     mandalaImageUri: result.mandalaImageUri,
-      //   };
-      //   await saveReading(currentUser.uid, readingToSave);
-      // }
 
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
     } catch (err: any) {

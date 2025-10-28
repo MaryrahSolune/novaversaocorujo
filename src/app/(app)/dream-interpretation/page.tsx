@@ -1,4 +1,3 @@
-
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
@@ -35,7 +34,7 @@ export default function DreamInterpretationPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -109,19 +108,8 @@ export default function DreamInterpretationPage() {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToInterpret'), variant: 'destructive' });
       return;
     }
-
-    if(creditsLoading) return;
-
-    const creditsBalance = userCredits?.balance ?? 0;
-    if (creditsBalance < READING_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
+    
+    if (creditsLoading) return;
 
     if (!dreamDescription.trim()) {
       toast({ title: t('noDreamErrorTitle'), description: t('noDreamErrorDescription'), variant: 'destructive' });
@@ -136,30 +124,27 @@ export default function DreamInterpretationPage() {
     setInterpretationResult(null);
 
     try {
+      // A lógica de cobrança agora é centralizada e segura.
+      // A função `deductCredit` já verifica o saldo antes de debitar.
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+      
+      // Se a dedução falhar (por saldo insuficiente ou outro erro), mostra um toast e para.
       if (!deductionResult.success) {
           toast({
               title: t('insufficientCreditsTitle'),
-              description: deductionResult.message || t('creditDeductionFailedError'),
+              description: deductionResult.message, // Mensagem de erro vem diretamente do serviço
               variant: "destructive",
+              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
-          setIsLoading(false); // Stop loading if deduction fails
+          setIsLoading(false);
           return;
       }
-      await refreshUserProfile();
+      
+      // Se a dedução for bem-sucedida, atualiza os créditos na tela e continua.
+      await refreshCredits();
 
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
-
-      // if (result && (result.storySegments.length > 0 || result.dictionaryInterpretation)) {
-      //   const dreamToSave: Omit<DreamInterpretationData, 'interpretationTimestamp'> = {
-      //     type: 'dream',
-      //     dreamDescription: dreamDescription,
-      //     interpretationSegments: result.storySegments,
-      //     dictionaryInterpretation: result.dictionaryInterpretation,
-      //   };
-      //   await saveReading(currentUser.uid, dreamToSave);
-      // }
       
       toast({ title: t('dreamInterpretationReadyTitle'), description: t('dreamInterpretationReadyDescription') });
     } catch (err: any) {

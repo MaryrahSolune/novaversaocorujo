@@ -13,13 +13,13 @@ export type CurrentUserType = UserProfileData & { uid: string };
 
 interface AuthContextType {
   currentUser: CurrentUserType | null;
-  userCredits: UserCreditsData | null; // Apenas os dados de crédito
+  userCredits: UserCreditsData | null;
   loading: boolean;
   creditsLoading: boolean; 
   login: (email: string, password_DO_NOT_USE: string) => Promise<void>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
-  refreshUserProfile: () => Promise<void>;
+  refreshCredits: () => Promise<void>; // Renomeado para maior clareza
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -113,7 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // ETAPA 4: ATUALIZAÇÃO DA INTERFACE
   // Esta função é chamada por outras partes da aplicação (ex: após deduzir um crédito)
   // para forçar a busca dos dados mais recentes do banco de dados.
-  const refreshUserProfile = useCallback(async () => {
+  const refreshCredits = useCallback(async () => {
     const user = auth.currentUser;
     if (user) {
       // Re-executa o carregamento de dados para garantir que a UI reflita o estado mais recente do DB.
@@ -129,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     signup,
     logout,
-    refreshUserProfile,
+    refreshCredits,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
