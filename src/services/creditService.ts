@@ -1,3 +1,4 @@
+
 // src/services/creditService.ts
 'use server';
 
@@ -26,27 +27,26 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
     const creditsRef = ref(rtdb, `users/${uid}/credits`);
 
     try {
-        const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData) => {
+        const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
             // A transação "bloqueia" este nó para evitar condições de corrida.
             
-            // Se o nó de créditos não existe ou está malformado, o usuário não tem saldo.
-            if (!currentCredits) {
-                // Se não há dados, trata o saldo como 0 e verifica.
-                // Como 0 < amount, a transação será abortada.
-                return; // Aborta a transação
-            }
-
-            const currentBalance = currentCredits.balance || 0;
+            // Se o nó de créditos não existe ou está malformado, trata o saldo como 0.
+            const currentBalance = currentCredits?.balance ?? 0;
 
             // Verifica se há saldo suficiente.
             if (currentBalance >= amount) {
                 // Se houver, retorna o novo estado para ser escrito no banco de dados.
-                currentCredits.balance -= amount;
-                return currentCredits;
+                const newCredits: UserCreditsData = {
+                    ...currentCredits,
+                    balance: currentBalance - amount,
+                    freeCreditClaimed: currentCredits?.freeCreditClaimed ?? false, // Mantém o estado anterior
+                };
+                return newCredits;
             } else {
                 // Retornar 'undefined' aborta a transação se o saldo for insuficiente.
                 // Isso é crucial para a segurança.
                 return;
+                
             }
         });
 
@@ -55,7 +55,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
             return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val()?.balance };
         } else {
             // A transação foi abortada (saldo insuficiente).
-            return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
+            return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas, mas possui apenas ${result.snapshot.val()?.balance ?? 0}.` };
         }
 
     } catch (error: any) {
@@ -143,3 +143,5 @@ export async function getUserCredits(uid: string): Promise<UserCreditsData | nul
         throw error;
     }
 }
+
+    

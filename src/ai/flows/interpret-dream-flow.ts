@@ -12,7 +12,7 @@ import { deductCredit } from '@/services/creditService'; // Importa a função d
 
 const READING_COST = 2; // Custo da interpretação
 
-const InterpretDreamInputSchema = z.object({
+export const InterpretDreamInputSchema = z.object({
   dreamDescription: z
     .string()
     .min(10, { message: 'A descrição do sonho deve ter pelo menos 10 caracteres.' })
@@ -49,7 +49,7 @@ const ProcessedStorySegmentSchema = z.union([
 export type ProcessedStorySegment = z.infer<typeof ProcessedStorySegmentSchema>;
 
 // Schema for the final output of the flow, containing both interpretation parts
-const InterpretDreamOutputSchema = z.object({
+export const InterpretDreamOutputSchema = z.object({
     storySegments: z.array(ProcessedStorySegmentSchema).describe("The main, narrative interpretation from the Prophet, broken into text and image segments."),
     dictionaryInterpretation: z.string().describe("The relevant entries found in the dream dictionary based on the user's dream description. This should be displayed separately."),
 });
@@ -213,3 +213,5 @@ const interpretDreamFlow = ai.defineFlow(
     };
   }
 );
+
+    

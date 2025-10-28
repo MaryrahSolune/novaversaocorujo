@@ -205,7 +205,7 @@ export default function DreamInterpretationPage() {
               <Button 
                 type="submit"
                 className="w-full text-lg py-6"
-                disabled={isLoading || creditsLoading || !dreamDescription.trim()}
+                disabled={isLoading || creditsLoading || !dreamDescription.trim() || creditsBalance < READING_COST}
               >
                 {isLoading || creditsLoading ? (
                   <>
@@ -347,7 +347,7 @@ export default function DreamInterpretationPage() {
             </Card>
         </div>
         )}
-         <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4 max-w-2xl mx-auto">
+         <div className="text-center space-y-4 sm:flex sm:justify-center sm:gap-4 max-w-2xl mx-auto">
               <Button onClick={handleReset} variant="outline" size="lg">
                   <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
               </Button>
@@ -393,3 +393,5 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
+
+    
