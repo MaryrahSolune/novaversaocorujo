@@ -1,3 +1,4 @@
+
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
@@ -13,7 +14,6 @@ import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Se
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading } from '@/services/readingService';
 import { getDictionaryLetterContent } from '@/services/dictionaryService';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -32,6 +32,8 @@ export default function DreamInterpretationPage() {
   const [interpretationResult, setInterpretationResult] = useState<InterpretDreamOutput | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [hasSubmitted, setHasSubmitted] = useState<boolean>(false); // Flag para evitar submissões múltiplas
+
   const { toast } = useToast();
   const { t } = useLanguage();
   const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
@@ -79,8 +81,6 @@ export default function DreamInterpretationPage() {
     }
 
     const normalizedQuery = normalizeText(searchQuery);
-    // This regex splits the text into definitions. It looks for a pattern that is likely to be a new term:
-    // A word starting with a capital letter (including accented ones), followed by a dash.
     const definitions = dictionaryContent.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*—)/);
     
     const foundDefinitions = definitions.filter(def => {
@@ -102,6 +102,8 @@ export default function DreamInterpretationPage() {
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (hasSubmitted) return; // Trava para execução única
+
     setError(null);
 
     if (!currentUser) {
@@ -121,6 +123,7 @@ export default function DreamInterpretationPage() {
     }
     
     setIsLoading(true);
+    setHasSubmitted(true);
     setInterpretationResult(null);
 
     try {
@@ -133,6 +136,7 @@ export default function DreamInterpretationPage() {
               action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
+          setHasSubmitted(false); // Libera para nova tentativa
           return;
       }
       
@@ -157,186 +161,72 @@ export default function DreamInterpretationPage() {
     setInterpretationResult(null);
     setIsLoading(false);
     setError(null);
+    setHasSubmitted(false); // Libera para nova consulta
   };
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
   
-  // Estrutura de renderização principal
-  return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-      <Button asChild variant="outline" size="sm" className="mb-6">
-        <Link href="/dashboard">
-            <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
-        </Link>
-      </Button>
-
-      {/* BLOCKS WILL BE RENDERED BASED ON STATE */}
-
-      {/* STATE 1: RESULT IS READY */}
-      {interpretationResult && !isLoading && (
-          <div className='space-y-8'>
-              <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
-                  <Card className="shadow-2xl bg-gradient-to-br from-accent/20 via-transparent to-secondary/20 backdrop-blur-md relative z-10">
-                  <CardHeader>
-                      <CardTitle className="text-2xl font-serif flex items-center">
-                      <BookOpenText className="h-7 w-7 mr-3 text-accent" />
-                      {t('yourPropheticInterpretationTitle')}
-                      </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                      {interpretationResult.storySegments.map((segment, index) => (
-                      <div key={index}>
-                          {segment.type === 'text' && segment.content && (
-                          <p className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
-                              {segment.content}
-                          </p>
-                          )}
-                          {segment.type === 'image' && segment.dataUri && (
-                          <div className="my-4 rounded-lg overflow-hidden shadow-lg animated-aurora-background">
-                              <Image
-                              src={segment.dataUri}
-                              alt={`${t('dreamIllustrationAlt', { number: index + 1 })}: ${segment.alt || 'Dream illustration'}`}
-                              width={500} 
-                              height={300}
-                              className="w-full h-auto object-contain relative z-10 bg-black/10"
-                              data-ai-hint="dream scene abstract"
-                              />
-                          </div>
-                          )}
-                      </div>
-                      ))}
-                  </CardContent>
-                  </Card>
+  const renderForm = () => (
+    <>
+      <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
+        <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+          <CardHeader>
+            <CardTitle className="text-3xl font-serif flex items-center">
+              <MessageCircleQuestion className="h-8 w-8 mr-3 text-primary" />
+              {t('dreamInterpretationTitle')}
+            </CardTitle>
+            <CardDescription>
+              {t('dreamInterpretationDescription')}
+            </CardDescription>
+            <CardDescription className="pt-2 italic">
+              Pesquise a palavra no Dicionário dos Sonhos abaixo para uma interpretação ampla.
+            </CardDescription>
+          </CardHeader>
+          <form onSubmit={handleSubmit}>
+            <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="dream-description" className="text-lg">{t('yourDreamLabel')}</Label>
+                <Textarea
+                  id="dream-description"
+                  value={dreamDescription}
+                  onChange={(e) => setDreamDescription(e.target.value)}
+                  placeholder={t('dreamPlaceholder')}
+                  rows={6}
+                  className="resize-none"
+                  disabled={isLoading}
+                />
               </div>
-
-              {interpretationResult.dictionaryInterpretation && (
-                <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
-                  <Card className="shadow-lg bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10">
-                      <CardHeader>
-                          <CardTitle className="text-2xl font-serif flex items-center">
-                              <Library className="h-7 w-7 mr-3 text-accent" />
-                              {t('dreamDictionaryInterpretationTitle')}
-                          </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                          <p className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
-                              {interpretationResult.dictionaryInterpretation}
-                          </p>
-                      </CardContent>
-                  </Card>
+              <div className="text-center text-sm font-semibold text-muted-foreground">
+                {creditsLoading ? (
+                  <Skeleton className="h-5 w-40 mx-auto" />
+                ) : (
+                  t('creditsAvailable', { count: creditsBalance })
+                )}
               </div>
-              )}
-               <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4 max-w-2xl mx-auto">
-                    <Button onClick={handleReset} variant="outline" size="lg">
-                        <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
-                    </Button>
-                    <Button asChild size="lg">
-                        <Link href="/dashboard">
-                            <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
-                        </Link>
-                    </Button>
-                </div>
-                <div className="max-w-2xl mx-auto mt-8">
-                  <AdSlot id="ad-dream-bottom" />
-                </div>
-          </div>
-      )}
-
-      {/* STATE 2: LOADING */}
-      {isLoading && (
-         <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] max-w-2xl mx-auto">
-            <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-            <p className="font-semibold text-muted-foreground text-center">
-                O Profeta está decifrando as visões do seu sonho...
-            </p>
-        </div>
-      )}
-
-      {/* STATE 3: ERROR */}
-      {error && !isLoading && (
-        <div className="max-w-2xl mx-auto mt-8 animated-aurora-background rounded-lg">
-          <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-md shadow-lg border-destructive">
-            <CardHeader>
-              <CardTitle className="text-destructive-foreground font-serif">{t('errorOccurredCardTitle')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-destructive-foreground">{error}</p>
-                 <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
-                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
-                </Button>
             </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {/* STATE 4: INITIAL FORM (default) */}
-      {!isLoading && !interpretationResult && !error && (
-        <>
-          <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
-            <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-              <CardHeader>
-                <CardTitle className="text-3xl font-serif flex items-center">
-                  <MessageCircleQuestion className="h-8 w-8 mr-3 text-primary" />
-                  {t('dreamInterpretationTitle')}
-                </CardTitle>
-                <CardDescription>
-                  {t('dreamInterpretationDescription')}
-                </CardDescription>
-                <CardDescription className="pt-2 italic">
-                  Pesquise a palavra no Dicionário dos Sonhos abaixo para uma interpretação ampla.
-                </CardDescription>
-              </CardHeader>
-              <form onSubmit={handleSubmit}>
-                <CardContent className="space-y-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="dream-description" className="text-lg">{t('yourDreamLabel')}</Label>
-                    <Textarea
-                      id="dream-description"
-                      value={dreamDescription}
-                      onChange={(e) => setDreamDescription(e.target.value)}
-                      placeholder={t('dreamPlaceholder')}
-                      rows={6}
-                      className="resize-none"
-                      disabled={isLoading}
-                    />
-                  </div>
-                  <div className="text-center text-sm font-semibold text-muted-foreground">
-                    {creditsLoading ? (
-                      <Skeleton className="h-5 w-40 mx-auto" />
-                    ) : (
-                      t('creditsAvailable', { count: creditsBalance })
-                    )}
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button 
-                    type="submit"
-                    className="w-full text-lg py-6"
-                    disabled={
-                      isLoading ||
-                      creditsLoading ||
-                      !dreamDescription.trim() || 
-                      dreamDescription.trim().length < 10
-                    }
-                  >
-                    {isLoading || creditsLoading ? (
-                      <>
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        {t('generatingDreamInterpretationButton')}
-                      </>
-                    ) : (
-                      <>
-                        <BrainCircuit className="mr-2 h-5 w-5" />
-                        {t('getDreamInterpretationButton')} (-{READING_COST} {t('creditsUnit')})
-                      </>
-                    )}
-                  </Button>
-                </CardFooter>
-              </form>
-            </Card>
-          </div>
-
-          <div className="max-w-2xl mx-auto mt-12 w-full">
+            <CardFooter>
+              <Button 
+                type="submit"
+                className="w-full text-lg py-6"
+                disabled={isLoading || creditsLoading || !dreamDescription.trim() || dreamDescription.trim().length < 10 || creditsBalance < READING_COST}
+              >
+                {isLoading || creditsLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    {t('generatingDreamInterpretationButton')}
+                  </>
+                ) : (
+                  <>
+                    <BrainCircuit className="mr-2 h-5 w-5" />
+                    {t('getDreamInterpretationButton')} (-{READING_COST} {t('creditsUnit')})
+                  </>
+                )}
+              </Button>
+            </CardFooter>
+          </form>
+        </Card>
+      </div>
+      <div className="max-w-2xl mx-auto mt-12 w-full">
             <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="item-1">
                     <AccordionTrigger>
@@ -394,10 +284,123 @@ export default function DreamInterpretationPage() {
                 </AccordionItem>
               </Accordion>
           </div>
-        
           <img src="/img/olho.gif" alt="Olho místico" className="mt-8 mx-auto block w-full max-w-2xl h-auto" />
-        </>
-      )}
+    </>
+  );
+
+  const renderLoading = () => (
+    <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] max-w-2xl mx-auto">
+      <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+      <p className="font-semibold text-muted-foreground text-center">
+          O Profeta está decifrando as visões do seu sonho...
+      </p>
+    </div>
+  );
+
+  const renderResult = () => (
+    <div className='space-y-8'>
+        <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
+            <Card className="shadow-2xl bg-gradient-to-br from-accent/20 via-transparent to-secondary/20 backdrop-blur-md relative z-10">
+            <CardHeader>
+                <CardTitle className="text-2xl font-serif flex items-center">
+                <BookOpenText className="h-7 w-7 mr-3 text-accent" />
+                {t('yourPropheticInterpretationTitle')}
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                {interpretationResult?.storySegments.map((segment, index) => (
+                <div key={index}>
+                    {segment.type === 'text' && segment.content && (
+                    <p className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                        {segment.content}
+                    </p>
+                    )}
+                    {segment.type === 'image' && segment.dataUri && (
+                    <div className="my-4 rounded-lg overflow-hidden shadow-lg animated-aurora-background">
+                        <Image
+                        src={segment.dataUri}
+                        alt={`${t('dreamIllustrationAlt', { number: index + 1 })}: ${segment.alt || 'Dream illustration'}`}
+                        width={500} 
+                        height={300}
+                        className="w-full h-auto object-contain relative z-10 bg-black/10"
+                        data-ai-hint="dream scene abstract"
+                        />
+                    </div>
+                    )}
+                </div>
+                ))}
+            </CardContent>
+            </Card>
+        </div>
+
+        {interpretationResult?.dictionaryInterpretation && (
+          <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
+            <Card className="shadow-lg bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10">
+                <CardHeader>
+                    <CardTitle className="text-2xl font-serif flex items-center">
+                        <Library className="h-7 w-7 mr-3 text-accent" />
+                        {t('dreamDictionaryInterpretationTitle')}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                        {interpretationResult.dictionaryInterpretation}
+                    </p>
+                </CardContent>
+            </Card>
+        </div>
+        )}
+         <div className="text-center space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-4 max-w-2xl mx-auto">
+              <Button onClick={handleReset} variant="outline" size="lg">
+                  <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+              </Button>
+              <Button asChild size="lg">
+                  <Link href="/dashboard">
+                      <ArrowLeft className="mr-2 h-5 w-5" /> Voltar ao Painel
+                  </Link>
+              </Button>
+          </div>
+          <div className="max-w-2xl mx-auto mt-8">
+            <AdSlot id="ad-dream-bottom" />
+          </div>
+    </div>
+  );
+
+  const renderError = () => (
+    <div className="max-w-2xl mx-auto mt-8 animated-aurora-background rounded-lg">
+        <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-md shadow-lg border-destructive">
+            <CardHeader>
+                <CardTitle className="text-destructive-foreground font-serif">{t('errorOccurredCardTitle')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-destructive-foreground">{error}</p>
+            </CardContent>
+            <CardFooter>
+                 <Button onClick={handleReset} variant="secondary" className="w-full mt-4">
+                    <RefreshCw className="mr-2 h-5 w-5" /> Fazer Nova Consulta
+                </Button>
+            </CardFooter>
+        </Card>
+    </div>
+  );
+  
+  return (
+    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+      <Button asChild variant="outline" size="sm" className="mb-6">
+        <Link href="/dashboard">
+            <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
+        </Link>
+      </Button>
+
+      {(() => {
+        if (error) return renderError();
+        if (isLoading) return renderLoading();
+        if (interpretationResult) return renderResult();
+        return renderForm();
+      })()}
     </div>
   );
 }
+
+
+    
