@@ -3,7 +3,14 @@
 
 import { rtdb } from '@/lib/firebase';
 import { ref, set, get, update, remove } from 'firebase/database';
-import { initializeUserCredits, type UserCreditsData } from './creditService';
+import { initializeUserCredits } from './creditService'; // Importa a função de inicialização
+
+// Define as interfaces aqui para serem usadas por outros serviços se necessário
+export interface UserCreditsData {
+  balance: number;
+  freeCreditClaimed: boolean;
+  lastClaimTimestamp?: number;
+}
 
 export interface BirthChartData {
   name: string;
@@ -12,7 +19,6 @@ export interface BirthChartData {
   birthLocation: string;
 }
 
-// Estrutura do perfil do usuário no Realtime Database
 export interface UserProfileData {
   displayName: string | null;
   email: string | null;
@@ -33,32 +39,29 @@ export interface UserProfileData {
  * Cria o perfil para um novo usuário no Realtime Database.
  * Esta função é chamada explicitamente após a criação do usuário no Auth.
  */
-export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<UserProfileData> {
+export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    const initialUserData: UserProfileData = {
+    const initialUserData: Omit<UserProfileData, 'credits'> = { // Omit credits here
         displayName: displayName,
         email: email,
         createdAt: Date.now(),
         role: 'user',
         avatar: { iconName: 'UserCircle2', gradient: 'aurora' },
+        dailyRewardStreak: 0,
+        lastClaimTimestamp: 0,
     };
 
     try {
         await set(userRef, initialUserData);
-        // Após criar o perfil básico, inicializa os créditos
+        // Após criar o perfil básico, inicializa os créditos de forma segura
         await initializeUserCredits(uid);
-        
-        // Retorna o perfil completo com os créditos iniciais
-        const fullProfile = await getUserProfile(uid);
-        if (!fullProfile) throw new Error("Failed to retrieve newly created profile");
-        return fullProfile;
-
     } catch (error) {
-        console.error("Error creating user profile in RTDB:", error);
-        throw error;
+        console.error("Error creating user profile and initializing credits in RTDB:", error);
+        throw new Error("Failed to create user profile.");
     }
 }
+
 
 /**
  * Busca um perfil de usuário no banco de dados usando o UID.
@@ -124,25 +127,4 @@ export async function updateUserProfile(uid: string, data: Partial<Omit<UserProf
     console.error("Error updating user profile in RTDB:", error);
     throw error;
   }
-}
-
-// Esta função não deve ser o método principal para carregar perfis, mas pode ser útil para admins.
-export async function getUserProfileByEmail(email: string): Promise<(UserProfileData & { uid: string }) | null> {
-    if (!email) return null;
-    const usersRef = ref(rtdb, 'users');
-    try {
-        const snapshot = await get(usersRef);
-        if (snapshot.exists()) {
-            const usersData = snapshot.val();
-            for (const uid in usersData) {
-                if (usersData[uid].email === email) {
-                    return { uid, ...usersData[uid] };
-                }
-            }
-        }
-        return null;
-    } catch (error) {
-        console.error("Error fetching user profile by email from RTDB:", error);
-        throw error;
-    }
 }
