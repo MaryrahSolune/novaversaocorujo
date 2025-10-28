@@ -49,7 +49,7 @@ export default function MesaRealPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   const [shuffledCards, setShuffledCards] = useState<CiganoCard[]>([]);
   const [readingStarted, setReadingStarted] = useState(false);
@@ -101,9 +101,16 @@ export default function MesaRealPage() {
     try {
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
-        throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: deductionResult.message || t('creditDeductionFailedError'),
+            variant: "destructive",
+        });
+        setIsLoading(false);
+        setReadingStarted(false);
+        return;
       }
-      await refreshCredits();
+      await refreshUserProfile();
 
       const result = await generateMesaRealInterpretation({ 
         query, 

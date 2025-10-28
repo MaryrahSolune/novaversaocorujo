@@ -36,7 +36,7 @@ export default function YidamsPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   const shuffledYidams = useMemo(() => {
     // This will re-run every time shuffleCount changes
@@ -115,13 +115,12 @@ export default function YidamsPage() {
               title: t('insufficientCreditsTitle'),
               description: deductionResult.message || t('creditDeductionFailedError'),
               variant: "destructive",
-              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
           setReadingStarted(false);
           return;
       }
-      await refreshCredits();
+      await refreshUserProfile();
 
       const yidamResult = await generateYidam({ query, chosenYidam: selectedSymbol });
       setResult(yidamResult);

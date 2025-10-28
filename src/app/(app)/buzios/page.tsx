@@ -60,7 +60,7 @@ export default function BuziosPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
   
   const creditsBalance = userCredits?.balance ?? 0;
   const hasSufficientCredits = creditsBalance >= READING_COST;
@@ -98,9 +98,16 @@ export default function BuziosPage() {
         try {
             const deductionResult = await deductCredit(currentUser.uid, READING_COST);
             if (!deductionResult.success) {
-              throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+                toast({
+                    title: t('insufficientCreditsTitle'),
+                    description: deductionResult.message || t('creditDeductionFailedError'),
+                    variant: "destructive",
+                });
+                setIsLoading(false);
+                setReadingStarted(false);
+                return;
             }
-            await refreshCredits();
+            await refreshUserProfile();
 
             const buziosResult = await interpretBuziosReading({ query });
             setResult(buziosResult);

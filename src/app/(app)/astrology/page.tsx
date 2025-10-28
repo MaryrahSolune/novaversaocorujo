@@ -1,3 +1,4 @@
+
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -210,7 +211,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
 }
 
 export default function AstrologyPage() {
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
@@ -298,9 +299,15 @@ export default function AstrologyPage() {
 
         const deductionResult = await deductCredit(currentUser.uid, DECANATE_READING_COST);
         if (!deductionResult.success) {
-          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+            toast({
+                title: t('insufficientCreditsTitle'),
+                description: deductionResult.message || t('creditDeductionFailedError'),
+                variant: "destructive",
+            });
+            setIsLoading(false);
+            return;
         }
-        await refreshCredits();
+        await refreshUserProfile();
 
         // Dispara todas as gerações em paralelo
         const [decanateRes, dailyMsgRes, astralCyclesRes, elementRes, blessingRes] = await Promise.all([
@@ -332,7 +339,7 @@ export default function AstrologyPage() {
       setIsLoadingElement(false);
       setIsLoadingImage(false);
     }
-  }, [birthDate, currentUser, creditsLoading, creditsBalance, dailyTransits, toast, refreshCredits, t]);
+  }, [birthDate, currentUser, creditsLoading, creditsBalance, dailyTransits, toast, refreshUserProfile, t]);
 
   const handleGenerateChineseHoroscope = useCallback(async () => {
     const dateString = birthDate;
@@ -364,9 +371,15 @@ export default function AstrologyPage() {
     try {
         const deductionResult = await deductCredit(currentUser.uid, CHINESE_HOROSCOPE_COST);
         if (!deductionResult.success) {
-          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+            toast({
+                title: t('insufficientCreditsTitle'),
+                description: deductionResult.message || t('creditDeductionFailedError'),
+                variant: "destructive",
+            });
+            setIsLoadingChineseHoroscope(false);
+            return;
         }
-        await refreshCredits();
+        await refreshUserProfile();
 
         const zodiacInfo = await getChineseZodiac(dateString);
 
@@ -391,7 +404,7 @@ export default function AstrologyPage() {
     } finally {
         setIsLoadingChineseHoroscope(false);
     }
-  }, [birthDate, currentUser, creditsBalance, refreshCredits, toast, t]);
+  }, [birthDate, currentUser, creditsBalance, refreshUserProfile, toast, t]);
 
   const handleReset = () => {
     setBirthDate('');

@@ -35,7 +35,7 @@ export default function DreamInterpretationPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -138,9 +138,15 @@ export default function DreamInterpretationPage() {
     try {
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
-          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+          toast({
+              title: t('insufficientCreditsTitle'),
+              description: deductionResult.message || t('creditDeductionFailedError'),
+              variant: "destructive",
+          });
+          setIsLoading(false);
+          return;
       }
-      await refreshCredits();
+      await refreshUserProfile();
 
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);

@@ -73,7 +73,7 @@ export default function OghamPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t, locale } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
   
   const [readingStarted, setReadingStarted] = useState(false);
   const [selectedStick, setSelectedStick] = useState<OghamLetterData | null>(null);
@@ -104,7 +104,7 @@ export default function OghamPage() {
 
     if (creditsLoading) return;
 
-    if (!userCredits || userCredits.balance < READING_COST) {
+     if (!userCredits || userCredits.balance < READING_COST) {
         toast({
             title: t('insufficientCreditsTitle'),
             description: t('insufficientCreditsDescription', { cost: READING_COST }),
@@ -130,13 +130,12 @@ export default function OghamPage() {
               title: t('insufficientCreditsTitle'),
               description: deductionResult.message || t('creditDeductionFailedError'),
               variant: "destructive",
-              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
           setReadingStarted(false);
           return;
       }
-      await refreshCredits();
+      await refreshUserProfile();
 
       const result = await interpretOghamReading({ query, chosenLetter: selectedStick, locale });
       setInterpretationResult(result);

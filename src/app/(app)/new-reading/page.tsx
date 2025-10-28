@@ -43,7 +43,7 @@ export default function NewReadingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
@@ -102,9 +102,15 @@ export default function NewReadingPage() {
     try {
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       if (!deductionResult.success) {
-          throw new Error(deductionResult.message || t('creditDeductionFailedError'));
+          toast({
+              title: t('insufficientCreditsTitle'),
+              description: deductionResult.message || t('creditDeductionFailedError'),
+              variant: "destructive",
+          });
+          setIsLoading(false);
+          return;
       }
-      await refreshCredits();
+      await refreshUserProfile();
 
       const input = { cardSpreadImage: imageDataUri, cardSpreadImageContentType: imageContentType, query };
       let result: InterpretationResult;
