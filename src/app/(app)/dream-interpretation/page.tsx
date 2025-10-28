@@ -32,8 +32,7 @@ export default function DreamInterpretationPage() {
   const [interpretationResult, setInterpretationResult] = useState<InterpretDreamOutput | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [hasSubmitted, setHasSubmitted] = useState<boolean>(false); // Flag para evitar submissões múltiplas
-
+  
   const { toast } = useToast();
   const { t } = useLanguage();
   const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
@@ -102,32 +101,27 @@ export default function DreamInterpretationPage() {
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (hasSubmitted) return; // Trava para execução única
-
-    setError(null);
-
+    
+    // Validations first
     if (!currentUser) {
       toast({ title: t('authErrorTitle'), description: t('mustBeLoggedInToInterpret'), variant: 'destructive' });
       return;
     }
-    
-    if (creditsLoading) return;
+    if (isLoading || creditsLoading) return;
+    if (!dreamDescription.trim() || dreamDescription.trim().length < 10) {
+      toast({ title: t('noDreamErrorTitle'), description: t('dreamDescriptionTooShortError'), variant: 'destructive' });
+      return;
+    }
 
-    if (!dreamDescription.trim()) {
-      toast({ title: t('noDreamErrorTitle'), description: t('noDreamErrorDescription'), variant: 'destructive' });
-      return;
-    }
-    if (dreamDescription.trim().length < 10) {
-      toast({ title: t('errorGenericTitle'), description: t('dreamDescriptionTooShortError'), variant: 'destructive' });
-      return;
-    }
-    
     setIsLoading(true);
-    setHasSubmitted(true);
+    setError(null);
     setInterpretationResult(null);
 
     try {
+      // Step 1: Deduct Credit
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
+      
+      // If deduction fails, stop the process here.
       if (!deductionResult.success) {
           toast({
               title: t('insufficientCreditsTitle'),
@@ -136,18 +130,21 @@ export default function DreamInterpretationPage() {
               action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
-          setHasSubmitted(false); // Libera para nova tentativa
           return;
       }
       
+      // If deduction is successful, refresh credits in UI and proceed
       await refreshUserProfile();
+      toast({ title: "Pagamento confirmado!", description: `${READING_COST} estrelas foram deduzidas.`});
 
+      // Step 2: Generate Interpretation (only if credit deduction was successful)
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
       
       toast({ title: t('dreamInterpretationReadyTitle'), description: t('dreamInterpretationReadyDescription') });
+
     } catch (err: any) {
-      console.error('Error interpreting dream:', err);
+      console.error('Error during dream interpretation flow:', err);
       const errorMessage = err.message || t('errorGeneratingInterpretationDescription');
       setError(errorMessage);
       toast({ title: t('errorGenericTitle'), description: errorMessage, variant: 'destructive' });
@@ -161,11 +158,25 @@ export default function DreamInterpretationPage() {
     setInterpretationResult(null);
     setIsLoading(false);
     setError(null);
-    setHasSubmitted(false); // Libera para nova consulta
   };
   
-  const creditsBalance = currentUser?.credits?.balance ?? 0;
+  const creditsBalance = userCredits?.balance ?? 0;
   
+  // Decide what to render
+  const renderContent = () => {
+    if (isLoading) {
+      return renderLoading();
+    }
+    if (error) {
+      return renderError();
+    }
+    if (interpretationResult) {
+      return renderResult();
+    }
+    return renderForm();
+  };
+
+
   const renderForm = () => (
     <>
       <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
@@ -208,7 +219,7 @@ export default function DreamInterpretationPage() {
               <Button 
                 type="submit"
                 className="w-full text-lg py-6"
-                disabled={isLoading || creditsLoading || !dreamDescription.trim() || dreamDescription.trim().length < 10 || creditsBalance < READING_COST}
+                disabled={isLoading || creditsLoading || !dreamDescription.trim()}
               >
                 {isLoading || creditsLoading ? (
                   <>
@@ -392,15 +403,8 @@ export default function DreamInterpretationPage() {
         </Link>
       </Button>
 
-      {(() => {
-        if (error) return renderError();
-        if (isLoading) return renderLoading();
-        if (interpretationResult) return renderResult();
-        return renderForm();
-      })()}
+      {renderContent()}
     </div>
   );
 }
 
-
-    
