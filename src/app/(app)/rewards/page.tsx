@@ -1,4 +1,3 @@
-
 // src/app/(app)/rewards/page.tsx
 'use client';
 
@@ -7,7 +6,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { claimDailyReward } from '@/services/creditService';
 import { ArrowLeft, Gift, Loader2, CheckCircle2, Lock, Construction } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect, useCallback, useMemo } from 'react';
@@ -57,13 +55,13 @@ export default function RewardsPage() {
                 if (newTimeRemaining) {
                     setTimeRemaining(newTimeRemaining);
                 } else {
-                    refreshUserProfile();
+                    if(currentUser) refreshUserProfile(); // Note: refreshUserProfile is async but we can't await in useEffect
                     clearInterval(interval);
                 }
             }, 1000);
             return () => clearInterval(interval);
         }
-    }, [canClaim, calculateTimeRemaining, refreshUserProfile]);
+    }, [canClaim, calculateTimeRemaining, refreshUserProfile, currentUser]);
     
     const dailyRewardStreak = userProfile?.dailyRewardStreak || 0;
     

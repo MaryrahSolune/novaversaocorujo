@@ -34,7 +34,7 @@ export default function DreamInterpretationPage() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -124,8 +124,7 @@ export default function DreamInterpretationPage() {
     setInterpretationResult(null);
 
     try {
-      // A lógica de cobrança agora é centralizada e segura.
-      // A função `deductCredit` já verifica o saldo antes de debitar.
+      // ETAPA DE COBRANÇA SEGURA
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
       
       // Se a dedução falhar (por saldo insuficiente ou outro erro), mostra um toast e para.
@@ -141,8 +140,9 @@ export default function DreamInterpretationPage() {
       }
       
       // Se a dedução for bem-sucedida, atualiza os créditos na tela e continua.
-      await refreshCredits();
+      await refreshUserProfile();
 
+      // ETAPA DE INTERPRETAÇÃO (SÓ RODA APÓS COBRANÇA)
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
       

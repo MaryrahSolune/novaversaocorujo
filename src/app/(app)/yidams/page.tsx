@@ -1,4 +1,3 @@
-
 // src/app/(app)/yidams/page.tsx
 'use client';
 
@@ -88,16 +87,7 @@ export default function YidamsPage() {
     }
 
     if (creditsLoading) return;
-
-     if (!userCredits || userCredits.balance < READING_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
+    
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
@@ -113,8 +103,9 @@ export default function YidamsPage() {
       if (!deductionResult.success) {
           toast({
               title: t('insufficientCreditsTitle'),
-              description: deductionResult.message || t('creditDeductionFailedError'),
+              description: deductionResult.message,
               variant: "destructive",
+              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
           setIsLoading(false);
           setReadingStarted(false);
@@ -165,7 +156,6 @@ export default function YidamsPage() {
   };
   
   const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
   
   const renderSymbolRing = (symbols: YidamData[], radius: number, startAngle = 0) => {
     return symbols.map((symbol, index) => {
@@ -271,20 +261,6 @@ export default function YidamsPage() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
-                  <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
-                  <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      onClick={handleShuffleClick}
-                      disabled={readingStarted || isLoading}
-                      className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
-                      aria-label="Embaralhar símbolos"
-                  >
-                      <RefreshCw className="h-5 w-5 text-primary-foreground" />
-                  </Button>
-                </div>
-
 
                 {isLoading && (
                     <div className="flex items-center justify-center text-primary mt-4">
@@ -298,7 +274,7 @@ export default function YidamsPage() {
                 <Button 
                     onClick={handleInitiateReading}
                     className="w-full text-lg py-6"
-                    disabled={isLoading || creditsLoading || !query.trim() || !selectedSymbol || !hasSufficientCredits}
+                    disabled={isLoading || creditsLoading || !query.trim() || !selectedSymbol}
                 >
                     {isLoading || creditsLoading ? (
                         <>

@@ -1,4 +1,3 @@
-
 // src/app/(app)/astrology/page.tsx
 'use client';
 
@@ -211,7 +210,7 @@ const ElementCard = ({ elementData, isLoading }: { elementData: ElementInterpret
 }
 
 export default function AstrologyPage() {
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
 
@@ -295,7 +294,7 @@ export default function AstrologyPage() {
             setAnalysisType(null); // Reset analysis type on failure
             return;
         }
-        await refreshCredits();
+        await refreshUserProfile();
 
         const zodiacInfo = await getZodiacSignAndDecanate(dateString);
         if (!zodiacInfo) {
@@ -331,7 +330,7 @@ export default function AstrologyPage() {
       setIsLoadingElement(false);
       setIsLoadingImage(false);
     }
-  }, [birthDate, currentUser, creditsLoading, dailyTransits, toast, refreshCredits, t]);
+  }, [birthDate, currentUser, creditsLoading, dailyTransits, toast, refreshUserProfile, t]);
 
   const handleGenerateChineseHoroscope = useCallback(async () => {
     const dateString = birthDate;
@@ -365,7 +364,7 @@ export default function AstrologyPage() {
             setAnalysisType(null); // Reset analysis type on failure
             return;
         }
-        await refreshCredits();
+        await refreshUserProfile();
 
         const zodiacInfo = await getChineseZodiac(dateString);
 
@@ -390,7 +389,7 @@ export default function AstrologyPage() {
     } finally {
         setIsLoadingChineseHoroscope(false);
     }
-  }, [birthDate, currentUser, creditsLoading, refreshCredits, toast, t]);
+  }, [birthDate, currentUser, creditsLoading, refreshUserProfile, toast, t]);
 
   const handleReset = () => {
     setBirthDate('');

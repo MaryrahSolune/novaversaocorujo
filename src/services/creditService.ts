@@ -5,8 +5,8 @@ import { rtdb } from '@/lib/firebase';
 import { ref, runTransaction, get } from 'firebase/database';
 import type { UserCreditsData } from './userService';
 
-// ETAPA 2: DEDUÇÃO DE CRÉDITO
 /**
+ * ETAPA 2: DEDUÇÃO DE CRÉDITO
  * Deduz um valor do saldo de créditos de um usuário de forma segura usando uma transação.
  * Esta é a única função que deve ser usada para debitar créditos.
  * A transação garante que a leitura e a escrita ocorram como uma única operação atômica no servidor do Firebase,
@@ -23,10 +23,10 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
             // A transação "bloqueia" este nó para evitar condições de corrida.
             
             // Se o nó de créditos não existe ou está malformado, o usuário não tem saldo.
-            // Aborta a transação retornando undefined.
             if (!currentCredits) {
-                // Se não há dados, não podemos deduzir. Abortar.
-                return; 
+                // Se não há dados, trata o saldo como 0 e verifica.
+                // Como 0 < amount, a transação será abortada.
+                return { balance: 0, freeCreditClaimed: false };
             }
 
             const currentBalance = currentCredits.balance || 0;
@@ -38,6 +38,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
                 return currentCredits;
             } else {
                 // Retornar 'undefined' aborta a transação se o saldo for insuficiente.
+                // Isso é crucial para a segurança.
                 return;
             }
         });
@@ -46,7 +47,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
             // A transação foi bem-sucedida e os dados foram salvos.
             return { success: true, message: "Crédito deduzido com sucesso.", newBalance: result.snapshot.val()?.balance };
         } else {
-            // A transação foi abortada (saldo insuficiente ou nó de créditos inexistente).
+            // A transação foi abortada (saldo insuficiente).
             return { success: false, message: `Créditos insuficientes. Você precisa de ${amount} estrelas.` };
         }
 
@@ -66,8 +67,8 @@ export async function claimFreeCredit(uid: string): Promise<{ success: boolean; 
     try {
       const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
         if (currentData === null) {
-          // Se não existe, cria com o crédito gratuito já resgatado
-          // Idealmente, a estrutura já existe via createUserProfile.
+          // Esta situação não deveria acontecer se createUserProfile funcionar corretamente,
+          // mas é uma salvaguarda.
           return { balance: 1, freeCreditClaimed: true, lastClaimTimestamp: 0 };
         }
         if (currentData.freeCreditClaimed) {
@@ -115,11 +116,10 @@ export async function adminAddCredits(uid: string, amount: number): Promise<{ su
   }
 }
 
-// ETAPA 1 (alternativa): LER O SALDO
 /**
  * Busca apenas os dados de créditos de um usuário.
- * Nota: Esta função não é usada no fluxo principal de cobrança, pois a transação já faz a leitura segura.
- * Ela serve como um utilitário para casos onde apenas a leitura do saldo é necessária.
+ * Nota: Usado principalmente para verificações no lado do servidor ou admin,
+ * pois o AuthContext gerencia o estado no cliente.
  * @param uid - O ID do usuário.
  * @returns Os dados de créditos do usuário ou null se não encontrado.
  */

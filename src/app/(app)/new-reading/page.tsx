@@ -42,7 +42,7 @@ export default function NewReadingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshCredits } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
@@ -100,7 +100,7 @@ export default function NewReadingPage() {
           setIsLoading(false);
           return;
       }
-      await refreshCredits();
+      await refreshUserProfile();
 
       const input = { cardSpreadImage: imageDataUri, cardSpreadImageContentType: imageContentType, query };
       let result: InterpretationResult;

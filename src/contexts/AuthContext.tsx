@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 
 // A estrutura do usuário que será usada em toda a aplicação.
 // O UID é adicionado para fácil acesso.
-export type CurrentUserType = UserProfileData & { uid: string };
+export type CurrentUserType = Omit<UserProfileData, 'credits'> & { uid: string };
 
 interface AuthContextType {
   currentUser: CurrentUserType | null;
@@ -19,7 +19,7 @@ interface AuthContextType {
   login: (email: string, password_DO_NOT_USE: string) => Promise<void>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
-  refreshCredits: () => Promise<void>; // Renomeado para maior clareza
+  refreshUserProfile: () => Promise<void>; // Nome mais claro, atualiza todo o perfil
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -113,7 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // ETAPA 4: ATUALIZAÇÃO DA INTERFACE
   // Esta função é chamada por outras partes da aplicação (ex: após deduzir um crédito)
   // para forçar a busca dos dados mais recentes do banco de dados.
-  const refreshCredits = useCallback(async () => {
+  const refreshUserProfile = useCallback(async () => {
     const user = auth.currentUser;
     if (user) {
       // Re-executa o carregamento de dados para garantir que a UI reflita o estado mais recente do DB.
@@ -129,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     signup,
     logout,
-    refreshCredits,
+    refreshUserProfile,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
