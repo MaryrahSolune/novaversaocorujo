@@ -15,7 +15,6 @@ import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveReading } from '@/services/readingService';
-import { deductCredit } from '@/services/creditService';
 import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -60,7 +59,7 @@ export default function NewReadingPage() {
     setIsLoading(false);
   }
 
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
   
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -84,25 +83,21 @@ export default function NewReadingPage() {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
       return;
     }
+     if (creditsBalance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
 
     setIsLoading(true);
     setInterpretationResult(null);
 
     try {
-      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
-      if (!deductionResult.success) {
-          toast({
-              title: t('insufficientCreditsTitle'),
-              description: deductionResult.message,
-              variant: "destructive",
-              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-          });
-          setIsLoading(false);
-          return;
-      }
-      await refreshUserProfile();
-
-      const input = { cardSpreadImage: imageDataUri, cardSpreadImageContentType: imageContentType, query };
+      const input = { userId: currentUser.uid, cardSpreadImage: imageDataUri, cardSpreadImageContentType: imageContentType, query };
       let result: InterpretationResult;
 
       if (readingType === 'tarot') {
@@ -112,6 +107,7 @@ export default function NewReadingPage() {
       }
       
       setInterpretationResult(result);
+      await refreshUserProfile();
 
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
     } catch (err: any) {
