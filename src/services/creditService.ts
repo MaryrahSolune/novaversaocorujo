@@ -5,28 +5,6 @@ import { rtdb } from '@/lib/firebase';
 import { ref, runTransaction, get } from 'firebase/database';
 import type { UserCreditsData } from './userService'; // Import a estrutura
 
-const INITIAL_CREDITS = 10;
-
-/**
- * Busca os dados de crédito de um usuário.
- * @param uid - O ID do usuário.
- * @returns Os dados de crédito ou nulo se não encontrado.
- */
-export async function getUserCredits(uid: string): Promise<UserCreditsData | null> {
-    const creditsRef = ref(rtdb, `users/${uid}/credits`);
-    try {
-        const snapshot = await get(creditsRef);
-        if (snapshot.exists()) {
-            return snapshot.val() as UserCreditsData;
-        }
-        return null;
-    } catch (error) {
-        console.error("Error fetching user credits:", error);
-        return null;
-    }
-}
-
-
 /**
  * Deduz um valor do saldo de créditos de um usuário de forma segura usando uma transação.
  * Esta é a única função que deve ser usada para debitar créditos.
@@ -41,9 +19,9 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
         const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
             // A transação "bloqueia" este nó para evitar condições de corrida.
             
-            // Se o nó de créditos não existe, o usuário não tem saldo.
+            // Se o nó de créditos não existe ou está malformado, o usuário não tem saldo.
             // Aborta a transação retornando undefined.
-            if (currentCredits === null) {
+            if (!currentCredits) {
                 return; 
             }
 
