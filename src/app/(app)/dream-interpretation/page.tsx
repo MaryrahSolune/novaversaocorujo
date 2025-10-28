@@ -119,19 +119,27 @@ export default function DreamInterpretationPage() {
       toast({ title: t('errorGenericTitle'), description: t('dreamDescriptionTooShortError'), variant: 'destructive' });
       return;
     }
+    
+    const currentBalance = userCredits?.balance ?? 0;
+    if (currentBalance < READING_COST) {
+        toast({
+            title: t('insufficientCreditsTitle'),
+            description: t('insufficientCreditsDescription', { cost: READING_COST }),
+            variant: "destructive",
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
+        });
+        return;
+    }
 
     setIsLoading(true);
     setInterpretationResult(null);
 
     try {
-      // ETAPA DE COBRANÇA SEGURA
       const deductionResult = await deductCredit(currentUser.uid, READING_COST);
-      
-      // Se a dedução falhar (por saldo insuficiente ou outro erro), mostra um toast e para.
       if (!deductionResult.success) {
           toast({
               title: t('insufficientCreditsTitle'),
-              description: deductionResult.message, // Mensagem de erro vem diretamente do serviço
+              description: deductionResult.message,
               variant: "destructive",
               action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
           });
@@ -139,10 +147,8 @@ export default function DreamInterpretationPage() {
           return;
       }
       
-      // Se a dedução for bem-sucedida, atualiza os créditos na tela e continua.
       await refreshUserProfile();
 
-      // ETAPA DE INTERPRETAÇÃO (SÓ RODA APÓS COBRANÇA)
       const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
       
