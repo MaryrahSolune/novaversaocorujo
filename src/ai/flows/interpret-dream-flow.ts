@@ -1,24 +1,23 @@
 
 'use server';
 /**
- * @fileOverview Flow for interpreting dreams, now with an intelligent pre-search
- * for symbols in a custom dream dictionary to provide more focused and cost-effective interpretations.
- *
- * - interpretDream - Extracts keywords, finds their meanings in the dictionary, then interprets the dream.
- * - InterpretDreamInput - Input type for the interpretDream function.
- * - ProcessedStorySegment - The type for individual segments (text or image) in the final output.
- * - InterpretDreamOutput - Output type for the interpretDream function (object containing story segments and dictionary text).
+ * @fileOverview Flow para interpretar sonhos, agora com um fluxo orquestrado
+ * que primeiro deduz créditos e depois gera a interpretação com imagens.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { searchDreamDictionary } from '@/services/dictionaryService';
+import { deductCredit } from '@/services/creditService'; // Importa a função de dedução de crédito
+
+const READING_COST = 2; // Custo da interpretação
 
 const InterpretDreamInputSchema = z.object({
   dreamDescription: z
     .string()
     .min(10, { message: 'Dream description must be at least 10 characters long.' })
     .describe('A detailed description of the dream provided by the user.'),
+  userId: z.string().describe('The UID of the user requesting the interpretation.'),
 });
 export type InterpretDreamInput = z.infer<typeof InterpretDreamInputSchema>;
 
@@ -28,7 +27,8 @@ const KeywordExtractionSchema = z.object({
 });
 
 // Internal schema that includes the dictionary content for the main prompt
-const InternalPromptInputSchema = InterpretDreamInputSchema.extend({
+const InternalPromptInputSchema = z.object({
+    dreamDescription: z.string(),
     specificSymbolMeanings: z.string().describe("Specific meanings for symbols found in the user's dream, extracted from our private Dream Book. This provides a primary source of truth for the interpretation. If no symbols were found, this will contain a message indicating that."),
 });
 
@@ -56,6 +56,7 @@ const InterpretDreamOutputSchema = z.object({
 export type InterpretDreamOutput = z.infer<typeof InterpretDreamOutputSchema>;
 
 
+// Esta é a nova função orquestradora que a página irá chamar
 export async function interpretDream(input: InterpretDreamInput): Promise<InterpretDreamOutput> {
   return interpretDreamFlow(input);
 }
@@ -64,7 +65,7 @@ export async function interpretDream(input: InterpretDreamInput): Promise<Interp
 // Prompt to extract keywords from the dream
 const keywordExtractionPrompt = ai.definePrompt({
     name: 'extractKeywordsFromDream',
-    input: { schema: InterpretDreamInputSchema },
+    input: { schema: z.object({ dreamDescription: z.string() }) },
     output: { schema: KeywordExtractionSchema },
     prompt: `Analise a seguinte descrição de sonho e extraia de 1 a 3 dos substantivos ou símbolos mais importantes e centrais. Por exemplo, para 'Sonhei com um cachorro preto correndo atrás de um gato branco', as palavras-chave seriam ['cachorro', 'gato'].
 
@@ -107,140 +108,108 @@ const interpretDreamPrompt = ai.definePrompt({
   },
 });
 
-async function sleep(ms: number) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-
 const interpretDreamFlow = ai.defineFlow(
   {
     name: 'interpretDreamFlow',
     inputSchema: InterpretDreamInputSchema,
     outputSchema: InterpretDreamOutputSchema,
   },
-  async (input) => {
-    // Step 1: Use AI to extract keywords
-    const { output: keywordOutput } = await keywordExtractionPrompt(input);
+  async ({ userId, dreamDescription }) => {
+
+    // ETAPA 1: COBRANÇA
+    const deductionResult = await deductCredit(userId, READING_COST);
+    if (!deductionResult.success) {
+      // Se a dedução falhar, o fluxo para e lança um erro que será capturado pela página.
+      throw new Error(deductionResult.message);
+    }
+    
+    // ETAPA 2: GERAÇÃO DE CONTEÚDO (só executa se a cobrança foi bem-sucedida)
+    
+    // Step 2.1: Use AI to extract keywords
+    const { output: keywordOutput } = await keywordExtractionPrompt({ dreamDescription });
     const keywords = keywordOutput?.keywords || [];
     
-    // Step 2: Search the dictionary with the extracted keywords
+    // Step 2.2: Search the dictionary with the extracted keywords
     const specificSymbolMeanings = await searchDreamDictionary(keywords);
     
-    // Step 3: Generate the textual interpretation with image placeholders, using the dictionary findings
-    let mainOutput;
-    const maxRetries = 3;
-    let attempt = 0;
-    while (attempt < maxRetries) {
-      try {
-        const { output } = await interpretDreamPrompt({
-          ...input,
-          specificSymbolMeanings,
-        });
-        mainOutput = output;
-        break; // Success, exit loop
-      } catch (error: any) {
-        attempt++;
-        if (attempt >= maxRetries || !String(error.message || '').includes('503')) {
-          console.error(`Failed to generate dream text after ${attempt} attempts.`, error);
-          throw error;
-        }
-        console.warn(`Attempt ${attempt} failed with 503. Retrying in ${attempt}s...`);
-        await sleep(attempt * 1000); // Wait 1s, then 2s
-      }
-    }
+    // Step 2.3: Generate the textual interpretation with image placeholders
+    const { output: mainOutput } = await interpretDreamPrompt({
+        dreamDescription,
+        specificSymbolMeanings,
+    });
 
     if (!mainOutput?.interpretationWithPlaceholders) {
-      throw new Error('Failed to generate dream interpretation text after multiple retries.');
+      throw new Error('Failed to generate dream interpretation text.');
     }
     const interpretationWithPlaceholders = mainOutput.interpretationWithPlaceholders;
 
-    // Step 4: Process the text to generate images
+    // Step 2.4: Process the text to generate images
     const processedSegments: ProcessedStorySegment[] = [];
-    const placeholderRegex = /\[GENERATE_IMAGE_HERE: \"(.*?)\"\]/g;
+    const placeholderRegex = /\[GENERATE_IMAGE_HERE: "([^"]+)"\]/g;
     
     let lastIndex = 0;
+    const imagePrompts: string[] = [];
+    const textSegments: string[] = [];
+
     let match;
-
-    const segmentsWithPlaceholders: (ProcessedStorySegment | {type: 'image_placeholder', prompt: string, index: number})[] = [];
-
-    // First pass: identify text and image placeholders
     while ((match = placeholderRegex.exec(interpretationWithPlaceholders)) !== null) {
       if (match.index > lastIndex) {
-        segmentsWithPlaceholders.push({
-          type: 'text',
-          content: interpretationWithPlaceholders.substring(lastIndex, match.index).trim(),
-        });
+        textSegments.push(interpretationWithPlaceholders.substring(lastIndex, match.index).trim());
       }
-      segmentsWithPlaceholders.push({
-        type: 'image_placeholder',
-        prompt: match[1],
-        index: segmentsWithPlaceholders.length
-      });
+      imagePrompts.push(match[1]);
       lastIndex = placeholderRegex.lastIndex;
     }
 
     if (lastIndex < interpretationWithPlaceholders.length) {
       const remainingText = interpretationWithPlaceholders.substring(lastIndex).trim();
       if (remainingText) {
-        segmentsWithPlaceholders.push({ type: 'text', content: remainingText });
+        textSegments.push(remainingText);
       }
     }
 
     // Generate all images in parallel
-    const imageResults: ({dataUri: string, alt: string} | null)[] = await Promise.all(
-      segmentsWithPlaceholders.filter(s => s.type === 'image_placeholder').map(async placeholder => {
-        if (placeholder.type === 'image_placeholder') {
-          try {
-            const { media } = await ai.generate({
-              model: 'googleai/gemini-2.0-flash-preview-image-generation',
-              prompt: placeholder.prompt,
-              config: {
-                responseModalities: ['TEXT', 'IMAGE'],
-                 safetySettings: [
-                  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-                  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-                  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-                  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-                ],
-              },
-            });
-            if (media?.url) {
-              return {
-                dataUri: media.url,
-                alt: `Ilustração do sonho: ${placeholder.prompt.substring(0,50)}...` 
-              };
+    const imageResults = await Promise.all(
+        imagePrompts.map(async (prompt) => {
+            try {
+                const { media } = await ai.generate({
+                    model: 'googleai/gemini-2.0-flash-preview-image-generation',
+                    prompt,
+                    config: {
+                      responseModalities: ['TEXT', 'IMAGE'],
+                      safetySettings: [
+                          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+                          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+                          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+                      ],
+                    },
+                });
+                return media?.url ? { dataUri: media.url, alt: `Ilustração do sonho: ${prompt.substring(0,50)}...` } : null;
+            } catch (e) {
+                console.error('Error generating a dream image:', e);
+                return null; // Return null if an image fails to generate
             }
-          } catch (e) {
-            console.error('Error generating a dream image:', e);
-          }
-        }
-        return null;
-      })
+        })
     );
 
-    // Second pass: construct final segment array
+    // Assemble the final story segments
     let imageIndex = 0;
-    for (const segment of segmentsWithPlaceholders) {
-      if(segment.type === 'text') {
-        processedSegments.push(segment);
-      } else if (segment.type === 'image_placeholder') {
+    textSegments.forEach((text, i) => {
+      if (text) {
+        processedSegments.push({ type: 'text', content: text });
+      }
+      if (i < imageResults.length) {
         const imageResult = imageResults[imageIndex++];
         if (imageResult) {
-          processedSegments.push({type: 'image', ...imageResult});
-        } else {
-           processedSegments.push({
-            type: 'text',
-            content: `(Erro ao gerar imagem para: "${segment.prompt}")`
-          });
+          processedSegments.push({ type: 'image', ...imageResult });
         }
       }
-    }
-    
+    });
+
+    // ETAPA 3: RETORNO
     return {
       storySegments: processedSegments.filter(segment => segment.type === 'image' || (segment.type === 'text' && segment.content.length > 0)),
       dictionaryInterpretation: specificSymbolMeanings
     };
   }
 );
-
-    

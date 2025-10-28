@@ -1,4 +1,3 @@
-
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
@@ -22,7 +21,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { AdSlot } from '@/components/AdSlot';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { deductCredit } from '@/services/creditService';
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
 const READING_COST = 2;
@@ -35,7 +33,7 @@ export default function DreamInterpretationPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, creditsLoading, refreshUserProfile } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -118,30 +116,17 @@ export default function DreamInterpretationPage() {
     setInterpretationResult(null);
 
     try {
-      // Step 1: Deduct Credit
-      const deductionResult = await deductCredit(currentUser.uid, READING_COST);
-      
-      // If deduction fails, stop the process here.
-      if (!deductionResult.success) {
-          toast({
-              title: t('insufficientCreditsTitle'),
-              description: deductionResult.message,
-              variant: "destructive",
-              action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-          });
-          setIsLoading(false);
-          return;
-      }
-      
-      // If deduction is successful, refresh credits in UI and proceed
-      await refreshUserProfile();
-      toast({ title: "Pagamento confirmado!", description: `${READING_COST} estrelas foram deduzidas.`});
+      // Chama o fluxo orquestrador que lida com créditos e geração
+      const result = await interpretDream({ 
+        dreamDescription,
+        userId: currentUser.uid,
+       });
 
-      // Step 2: Generate Interpretation (only if credit deduction was successful)
-      const result = await interpretDream({ dreamDescription });
       setInterpretationResult(result);
-      
       toast({ title: t('dreamInterpretationReadyTitle'), description: t('dreamInterpretationReadyDescription') });
+      
+      // Atualiza o perfil (e os créditos) na interface após a operação bem-sucedida
+      await refreshUserProfile();
 
     } catch (err: any) {
       console.error('Error during dream interpretation flow:', err);
@@ -160,7 +145,7 @@ export default function DreamInterpretationPage() {
     setError(null);
   };
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
   
   // Decide what to render
   const renderContent = () => {
@@ -407,4 +392,3 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
-

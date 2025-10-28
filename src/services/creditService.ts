@@ -3,7 +3,11 @@
 
 import { rtdb } from '@/lib/firebase';
 import { ref, runTransaction, get } from 'firebase/database';
-import type { UserCreditsData } from './userService';
+import type { UserProfileData } from './userService';
+
+// Re-exporta o tipo para uso em outros serviços
+export type UserCreditsData = UserProfileData['credits'];
+
 
 /**
  * ETAPA 2: DEDUÇÃO DE CRÉDITO
@@ -16,17 +20,20 @@ import type { UserCreditsData } from './userService';
  * @returns Um objeto indicando o sucesso ou falha da operação.
  */
 export async function deductCredit(uid: string, amount: number): Promise<{ success: boolean; message: string; newBalance?: number }> {
+    if (!uid) {
+      return { success: false, message: "ID de usuário inválido." };
+    }
     const creditsRef = ref(rtdb, `users/${uid}/credits`);
 
     try {
-        const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData | null) => {
+        const result = await runTransaction(creditsRef, (currentCredits: UserCreditsData) => {
             // A transação "bloqueia" este nó para evitar condições de corrida.
             
             // Se o nó de créditos não existe ou está malformado, o usuário não tem saldo.
             if (!currentCredits) {
                 // Se não há dados, trata o saldo como 0 e verifica.
                 // Como 0 < amount, a transação será abortada.
-                return { balance: 0, freeCreditClaimed: false };
+                return; // Aborta a transação
             }
 
             const currentBalance = currentCredits.balance || 0;
@@ -65,7 +72,7 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
 export async function claimFreeCredit(uid: string): Promise<{ success: boolean; message: string; newBalance?: number }> {
     const creditsRef = ref(rtdb, `users/${uid}/credits`);
     try {
-      const result = await runTransaction(creditsRef, (currentData: UserCreditsData | null) => {
+      const result = await runTransaction(creditsRef, (currentData: UserCreditsData) => {
         if (currentData === null) {
           // Esta situação não deveria acontecer se createUserProfile funcionar corretamente,
           // mas é uma salvaguarda.
