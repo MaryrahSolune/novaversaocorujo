@@ -120,17 +120,6 @@ export default function DreamInterpretationPage() {
       return;
     }
     
-    const currentBalance = userCredits?.balance ?? 0;
-    if (currentBalance < READING_COST) {
-        toast({
-            title: t('insufficientCreditsTitle'),
-            description: t('insufficientCreditsDescription', { cost: READING_COST }),
-            variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
-        });
-        return;
-    }
-
     setIsLoading(true);
     setInterpretationResult(null);
 
@@ -170,8 +159,14 @@ export default function DreamInterpretationPage() {
     setError(null);
   };
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
   
+  // Condições de renderização para clareza
+  const showForm = !isLoading && !interpretationResult && !error;
+  const showLoading = isLoading;
+  const showResult = !isLoading && interpretationResult;
+  const showError = !isLoading && error;
+
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <Button asChild variant="outline" size="sm" className="mb-6">
@@ -180,71 +175,73 @@ export default function DreamInterpretationPage() {
         </Link>
       </Button>
 
-      <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
-        <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-          <CardHeader>
-            <CardTitle className="text-3xl font-serif flex items-center">
-              <MessageCircleQuestion className="h-8 w-8 mr-3 text-primary" />
-              {t('dreamInterpretationTitle')}
-            </CardTitle>
-            <CardDescription>
-              {t('dreamInterpretationDescription')}
-            </CardDescription>
-            <CardDescription className="pt-2 italic">
-              Pesquise a palavra no Dicionário dos Sonhos abaixo para uma interpretação ampla.
-            </CardDescription>
-          </CardHeader>
-          <form onSubmit={handleSubmit}>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="dream-description" className="text-lg">{t('yourDreamLabel')}</Label>
-                <Textarea
-                  id="dream-description"
-                  value={dreamDescription}
-                  onChange={(e) => setDreamDescription(e.target.value)}
-                  placeholder={t('dreamPlaceholder')}
-                  rows={6}
-                  className="resize-none"
-                  disabled={isLoading}
-                />
-              </div>
-              <div className="text-center text-sm font-semibold text-muted-foreground">
-                {creditsLoading ? (
-                  <Skeleton className="h-5 w-40 mx-auto" />
-                ) : (
-                  t('creditsAvailable', { count: creditsBalance })
-                )}
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button 
-                type="submit"
-                className="w-full text-lg py-6"
-                disabled={
-                  isLoading ||
-                  creditsLoading ||
-                  !dreamDescription.trim() || 
-                  dreamDescription.trim().length < 10
-                }
-              >
-                {isLoading || creditsLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    {t('generatingDreamInterpretationButton')}
-                  </>
-                ) : (
-                  <>
-                    <BrainCircuit className="mr-2 h-5 w-5" />
-                    {t('getDreamInterpretationButton')} (-{READING_COST} {t('creditsUnit')})
-                  </>
-                )}
-              </Button>
-            </CardFooter>
-          </form>
-        </Card>
-      </div>
+      {showForm && (
+        <div className="max-w-2xl mx-auto animated-aurora-background rounded-xl mb-8">
+          <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+            <CardHeader>
+              <CardTitle className="text-3xl font-serif flex items-center">
+                <MessageCircleQuestion className="h-8 w-8 mr-3 text-primary" />
+                {t('dreamInterpretationTitle')}
+              </CardTitle>
+              <CardDescription>
+                {t('dreamInterpretationDescription')}
+              </CardDescription>
+              <CardDescription className="pt-2 italic">
+                Pesquise a palavra no Dicionário dos Sonhos abaixo para uma interpretação ampla.
+              </CardDescription>
+            </CardHeader>
+            <form onSubmit={handleSubmit}>
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="dream-description" className="text-lg">{t('yourDreamLabel')}</Label>
+                  <Textarea
+                    id="dream-description"
+                    value={dreamDescription}
+                    onChange={(e) => setDreamDescription(e.target.value)}
+                    placeholder={t('dreamPlaceholder')}
+                    rows={6}
+                    className="resize-none"
+                    disabled={isLoading}
+                  />
+                </div>
+                <div className="text-center text-sm font-semibold text-muted-foreground">
+                  {creditsLoading ? (
+                    <Skeleton className="h-5 w-40 mx-auto" />
+                  ) : (
+                    t('creditsAvailable', { count: creditsBalance })
+                  )}
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button 
+                  type="submit"
+                  className="w-full text-lg py-6"
+                  disabled={
+                    isLoading ||
+                    creditsLoading ||
+                    !dreamDescription.trim() || 
+                    dreamDescription.trim().length < 10
+                  }
+                >
+                  {isLoading || creditsLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                      {t('generatingDreamInterpretationButton')}
+                    </>
+                  ) : (
+                    <>
+                      <BrainCircuit className="mr-2 h-5 w-5" />
+                      {t('getDreamInterpretationButton')} (-{READING_COST} {t('creditsUnit')})
+                    </>
+                  )}
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
+        </div>
+      )}
 
-      {error && (
+      {showError && (
         <div className="max-w-2xl mx-auto mt-8 animated-aurora-background rounded-lg">
           <Card className="relative z-10 bg-destructive/80 dark:bg-destructive/70 backdrop-blur-md shadow-lg border-destructive">
             <CardHeader>
@@ -260,7 +257,7 @@ export default function DreamInterpretationPage() {
         </div>
       )}
       
-      {isLoading && (
+      {showLoading && (
          <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-card/50 h-full min-h-[300px] max-w-2xl mx-auto">
             <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
             <p className="font-semibold text-muted-foreground text-center">
@@ -269,7 +266,7 @@ export default function DreamInterpretationPage() {
         </div>
       )}
 
-      {interpretationResult && !isLoading && (
+      {showResult && interpretationResult && (
           <div className='space-y-8'>
               {/* Card for the Prophetic Story Interpretation */}
               <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
@@ -337,74 +334,78 @@ export default function DreamInterpretationPage() {
           </div>
       )}
 
-      {(isLoading || interpretationResult) && (
+      {/* Ad slot for loading and result states */}
+      {(showLoading || showResult) && (
         <div className="max-w-2xl mx-auto mt-8">
             <AdSlot id="ad-dream-bottom" />
         </div>
       )}
 
-      {/* Manual Dictionary Lookup Section */}
-      <div className="max-w-2xl mx-auto mt-12 w-full">
-        <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="item-1">
-                <AccordionTrigger>
-                  <div className='flex items-center text-lg'>
-                    <Library className="h-6 w-6 mr-3 text-primary" />
-                    {t('dreamDictionaryTitle')}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="p-4 rounded-b-lg bg-card/50">
-                    <div className="space-y-4">
-                      <div className="flex flex-col sm:flex-row gap-4">
-                        <div className="flex-1 space-y-2">
-                          <Label htmlFor="dictionary-letter" className="text-md">{t('selectLetterLabel')}</Label>
-                          <Select value={selectedLetter} onValueChange={setSelectedLetter}>
-                            <SelectTrigger id="dictionary-letter" className="w-full sm:w-[180px]">
-                              <SelectValue placeholder="Selecione uma letra" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {alphabet.map(letter => (
-                                <SelectItem key={letter} value={letter}>{`Letra ${letter}`}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
+      {/* Manual Dictionary Lookup Section - always visible except during initial result load */}
+      {!showLoading && (
+        <div className="max-w-2xl mx-auto mt-12 w-full">
+          <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1">
+                  <AccordionTrigger>
+                    <div className='flex items-center text-lg'>
+                      <Library className="h-6 w-6 mr-3 text-primary" />
+                      {t('dreamDictionaryTitle')}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="p-4 rounded-b-lg bg-card/50">
+                      <div className="space-y-4">
+                        <div className="flex flex-col sm:flex-row gap-4">
+                          <div className="flex-1 space-y-2">
+                            <Label htmlFor="dictionary-letter" className="text-md">{t('selectLetterLabel')}</Label>
+                            <Select value={selectedLetter} onValueChange={setSelectedLetter}>
+                              <SelectTrigger id="dictionary-letter" className="w-full sm:w-[180px]">
+                                <SelectValue placeholder="Selecione uma letra" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {alphabet.map(letter => (
+                                  <SelectItem key={letter} value={letter}>{`Letra ${letter}`}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                           <div className="flex-1 space-y-2">
+                              <Label htmlFor="dictionary-search" className="text-md">{t('searchInDictionaryLabel')}</Label>
+                              <div className="relative">
+                                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                  <Input
+                                      id="dictionary-search"
+                                      placeholder={t('searchInDictionaryPlaceholder', { letter: selectedLetter })}
+                                      value={searchQuery}
+                                      onChange={(e) => setSearchQuery(e.target.value)}
+                                      className="pl-10"
+                                  />
+                              </div>
+                          </div>
                         </div>
-                         <div className="flex-1 space-y-2">
-                            <Label htmlFor="dictionary-search" className="text-md">{t('searchInDictionaryLabel')}</Label>
-                            <div className="relative">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input
-                                    id="dictionary-search"
-                                    placeholder={t('searchInDictionaryPlaceholder', { letter: selectedLetter })}
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="pl-10"
-                                />
-                            </div>
+                        
+                        <div>
+                          {isLoadingDictionary ? (
+                            <Skeleton className="h-72 w-full mt-2" />
+                          ) : (
+                            <ScrollArea className="h-72 w-full rounded-md border p-4 mt-2 bg-muted/30">
+                              <div className="prose-base dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
+                                {filteredContent || t('dictionaryContentPlaceholder', { letter: selectedLetter })}
+                              </div>
+                            </ScrollArea>
+                          )}
                         </div>
-                      </div>
-                      
-                      <div>
-                        {isLoadingDictionary ? (
-                          <Skeleton className="h-72 w-full mt-2" />
-                        ) : (
-                          <ScrollArea className="h-72 w-full rounded-md border p-4 mt-2 bg-muted/30">
-                            <div className="prose-base dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
-                              {filteredContent || t('dictionaryContentPlaceholder', { letter: selectedLetter })}
-                            </div>
-                          </ScrollArea>
-                        )}
                       </div>
                     </div>
-                  </div>
-                </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-      </div>
-
-
-      <img src="/img/olho.gif" alt="Olho místico" className="mt-8 mx-auto block w-full max-w-2xl h-auto" />
+                  </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+        </div>
+      )}
+      
+      {!showResult && (
+        <img src="/img/olho.gif" alt="Olho místico" className="mt-8 mx-auto block w-full max-w-2xl h-auto" />
+      )}
     </div>
   );
 }
