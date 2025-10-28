@@ -25,7 +25,6 @@ import { IconAvatar } from './IconAvatar';
 import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from './ui/skeleton';
-import { ShellButton } from './ShellButton';
 
 
 const navLinks: { href: string; labelKey: TranslationKey; descriptionKey: TranslationKey; icon: React.ReactNode }[] = [
@@ -74,7 +73,7 @@ export const LanguageSwitcher = () => {
 
 
 export default function AppHeader() {
-  const { currentUser, userCredits, creditsLoading, logout, loading: authLoading } = useAuth();
+  const { currentUser, logout, loading: authLoading } = useAuth();
   const userProfile = currentUser; // Simplificação
   const { t } = useLanguage();
   const pathname = usePathname();
@@ -112,6 +111,9 @@ export default function AppHeader() {
   // Logic to show auth links if user is not logged in, regardless of page
   const showAuthLinks = !currentUser;
   const showAppMenu = currentUser && !isAdmin && !onAuthPage;
+  
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
+  const creditsLoading = authLoading;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -134,15 +136,22 @@ export default function AppHeader() {
                     {creditsLoading ? (
                     <Skeleton className="h-5 w-8" />
                     ) : (
-                    <span className="font-bold text-foreground text-lg">{userCredits?.balance ?? 0}</span>
+                    <span className="font-bold text-foreground text-lg">{creditsBalance}</span>
                     )}
                 </Link>
                 </Button>
-                <div className="login-button-aura-wrapper">
-                    <Link href="/credits" passHref>
-                        <ShellButton />
-                    </Link>
-                </div>
+                <Button asChild variant="default" size="lg" className="relative overflow-hidden group">
+                  <Link href="/credits" className="w-48 h-12">
+                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary/80 via-secondary to-accent/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary/80 via-secondary to-accent/70 animate-button-shine"></span>
+                    <div className="relative z-10 flex items-center justify-center w-full h-full">
+                       <span className="font-bold text-primary-foreground text-base tracking-wide uppercase mr-4">
+                        {t('buyCreditsButton')}
+                       </span>
+                       <StarIcon className="h-6 w-6 text-yellow-300" style={{filter: 'drop-shadow(0 0 5px rgba(253, 224, 71, 0.7))'}}/>
+                    </div>
+                  </Link>
+                </Button>
             </div>
           )}
 
@@ -197,7 +206,7 @@ export default function AppHeader() {
                                 {creditsLoading ? (
                                 <Skeleton className="h-5 w-8" />
                                 ) : (
-                                <span className="font-bold text-lg">{userCredits?.balance ?? 0}</span>
+                                <span className="font-bold text-lg">{creditsBalance}</span>
                                 )}
                             </div>
                         </Link>

@@ -33,7 +33,7 @@ export default function DreamInterpretationPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
 
   // State for manual dictionary lookup
   const [selectedLetter, setSelectedLetter] = useState('A');
@@ -41,6 +41,8 @@ export default function DreamInterpretationPage() {
   const [isLoadingDictionary, setIsLoadingDictionary] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredContent, setFilteredContent] = useState('');
+
+  const creditsBalance = userCredits?.balance ?? 0;
 
   const normalizeText = (text: string) => {
     if (!text) return '';
@@ -144,8 +146,6 @@ export default function DreamInterpretationPage() {
     setIsLoading(false);
     setError(null);
   };
-  
-  const creditsBalance = currentUser?.credits?.balance ?? 0;
   
   // Decide what to render
   const renderContent = () => {
