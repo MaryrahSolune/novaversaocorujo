@@ -2,8 +2,7 @@
 'use server';
 
 import { rtdb } from '@/lib/firebase';
-import { ref, set, get, update, remove } from 'firebase/database';
-import { runTransaction } from 'firebase/database';
+import { ref, set, get, update, remove, runTransaction } from 'firebase/database';
 
 // Define as interfaces aqui para serem usadas por outros serviços se necessário
 export interface UserCreditsData {
@@ -35,16 +34,18 @@ export interface UserProfileData {
   lastClaimTimestamp?: number;
 }
 
+// ETAPA DE CRIAÇÃO DO USUÁRIO
 /**
  * Cria a estrutura inicial de créditos para um novo usuário.
- * Esta função é chamada internamente por `createUserProfile`.
+ * Esta função é chamada internamente por `createUserProfile` e garante que todo novo usuário
+ * tenha a sub-estrutura `/credits` corretamente configurada em seu perfil no banco de dados.
  * @param uid - O ID do usuário.
  * @returns Uma promessa que resolve quando os créditos são inicializados.
  */
 export async function initializeUserCredits(uid: string): Promise<void> {
   const creditsRef = ref(rtdb, `users/${uid}/credits`);
   try {
-    // Usando uma transação para garantir que não sobrescrevemos dados existentes.
+    // Usando uma transação para garantir que não sobrescrevemos dados existentes, caso já existam por algum motivo.
     await runTransaction(creditsRef, (currentData) => {
       if (currentData === null) {
         // Se o nó de créditos não existe, cria a estrutura completa.
@@ -54,7 +55,7 @@ export async function initializeUserCredits(uid: string): Promise<void> {
           lastClaimTimestamp: 0,
         };
       }
-      // Se já existe (talvez de uma migração ou outra lógica), não faz nada.
+      // Se já existe, não faz nada para não sobrescrever o saldo atual.
       return currentData; 
     });
   } catch (error) {
@@ -64,13 +65,12 @@ export async function initializeUserCredits(uid: string): Promise<void> {
 }
 
 /**
- * Cria o perfil para um novo usuário no Realtime Database.
- * Esta função é chamada explicitamente após a criação do usuário no Auth.
+ * Cria o perfil completo para um novo usuário no Realtime Database, incluindo a estrutura de créditos.
+ * Esta função é chamada explicitamente após a criação do usuário no Firebase Authentication.
  */
 export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<void> {
     const userRef = ref(rtdb, `users/${uid}`);
 
-    // O objeto inicial não inclui 'credits' diretamente.
     const initialUserData: Omit<UserProfileData, 'credits'> = { 
         displayName: displayName,
         email: email,
@@ -84,7 +84,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
     try {
         // Primeiro, cria o perfil básico do usuário.
         await set(userRef, initialUserData);
-        // Em seguida, chama a função para inicializar os créditos de forma segura.
+        // Em seguida, chama a função para inicializar os créditos de forma segura, garantindo a harmonia da estrutura de dados.
         await initializeUserCredits(uid);
     } catch (error) {
         console.error("Error creating user profile and initializing credits in RTDB:", error);
