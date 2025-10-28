@@ -1,7 +1,5 @@
-
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
-
 
 import { useState, type FormEvent, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
@@ -9,7 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { interpretDream, type InterpretDreamOutput } from '@/ai/flows/interpret-dream-flow';
+import { interpretDream } from '@/ai/flows/interpret-dream-flow';
 import { Loader2, MessageCircleQuestion, BookOpenText, BrainCircuit, Library, Search, RefreshCw, CreditCard, ArrowLeft, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
@@ -22,6 +20,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { AdSlot } from '@/components/AdSlot';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
+
+// Importa os tipos do novo arquivo
+import type { InterpretDreamOutput } from '@/lib/dream-types';
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
 const READING_COST = 2;
@@ -393,5 +394,3 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
-
-    

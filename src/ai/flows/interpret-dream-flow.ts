@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview Flow para interpretar sonhos, agora com um fluxo orquestrado
@@ -8,18 +7,18 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { searchDreamDictionary } from '@/services/dictionaryService';
-import { deductCredit } from '@/services/creditService'; // Importa a função de dedução de crédito
+import { deductCredit } from '@/services/creditService';
+
+// Importa os tipos e schemas do novo arquivo centralizado
+import { 
+  InterpretDreamInput,
+  InterpretDreamOutput,
+  InterpretDreamInputSchema,
+  InterpretDreamOutputSchema,
+  ProcessedStorySegment,
+} from '@/lib/dream-types';
 
 const READING_COST = 2; // Custo da interpretação
-
-export const InterpretDreamInputSchema = z.object({
-  dreamDescription: z
-    .string()
-    .min(10, { message: 'A descrição do sonho deve ter pelo menos 10 caracteres.' })
-    .describe('A detailed description of the dream provided by the user.'),
-  userId: z.string().describe('The UID of the user requesting the interpretation.'),
-});
-export type InterpretDreamInput = z.infer<typeof InterpretDreamInputSchema>;
 
 // Internal schema to extract keywords first
 const KeywordExtractionSchema = z.object({
@@ -41,22 +40,9 @@ const DreamInterpretationWithPlaceholdersSchema = z.object({
     ),
 });
 
-// Schema for the individual processed output segments
-const ProcessedStorySegmentSchema = z.union([
-  z.object({ type: z.literal('text'), content: z.string() }),
-  z.object({ type: z.literal('image'), dataUri: z.string(), alt: z.string() }),
-]);
-export type ProcessedStorySegment = z.infer<typeof ProcessedStorySegmentSchema>;
 
-// Schema for the final output of the flow, containing both interpretation parts
-export const InterpretDreamOutputSchema = z.object({
-    storySegments: z.array(ProcessedStorySegmentSchema).describe("The main, narrative interpretation from the Prophet, broken into text and image segments."),
-    dictionaryInterpretation: z.string().describe("The relevant entries found in the dream dictionary based on the user's dream description. This should be displayed separately."),
-});
-export type InterpretDreamOutput = z.infer<typeof InterpretDreamOutputSchema>;
-
-
-// Esta é a nova função orquestradora que a página irá chamar
+// Esta é a nova função orquestradora que a página irá chamar.
+// Ela é a ÚNICA exportação deste arquivo.
 export async function interpretDream(input: InterpretDreamInput): Promise<InterpretDreamOutput> {
   return interpretDreamFlow(input);
 }
@@ -213,5 +199,3 @@ const interpretDreamFlow = ai.defineFlow(
     };
   }
 );
-
-    
