@@ -15,7 +15,7 @@ const READING_COST = 2; // Custo da interpretação
 const InterpretDreamInputSchema = z.object({
   dreamDescription: z
     .string()
-    .min(10, { message: 'Dream description must be at least 10 characters long.' })
+    .min(10, { message: 'A descrição do sonho deve ter pelo menos 10 caracteres.' })
     .describe('A detailed description of the dream provided by the user.'),
   userId: z.string().describe('The UID of the user requesting the interpretation.'),
 });
