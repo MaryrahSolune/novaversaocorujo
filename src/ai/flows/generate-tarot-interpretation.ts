@@ -11,8 +11,12 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'zod';
+import { deductCredit } from '@/services/creditService';
+
+const READING_COST = 10;
 
 const GenerateTarotInterpretationInputSchema = z.object({
+  userId: z.string().describe("The user's unique ID."),
   cardSpreadImage: z
     .string()
     .describe(
@@ -46,7 +50,7 @@ export async function generateTarotInterpretation(
 
 const tarotInterpretationPrompt = ai.definePrompt({
   name: 'tarotInterpretationPrompt',
-  input: {schema: GenerateTarotInterpretationInputSchema},
+  input: {schema: GenerateTarotInterpretationInputSchema.omit({ userId: true })},
   output: {schema: z.object({
     interpretation: z.string().describe("A interpretação detalhada e poética da leitura das cartas, com base em todo o conhecimento fornecido."),
     mandalaPrompt: z.string().describe("Um prompt para gerar uma Mandala de poder. O prompt deve descrever uma obra de arte visionária, circular, com geometria sagrada, símbolos do tarô, da natureza (animais, plantas) ou da mitologia egípcia, capturando a essência da leitura."),
@@ -129,10 +133,16 @@ const generateTarotInterpretationFlow = ai.defineFlow(
     inputSchema: GenerateTarotInterpretationInputSchema,
     outputSchema: GenerateTarotInterpretationOutputSchema,
   },
-  async input => {
+  async ({ userId, ...input }) => {
+    // 1. Deduct credits first
+    const deductionResult = await deductCredit(userId, READING_COST);
+    if (!deductionResult.success) {
+      throw new Error(deductionResult.message);
+    }
+    
     const maxRetries = 3;
 
-    // 1. Generate the text interpretation and the mandala prompt with retry logic.
+    // 2. Generate the text interpretation and the mandala prompt with retry logic.
     let promptOutput;
     let textAttempt = 0;
     while (textAttempt < maxRetries) {
@@ -155,7 +165,7 @@ const generateTarotInterpretationFlow = ai.defineFlow(
       throw new Error('Failed to generate reading interpretation text after multiple retries.');
     }
 
-    // 2. Generate the mandala image using the prompt created in the previous step, with retry logic.
+    // 3. Generate the mandala image using the prompt created in the previous step, with retry logic.
     let media;
     let imageAttempt = 0;
     while (imageAttempt < maxRetries) {
@@ -187,7 +197,7 @@ const generateTarotInterpretationFlow = ai.defineFlow(
       }
     }
     
-    // 3. Combine results and return.
+    // 4. Combine results and return.
     return {
       interpretation: promptOutput.interpretation,
       mandalaImageUri: media?.url,

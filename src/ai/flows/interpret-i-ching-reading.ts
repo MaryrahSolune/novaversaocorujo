@@ -107,7 +107,7 @@ const interpretIChingReadingFlow = ai.defineFlow(
     outputSchema: InterpretIChingReadingOutputSchema,
   },
   async ({ userId, ...input }) => {
-    // 1. Deduct credits
+    // 1. Deduct credits first
     const deductionResult = await deductCredit(userId, READING_COST);
     if (!deductionResult.success) {
       throw new Error(deductionResult.message);

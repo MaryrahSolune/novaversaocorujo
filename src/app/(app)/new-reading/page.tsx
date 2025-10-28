@@ -1,3 +1,4 @@
+
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
@@ -14,7 +15,6 @@ import Image from 'next/image';
 import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { saveReading } from '@/services/readingService';
 import { cn } from '@/lib/utils';
 import { AdSlot } from '@/components/AdSlot';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -41,7 +41,7 @@ export default function NewReadingPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
 
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
@@ -70,7 +70,7 @@ export default function NewReadingPage() {
       return;
     }
     
-    if (creditsLoading) {
+    if (authLoading) {
         toast({ title: "Aguarde", description: "Aguardando a confirmação do seu saldo de estrelas...", variant: "default"});
         return;
     }
@@ -295,7 +295,7 @@ export default function NewReadingPage() {
                         />
                     </div>
                      <div className="text-center text-sm font-semibold text-muted-foreground">
-                        {creditsLoading ? (
+                        {authLoading ? (
                            <Skeleton className="h-5 w-40 mx-auto" />
                         ) : (
                            t('creditsAvailable', { count: creditsBalance })
@@ -303,8 +303,8 @@ export default function NewReadingPage() {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || creditsLoading || !imageDataUri || !query.trim()}>
-                        {isLoading || creditsLoading ? (
+                    <Button type="submit" className="w-full text-lg py-6" disabled={isLoading || authLoading || !imageDataUri || !query.trim()}>
+                        {isLoading || authLoading ? (
                             <><Loader2 className="mr-2 h-5 w-5 animate-spin" />{t('generatingInterpretationButton')}</>
                         ) : (
                             <>
