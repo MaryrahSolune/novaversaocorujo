@@ -13,7 +13,7 @@ import { FallingGifts } from '@/components/FallingGifts';
 import Image from 'next/image';
 
 function PaymentSuccessContent() {
-  const { refreshUserProfile } = useAuth();
+  const { currentUser, refreshUserProfile } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -24,8 +24,16 @@ function PaymentSuccessContent() {
   useEffect(() => {
     const sessionId = searchParams.get('session_id');
 
+    if (!currentUser) {
+        // Se o usuário não estiver logado quando a página carregar, não podemos verificar a sessão.
+        // Isso pode acontecer se a sessão do usuário expirar.
+        setStatus('error');
+        setErrorMessage("Sessão de usuário não encontrada. Por favor, faça login para verificar seu pagamento.");
+        return;
+    }
+
     if (!sessionId) {
-      // Se não houver session_id, é um acesso direto à URL, então mostramos um erro.
+      // Se não houver session_id, é um acesso direto à URL.
       setStatus('error');
       setErrorMessage("Sessão de pagamento não encontrada. Se você completou um pagamento, o sistema pode levar alguns instantes para confirmar.");
       return;
@@ -39,7 +47,7 @@ function PaymentSuccessContent() {
         const response = await fetch('/api/verify_session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sessionId }),
+          body: JSON.stringify({ sessionId, userId: currentUser.uid }), // **CORREÇÃO AQUI**
         });
 
         const data = await response.json();
@@ -51,8 +59,7 @@ function PaymentSuccessContent() {
             title: "Pagamento Confirmado!",
             description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
           });
-          await refreshUserProfile(); // Força a atualização do saldo de créditos no header
-           // Limpa a URL para evitar reprocessamento ao recarregar a página
+          await refreshUserProfile();
           router.replace('/payment-success', { scroll: false });
         } else if (attempts >= maxAttempts) {
           clearInterval(interval);
@@ -64,7 +71,6 @@ function PaymentSuccessContent() {
             variant: "default",
           });
         }
-        // Se a resposta não for 'ok' e ainda não atingiu o máximo de tentativas, o loop continua.
       } catch (error) {
         console.error("Verification error:", error);
         if (attempts >= maxAttempts) {
@@ -73,10 +79,10 @@ function PaymentSuccessContent() {
           setErrorMessage("Ocorreu um erro de comunicação ao tentar verificar seu pagamento. Por favor, contate o suporte se os créditos não aparecerem.");
         }
       }
-    }, 3000); // Tenta a cada 3 segundos
+    }, 3000);
 
     return () => clearInterval(interval);
-  }, [searchParams, refreshUserProfile, toast, router]);
+  }, [searchParams, refreshUserProfile, toast, router, currentUser]);
 
   if (status === 'processing') {
     return (
