@@ -77,28 +77,34 @@ export default function DreamInterpretationPage() {
 
   useEffect(() => {
     if (!searchQuery) {
-      setFilteredContent(dictionaryContent);
-      return;
+        setFilteredContent(dictionaryContent);
+        return;
     }
 
     const normalizedQuery = normalizeText(searchQuery);
-    const definitions = dictionaryContent.split(/\r?\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*—)/);
     
+    // Split the entire content by the common header "Significado dos sonhos –"
+    // This creates an array where each item starts with "Sonhar com [Termo]: ..."
+    const definitions = dictionaryContent.split('Significado dos sonhos –').filter(Boolean);
+
     const foundDefinitions = definitions.filter(def => {
-      const match = def.trim().match(/^([a-zA-Záéíóúàâêôãõç\s-]+?)—/);
-      if (match) {
-        const term = normalizeText(match[1].trim());
-        return term.includes(normalizedQuery);
-      }
-      return false;
+        // Find the term (the word after "Sonhar com " and before ":")
+        const match = def.match(/Sonhar com\s+([^:]+):/);
+        if (match && match[1]) {
+            const term = normalizeText(match[1].trim());
+            return term.includes(normalizedQuery);
+        }
+        return false;
     });
 
     if (foundDefinitions.length > 0) {
-      setFilteredContent(foundDefinitions.join('\n\n'));
+        // Re-add the header to each found definition for proper display
+        const resultText = foundDefinitions.map(def => 'Significado dos sonhos –' + def).join('\n\n');
+        setFilteredContent(resultText);
     } else {
-      setFilteredContent(t('noResultsFoundForQuery', { query: searchQuery }));
+        setFilteredContent(t('noResultsFoundForQuery', { query: searchQuery }));
     }
-  }, [searchQuery, dictionaryContent, t]);
+}, [searchQuery, dictionaryContent, t]);
 
 
   const handleSubmit = async (event: FormEvent) => {
@@ -121,7 +127,7 @@ export default function DreamInterpretationPage() {
             title: t('insufficientCreditsTitle'),
             description: t('insufficientCreditsForDreamDescription'),
             variant: "destructive",
-            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>
+            action: <Button asChild><Link href="/credits">{t('purchaseMoreCreditsButton')}</Link></Button>,
         });
         return;
     }
