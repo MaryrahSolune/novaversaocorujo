@@ -47,7 +47,7 @@ function PaymentSuccessContent() {
         const response = await fetch('/api/verify_session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sessionId, userId: currentUser.uid }), // **CORREÇÃO AQUI**
+          body: JSON.stringify({ sessionId, userId: currentUser.uid }),
         });
 
         const data = await response.json();
@@ -60,7 +60,8 @@ function PaymentSuccessContent() {
             description: "Suas estrelas foram adicionadas com sucesso à sua conta.",
           });
           await refreshUserProfile();
-          router.replace('/payment-success', { scroll: false });
+          // Redireciona para o dashboard após o sucesso
+          router.replace('/dashboard');
         } else if (attempts >= maxAttempts) {
           clearInterval(interval);
           setStatus('error');
@@ -125,6 +126,8 @@ function PaymentSuccessContent() {
      )
   }
 
+  // Este estado de 'sucesso' será visto brevemente antes do redirecionamento,
+  // ou se o redirecionamento falhar por algum motivo.
   return (
     <div className="relative w-full">
       <FallingGifts colorClass="text-accent/80" shadowColor="#f59e0b" />
@@ -141,7 +144,7 @@ function PaymentSuccessContent() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-muted-foreground">
-              Agradecemos pela sua confiança! Suas novas estrelas já estão brilhando em sua conta, prontas para desvendar os próximos segredos que o universo reserva para você.
+              Agradecemos pela sua confiança! Suas novas estrelas já estão brilhando em sua conta. Redirecionando...
             </p>
             <Image
               src="/img/gato com livro.gif"
