@@ -51,8 +51,8 @@ export async function createUserProfile(uid: string, displayName: string, email:
         dailyRewardStreak: 0,
         lastClaimTimestamp: 0,
         credits: {
-          balance: 10,
-          freeCreditClaimed: false,
+          balance: 18, // Bônus de 18 estrelas no cadastro
+          freeCreditClaimed: true, // Considera o bônus inicial como o crédito gratuito já resgatado
           lastClaimTimestamp: 0
         }
     };
