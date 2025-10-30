@@ -313,13 +313,13 @@ export default function HomePage() {
               
               {/* Card 3: Tarot Highlight */}
               <div className="md:col-span-2 lg:col-span-1 group [perspective:1000px]">
-                   <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-5deg)] shadow-accent/30 bg-gradient-to-br from-accent/10 via-background/0 to-accent/20">
+                   <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-5deg)] shadow-red-500/30 bg-gradient-to-br from-red-800/10 via-background/0 to-red-800/20">
                      <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
                       <div className="relative p-6 h-full flex flex-col items-center text-center">
-                          <Award className="h-12 w-12 text-accent mb-4" />
+                          <Award className="h-12 w-12 text-red-500 mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Nosso Diferencial: Tarô Real</h3>
                           <p className="text-foreground/80 flex-grow">
-                            Uma experiência inédita: <strong className="text-accent animate-subtle-pulse">tire uma foto da sua própria tiragem de Tarô</strong>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
+                            Uma experiência inédita: <strong className="text-red-500 animate-subtle-pulse">tire uma foto da sua própria tiragem de Tarô</strong>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
                           </p>
                           <CardFooter className="pt-6">
                             <Button variant="secondary" asChild>
