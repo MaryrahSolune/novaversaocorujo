@@ -286,7 +286,7 @@ export default function HomePage() {
                           <Gift className="h-12 w-12 text-yellow-400 mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Comece com 18 Estrelas!</h3>
                           <p className="text-foreground/80 flex-grow">
-                            Ao se cadastrar na Coruja Mística, você ganha um bônus inicial de <strong className="text-primary animate-subtle-pulse">18 estrelas gratuitas</strong> para explorar todos os nossos oráculos.
+                             Ao se cadastrar na Coruja Mística, você ganha um bônus inicial de <strong className="text-primary animate-subtle-pulse">18 estrelas gratuitas</strong> para explorar todos os nossos oráculos.
                           </p>
                       </div>
                   </div>
@@ -323,7 +323,7 @@ export default function HomePage() {
                           </p>
                           <CardFooter className="pt-6">
                             <Button variant="secondary" asChild>
-                              <Link href="/new-reading">Experimentar Agora</Link>
+                              <Link href="/credits">Experimentar Agora</Link>
                             </Button>
                           </CardFooter>
                       </div>
