@@ -285,7 +285,9 @@ export default function HomePage() {
                       <div className="relative p-6 h-full flex flex-col items-center text-center">
                           <Gift className="h-12 w-12 text-yellow-400 mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Ganhe Estrelas Grátis</h3>
-                          <p className="text-foreground/80 flex-grow">Todos os dias, ao entrar na Coruja Mística, você é presenteado com <strong>1 estrela gratuita</strong> para usar em qualquer consulta. Sua jornada de autoconhecimento começa aqui, sem custo.</p>
+                          <p className="text-foreground/80 flex-grow">
+                            Todos os dias, ao entrar na Coruja Mística, você é presenteado com <strong className="text-primary animate-subtle-pulse">1 estrela gratuita</strong> para usar em qualquer consulta. Sua jornada de autoconhecimento começa aqui, sem custo.
+                          </p>
                       </div>
                   </div>
               </div>
