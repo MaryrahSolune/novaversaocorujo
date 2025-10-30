@@ -5,10 +5,10 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2, BookCopy, Shell, Loader2 } from 'lucide-react';
+import { Sparkles, LogIn, UserPlus, Brain, Users, Star, Gift, Flower, Library, VenetianMask, BookHeart, Grid3x3, Wand2, BookCopy, Shell, Loader2, Camera, Award } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/AppHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -268,6 +268,66 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        
+        {/* How Credits Work Section */}
+        <section className="py-16 sm:py-24 bg-background relative">
+          <div className="container mx-auto px-4 text-center">
+            <Star className="h-16 w-16 text-primary mx-auto mb-6 animate-subtle-pulse" />
+            <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-4">Sua Chave para o Conhecimento Místico</h2>
+            <p className="text-lg text-muted-foreground mb-12 max-w-3xl mx-auto">As estrelas são sua moeda para desvendar os mistérios. Veja como funciona:</p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+              
+              {/* Card 1: Daily Free Star */}
+              <div className="group [perspective:1000px]">
+                  <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-5deg)] shadow-yellow-400/20 bg-gradient-to-br from-yellow-800/10 via-background/0 to-yellow-800/20">
+                     <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
+                      <div className="relative p-6 h-full flex flex-col items-center text-center">
+                          <Gift className="h-12 w-12 text-yellow-400 mb-4" />
+                          <h3 className="font-serif text-2xl font-bold mb-3">Ganhe Estrelas Grátis</h3>
+                          <p className="text-foreground/80 flex-grow">Todos os dias, ao entrar na Coruja Mística, você é presenteado com <strong>1 estrela gratuita</strong> para usar em qualquer consulta. Sua jornada de autoconhecimento começa aqui, sem custo.</p>
+                      </div>
+                  </div>
+              </div>
+
+              {/* Card 2: Purchase Stars */}
+              <div className="group [perspective:1000px]">
+                   <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(5deg)] shadow-primary/30 bg-gradient-to-br from-primary/10 via-background/0 to-primary/20">
+                     <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
+                      <div className="relative p-6 h-full flex flex-col items-center text-center">
+                          <Star className="h-12 w-12 text-primary mb-4" />
+                          <h3 className="font-serif text-2xl font-bold mb-3">Adquira Mais Estrelas</h3>
+                          <p className="text-foreground/80 flex-grow">Precisa de mais respostas? Adquira pacotes de estrelas a partir de <strong>R$8,00</strong>. Use-as quando quiser para ter acesso ilimitado a todos os nossos oráculos.</p>
+                          <CardFooter className="pt-6">
+                            <Button asChild>
+                              <Link href="/credits">Ver Pacotes de Estrelas</Link>
+                            </Button>
+                          </CardFooter>
+                      </div>
+                  </div>
+              </div>
+              
+              {/* Card 3: Tarot Highlight */}
+              <div className="md:col-span-2 lg:col-span-1 group [perspective:1000px]">
+                   <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-5deg)] shadow-accent/30 bg-gradient-to-br from-accent/10 via-background/0 to-accent/20">
+                     <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
+                      <div className="relative p-6 h-full flex flex-col items-center text-center">
+                          <Award className="h-12 w-12 text-accent mb-4" />
+                          <h3 className="font-serif text-2xl font-bold mb-3">Nosso Diferencial: Tarô Real</h3>
+                          <p className="text-foreground/80 flex-grow">Uma experiência inédita: <strong>tire uma foto da sua própria tiragem de Tarô</strong>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.</p>
+                          <CardFooter className="pt-6">
+                            <Button variant="secondary" asChild>
+                              <Link href="/new-reading">Experimentar Agora</Link>
+                            </Button>
+                          </CardFooter>
+                      </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <CustomSeparator />
 
         {/* Nossos Oráculos Section */}
         <section className="py-16 sm:py-24 bg-transparent relative overflow-hidden">
