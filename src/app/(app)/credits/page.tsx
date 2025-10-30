@@ -22,15 +22,10 @@ import Link from 'next/link';
 
 
 const creditPackagesData = (t: Function) => [
-  { id: 5, name: 'Pacote de Teste', credits: 1, priceBRL: 1.00, description: 'Um pacote para testar o fluxo de pagamento.', popular: false, icon: <TestTube className="h-5 w-5 text-lime-500" />, priceId: 'price_1S1W3qA8O2eise2HZogkfT7d' },
   { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: 'price_1SHrOLARwKU2IUPRiEmM1b89' },
   { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: 'price_1SHr1LARwKU2IUPRGM9U2pGC' },
   { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: 'price_1SHr2vARwKU2IUPR8BK8G4wY' },
 ];
-
-const freeCreditPackage = (t: Function) => ({
-    id: 4, name: t('freeTrialPack'), credits: 1, priceBRL: 0, description: t('freeTrialPackDescription'), popular: false, icon: <Gift className="h-5 w-5 text-green-500" /> 
-});
 
 export default function CreditsPage() {
   const { t, locale } = useLanguage();
@@ -48,7 +43,6 @@ export default function CreditsPage() {
   }, []);
 
   const packages = creditPackagesData(t);
-  const freePackage = freeCreditPackage(t);
   const freeCreditClaimed = currentUser?.credits?.freeCreditClaimed ?? false;
 
 
@@ -189,42 +183,7 @@ export default function CreditsPage() {
         </Dialog>
 
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-           {/* Free Credit Package */}
-          <div className="relative">
-            <div className="animated-aurora-background rounded-lg">
-              <Card className="shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md h-full">
-                <CardHeader className="text-center">
-                  <div className="mx-auto mb-3 p-3 bg-accent/10 rounded-full w-fit">
-                    {freePackage.icon}
-                  </div>
-                  <CardTitle className="text-2xl font-serif">{freePackage.name}</CardTitle>
-                  <CardDescription>{freePackage.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <div className="text-center mb-4">
-                    <span className="text-5xl font-bold text-primary">{freePackage.credits}</span>
-                    <span className="text-muted-foreground"> {t('creditsUnit')}</span>
-                  </div>
-                  <p className="text-center text-3xl font-semibold text-green-600 dark:text-green-500">
-                    {getDisplayPrice(freePackage.priceBRL)}
-                  </p>
-                </CardContent>
-                <CardFooter className="mt-auto">
-                  <Button
-                    onClick={() => handleFreeCreditClaim(freePackage.credits)}
-                    className="w-full text-lg py-3"
-                    variant={'default'}
-                    disabled={isProcessing || !isClient || freeCreditClaimed}
-                  >
-                    {claimingFreeCredit && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                    {isClient && freeCreditClaimed ? t('freeCreditAlreadyClaimedButton') : t('getItNowButton')}
-                  </Button>
-                </CardFooter>
-              </Card>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
           {/* Paid Packages */}
           {packages.map((pkg) => (
             <div key={pkg.id} className="relative">
