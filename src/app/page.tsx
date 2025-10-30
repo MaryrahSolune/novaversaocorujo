@@ -299,7 +299,9 @@ export default function HomePage() {
                       <div className="relative p-6 h-full flex flex-col items-center text-center">
                           <Star className="h-12 w-12 text-primary mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Adquira Mais Estrelas</h3>
-                          <p className="text-foreground/80 flex-grow">Precisa de mais respostas? Adquira pacotes de estrelas a partir de <strong>R$8,00</strong>. Use-as quando quiser para ter acesso ilimitado a todos os nossos oráculos.</p>
+                          <p className="text-foreground/80 flex-grow">
+                            Precisa de mais respostas? Adquira pacotes de estrelas <strong className="text-cyan-400 animate-subtle-pulse">a partir de R$8,00</strong>. Use-as quando quiser para ter acesso ilimitado a todos os nossos oráculos.
+                          </p>
                           <CardFooter className="pt-6">
                             <Button asChild>
                               <Link href="/credits">Ver Pacotes de Estrelas</Link>
