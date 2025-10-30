@@ -60,9 +60,9 @@ export default function HomePage() {
       titleKey: "missionIntuitionTitle",
       descriptionParts: [
         { text: "Carregue a ", isHighlighted: false },
-        { text: "foto de sua Tiragem de Tarô", isHighlighted: true, color: "text-yellow-400" },
+        { text: "foto de sua Tiragem de Tarô", isHighlighted: true, color: "text-red-500" },
         { text: " para obter a interpretação mística da ", isHighlighted: false },
-        { text: "Mestra Coruja.", isHighlighted: true, color: "text-yellow-400" },
+        { text: "Mestra Coruja.", isHighlighted: true, color: "text-red-500" },
       ],
       shadowColor: 'shadow-yellow-400/30'
     },
@@ -278,15 +278,15 @@ export default function HomePage() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
               
-              {/* Card 1: Daily Free Star */}
+              {/* Card 1: Signup Bonus */}
               <div className="group [perspective:1000px]">
                   <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-5deg)] shadow-yellow-400/20 bg-gradient-to-br from-yellow-800/10 via-background/0 to-yellow-800/20">
                      <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
                       <div className="relative p-6 h-full flex flex-col items-center text-center">
                           <Gift className="h-12 w-12 text-yellow-400 mb-4" />
-                          <h3 className="font-serif text-2xl font-bold mb-3">Ganhe Estrelas Grátis</h3>
+                          <h3 className="font-serif text-2xl font-bold mb-3">Comece com 18 Estrelas!</h3>
                           <p className="text-foreground/80 flex-grow">
-                            Todos os dias, ao entrar na Coruja Mística, você é presenteado com <strong className="text-primary animate-subtle-pulse">1 estrela gratuita</strong> para usar em qualquer consulta. Sua jornada de autoconhecimento começa aqui, sem custo.
+                            Ao se cadastrar na Coruja Mística, você ganha um bônus inicial de <strong className="text-primary animate-subtle-pulse">18 estrelas gratuitas</strong> para explorar todos os nossos oráculos.
                           </p>
                       </div>
                   </div>
