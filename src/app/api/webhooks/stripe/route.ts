@@ -7,9 +7,9 @@ import { adminAddCredits } from '@/services/creditService';
 // Os IDs dos preços e a quantidade de créditos correspondente
 const priceToCreditsMap: { [key: string]: number } = {
     'price_1S1W3qA8O2eise2HZogkfT7d': 1,   // Pacote de Teste
-    'price_1SHr0LARwKU2IUPRiEmM1b89': 10,  // Pacote do Buscador
-    'price_1SHr1LARwKU2IUPRGM9U2pGC': 50,  // Combo do Oráculo
-    'price_1SHr2vARwKU2IUPR8BK8G4wY': 120, // Tesouro do Místico
+    'price_1SHrOLARwKU2IUPRiEmM1b89': 10,  // Pacote do Buscador (R$8,00)
+    'price_1SHr1LARwKU2IUPRGM9U2pGC': 50,  // Combo do Oráculo (R$25,00)
+    'price_1SHr2vARwKU2IUPR8BK8G4wY': 120, // Tesouro do Místico (R$50,00)
 };
 
 export async function POST(request: Request) {

@@ -10,7 +10,7 @@ import { ref, set, get } from 'firebase/database';
 // Mapeamento de IDs de preço para quantidade de créditos.
 const priceToCreditsMap: { [key: string]: number } = {
     'price_1S1W3qA8O2eise2HZogkfT7d': 1,
-    'price_1SHr0LARwKU2IUPRiEmM1b89': 10,
+    'price_1SHrOLARwKU2IUPRiEmM1b89': 10,
     'price_1SHr1LARwKU2IUPRGM9U2pGC': 50,
     'price_1SHr2vARwKU2IUPR8BK8G4wY': 120,
 };
