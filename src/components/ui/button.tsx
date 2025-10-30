@@ -23,6 +23,8 @@ const buttonVariants = cva(
         ghost:
           "bg-transparent text-foreground hover:bg-accent/10 hover:text-accent active:bg-accent/20",
         link: "text-primary underline-offset-4 hover:underline hover:text-[hsl(var(--accent))] active:text-[hsl(var(--accent)/80)]",
+        "purchase-glow":
+          "border border-sky-400/50 bg-sky-900/40 text-sky-200 font-bold shadow-[0_0_10px_2px_hsl(190,80%,50%,0.2)] transform hover:scale-[1.03] hover:bg-sky-900/60 hover:shadow-[0_0_15px_4px_hsl(190,80%,50%,0.3)] active:scale-[0.98]",
       },
       size: {
         default: "h-10 px-4 py-2",

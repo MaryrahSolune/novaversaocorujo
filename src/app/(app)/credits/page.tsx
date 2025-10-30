@@ -1,3 +1,4 @@
+
 // src/app/(app)/credits/page.tsx
 'use client';
 
@@ -155,13 +156,6 @@ export default function CreditsPage() {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {t('purchaseCreditsDescription')}
           </p>
-           <Alert className="max-w-2xl mx-auto mt-6 text-left border-sky-400/50 bg-sky-900/20 text-sky-200">
-                <Info className="h-4 w-4 !text-sky-400" />
-                <AlertTitle className="font-bold">Modo de Teste Ativado</AlertTitle>
-                <AlertDescription>
-                   Esta é uma página de demonstração. Você pode usar os cartões de teste da Stripe para simular uma compra sem custo.
-                </AlertDescription>
-            </Alert>
         </div>
 
         <Dialog open={isCheckoutDialogOpen} onOpenChange={setIsCheckoutDialogOpen}>
@@ -207,7 +201,7 @@ export default function CreditsPage() {
                   </CardContent>
                   <CardFooter className="mt-auto">
                     {isClient ? (
-                       <Button onClick={() => handlePurchase(pkg)} disabled={purchasingPackageId === pkg.id} className="w-full text-lg py-3">
+                       <Button onClick={() => handlePurchase(pkg)} variant="purchase-glow" disabled={purchasingPackageId === pkg.id} className="w-full text-lg py-3">
                         {purchasingPackageId === pkg.id ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Star className="mr-2 h-5 w-5"/>}
                         {t('purchaseNowButton')}
                       </Button>
