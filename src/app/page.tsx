@@ -318,7 +318,9 @@ export default function HomePage() {
                       <div className="relative p-6 h-full flex flex-col items-center text-center">
                           <Award className="h-12 w-12 text-accent mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Nosso Diferencial: Tarô Real</h3>
-                          <p className="text-foreground/80 flex-grow">Uma experiência inédita: <strong>tire uma foto da sua própria tiragem de Tarô</strong>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.</p>
+                          <p className="text-foreground/80 flex-grow">
+                            Uma experiência inédita: <strong className="text-accent animate-subtle-pulse">tire uma foto da sua própria tiragem de Tarô</strong>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
+                          </p>
                           <CardFooter className="pt-6">
                             <Button variant="secondary" asChild>
                               <Link href="/new-reading">Experimentar Agora</Link>
