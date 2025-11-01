@@ -323,7 +323,7 @@ export default function HomePage() {
                           </p>
                           <CardFooter className="pt-6">
                             <Button variant="secondary" asChild>
-                              <Link href="/new-reading">Experimentar Agora</Link>
+                              <Link href="/credits">Experimentar Agora</Link>
                             </Button>
                           </CardFooter>
                       </div>
@@ -411,7 +411,7 @@ export default function HomePage() {
               <img
                 src="/img/shiva copy.gif"
                 alt="Mystic Smoke Woman GIF"
-                className="mx-auto w-3/4"
+                className="mx-auto w-2/5"
                 data-ai-hint="mystical shiva animation"
               />
               <AdSlot id="ad-homepage-bottom" />
