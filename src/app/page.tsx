@@ -1,3 +1,4 @@
+
 // src/app/page.tsx
 'use client';
 
@@ -414,7 +415,7 @@ export default function HomePage() {
                   alt="Mystic Smoke Woman GIF"
                   width={300}
                   height={450}
-                  className="mx-auto"
+                  className="mx-auto w-[60%]"
                   data-ai-hint="mystical shiva animation"
                   unoptimized
                 />
