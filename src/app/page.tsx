@@ -33,7 +33,7 @@ export default function HomePage() {
   const prizes = [
     {
       titleKey: 'prizeCreditsTitle',
-      descriptionKey: 'prizeCreditsDescription',
+      descriptionKey: 'Ao se cadastrar, você ganha 18 estrelas para começar a explorar a plataforma e conhecer todos os nossos oráculos.',
       imgSrc: '/img/coruja mel.png',
       imgHint: 'mystical credits coin',
       reverse: false,
@@ -286,7 +286,7 @@ export default function HomePage() {
                           <Gift className="h-12 w-12 text-yellow-400 mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Comece com um Bônus!</h3>
                           <p className="text-foreground/80 flex-grow">
-                             Ao se cadastrar na Coruja Mística, você ganha um bônus inicial de <strong className="text-primary animate-subtle-pulse">18 estrelas gratuitas</strong> para explorar todos os nossos oráculos.
+                             Ao se cadastrar você ganha <strong className="text-primary animate-subtle-pulse">18 estrelas gratuitas</strong> para começar a explorar todos os nossos oráculos.
                           </p>
                       </div>
                   </div>
