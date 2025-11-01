@@ -376,7 +376,7 @@ export default function HomePage() {
             <div className="text-center mb-12">
               <Gift className="h-12 w-12 text-primary mx-auto mb-6 animate-subtle-pulse" />
               <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-4">{t('prizeCreditsTitle')}</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-semibold">{t('prizeCreditsDescription')}</p>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-semibold">Ao se cadastrar, você ganha 18 estrelas para começar a explorar a plataforma e conhecer todos os nossos oráculos.</p>
             </div>
             <div className="space-y-16">
               {prizes.map((prize, index) => (
