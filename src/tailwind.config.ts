@@ -198,6 +198,10 @@ export default {
           'from': { transform: 'translateX(-110%) skewX(-45deg)' },
           'to': { transform: 'translateX(110%) skewX(-45deg)' },
         },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-20px)' },
+        }
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
@@ -217,6 +221,7 @@ export default {
         'fall-and-fade-petal': 'fall-and-fade-petal linear infinite',
         'fall-and-fade-gift': 'fall-and-fade-gift linear infinite',
         'button-shine': 'button-shine 1.5s ease-in-out infinite',
+        'float': 'float 6s ease-in-out infinite',
   		}
   	}
   },

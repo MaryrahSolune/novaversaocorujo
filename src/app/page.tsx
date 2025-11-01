@@ -408,12 +408,17 @@ export default function HomePage() {
         <section className="py-16 text-center">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto space-y-8">
-              <img
-                src="/img/shiva copy.gif"
-                alt="Mystic Smoke Woman GIF"
-                className="mx-auto w-2/5"
-                data-ai-hint="mystical shiva animation"
-              />
+              <div className="mx-auto w-full max-w-[300px] sm:max-w-xs animate-float">
+                <Image
+                  src="/img/shiva copy.gif"
+                  alt="Mystic Smoke Woman GIF"
+                  width={300}
+                  height={450}
+                  className="mx-auto"
+                  data-ai-hint="mystical shiva animation"
+                  unoptimized
+                />
+              </div>
               <AdSlot id="ad-homepage-bottom" />
             </div>
           </div>
