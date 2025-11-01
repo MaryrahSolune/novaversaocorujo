@@ -300,7 +300,7 @@ export default function HomePage() {
                           <Star className="h-12 w-12 text-primary mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Adquira Mais Estrelas</h3>
                           <p className="text-foreground/80 flex-grow">
-                            Precisa de mais respostas? Adquira pacotes de estrelas <strong className="text-cyan-400 animate-subtle-pulse">a partir de R$8,00</strong>. Use-as quando quiser para ter acesso ilimitado a todos os nossos oráculos.
+                            Precisa de mais respostas? Adquira pacotes de estrelas <Link href="/credits" className="font-bold text-cyan-400 animate-subtle-pulse hover:underline">a partir de R$8,00</Link>. Use-as quando quiser para ter acesso ilimitado a todos os nossos oráculos.
                           </p>
                           <CardFooter className="pt-6">
                             <Button asChild>
@@ -319,11 +319,11 @@ export default function HomePage() {
                           <Award className="h-12 w-12 text-red-500 mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Nosso Diferencial: Tarô Real</h3>
                           <p className="text-foreground/80 flex-grow">
-                            Uma experiência inédita: <strong className="text-red-500 animate-subtle-pulse">tire uma foto da sua própria tiragem de Tarô</strong>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
+                            Uma experiência inédita: <Link href="/new-reading" className="font-bold text-red-500 animate-subtle-pulse hover:underline">tire uma foto da sua própria tiragem de Tarô</Link>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
                           </p>
                           <CardFooter className="pt-6">
                             <Button variant="secondary" asChild>
-                              <Link href="/credits">Experimentar Agora</Link>
+                              <Link href="/new-reading">Experimentar Agora</Link>
                             </Button>
                           </CardFooter>
                       </div>
@@ -375,8 +375,8 @@ export default function HomePage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <Gift className="h-12 w-12 text-primary mx-auto mb-6 animate-subtle-pulse" />
-              <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-4">{t('dailyTreasuresTitle')}</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-semibold">{t('dailyTreasuresSubtitle')}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-4">{t('prizeCreditsTitle')}</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-semibold">{t('prizeCreditsDescription')}</p>
             </div>
             <div className="space-y-16">
               {prizes.map((prize, index) => (
@@ -411,7 +411,7 @@ export default function HomePage() {
               <img
                 src="/img/shiva copy.gif"
                 alt="Mystic Smoke Woman GIF"
-                className="mx-auto"
+                className="mx-auto w-3/4"
                 data-ai-hint="mystical shiva animation"
               />
               <AdSlot id="ad-homepage-bottom" />
