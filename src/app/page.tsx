@@ -34,7 +34,7 @@ export default function HomePage() {
   const prizes = [
     {
       titleKey: 'prizeCreditsTitle',
-      descriptionKey: 'Ao se cadastrar, você ganha 18 estrelas para começar a explorar a plataforma e conhecer todos os nossos oráculos.',
+      descriptionKey: 'prizeCreditsDescription',
       imgSrc: '/img/coruja mel.png',
       imgHint: 'mystical credits coin',
       reverse: false,
@@ -242,7 +242,7 @@ export default function HomePage() {
       </header>
 
       <main className="flex-grow">
-        <section className="py-20 sm:py-28 text-center bg-cover bg-center relative overflow-hidden hero-background-section">
+        <section className="py-20 sm:py-28 text-center bg-cover bg-center relative overflow-hidden hero-background-section min-h-[70vh]">
            <div className="absolute inset-0 -z-10 animated-aurora-background opacity-90"></div>
           <div className="container mx-auto px-4 relative z-10">
             <div className="inline-block bg-black/40 p-4 sm:p-6 rounded-xl backdrop-blur-sm mb-10">
@@ -287,7 +287,7 @@ export default function HomePage() {
                           <Gift className="h-12 w-12 text-yellow-400 mb-4" />
                           <h3 className="font-serif text-2xl font-bold mb-3">Comece com um Bônus!</h3>
                           <p className="text-foreground/80 flex-grow">
-                             Ao se cadastrar você ganha <strong className="text-primary animate-subtle-pulse">18 estrelas gratuitas</strong> para começar a explorar todos os nossos oráculos.
+                             Ao se cadastrar você ganha <strong className="text-accent animate-subtle-pulse text-lg">18 estrelas</strong> gratuitas para começar a explorar todos os nossos oráculos.
                           </p>
                       </div>
                   </div>
@@ -376,8 +376,8 @@ export default function HomePage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <Gift className="h-12 w-12 text-primary mx-auto mb-6 animate-subtle-pulse" />
-              <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-4">{t('prizeCreditsTitle')}</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-semibold">Ao se cadastrar, você ganha 18 estrelas para começar a explorar a plataforma e conhecer todos os nossos oráculos.</p>
+              <h2 className="text-3xl sm:text-4xl font-bold font-serif mb-4">{t('dailyTreasuresTitle')}</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-semibold">{t('dailyTreasuresSubtitle')}</p>
             </div>
             <div className="space-y-16">
               {prizes.map((prize, index) => (
