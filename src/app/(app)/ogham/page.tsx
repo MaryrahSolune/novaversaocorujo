@@ -1,4 +1,3 @@
-
 // src/app/(app)/ogham/page.tsx
 'use client';
 
@@ -10,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { interpretOghamReading, type InterpretOghamReadingOutput } from '@/ai/flows/interpret-ogham-reading';
 import { oghamLetters, type OghamLetterData } from '@/lib/ogham-data';
-import { Loader2, BookOpenText, Leaf, Sparkles, BookHeart, TreeDeciduous, RefreshCw, Hand, CreditCard, ArrowLeft } from 'lucide-react';
+import { Loader2, BookOpenText, Leaf, Sparkles, BookHeart, TreeDeciduous, RefreshCw, Hand, CreditCard, ArrowLeft, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -71,15 +70,19 @@ export default function OghamPage() {
   const [interpretationResult, setInterpretationResult] = useState<InterpretOghamReadingOutput | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const { toast } = useToast();
   const { t, locale } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
   
   const [readingStarted, setReadingStarted] = useState(false);
   const [selectedStick, setSelectedStick] = useState<OghamLetterData | null>(null);
   const [shuffleCount, setShuffleCount] = useState(0);
   const [isShuffling, setIsShuffling] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
+
+  const { toast } = useToast();
+  const userProfile = currentUser;
+  const creditsBalance = userProfile?.credits?.balance ?? 0;
+  const hasSufficientCredits = creditsBalance >= READING_COST;
 
   const shuffledOghams = useMemo(() => {
     return [...oghamLetters].sort(() => 0.5 - Math.random());
@@ -102,9 +105,9 @@ export default function OghamPage() {
       return;
     }
 
-    if (creditsLoading) return;
+    if (authLoading) return;
 
-     if (!userCredits || userCredits.balance < READING_COST) {
+     if (!hasSufficientCredits) {
         toast({
             title: t('insufficientCreditsTitle'),
             description: t('insufficientCreditsDescription', { cost: READING_COST }),
@@ -139,19 +142,6 @@ export default function OghamPage() {
 
       const result = await interpretOghamReading({ query, chosenLetter: selectedStick, locale });
       setInterpretationResult(result);
-
-      // if (result && result.interpretation) {
-      //   const readingToSave: Omit<ReadingData, 'interpretationTimestamp'> = {
-      //     type: 'ogham',
-      //     query: query,
-      //     interpretationText: result.interpretation,
-      //     oghamLetter: result.oghamLetter,
-      //     oghamSymbol: result.oghamSymbol,
-      //     treeImageUri: result.treeImageUri,
-      //     adviceImageUri: result.adviceImageUri,
-      //   };
-      //   await saveReading(currentUser.uid, readingToSave);
-      // }
       
       toast({ title: t('interpretationReadyTitle'), description: t('interpretationReadyDescription') });
     } catch (err: any) {
@@ -187,8 +177,6 @@ export default function OghamPage() {
   };
 
   const boardRadius = 200; // in pixels
-  const creditsBalance = userCredits?.balance ?? 0;
-  const hasSufficientCredits = creditsBalance >= READING_COST;
 
   return (
       <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -295,7 +283,7 @@ export default function OghamPage() {
                     </div>
                     </div>
                     <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                        {creditsLoading ? (
+                        {authLoading ? (
                           <Skeleton className="h-5 w-40 mx-auto" />
                         ) : (
                           t('creditsAvailable', { count: creditsBalance })
@@ -307,9 +295,9 @@ export default function OghamPage() {
                   <Button 
                       onClick={handleInitiateReading}
                       className="w-full text-lg py-6"
-                      disabled={isLoading || creditsLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
+                      disabled={isLoading || authLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
                   >
-                      {isLoading || creditsLoading ? (
+                      {isLoading || authLoading ? (
                           <>
                               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                               <span>{t('oghamConsultingTrees')}</span>
