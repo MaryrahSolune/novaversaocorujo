@@ -297,18 +297,18 @@ export default function MesaRealPage() {
             <div className="max-w-2xl mx-auto pt-8">
                 <AdSlot id="ad-mesa-real-bottom" />
             </div>
-            <div className="mt-12 flex justify-center">
-                 <div className="relative pointer-events-none">
-                  <Image
-                    src="/img/rosa.gif"
-                    alt="Animação Mística Decorativa de Fogueira"
-                    data-ai-hint="mystical animation bonfire"
-                    width={420}
-                    height={420}
-                    unoptimized={true}
-                    className="rounded-lg shadow-lg"
-                  />
-                  <FallingPetals colorClass="text-pink-400/70" shadowColor="#f472b6" />
+             <div className="mt-12 flex justify-center">
+                <div className="relative pointer-events-none overflow-hidden">
+                    <Image
+                        src="/img/rosa.gif"
+                        alt="Animação Mística Decorativa de Fogueira"
+                        data-ai-hint="mystical animation bonfire"
+                        width={420}
+                        height={420}
+                        unoptimized={true}
+                        className="rounded-lg shadow-lg"
+                    />
+                    <FallingPetals colorClass="text-pink-400/70" shadowColor="#f472b6" />
                 </div>
             </div>
         </div>
