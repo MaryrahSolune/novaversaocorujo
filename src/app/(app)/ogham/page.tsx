@@ -307,7 +307,7 @@ export default function OghamPage() {
                   </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-6">
-                      <div className="space-y-2">
+                    <div className="space-y-2">
                         <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
                         <Textarea
                             id="query"
@@ -318,7 +318,7 @@ export default function OghamPage() {
                             className="resize-none"
                             disabled={readingStarted}
                         />
-                      </div>
+                    </div>
 
                       <div>
                           <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
