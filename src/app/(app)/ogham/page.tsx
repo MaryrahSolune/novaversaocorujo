@@ -200,99 +200,99 @@ export default function OghamPage() {
                 </CardHeader>
                 <form onSubmit={(e) => { e.preventDefault(); handleInitiateReading(); }}>
                     <CardContent className="space-y-6">
-                    <div className="space-y-2">
-                        <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
-                        <Textarea
-                            id="query"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder={t('questionPlaceholder')}
-                            rows={3}
-                            className="resize-none"
-                            disabled={readingStarted}
-                        />
-                    </div>
-
-                    <div>
-                        <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
-                        
-                        <div className="relative flex justify-center items-center w-full min-h-[450px]">
-                        {/* Static central element */}
-                        <div className={cn("absolute text-center transition-opacity duration-500 w-40 h-40", readingStarted ? "opacity-0" : "opacity-100", "z-20")}>
-                            <img
-                                src="/img/luz.gif"
-                                alt="Luz mística central"
-                                data-ai-hint="mystical light animation"
-                                width={160}
-                                height={160}
-                                className="object-contain w-full h-full"
-                                />
+                        <div className="space-y-2">
+                            <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
+                            <Textarea
+                                id="query"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder={t('questionPlaceholder')}
+                                rows={3}
+                                className="resize-none"
+                                disabled={readingStarted}
+                            />
                         </div>
-                        {/* The circular board */}
-                        <div 
-                            ref={boardRef}
-                            className={cn(
-                                "absolute w-[400px] h-[400px] sm:w-[450px] sm:h-[450px] rounded-full flex items-center justify-center bg-transparent border-2 border-amber-700/50 shadow-inner",
-                                isShuffling && "animate-gentle-rotate"
-                            )}
-                        >
-                            <div className="absolute inset-4 rounded-full border border-dashed border-amber-800/30"></div>
-                            <div className="absolute inset-16 rounded-full border border-dashed border-amber-800/30"></div>
-                            
-                            {shuffledOghams.map((stick, index) => {
-                            const angle = (index / shuffledOghams.length) * 360;
-                            const x = boardRadius * Math.cos((angle - 90) * (Math.PI / 180));
-                            const y = boardRadius * Math.sin((angle - 90) * (Math.PI / 180));
-                            
-                            const isSelected = selectedStick?.letter === stick.letter;
 
-                            return (
-                                <button
-                                key={`${shuffleCount}-${stick.letter}`}
-                                type="button"
-                                onClick={() => handleStickClick(stick)}
-                                disabled={readingStarted || isLoading || isShuffling}
-                                style={{
-                                    transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
-                                    transformOrigin: 'center center',
-                                }}
+                        <div>
+                            <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
+                            
+                            <div className="relative flex justify-center items-center w-full min-h-[450px]">
+                            {/* Static central element */}
+                            <div className={cn("absolute text-center transition-opacity duration-500 w-40 h-40", readingStarted ? "opacity-0" : "opacity-100", "z-20")}>
+                                <img
+                                    src="/img/luz.gif"
+                                    alt="Luz mística central"
+                                    data-ai-hint="mystical light animation"
+                                    width={160}
+                                    height={160}
+                                    className="object-contain w-full h-full"
+                                    />
+                            </div>
+                            {/* The circular board */}
+                            <div 
+                                ref={boardRef}
                                 className={cn(
-                                    "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group animate-fade-in",
-                                    !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
-                                    isSelected && "scale-125 shadow-lg shadow-accent/50 z-10 border-2 border-primary"
+                                    "absolute w-[400px] h-[400px] sm:w-[450px] sm:h-[450px] rounded-full flex items-center justify-center bg-transparent border-2 border-amber-700/50 shadow-inner",
+                                    isShuffling && "animate-gentle-rotate"
                                 )}
-                                aria-label={`Escolher Ogham ${stick.letter}`}
-                                >
-                                <div className="relative w-full h-full bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black">
-                                    <OghamIcon className="w-5 h-5 text-amber-300/50" />
-                                </div>
-                                </button>
-                            );
-                            })}
-                        </div>
-                        <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
-                            <Button 
-                                type="button"
-                                variant="ghost" 
-                                size="icon" 
-                                onClick={handleShuffleClick}
-                                disabled={readingStarted || isLoading || isShuffling}
-                                className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
-                                aria-label="Embaralhar galhos"
                             >
-                                <RefreshCw className="h-5 w-5 text-primary-foreground" />
-                            </Button>
-                            <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
+                                <div className="absolute inset-4 rounded-full border border-dashed border-amber-800/30"></div>
+                                <div className="absolute inset-16 rounded-full border border-dashed border-amber-800/30"></div>
+                                
+                                {shuffledOghams.map((stick, index) => {
+                                const angle = (index / shuffledOghams.length) * 360;
+                                const x = boardRadius * Math.cos((angle - 90) * (Math.PI / 180));
+                                const y = boardRadius * Math.sin((angle - 90) * (Math.PI / 180));
+                                
+                                const isSelected = selectedStick?.letter === stick.letter;
+
+                                return (
+                                    <button
+                                    key={`${shuffleCount}-${stick.letter}`}
+                                    type="button"
+                                    onClick={() => handleStickClick(stick)}
+                                    disabled={readingStarted || isLoading || isShuffling}
+                                    style={{
+                                        transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
+                                        transformOrigin: 'center center',
+                                    }}
+                                    className={cn(
+                                        "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group animate-fade-in",
+                                        !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
+                                        isSelected && "scale-125 shadow-lg shadow-accent/50 z-10 border-2 border-primary"
+                                    )}
+                                    aria-label={`Escolher Ogham ${stick.letter}`}
+                                    >
+                                    <div className="relative w-full h-full bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black">
+                                        <OghamIcon className="w-5 h-5 text-amber-300/50" />
+                                    </div>
+                                    </button>
+                                );
+                                })}
+                            </div>
+                            <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
+                                <Button 
+                                    type="button"
+                                    variant="ghost" 
+                                    size="icon" 
+                                    onClick={handleShuffleClick}
+                                    disabled={readingStarted || isLoading || isShuffling}
+                                    className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
+                                    aria-label="Embaralhar galhos"
+                                >
+                                    <RefreshCw className="h-5 w-5 text-primary-foreground" />
+                                </Button>
+                                <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
+                            </div>
+                            </div>
+                            <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
+                                {authLoading ? (
+                                <Skeleton className="h-5 w-40 mx-auto" />
+                                ) : (
+                                t('creditsAvailable', { count: creditsBalance })
+                                )}
+                            </div>
                         </div>
-                        </div>
-                        <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                            {authLoading ? (
-                            <Skeleton className="h-5 w-40 mx-auto" />
-                            ) : (
-                            t('creditsAvailable', { count: creditsBalance })
-                            )}
-                        </div>
-                    </div>
                     </CardContent>
                     <CardFooter>
                     <Button 
