@@ -1,4 +1,3 @@
-
 // src/app/(app)/mesa-real/page.tsx
 'use client';
 
@@ -18,6 +17,7 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
+import { FallingPetals } from '@/components/FallingPetals';
 
 const READING_COST = 7;
 
@@ -298,8 +298,8 @@ export default function MesaRealPage() {
                 <AdSlot id="ad-mesa-real-bottom" />
             </div>
             <div className="mt-12 flex justify-center">
-                <div className="z-10">
-                 <Image
+                 <div className="relative z-10">
+                  <Image
                     src="/img/rosa.gif"
                     alt="Animação Mística Decorativa de Fogueira"
                     data-ai-hint="mystical animation bonfire"
@@ -307,7 +307,8 @@ export default function MesaRealPage() {
                     height={420}
                     unoptimized={true}
                     className="rounded-lg shadow-lg"
-                 />
+                  />
+                  <FallingPetals colorClass="text-pink-400/70" shadowColor="#f472b6" />
                 </div>
             </div>
         </div>
