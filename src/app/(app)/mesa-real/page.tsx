@@ -298,7 +298,7 @@ export default function MesaRealPage() {
                 <AdSlot id="ad-mesa-real-bottom" />
             </div>
             <div className="mt-12 flex justify-center">
-                 <div className="relative z-10">
+                 <div className="relative z-10 pointer-events-none">
                   <Image
                     src="/img/rosa.gif"
                     alt="Animação Mística Decorativa de Fogueira"
