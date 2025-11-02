@@ -94,8 +94,7 @@ export default function OghamPage() {
     setSelectedStick(stick);
   }
 
-  const handleInitiateReading = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleInitiateReading = async () => {
     if (!selectedStick) {
         toast({ title: t('errorGenericTitle'), description: t('chooseOghamStickLabel'), variant: 'destructive' });
         return;
@@ -298,105 +297,112 @@ export default function OghamPage() {
         
         <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
             <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
-                 <form onSubmit={handleInitiateReading}>
-                    <CardHeader>
-                    <CardTitle className="text-3xl font-serif flex items-center">
-                        <OghamIcon className="h-8 w-8 mr-3 text-primary" />
-                        {t('oghamOraclePageTitle')}
-                    </CardTitle>
-                    <CardDescription>
-                        {t('oghamOraclePageDescription')}
-                    </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div className="space-y-2">
-                          <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
-                          <Textarea
-                              id="query"
-                              value={query}
-                              onChange={(e) => setQuery(e.target.value)}
-                              placeholder={t('questionPlaceholder')}
-                              rows={3}
-                              className="resize-none"
-                              disabled={readingStarted}
-                          />
-                        </div>
+                 <CardHeader>
+                  <CardTitle className="text-3xl font-serif flex items-center">
+                      <OghamIcon className="h-8 w-8 mr-3 text-primary" />
+                      {t('oghamOraclePageTitle')}
+                  </CardTitle>
+                  <CardDescription>
+                      {t('oghamOraclePageDescription')}
+                  </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                      <div className="space-y-2">
+                        <Label htmlFor="query" className="text-lg">{t('yourQuestionLabel')}</Label>
+                        <Textarea
+                            id="query"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder={t('questionPlaceholder')}
+                            rows={3}
+                            className="resize-none"
+                            disabled={readingStarted}
+                        />
+                      </div>
 
-                         <div>
-                            <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
-                            <div className="relative flex justify-center items-center w-full min-h-[450px]">
-                                <div 
-                                    className={cn(
-                                        "relative w-[400px] h-[400px] sm:w-[450px] sm:h-[450px] rounded-full flex items-center justify-center bg-transparent border-2 border-amber-700/50 shadow-inner",
-                                        isShuffling && "animate-gentle-rotate"
-                                    )}
-                                >
-                                    {shuffledOghams.map((stick, index) => {
-                                    const angle = (index / shuffledOghams.length) * 360;
-                                    const radius = 200;
-                                    const x = radius * Math.cos((angle - 90) * (Math.PI / 180));
-                                    const y = radius * Math.sin((angle - 90) * (Math.PI / 180));
-                                    const isSelected = selectedStick?.letter === stick.letter;
+                      <div>
+                          <Label className="text-lg mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
+                          <div className="relative flex justify-center items-center w-full min-h-[450px]">
+                              <div 
+                                  className={cn(
+                                      "relative w-[400px] h-[400px] sm:w-[450px] sm:h-[450px] rounded-full flex items-center justify-center bg-transparent border-2 border-amber-700/50 shadow-inner",
+                                      isShuffling && "animate-gentle-rotate"
+                                  )}
+                              >
+                                  {shuffledOghams.map((stick, index) => {
+                                  const angle = (index / shuffledOghams.length) * 360;
+                                  const radius = 200;
+                                  const x = radius * Math.cos((angle - 90) * (Math.PI / 180));
+                                  const y = radius * Math.sin((angle - 90) * (Math.PI / 180));
+                                  const isSelected = selectedStick?.letter === stick.letter;
 
-                                    return (
-                                        <button
-                                        key={`${shuffleCount}-${stick.letter}`}
-                                        type="button"
-                                        onClick={() => handleStickClick(stick)}
-                                        disabled={readingStarted || isLoading || isShuffling}
-                                        style={{
-                                            transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
-                                            transformOrigin: 'center center',
-                                        }}
-                                        className={cn(
-                                            "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group animate-fade-in",
-                                            !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
-                                            isSelected && "scale-125 shadow-lg shadow-accent/50 z-10 border-2 border-primary"
-                                        )}
-                                        aria-label={`Escolher Ogham ${stick.letter}`}
-                                        >
-                                        <div className="relative w-full h-full bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black">
-                                            <OghamIcon className="w-5 h-5 text-amber-300/50" />
-                                        </div>
-                                        </button>
-                                    );
-                                    })}
-                                </div>
-                                <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
-                                    <Button 
-                                        type="button"
-                                        variant="ghost" 
-                                        size="icon" 
-                                        onClick={handleShuffleClick}
-                                        disabled={readingStarted || isLoading || isShuffling}
-                                        className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
-                                        aria-label="Embaralhar galhos"
-                                    >
-                                        <RefreshCw className="h-5 w-5 text-primary-foreground" />
-                                    </Button>
-                                    <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
-                                </div>
-                            </div>
-                            <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
-                                {authLoading ? (
-                                <Skeleton className="h-5 w-40 mx-auto" />
-                                ) : (
-                                t('creditsAvailable', { count: creditsBalance })
-                                )}
-                            </div>
-                        </div>
-                    </CardContent>
-                    <CardFooter>
-                         <Button 
-                            type="submit"
-                            className="w-full text-lg py-6"
-                            disabled={isLoading || authLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
-                        >
-                            <BookHeart className="mr-2 h-5 w-5" />
-                            {t('getYourOghamReadingButton')} (-{READING_COST} {t('creditsUnit')})
-                        </Button>
-                    </CardFooter>
-                </form>
+                                  return (
+                                      <button
+                                      key={`${shuffleCount}-${stick.letter}`}
+                                      type="button"
+                                      onClick={() => handleStickClick(stick)}
+                                      disabled={readingStarted || isLoading || isShuffling}
+                                      style={{
+                                          transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
+                                          transformOrigin: 'center center',
+                                      }}
+                                      className={cn(
+                                          "absolute w-[105px] h-[31.5px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group animate-fade-in",
+                                          !readingStarted && "hover:scale-110 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
+                                          isSelected && "scale-125 shadow-lg shadow-accent/50 z-10 border-2 border-primary"
+                                      )}
+                                      aria-label={`Escolher Ogham ${stick.letter}`}
+                                      >
+                                      <div className="relative w-full h-full bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black">
+                                          <OghamIcon className="w-5 h-5 text-amber-300/50" />
+                                      </div>
+                                      </button>
+                                  );
+                                  })}
+                              </div>
+                              <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
+                                  <Button 
+                                      type="button"
+                                      variant="ghost" 
+                                      size="icon" 
+                                      onClick={handleShuffleClick}
+                                      disabled={readingStarted || isLoading || isShuffling}
+                                      className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
+                                      aria-label="Embaralhar galhos"
+                                  >
+                                      <RefreshCw className="h-5 w-5 text-primary-foreground" />
+                                  </Button>
+                                  <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
+                              </div>
+                          </div>
+                          <div className="text-center text-sm font-semibold text-muted-foreground mt-4">
+                              {authLoading ? (
+                              <Skeleton className="h-5 w-40 mx-auto" />
+                              ) : (
+                              t('creditsAvailable', { count: creditsBalance })
+                              )}
+                          </div>
+                      </div>
+                  </CardContent>
+                  <CardFooter>
+                        <Button 
+                          onClick={handleInitiateReading}
+                          className="w-full text-lg py-6"
+                          disabled={isLoading || authLoading || isShuffling || !query.trim() || !selectedStick || !hasSufficientCredits}
+                      >
+                          {isLoading || authLoading ? (
+                              <>
+                                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                                  {t('yidamsRevealingButton')}
+                              </>
+                          ) : (
+                              <>
+                                  <BookHeart className="mr-2 h-5 w-5" />
+                                  {t('getYourOghamReadingButton')} (-{READING_COST} {t('creditsUnit')})
+                              </>
+                          )}
+                      </Button>
+                  </CardFooter>
             </Card>
         </div>
         
