@@ -198,8 +198,6 @@ export type TranslationKey =
   | 'creditsCouldNotBeFetched'
   | 'addCreditsButton'
   | 'addCreditsModalTitle'
-  | 'manageUserLabel'
-  | 'creditsAmountLabel'
   | 'addCreditsSubmitButton'
   | 'deleteUserButton'
   | 'confirmDeleteUserTitle'
@@ -346,6 +344,26 @@ export type TranslationKey =
   | 'buziosMenuDescription'
   | 'consultarBuzios'
   | 'buyCreditsButton'
+  | 'manageUserLabel'
+  | 'creditsAmountLabel'
+  | 'savingButton'
+  | 'loadingRewards'
+  | 'rewardClaimErrorTitle'
+  | 'manageDailyRewardsTitle'
+  | 'manageDailyRewardsDescription'
+  | 'editRewardForDay'
+  | 'rewardTitleLabel'
+  | 'rewardTitlePlaceholder'
+  | 'rewardTypeLabel'
+  | 'rewardTypeCredits'
+  | 'rewardTypeEbook'
+  | 'rewardTypeTarotReading'
+  | 'rewardValueLabel'
+  | 'rewardValuePlaceholder'
+  | 'rewardIconLabel'
+  | 'saveRewardButton'
+  | 'rewardUpdateSuccess'
+  | 'rewardUpdateError'
   | 'Leitura e Interpretação de seu Tarô'
   | 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.'
   ;
@@ -994,7 +1012,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     prizeEbooksTitle: "E-books Exclusivos",
     prizeEbooksDescription: "Ganhe acesso a e-books sobre esoterismo, guias de tarô e aprofundamentos espirituais, escritos por especialistas.",
     prizeDigitalTarotTitle: "Leitura de Tarô",
-    prizeDigitalTarotDescription: "Deixe que a Coruja Mística leia o seu Tarô. Suba a foto da sua tiragem e receba uma interpretação profunda e espiritual, conectando os arquétipos a sua jornada pessoal. Uma visão holística para iluminar seu caminho.",
+    prizeDigitalTarotDescription: "Deixe que a Coruja Mística leia o seu Tarô. Envie a foto da sua tiragem e receba uma interpretação profunda e espiritual, conectando os arquétipos a sua jornada pessoal. Uma visão holística para iluminar seu caminho.",
     prizePhysicalTarotTitle: "Tarôs Físicos",
     prizePhysicalTarotDescription: "Você poderá ganhar baralhos de tarô físicos, belamente ilustrados, enviados diretamente para sua casa como um prêmio especial.",
     prizeImageAlt: "Imagem do prêmio: {prizeName}",
