@@ -20,6 +20,8 @@ import { deductCredit } from '@/services/creditService';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AdSlot } from '@/components/AdSlot';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
 
 const READING_COST = 3;
 
@@ -65,7 +67,7 @@ export default function YidamsPage() {
   }, [readingStarted, startAnimation]);
 
   const handleShuffleClick = () => {
-    if (isLoading || readingStarted) return;
+    if (isLoading || readingStarted || selectedSymbol) return;
     setShuffleCount(prev => prev + 1);
   };
 
@@ -77,7 +79,7 @@ export default function YidamsPage() {
 
   const handleInitiateReading = async () => {
     if (!selectedSymbol) {
-        toast({ title: t('errorGenericTitle'), description: "Por favor, escolha um símbolo.", variant: 'destructive' });
+        toast({ title: t('errorGenericTitle'), description: "Por favor, escolha uma carta.", variant: 'destructive' });
         return;
     }
 
@@ -240,7 +242,7 @@ export default function YidamsPage() {
               </div>
 
               <div className="relative">
-                <Label className="text-lg mb-2 block text-center text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-subtle-pulse">Escolha um símbolo para revelar seu Yidam</Label>
+                <Label className="text-lg mb-2 block text-center text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-subtle-pulse">Escolha uma carta para revelar seu Yidam</Label>
                  <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
                   {authLoading ? (
                     <Skeleton className="h-5 w-40 mx-auto" />
@@ -262,17 +264,30 @@ export default function YidamsPage() {
                       {renderSymbolRing(innerSymbols, 80, 0)}
                     </div>
                      <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
-                        <Button 
-                            type="button"
-                            variant="ghost" 
-                            size="icon" 
-                            onClick={handleShuffleClick}
-                            disabled={readingStarted || isLoading}
-                            className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
-                            aria-label="Embaralhar símbolos"
-                        >
-                            <RefreshCw className="h-5 w-5 text-primary-foreground" />
-                        </Button>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span tabIndex={0}> {/* Span to wrap the button for Tooltip when disabled */}
+                                <Button 
+                                    type="button"
+                                    variant="ghost" 
+                                    size="icon" 
+                                    onClick={handleShuffleClick}
+                                    disabled={readingStarted || isLoading || !!selectedSymbol}
+                                    className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
+                                    aria-label="Embaralhar símbolos"
+                                >
+                                    <RefreshCw className="h-5 w-5 text-primary-foreground" />
+                                </Button>
+                              </span>
+                            </TooltipTrigger>
+                            {!!selectedSymbol && (
+                               <TooltipContent>
+                                <p>O embaralhamento é bloqueado após a seleção de uma carta.</p>
+                              </TooltipContent>
+                            )}
+                          </Tooltip>
+                        </TooltipProvider>
                         <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
                     </div>
                 </div>
