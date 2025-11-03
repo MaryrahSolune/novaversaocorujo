@@ -364,13 +364,16 @@ export default function OghamPage() {
                                             }}
                                             className={cn(
                                                 "absolute w-[30px] h-[100px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group",
-                                                !readingStarted && "hover:scale-125 hover:shadow-lg hover:shadow-accent/50 cursor-pointer disabled:cursor-not-allowed",
+                                                !readingStarted && "hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed",
+                                                !readingStarted && "hover:[transform:rotateY(20deg)_scale(1.3)]",
                                                 isSelected && "scale-[1.75] shadow-lg shadow-accent/50 z-30"
                                             )}
                                             aria-label={`Escolher Ogham ${stick.letter}`}
                                         >
-                                            <div className="relative w-full h-full bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black overflow-hidden">
+                                            <div className="relative w-full h-full [transform-style:preserve-3d] transition-transform duration-700">
+                                                <div className="absolute w-full h-full [backface-visibility:hidden] bg-gradient-to-r from-amber-900 via-amber-700 to-amber-900 shadow-md rounded-md flex items-center justify-center border border-black overflow-hidden group-hover:from-amber-800 group-hover:to-amber-600">
                                                 <div className="font-sans text-amber-300/50 text-4xl font-black rotate-90">{stick.symbol}</div>
+                                                </div>
                                             </div>
                                         </button>
                                     );
