@@ -11,6 +11,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { OghamIcon, YinYang } from '@/components/MysticIcons';
@@ -25,10 +26,16 @@ export default function HomePage() {
   const { t } = useLanguage();
   const [isClient, setIsClient] = useState(false);
   const [loadingHref, setLoadingHref] = useState<string | null>(null);
+  const pathname = usePathname();
   
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    // Reseta o estado de carregamento sempre que a rota mudar.
+    setLoadingHref(null);
+  }, [pathname]);
 
   const prizes = [
     {

@@ -6,13 +6,20 @@ import AppHeader from '@/components/AppHeader';
 import type { ReactNode } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
   const [loadingHref, setLoadingHref] = useState<string | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // Reseta o estado de carregamento sempre que a rota mudar.
+    setLoadingHref(null);
+  }, [pathname]);
 
   const footerLinks = [
     { href: "/about", label: "Sobre Nós" },
