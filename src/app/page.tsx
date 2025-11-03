@@ -1,4 +1,3 @@
-
 // src/app/page.tsx
 'use client';
 
@@ -290,7 +289,7 @@ export default function HomePage() {
                              Ao se cadastrar você ganha <strong className="text-accent animate-subtle-pulse text-lg">18 estrelas</strong> gratuitas para começar a explorar todos os nossos oráculos.
                           </p>
                           <CardFooter className="pt-6">
-                            <Button variant="outline" asChild>
+                            <Button variant="mystic-glow" asChild>
                               <Link href="/signup">Cadastre-se Agora</Link>
                             </Button>
                           </CardFooter>
