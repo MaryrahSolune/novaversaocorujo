@@ -322,7 +322,9 @@ export default function OghamPage() {
                         </div>
 
                         <div>
-                             <Label className="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-subtle-pulse mb-4 block text-center">{t('chooseOghamStickLabel')}</Label>
+                            <Label className="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-subtle-pulse mb-4 block text-center">
+                                {t('chooseOghamStickLabel')}
+                            </Label>
                             <div className="relative flex justify-center items-center w-full min-h-[450px]">
                                 <div 
                                     className={cn(
@@ -330,6 +332,17 @@ export default function OghamPage() {
                                         isShuffling && "animate-gentle-rotate"
                                     )}
                                 >
+                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <Image 
+                                            src="/img/luz.gif" 
+                                            alt="Luz Mística" 
+                                            width={250} 
+                                            height={250} 
+                                            unoptimized 
+                                            className="opacity-70 mix-blend-screen"
+                                            data-ai-hint="mystical light animation"
+                                        />
+                                    </div>
                                     {shuffledOghams.map((stick, index) => {
                                     const angle = (index / shuffledOghams.length) * 360;
                                     const radius = 200;
