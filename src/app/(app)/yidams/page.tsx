@@ -193,7 +193,7 @@ export default function YidamsPage() {
             </div>
             {/* Front of the card (revealed) */}
             <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br from-background/80 to-background shadow-lg border-2 border-accent/80 rounded-md flex flex-col items-center justify-center p-1 text-center">
-                <p className="font-celtic text-3xl leading-tight font-bold text-accent whitespace-nowrap">{symbol.symbol}</p>
+                <p className="font-celtic text-3xl leading-tight font-bold text-accent whitespace-nowrap">{symbol.symbolicRepresentation}</p>
             </div>
           </div>
         </button>
@@ -250,20 +250,11 @@ export default function YidamsPage() {
                 </div>
                 
                 <div className="relative flex justify-center items-center w-full min-h-[300px] sm:min-h-[550px]">
-                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                       <Image 
-                          src="/img/luz.gif" 
-                          alt="Luz Mística" 
-                          width={250} 
-                          height={250} 
-                          unoptimized 
-                          className="opacity-70 mix-blend-screen"
-                          data-ai-hint="mystical light animation"
-                      />
-                   </div>
+                   
                    <div 
                       className={cn(
-                          "relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center scale-75 sm:scale-100"
+                          "relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center scale-75 sm:scale-100",
+                          isLoading && "animate-gentle-rotate"
                       )}
                       style={{ perspective: '1000px' }}
                     >
