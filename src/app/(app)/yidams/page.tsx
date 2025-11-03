@@ -181,8 +181,8 @@ export default function YidamsPage() {
           }}
           className={cn(
             "absolute w-[60px] h-[80px] flex items-center justify-center transition-all duration-700 ease-in-out group animate-fade-in",
-            !readingStarted && "hover:[transform:rotateY(0deg)_scale(1.3)] hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
-            isSelected && "scale-[1.75] z-30 animate-subtle-glow shadow-accent"
+            !readingStarted && "hover:[transform:rotateY(180deg)_scale(1.3)] hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+            isSelected && "scale-[1.75] z-30 animate-subtle-glow shadow-accent [transform:rotateY(180deg)]"
           )}
           aria-label={`Escolher símbolo oculto ${symbol.name}`}
         >
@@ -260,6 +260,20 @@ export default function YidamsPage() {
                       {renderSymbolRing(outerSymbols, 220, 0)}
                       {renderSymbolRing(middleSymbols, 150, 11.25)}
                       {renderSymbolRing(innerSymbols, 80, 0)}
+                    </div>
+                     <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
+                        <Button 
+                            type="button"
+                            variant="ghost" 
+                            size="icon" 
+                            onClick={handleShuffleClick}
+                            disabled={readingStarted || isLoading}
+                            className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm"
+                            aria-label="Embaralhar símbolos"
+                        >
+                            <RefreshCw className="h-5 w-5 text-primary-foreground" />
+                        </Button>
+                        <span className="text-xs text-muted-foreground font-semibold">Embaralhar</span>
                     </div>
                 </div>
 
