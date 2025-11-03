@@ -1,7 +1,7 @@
 // src/app/(app)/yidams/page.tsx
 'use client';
 
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -255,14 +255,24 @@ export default function YidamsPage() {
                    <div 
                       className={cn(
                           "relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center scale-75 sm:scale-100",
-                          isLoading && "animate-gentle-rotate"
+                          shuffleCount > 0 && "animate-gentle-rotate" 
                       )}
-                      style={{ perspective: '1000px' }}
+                      style={{ 
+                        perspective: '1000px',
+                        animationIterationCount: 1, // Only rotate once per shuffle
+                        animationDuration: '2s' 
+                      }}
                     >
                       {renderSymbolRing(outerSymbols, 220, 0)}
                       {renderSymbolRing(middleSymbols, 150, 11.25)}
                       {renderSymbolRing(innerSymbols, 80, 0)}
                     </div>
+                    {isLoading && (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center text-primary bg-black/30 rounded-full">
+                            <Loader2 className="mr-2 h-8 w-8 animate-spin" />
+                            <span>Revelando seu caminho...</span>
+                        </div>
+                    )}
                      <div className="absolute bottom-4 right-4 flex flex-col items-center gap-1">
                         <TooltipProvider>
                           <Tooltip>
@@ -292,13 +302,6 @@ export default function YidamsPage() {
                     </div>
                 </div>
 
-
-                {isLoading && (
-                    <div className="flex items-center justify-center text-primary mt-4">
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        <span>Revelando seu caminho...</span>
-                    </div>
-                )}
               </div>
             </CardContent>
             <CardFooter>
