@@ -35,7 +35,7 @@ export default function YidamsPage() {
   
   const { toast } = useToast();
   const { t } = useLanguage();
-  const { currentUser, userCredits, creditsLoading, refreshUserProfile } = useAuth();
+  const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
 
   const shuffledYidams = useMemo(() => {
     // This will re-run every time shuffleCount changes
@@ -86,7 +86,7 @@ export default function YidamsPage() {
       return;
     }
 
-    if (creditsLoading) return;
+    if (authLoading) return;
     
     if (!query.trim()) {
       toast({ title: t('noQueryErrorTitle'), description: t('noQueryErrorDescription'), variant: 'destructive' });
@@ -155,7 +155,7 @@ export default function YidamsPage() {
     setShuffleCount(prev => prev + 1); // Also reshuffle on reset
   };
   
-  const creditsBalance = userCredits?.balance ?? 0;
+  const creditsBalance = currentUser?.credits?.balance ?? 0;
   
   const renderSymbolRing = (symbols: YidamData[], radius: number, startAngle = 0) => {
     return symbols.map((symbol, index) => {
@@ -181,9 +181,8 @@ export default function YidamsPage() {
           }}
           className={cn(
             "absolute w-[60px] h-[80px] flex items-center justify-center transition-all duration-700 ease-in-out group animate-fade-in",
-            !readingStarted && "hover:scale-125 hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
-            readingStarted && !isSelected && "opacity-0 scale-90",
-            isSelected && "scale-[1.75] shadow-lg shadow-accent/50 z-30"
+            !readingStarted && "hover:[transform:rotateY(0deg)_scale(1.3)] hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+            isSelected && "scale-[1.75] z-30 animate-subtle-glow shadow-accent"
           )}
           aria-label={`Escolher símbolo oculto ${symbol.name}`}
         >
@@ -241,9 +240,9 @@ export default function YidamsPage() {
               </div>
 
               <div className="relative">
-                <Label className="text-lg mb-2 block text-center">Escolha um símbolo para revelar seu Yidam</Label>
+                <Label className="text-lg mb-2 block text-center text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-pulse">Escolha um símbolo para revelar seu Yidam</Label>
                  <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
-                  {creditsLoading ? (
+                  {authLoading ? (
                     <Skeleton className="h-5 w-40 mx-auto" />
                   ) : (
                     t('creditsAvailable', { count: creditsBalance })
@@ -251,8 +250,21 @@ export default function YidamsPage() {
                 </div>
                 
                 <div className="relative flex justify-center items-center w-full min-h-[300px] sm:min-h-[550px]">
+                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                       <Image 
+                          src="/img/luz.gif" 
+                          alt="Luz Mística" 
+                          width={250} 
+                          height={250} 
+                          unoptimized 
+                          className="opacity-70 mix-blend-screen"
+                          data-ai-hint="mystical light animation"
+                      />
+                   </div>
                    <div 
-                      className="relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center scale-75 sm:scale-100"
+                      className={cn(
+                          "relative w-full h-full max-w-[500px] max-h-[500px] flex items-center justify-center scale-75 sm:scale-100"
+                      )}
                       style={{ perspective: '1000px' }}
                     >
                       {renderSymbolRing(outerSymbols, 220, 0)}
@@ -274,9 +286,9 @@ export default function YidamsPage() {
                 <Button 
                     onClick={handleInitiateReading}
                     className="w-full text-lg py-6"
-                    disabled={isLoading || creditsLoading || !query.trim() || !selectedSymbol}
+                    disabled={isLoading || authLoading || !query.trim() || !selectedSymbol}
                 >
-                    {isLoading || creditsLoading ? (
+                    {isLoading || authLoading ? (
                         <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             {t('yidamsRevealingButton')}
