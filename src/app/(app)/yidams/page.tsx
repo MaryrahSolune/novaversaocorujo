@@ -193,7 +193,7 @@ export default function YidamsPage() {
             </div>
             {/* Front of the card (revealed) */}
             <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br from-background/80 to-background shadow-lg border-2 border-accent/80 rounded-md flex flex-col items-center justify-center p-1 text-center">
-                <p className="font-sans text-[9px] leading-tight font-bold text-accent whitespace-nowrap">{symbol.symbolicRepresentation}</p>
+                <p className="font-celtic text-3xl leading-tight font-bold text-accent whitespace-nowrap">{symbol.symbol}</p>
             </div>
           </div>
         </button>
@@ -240,12 +240,12 @@ export default function YidamsPage() {
               </div>
 
               <div className="relative">
-                <Label className="text-lg mb-2 block text-center text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-pulse">Escolha um símbolo para revelar seu Yidam</Label>
+                <Label className="text-lg mb-2 block text-center text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-subtle-pulse">Escolha um símbolo para revelar seu Yidam</Label>
                  <div className="text-center text-sm font-semibold text-muted-foreground mb-4">
                   {authLoading ? (
                     <Skeleton className="h-5 w-40 mx-auto" />
                   ) : (
-                    t('creditsAvailable', { count: creditsBalance })
+                    t('creditsAvailable', { count: currentUser?.credits.balance ?? 0 })
                   )}
                 </div>
                 
