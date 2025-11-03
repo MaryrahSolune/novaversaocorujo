@@ -296,7 +296,7 @@ export default function OghamPage() {
         </Button>
         
         <div className="max-w-4xl mx-auto animated-aurora-background rounded-xl mb-8">
-            <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+            <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl overflow-hidden">
                 <CardHeader>
                 <CardTitle className="text-3xl font-serif flex items-center">
                     <OghamIcon className="h-8 w-8 mr-3 text-primary" />
@@ -333,7 +333,7 @@ export default function OghamPage() {
                         </div>
                         
                         <div className="relative flex justify-center items-center w-full min-h-[450px] sm:min-h-[550px]">
-                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                 <Image 
                                     src="/img/luz.gif" 
                                     alt="Luz Mística" 
@@ -365,8 +365,8 @@ export default function OghamPage() {
                                             className={cn(
                                                 "absolute w-[30px] h-[100px] flex items-center justify-center rounded-md transition-all duration-500 ease-in-out group",
                                                 !readingStarted && "hover:shadow-lg hover:shadow-accent/50 hover:z-20 cursor-pointer disabled:cursor-not-allowed",
-                                                !readingStarted && "hover:[transform:rotateY(20deg)_scale(1.3)]",
-                                                isSelected && "scale-[1.75] shadow-lg shadow-accent/50 z-30"
+                                                !readingStarted && "hover:[transform:rotateY(0deg)_scale(1.3)]",
+                                                isSelected && "scale-[1.75] shadow-accent animate-subtle-glow z-30"
                                             )}
                                             aria-label={`Escolher Ogham ${stick.letter}`}
                                         >

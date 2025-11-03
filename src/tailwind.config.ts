@@ -122,6 +122,14 @@ export default {
           '0%': { backgroundPosition: '0% 0%' },
           '100%': { backgroundPosition: '100% 100%' },
         },
+        'subtle-glow': {
+          '0%, 100%': {
+            boxShadow: '0 0 8px 1px hsl(var(--primary) / 0.2), 0 0 12px 3px hsl(var(--accent) / 0.15)',
+          },
+          '50%': {
+            boxShadow: '0 0 16px 3px hsl(var(--primary) / 0.3), 0 0 24px 6px hsl(var(--accent) / 0.25)',
+          },
+        },
         'float-up-and-fade': {
           '0%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
           '100%': { opacity: '0', transform: 'translateY(-40px) scale(0.8)' },
