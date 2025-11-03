@@ -289,7 +289,7 @@ export default function HomePage() {
                              Ao se cadastrar você ganha <strong className="text-accent animate-subtle-pulse text-lg">18 estrelas</strong> gratuitas para começar a explorar todos os nossos oráculos.
                           </p>
                           <CardFooter className="pt-6">
-                            <Button variant="mystic-glow" asChild>
+                            <Button variant="mystic-glow" asChild size="lg" className="w-full">
                               <Link href="/signup">Cadastre-se Agora</Link>
                             </Button>
                           </CardFooter>
@@ -308,7 +308,7 @@ export default function HomePage() {
                             Precisa de mais respostas? Adquira pacotes de estrelas <Link href="/credits" className="font-bold text-cyan-400 animate-subtle-pulse hover:underline">a partir de R$8,00</Link>. Use-as quando quiser para ter acesso ilimitado a todos os nossos oráculos.
                           </p>
                           <CardFooter className="pt-6">
-                            <Button asChild>
+                            <Button asChild size="lg" className="w-full">
                               <Link href="/credits">Ver Pacotes de Estrelas</Link>
                             </Button>
                           </CardFooter>
@@ -327,7 +327,7 @@ export default function HomePage() {
                             Uma experiência inédita: <Link href="/new-reading" className="font-bold text-red-500 animate-subtle-pulse hover:underline">tire uma foto da sua própria tiragem de Tarô</Link>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
                           </p>
                           <CardFooter className="pt-6">
-                            <Button variant="secondary" asChild>
+                            <Button variant="secondary" asChild size="lg" className="w-full">
                               <Link href="/credits">Experimentar Agora</Link>
                             </Button>
                           </CardFooter>
