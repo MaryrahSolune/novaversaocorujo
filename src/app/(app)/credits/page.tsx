@@ -72,7 +72,9 @@ export default function CreditsPage() {
       const session = await response.json();
 
       if (!response.ok) {
-        throw new Error(session.error || 'Não foi possível iniciar a sessão de pagamento.');
+        // Extrai a mensagem de erro do objeto aninhado, se existir
+        const errorMessage = session.error?.message || session.error || 'Não foi possível iniciar a sessão de pagamento.';
+        throw new Error(errorMessage);
       }
       
       // Abre o diálogo com o link de checkout
