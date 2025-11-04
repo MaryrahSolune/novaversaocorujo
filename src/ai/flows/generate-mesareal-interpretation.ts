@@ -42,6 +42,7 @@ const InterpretationPerHouseSchema = z.object({
 
 const GenerateMesaRealInterpretationOutputSchema = z.object({
   interpretations: z.array(InterpretationPerHouseSchema).length(36).describe('Uma lista de 36 interpretações, uma para cada casa da Mesa Real.'),
+  summary: z.string().optional().describe('Um resumo final que analisa as combinações das cartas na horizontal, vertical e diagonais.'),
   mandalaImageUri: z
     .string()
     .optional()
@@ -103,6 +104,40 @@ const mesaRealHouseInterpretationPrompt = ai.definePrompt({
 Com base em todo o conhecimento acima, crie uma **interpretação detalhada e poética** para a Casa {{houseNumber}}. Explique como a energia da carta **{{cardName}}** se manifesta neste setor da vida do consulente, respondendo de forma clara à pergunta feita. Sua resposta deve ter pelo menos 3 frases bem elaboradas.
 
 **IMPORTANTE:** Seja criativa(o) no início de cada interpretação. **Evite começar sempre com "Ah, consulente"**. Use introduções variadas como "Nesta casa...", "Observe como...", "Aqui, a energia de..." para tornar a leitura mais fluida e natural.`
+});
+
+const mesaRealSummaryPrompt = ai.definePrompt({
+    name: 'mesaRealSummaryPrompt',
+    input: { schema: z.object({ 
+        query: z.string(),
+        spread: z.string().describe("A lista completa das 36 cartas na ordem em que apareceram na mesa.") 
+    })},
+    output: { schema: z.object({ summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas e diagonais para revelar a mensagem central da tiragem.") })},
+    prompt: `Você é uma mestra cartomante, especialista em sintetizar a complexidade da Mesa Real. Você acabou de interpretar as 36 casas individualmente. Agora, sua tarefa é criar um **Resumo Final**, um panorama que conecta os fios da leitura em uma tapeçaria coesa e reveladora.
+
+**Pergunta do Consulente:** {{{query}}}
+
+**Quadro Geral da Mesa (Cartas da Casa 1 à 36):**
+{{{spread}}}
+
+---
+
+**Sua Tarefa (Resumo Final):**
+Crie uma análise final, poética e profunda, com base no quadro geral. **Não repita a interpretação de cada casa.** Em vez disso, foque nas grandes linhas de força:
+
+1.  **Análise Horizontal (O Fluxo do Tempo e da Narrativa):**
+    *   Observe as linhas principais (geralmente as linhas de 4 cartas, como 1-9-18-27 ou 1-2-3-4 etc., dependendo do método). Qual história elas contam? A primeira linha fala dos pensamentos, a do meio do presente e a de baixo do destino material? Comente sobre a progressão. Ex: "A linha superior, liderada por Nuvens e terminando em Sol, mostra uma jornada mental da confusão à clareza..."
+
+2.  **Análise Vertical (A Conexão dos Planos):**
+    *   Analise as colunas principais. O que a conexão entre o plano espiritual (topo), o presente (meio) e o material (base) revela? Ex: "A coluna central, com a Torre sobre os Caminhos e terminando na Âncora, revela uma jornada de introspecção que levará a uma decisão fundamental sobre sua segurança."
+
+3.  **Análise Diagonal (O Destino e o Carma):**
+    *   Observe as grandes diagonais. Elas frequentemente falam do passado influenciando o futuro (carma) e das tendências do destino. O que as cartas nos cantos (1, 8, 29, 36 no método 8x4+4 ou 1, 9, 28, 36 no 9x4) dizem sobre o tema principal?
+
+4.  **Síntese Final (O Conselho da Coruja):**
+    *   Conclua com um parágrafo poderoso que resuma a mensagem central da Mesa Real para o consulente, oferecendo um conselho final baseado na interação de todas essas forças.
+
+Lembre-se, este é o arremate da leitura. Seja sábia, profunda e inspiradora.`
 });
 
 
@@ -242,14 +277,26 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
         };
     });
 
-    const interpretations = await Promise.all(interpretationPromises);
+    const interpretations = (await Promise.all(interpretationPromises)).sort((a, b) => a.position - b.position);
 
-    // 2.2 Gerar prompts de imagem com base nas interpretações
+    // 2.2 Gerar o resumo final
+    let summary: string | undefined;
+    try {
+        const spreadForSummary = interpretations.map(i => `${i.position}: ${i.card.name}`).join(', ');
+        const { output: summaryOutput } = await mesaRealSummaryPrompt({ query: input.query, spread: spreadForSummary });
+        summary = summaryOutput?.summary;
+    } catch (error) {
+        console.error("Falha ao gerar o resumo da Mesa Real:", error);
+        summary = "Não foi possível gerar o resumo da leitura neste momento.";
+    }
+
+
+    // 2.3 Gerar prompts de imagem com base nas interpretações
     const mainThemes = interpretations.slice(0, 5).map(i => `${i.card.name} na casa de ${i.house.name}`).join(', ');
     const mandalaPrompt = `Uma mandala de poder cósmica, com geometria sagrada, capturando a essência da jornada da vida revelada na Mesa Real. Incluir símbolos sutis de ${mainThemes}. Estilo de arte visionária digital.`;
     const imagePrompt = `Uma pintura digital mística, onírica e simbólica, capturando os temas principais da leitura: ${input.query}. Incluir os símbolos: ${mainThemes}. Estilo de realismo mágico.`;
 
-    // 2.3 Gerar imagens em paralelo (com retry)
+    // 2.4 Gerar imagens em paralelo (com retry)
     const generateImageWithRetry = async (prompt: string | undefined, type: string) => {
         if (!prompt) return null;
         let imageAttempt = 0;
@@ -281,6 +328,7 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     // 3. Combinar resultados e retornar.
     return {
       interpretations,
+      summary,
       mandalaImageUri: mandalaMedia?.url,
       imageUri: artisticImageMedia?.url,
     };

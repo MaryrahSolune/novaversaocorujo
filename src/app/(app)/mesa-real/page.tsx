@@ -18,6 +18,8 @@ import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CIGANO_CARDS, type CiganoCard } from '@/lib/cigano-constants';
 import { FallingPetals } from '@/components/FallingPetals';
+import { Separator } from '@/components/ui/separator';
+
 
 const READING_COST = 7;
 
@@ -239,7 +241,7 @@ export default function MesaRealPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        {interpretationResult.interpretations.sort((a,b) => a.position - b.position).map(item => (
+                        {interpretationResult.interpretations.map(item => (
                           <div key={item.position} className="border-b border-border/50 pb-3 last:border-b-0">
                               <h4 className="font-bold text-primary text-lg">
                                   {`Casa ${item.position}: ${item.house.name} (${item.card.name})`}
@@ -247,6 +249,18 @@ export default function MesaRealPage() {
                               <p className="text-foreground/90 text-justify">{item.interpretation}</p>
                           </div>
                         ))}
+                         {interpretationResult.summary && (
+                          <div className="pt-4">
+                              <Separator className="my-4 bg-primary/30" />
+                              <h3 className="text-xl font-bold font-serif text-accent flex items-center">
+                                <Sparkles className="mr-2 h-5 w-5" />
+                                Resumo da Leitura
+                              </h3>
+                              <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify mt-2">
+                                <p>{interpretationResult.summary}</p>
+                              </div>
+                          </div>
+                        )}
                     </CardContent>
                 </Card>
             </div>
