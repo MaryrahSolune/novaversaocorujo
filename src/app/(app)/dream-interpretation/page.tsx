@@ -82,15 +82,15 @@ export default function DreamInterpretationPage() {
     }
 
     const normalizedQuery = normalizeText(searchQuery);
-    const entries = dictionaryContent.split('\n');
+    
+    // This regex splits the text by a newline that is followed by an uppercase letter,
+    // which typically marks the beginning of a new entry.
+    const entries = dictionaryContent.split(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ])/);
+    
     const foundDefinitions = entries.filter(entry => {
-        // Updated regex to handle both long dash (—) and short dash (--)
-        const termMatch = normalizeText(entry).match(new RegExp(`^(.+?)\\s*(—|--).+$`));
-        if (termMatch && termMatch[1]) {
-            const term = termMatch[1].trim();
-            return term.includes(normalizedQuery);
-        }
-        return false;
+        const normalizedEntry = normalizeText(entry);
+        // Check if the normalized entry starts with the query word.
+        return normalizedEntry.trim().startsWith(normalizedQuery);
     });
 
     if (foundDefinitions.length > 0) {

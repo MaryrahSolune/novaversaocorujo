@@ -70,14 +70,20 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
                 const content = dictionaryData[firstLetter];
                 
                 if (content) {
-                    // Regex to find the keyword at the beginning of a line, followed by "—" (em-dash) or "--" (hyphen-hyphen).
-                    const entryRegex = new RegExp(`^${normalizedKeyword.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\s*(—|--).*$`, 'im');
-                    const entries = content.split('\n');
-
+                    // Split the content into entries based on a pattern: a word followed by "—" or "--"
+                    // This is more robust than splitting by newline.
+                    const entries = content.split(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*\s(?:—|--))/);
+                    
                     for (const entry of entries) {
-                        if (normalizeText(entry).match(entryRegex)) {
-                            foundEntries.add(entry.trim());
-                            return; // Found, move to next keyword
+                        const normalizedEntry = normalizeText(entry);
+                        // Check if the normalized entry starts with the keyword
+                        if (normalizedEntry.startsWith(normalizedKeyword)) {
+                             // Find the separator to make sure it's a real entry
+                            const separatorMatch = entry.match(/^\s*[^—-]+(?:—|--)/);
+                            if (separatorMatch) {
+                                foundEntries.add(entry.trim());
+                                return; // Found, move to next keyword
+                            }
                         }
                     }
                 }
