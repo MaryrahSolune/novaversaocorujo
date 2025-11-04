@@ -273,6 +273,7 @@ export default function NewReadingPage() {
                         <p className="text-xs text-muted-foreground pt-1">Atenção: A interpretação está limitada a um máximo de 13 cartas por foto.</p>
                         <p className="text-xs text-muted-foreground pt-1">para garantir 100% de acerto informe as cartas da tiragem.</p>
                         <p className="text-xs text-muted-foreground pt-1">Dica: use fundo neutro.</p>
+                        <p className="text-xs text-primary pt-1">Dica: Garanta que a carta apareça inteira na foto. Cortes podem levar a falhas na leitura.</p>
                         {imagePreview ? (
                             <div className="mt-4 border rounded-lg p-2 bg-muted/50 flex justify-center">
                                 <Image
