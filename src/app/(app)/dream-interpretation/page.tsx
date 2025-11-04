@@ -83,9 +83,9 @@ export default function DreamInterpretationPage() {
 
     const normalizedQuery = normalizeText(searchQuery);
     
-    // This regex splits the text by a newline that is followed by an uppercase letter,
-    // which typically marks the beginning of a new entry.
-    const entries = dictionaryContent.split(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ])/);
+    // This regex splits the text by a newline that is followed by an uppercase letter and a dash,
+    // which more reliably marks the beginning of a new entry.
+    const entries = dictionaryContent.split(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*\s—)/);
     
     const foundDefinitions = entries.filter(entry => {
         const normalizedEntry = normalizeText(entry);
