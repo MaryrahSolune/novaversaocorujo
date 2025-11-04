@@ -5,11 +5,11 @@ import { stripe } from '@/lib/stripe';
 import { adminAddCredits } from '@/services/creditService';
 
 // Os IDs dos preços e a quantidade de créditos correspondente
-// Agora lendo diretamente das variáveis de ambiente para garantir consistência
+// Agora declarados diretamente para garantir o funcionamento
 const priceToCreditsMap: { [key: string]: number } = {
-    [process.env.STRIPE_PRICE_ID_SEEKER!]: 10,
-    [process.env.STRIPE_PRICE_ID_ORACLE!]: 50,
-    [process.env.STRIPE_PRICE_ID_MYSTIC!]: 120,
+    'price_1PfA9cRO9n2B5z25kP7V5N9A': 10,  // Pacote do Buscador
+    'price_1PfAAdRO9n2B5z25F05z2d1T': 50,  // Combo do Oráculo
+    'price_1PfABBRO9n2B5z25jG8fNf5R': 120, // Tesouro do Místico
 };
 
 export async function POST(request: Request) {
