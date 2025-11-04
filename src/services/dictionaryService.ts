@@ -70,8 +70,8 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
                 const content = dictionaryData[firstLetter];
                 
                 if (content) {
-                    // Regex to find the keyword at the beginning of a line, followed by "—".
-                    const entryRegex = new RegExp(`^${normalizedKeyword.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\s*—.*$`, 'im');
+                    // Regex to find the keyword at the beginning of a line, followed by "—" (em-dash) or "--" (hyphen-hyphen).
+                    const entryRegex = new RegExp(`^${normalizedKeyword.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\s*(—|--).*$`, 'im');
                     const entries = content.split('\n');
 
                     for (const entry of entries) {

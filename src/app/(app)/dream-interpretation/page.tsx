@@ -84,9 +84,10 @@ export default function DreamInterpretationPage() {
     const normalizedQuery = normalizeText(searchQuery);
     const entries = dictionaryContent.split('\n');
     const foundDefinitions = entries.filter(entry => {
-        const termMatch = entry.match(/^([^—]+)—/);
+        // Updated regex to handle both long dash (—) and short dash (--)
+        const termMatch = normalizeText(entry).match(new RegExp(`^(.+?)\\s*(—|--).+$`));
         if (termMatch && termMatch[1]) {
-            const term = normalizeText(termMatch[1].trim());
+            const term = termMatch[1].trim();
             return term.includes(normalizedQuery);
         }
         return false;
