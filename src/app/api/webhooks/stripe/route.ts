@@ -6,7 +6,6 @@ import { stripe } from '@/lib/stripe';
 import { adminAddCredits } from '@/services/creditService';
 
 // Os IDs dos preços e a quantidade de créditos correspondente
-// Agora declarados diretamente para garantir o funcionamento
 const priceToCreditsMap: { [key: string]: number } = {
     'price_1PfA9cRO9n2B5z25kP7V5N9A': 10,  // Pacote do Buscador
     'price_1PfAAdRO9n2B5z25F05z2d1T': 50,  // Combo do Oráculo
