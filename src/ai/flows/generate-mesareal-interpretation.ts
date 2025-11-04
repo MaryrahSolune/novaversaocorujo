@@ -112,7 +112,7 @@ const mesaRealSummaryPrompt = ai.definePrompt({
         query: z.string(),
         spread: z.string().describe("A lista completa das 36 cartas na ordem em que apareceram na mesa, com suas respectivas correspondências de Orixás.") 
     })},
-    output: { schema: z.object({ summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas, diagonais e, crucialmente, as energias espirituais dos Orixás para revelar a mensagem central da tiragem.") })},
+    output: { schema: z.object({ summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas, diagonais e, crucialmente, as energias espirituais dos Orixás para revelar a mensagem central da tiragem, finalizando com uma saudação, uma bênção e um conselho.") })},
     prompt: `Você é uma mestra cartomante, especialista em sintetizar a complexidade da Mesa Real. Você acabou de interpretar as 36 casas individualmente. Agora, sua tarefa é criar um **Resumo Final**, um panorama que conecta os fios da leitura em uma tapeçaria coesa e reveladora, integrando a sabedoria dos Orixás.
 
 **Pergunta do Consulente:** {{{query}}}
@@ -139,6 +139,12 @@ Crie uma análise final, poética e profunda, com base no quadro geral. **Não r
 4.  **Síntese Final (O Conselho da Coruja e dos Orixás):**
     *   Conclua com um parágrafo poderoso que resuma a mensagem central da Mesa Real para o consulente.
     *   ** crucial:** Ofereça um conselho final baseado na interação de todas essas forças, destacando qual Orixá está oferecendo a maior lição ou proteção no momento. Ex: "A mensagem central desta Mesa é um chamado à coragem, guiada pela espada de Ogum. Ele pede que você corte os laços que não servem mais (Foice) para abrir um novo caminho (Caminhos) de estabilidade (Âncora)."
+    
+5.  **Encerramento (Obrigatório):** Ao final de toda a análise, inclua uma **Saudação**, uma **Bênção** e um **Conselho Valioso**, no seguinte formato:
+
+    **Saudação:** "Laroyê Exu! Salve o Guardião dos Caminhos!"
+    **Bênção:** "Que a luz dos Ciganos do Oriente ilumine sua jornada e que a força dos Orixás guie seus passos. Optchá!"
+    **Conselho Valioso:** (Crie aqui um conselho final curto, prático e inspirador, diretamente ligado à mensagem central da leitura. Ex: "Lembre-se: a chave que abre novos caminhos também é a que fecha as portas do passado. Use-a com sabedoria.")
 
 Lembre-se, este é o arremate da leitura. Seja sábia, profunda e inspiradora, trazendo a voz dos Orixás para o centro da análise.`
 });
@@ -337,3 +343,5 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     };
   }
 );
+
+    
