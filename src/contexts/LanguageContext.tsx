@@ -143,6 +143,7 @@ export type TranslationKey =
   | 'dreamInterpretationDetailsTitle'
   | 'readingPerformedOn' // Params: { date: string }
   | 'cardSpreadImageTitle'
+  | 'yourCardSpread'
   | 'interpretationTitle'
   | 'readingNotFoundError'
   | 'errorFetchingReading'
@@ -508,6 +509,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationDetailsTitle: "Dream Interpretation Details",
     readingPerformedOn: "Reading performed on: {date}",
     cardSpreadImageTitle: "Your Card Spread",
+    yourCardSpread: "Your Card Spread",
     interpretationTitle: "Interpretation",
     readingNotFoundError: "The requested reading was not found.",
     errorFetchingReading: "An error occurred while fetching your reading.",
@@ -647,7 +649,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dailyTreasuresTitle: "Discover the Daily Treasures",
     dailyTreasuresSubtitle: "Every day, a new opportunity to win gifts that enrich your spiritual journey.",
     prizeCreditsTitle: "Mystical Stars",
-    prizeCreditsDescription: "Accumulate stars to unlock tarot and dream interpretations whenever you need. Your main currency for wisdom.",
+    prizeCreditsDescription: "Accumulate stars to unlock interpretations of tarot and dreams whenever you need, your main source for wisdom.",
     prizeEbooksTitle: "Exclusive E-books",
     prizeEbooksDescription: "Gain access to e-books on esotericism, tarot guides, and spiritual deepening, written by experts.",
     prizeDigitalTarotTitle: "Tarot Reading",
@@ -869,6 +871,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationDetailsTitle: "Detalhes da Interpretação de Sonho",
     readingPerformedOn: "Leitura realizada em: {date}",
     cardSpreadImageTitle: "Sua Tiragem de Cartas",
+    yourCardSpread: "Sua Tiragem de Cartas",
     interpretationTitle: "Interpretação",
     readingNotFoundError: "A leitura solicitada não foi encontrada.",
     errorFetchingReading: "Ocorreu um erro ao buscar sua leitura.",
@@ -1007,8 +1010,8 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     loadingRewards: "Carregando ciclo de recompensas...",
     dailyTreasuresTitle: "Descubra os Tesouros Diários",
     dailyTreasuresSubtitle: "A cada dia, uma nova oportunidade de ganhar presentes que enriquecem sua jornada espiritual.",
-    prizeCreditsTitle: "Estrelas Místicas",
-    prizeCreditsDescription: 'Acumule estrelas para desvendar interpretações de tarô e sonhos sempre que precisar, sua principal fonte para a sabedoria.',
+    prizeCreditsTitle: "Bônus de Boas-Vindas: 18 Estrelas",
+    prizeCreditsDescription: "Ao se cadastrar, você ganha 18 estrelas para desvendar os segredos dos nossos oráculos — Tarô, Baralho Cigano, Sonhos e muito mais.",
     prizeEbooksTitle: "E-books Exclusivos",
     prizeEbooksDescription: "Ganhe acesso a e-books sobre esoterismo, guias de tarô e aprofundamentos espirituais, escritos por especialistas.",
     prizeDigitalTarotTitle: "Leitura de Tarô",
