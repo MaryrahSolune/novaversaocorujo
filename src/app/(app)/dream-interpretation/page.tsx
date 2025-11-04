@@ -1,3 +1,4 @@
+
 // src/app/(app)/dream-interpretation/page.tsx
 'use client';
 
@@ -83,13 +84,13 @@ export default function DreamInterpretationPage() {
 
     const normalizedQuery = normalizeText(searchQuery);
     
-    // This regex splits the text by a newline that is followed by an uppercase letter and a dash,
-    // which more reliably marks the beginning of a new entry.
+    // Regex para dividir o texto em verbetes. Procura por uma quebra de linha seguida por uma palavra
+    // em maiúscula e um travessão, que é o padrão de início de verbete.
     const entries = dictionaryContent.split(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*\s—)/);
     
     const foundDefinitions = entries.filter(entry => {
         const normalizedEntry = normalizeText(entry);
-        // Check if the normalized entry starts with the query word.
+        // Verifica se a entrada normalizada (o verbete + definição) começa com a palavra buscada.
         return normalizedEntry.trim().startsWith(normalizedQuery);
     });
 
@@ -406,3 +407,4 @@ export default function DreamInterpretationPage() {
     </div>
   );
 }
+

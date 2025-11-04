@@ -70,21 +70,13 @@ export async function searchDreamDictionary(keywords: string[]): Promise<string>
                 const content = dictionaryData[firstLetter];
                 
                 if (content) {
-                    // This regex splits the content into entries. It looks for a newline
-                    // followed by an uppercase letter and a dash, which marks a new term.
-                    const entries = content.split(/\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-zA-Záéíóúàâêôãõç\s-]*\s—)/);
+                    // Regex para encontrar o verbete exato no início de uma entrada.
+                    // O padrão procura por [Início da linha ou quebra de linha] + [Palavra-chave] + [espaços] + [—]
+                    const searchRegex = new RegExp(`(^|\\n)(${keyword}\\s*—.*?)(\\n(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ])|$)`, 'i');
+                    const match = content.match(searchRegex);
                     
-                    for (const entry of entries) {
-                        const normalizedEntry = normalizeText(entry);
-                        // Check if the normalized entry starts with the keyword
-                        if (normalizedEntry.startsWith(normalizedKeyword)) {
-                             // Find the separator to make sure it's a real entry
-                            const separatorMatch = entry.match(/^\s*[^—]+—/);
-                            if (separatorMatch) {
-                                foundEntries.add(entry.trim());
-                                return; // Found, move to next keyword
-                            }
-                        }
+                    if (match && match[2]) {
+                        foundEntries.add(match[2].trim());
                     }
                 }
             } catch (e) {
@@ -148,3 +140,4 @@ export async function updateDreamDictionaryEntry(letter: string, content: string
   // to prevent errors and demonstrate how the front-end would interact with it.
   return { success: true, message: `Dictionary entry for letter ${letter} updated successfully (simulation).` };
 }
+
