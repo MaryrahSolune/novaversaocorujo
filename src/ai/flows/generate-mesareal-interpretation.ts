@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -42,7 +41,10 @@ const InterpretationPerHouseSchema = z.object({
 
 const GenerateMesaRealInterpretationOutputSchema = z.object({
   interpretations: z.array(InterpretationPerHouseSchema).length(36).describe('Uma lista de 36 interpretações, uma para cada casa da Mesa Real.'),
-  summary: z.string().optional().describe('Um resumo final que analisa as combinações das cartas na horizontal, vertical e diagonais.'),
+  summary: z.string().describe('Um resumo analítico da leitura, conectando as energias das cartas.'),
+  salutation: z.string().describe("Uma saudação final e respeitosa, como 'Laroyê Exu! Salve suas forças.'"),
+  blessing: z.string().describe("Uma bênção poética para o consulente, como 'Que a luz dos Ciganos do Oriente ilumine sua jornada.'"),
+  valuableCouncil: z.string().describe("Um conselho final, curto, prático e inspirador."),
   mandalaImageUri: z
     .string()
     .optional()
@@ -112,8 +114,13 @@ const mesaRealSummaryPrompt = ai.definePrompt({
         query: z.string(),
         spread: z.string().describe("A lista completa das 36 cartas na ordem em que apareceram na mesa, com suas respectivas correspondências de Orixás.") 
     })},
-    output: { schema: z.object({ summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas, diagonais e, crucialmente, as energias espirituais dos Orixás para revelar a mensagem central da tiragem, finalizando com uma saudação, uma bênção e um conselho.") })},
-    prompt: `Você é uma mestra cartomante, especialista em sintetizar a complexidade da Mesa Real. Você acabou de interpretar as 36 casas individualmente. Agora, sua tarefa é criar um **Resumo Final**, um panorama que conecta os fios da leitura em uma tapeçaria coesa e reveladora, integrando a sabedoria dos Orixás.
+    output: { schema: z.object({ 
+        summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas, diagonais e as energias espirituais dos Orixás para revelar a mensagem central da tiragem."),
+        salutation: z.string().describe("Uma saudação final respeitosa e poderosa. Ex: 'Laroyê Exu! Salve o Guardião dos Caminhos!'"),
+        blessing: z.string().describe("Uma bênção poética para o consulente. Ex: 'Que a luz dos Ciganos do Oriente ilumine sua jornada e que a força dos Orixás guie seus passos. Optchá!'"),
+        valuableCouncil: z.string().describe("Um conselho final, curto, prático e inspirador, diretamente ligado à mensagem central da leitura.")
+    })},
+    prompt: `Você é uma mestra cartomante, especialista em sintetizar a complexidade da Mesa Real. Você acabou de interpretar as 36 casas individualmente. Agora, sua tarefa é criar um **Resumo Final**, um panorama que conecta os fios da leitura em uma tapeçaria coesa e reveladora, integrando a sabedoria dos Orixás. Não use rótulos como "Resumo:", "Saudação:", etc. Gere cada parte separadamente.
 
 **Pergunta do Consulente:** {{{query}}}
 
@@ -122,29 +129,15 @@ const mesaRealSummaryPrompt = ai.definePrompt({
 
 ---
 
-**Sua Tarefa (Resumo Final com Análise Espiritual):**
-Crie uma análise final, poética e profunda, com base no quadro geral. **Não repita a interpretação de cada casa.** Em vez disso, foque nas grandes linhas de força, integrando a dimensão espiritual:
+**Sua Tarefa (Gerar um objeto JSON com 'summary', 'salutation', 'blessing', 'valuableCouncil'):**
 
-1.  **Análise Horizontal (O Fluxo da Narrativa e dos Orixás):**
-    *   Observe as linhas principais (geralmente as linhas de 4 cartas). Qual história elas contam? A primeira linha fala dos pensamentos, a do meio do presente e a de baixo do destino material?
-    *   ** crucial:** Integre os Orixás regentes das cartas-chave nessas linhas. Ex: "A linha superior, liderada pelas Nuvens (Iansã) e terminando no Sol (Oxalá), mostra uma jornada mental da confusão à clareza, indicando que os ventos de Iansã estão limpando o caminho para a paz de Oxalá."
+1.  **'summary':** Crie uma análise final, poética e profunda, com base no quadro geral. **Não repita a interpretação de cada casa.** Foque nas grandes linhas de força, integrando a dimensão espiritual dos Orixás. Analise o fluxo horizontal, a conexão vertical e o destino revelado nas diagonais e cantos. Conclua o resumo com a mensagem central da Mesa.
 
-2.  **Análise Vertical (A Conexão dos Planos e dos Orixás):**
-    *   Analise as colunas principais. O que a conexão entre o plano espiritual (topo), o presente (meio) e o material (base) revela?
-    *   ** crucial:** Conecte as energias dos Orixás verticalmente. Ex: "A coluna central, com a Torre (Magos) sobre os Caminhos (Ogum) e terminando na Âncora (Ogum/Marinheiros), revela uma jornada de introspecção espiritual que, sob a proteção de Ogum, levará a uma decisão fundamental sobre sua segurança e estabilidade profissional."
+2.  **'salutation':** Gere uma saudação final, respeitosa e poderosa. Algo como "Laroyê Exu! Salve o Guardião dos Caminhos!" ou "Salve suas Forças e seus Guias de Luz. Axé!".
 
-3.  **Análise Diagonal (O Destino e o Conselho dos Orixás):**
-    *   Observe as grandes diagonais. Elas frequentemente falam do passado influenciando o futuro (carma) e das tendências do destino. O que as cartas nos cantos (1, 9, 28, 36 no método 9x4, por exemplo) e seus Orixás regentes dizem sobre o tema principal?
+3.  **'blessing':** Gere uma bênção poética para o consulente. Por exemplo: "Que a luz dos Ciganos do Oriente ilumine sua jornada e que a força dos Orixás guie seus passos. Optchá!".
 
-4.  **Síntese Final (O Conselho da Coruja e dos Orixás):**
-    *   Conclua com um parágrafo poderoso que resuma a mensagem central da Mesa Real para o consulente.
-    *   ** crucial:** Ofereça um conselho final baseado na interação de todas essas forças, destacando qual Orixá está oferecendo a maior lição ou proteção no momento. Ex: "A mensagem central desta Mesa é um chamado à coragem, guiada pela espada de Ogum. Ele pede que você corte os laços que não servem mais (Foice) para abrir um novo caminho (Caminhos) de estabilidade (Âncora)."
-    
-5.  **Encerramento (Obrigatório):** Ao final de toda a análise, inclua uma **Saudação**, uma **Bênção** e um **Conselho Valioso**, no seguinte formato:
-
-    **Saudação:** "Laroyê Exu! Salve o Guardião dos Caminhos!"
-    **Bênção:** "Que a luz dos Ciganos do Oriente ilumine sua jornada e que a força dos Orixás guie seus passos. Optchá!"
-    **Conselho Valioso:** (Crie aqui um conselho final curto, prático e inspirador, diretamente ligado à mensagem central da leitura. Ex: "Lembre-se: a chave que abre novos caminhos também é a que fecha as portas do passado. Use-a com sabedoria.")
+4.  **'valuableCouncil':** Crie um conselho final curto, prático e inspirador, diretamente ligado à mensagem central da leitura. Exemplo: "Lembre-se: a chave que abre novos caminhos também é a que fecha as portas do passado. Use-a com sabedoria."
 
 Lembre-se, este é o arremate da leitura. Seja sábia, profunda e inspiradora, trazendo a voz dos Orixás para o centro da análise.`
 });
@@ -289,14 +282,19 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     const interpretations = (await Promise.all(interpretationPromises)).sort((a, b) => a.position - b.position);
 
     // 2.2 Gerar o resumo final
-    let summary: string | undefined;
+    let summaryOutput;
     try {
         const spreadForSummary = interpretations.map(i => `${i.position}: ${i.card.name} (Orixá: ${i.card.orixa})`).join('\n');
-        const { output: summaryOutput } = await mesaRealSummaryPrompt({ query: input.query, spread: spreadForSummary });
-        summary = summaryOutput?.summary;
+        const { output } = await mesaRealSummaryPrompt({ query: input.query, spread: spreadForSummary });
+        summaryOutput = output;
     } catch (error) {
         console.error("Falha ao gerar o resumo da Mesa Real:", error);
-        summary = "Não foi possível gerar o resumo da leitura neste momento.";
+        summaryOutput = {
+            summary: "Não foi possível gerar o resumo da leitura neste momento.",
+            salutation: "Laroyê!",
+            blessing: "Que seus caminhos sejam abertos.",
+            valuableCouncil: "Confie em sua intuição."
+        };
     }
 
 
@@ -337,11 +335,12 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     // 3. Combinar resultados e retornar.
     return {
       interpretations,
-      summary,
+      summary: summaryOutput?.summary || "Resumo não disponível.",
+      salutation: summaryOutput?.salutation || "",
+      blessing: summaryOutput?.blessing || "",
+      valuableCouncil: summaryOutput?.valuableCouncil || "",
       mandalaImageUri: mandalaMedia?.url,
       imageUri: artisticImageMedia?.url,
     };
   }
 );
-
-    

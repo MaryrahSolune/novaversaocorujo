@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { generateMesaRealInterpretation, type GenerateMesaRealInterpretationOutput } from '@/ai/flows/generate-mesareal-interpretation';
-import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Camera, CreditCard, ArrowLeft, RefreshCw, BookHeart, Star as StarIcon } from 'lucide-react';
+import { Loader2, Wand2, Sparkles, VenetianMask, Shuffle, Diamond, CreditCard, ArrowLeft, RefreshCw, BookHeart, Star as StarIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
@@ -256,8 +256,22 @@ export default function MesaRealPage() {
                                 <Sparkles className="mr-2 h-5 w-5" />
                                 Resumo da Leitura
                               </h3>
-                              <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify mt-2">
+                              <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify mt-2 space-y-4">
                                 <p>{interpretationResult.summary}</p>
+                                
+                                <div className='space-y-3 text-center font-serif italic text-foreground/90'>
+                                  <p>{interpretationResult.salutation}</p>
+                                  <p>{interpretationResult.blessing}</p>
+                                </div>
+                                
+                                {interpretationResult.valuableCouncil && (
+                                  <div className="mt-4 text-center p-4 rounded-lg bg-amber-900/20 border border-amber-500/30">
+                                      <p className="flex items-center justify-center gap-2 font-signature text-2xl font-bold text-amber-400">
+                                        <Diamond className="h-5 w-5"/>
+                                        {interpretationResult.valuableCouncil}
+                                      </p>
+                                  </div>
+                                )}
                               </div>
                           </div>
                         )}
