@@ -82,29 +82,22 @@ export default function DreamInterpretationPage() {
     }
 
     const normalizedQuery = normalizeText(searchQuery);
-    
-    // Split the entire content by the common header "Significado dos sonhos –"
-    // This creates an array where each item starts with "Sonhar com [Termo]: ..."
-    const definitions = dictionaryContent.split('Significado dos sonhos –').filter(Boolean);
-
-    const foundDefinitions = definitions.filter(def => {
-        // Find the term (the word after "Sonhar com " and before ":")
-        const match = def.match(/Sonhar com\s+([^:]+):/);
-        if (match && match[1]) {
-            const term = normalizeText(match[1].trim());
+    const entries = dictionaryContent.split('\n');
+    const foundDefinitions = entries.filter(entry => {
+        const termMatch = entry.match(/^([^—]+)—/);
+        if (termMatch && termMatch[1]) {
+            const term = normalizeText(termMatch[1].trim());
             return term.includes(normalizedQuery);
         }
         return false;
     });
 
     if (foundDefinitions.length > 0) {
-        // Re-add the header to each found definition for proper display
-        const resultText = foundDefinitions.map(def => 'Significado dos sonhos –' + def).join('\n\n');
-        setFilteredContent(resultText);
+        setFilteredContent(foundDefinitions.join('\n\n'));
     } else {
         setFilteredContent(t('noResultsFoundForQuery', { query: searchQuery }));
     }
-}, [searchQuery, dictionaryContent, t]);
+  }, [searchQuery, dictionaryContent, t]);
 
 
   const handleSubmit = async (event: FormEvent) => {
@@ -349,7 +342,7 @@ export default function DreamInterpretationPage() {
             </Card>
         </div>
 
-        {interpretationResult?.dictionaryInterpretation && (
+        {interpretationResult?.dictionaryInterpretation && interpretationResult.dictionaryInterpretation.includes('Nenhum dos símbolos') === false && (
           <div className="max-w-2xl mx-auto animated-aurora-background rounded-lg">
             <Card className="shadow-lg bg-gradient-to-br from-primary/20 via-transparent to-accent/20 backdrop-blur-md relative z-10">
                 <CardHeader>
