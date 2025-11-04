@@ -22,9 +22,9 @@ import Link from 'next/link';
 
 
 const creditPackagesData = (t: Function) => [
-  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_SEEKER || 'price_1SHrOLARwKU2IUPRiEmM1b89' },
-  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_ORACLE || 'price_1SHr1LARwKU2IUPRGM9U2pGC' },
-  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_MYSTIC || 'price_1SHr2vARwKU2IUPR8BK8G4wY' },
+  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_SEEKER },
+  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_ORACLE },
+  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_MYSTIC },
 ];
 
 export default function CreditsPage() {
@@ -199,7 +199,7 @@ export default function CreditsPage() {
                   </CardContent>
                   <CardFooter className="mt-auto">
                     {isClient ? (
-                       <Button onClick={() => handlePurchase(pkg)} variant="purchase-glow" disabled={purchasingPackageId === pkg.id} className="w-full text-lg py-3">
+                       <Button onClick={() => handlePurchase(pkg)} variant="purchase-glow" disabled={!pkg.priceId || purchasingPackageId === pkg.id} className="w-full text-lg py-3">
                         {purchasingPackageId === pkg.id ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Star className="mr-2 h-5 w-5"/>}
                         {t('purchaseNowButton')}
                       </Button>

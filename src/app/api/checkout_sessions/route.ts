@@ -6,11 +6,11 @@ export async function POST(request: Request) {
   const { priceId, userId, userEmail } = await request.json();
 
   if (!priceId) {
-    return NextResponse.json({ error: 'Price ID é obrigatório.' }, { status: 400 });
+    return NextResponse.json({ error: { message: 'Price ID é obrigatório.' } }, { status: 400 });
   }
 
   if (!userId) {
-    return NextResponse.json({ error: 'Usuário não autenticado.' }, { status: 401 });
+    return NextResponse.json({ error: { message: 'Usuário não autenticado.' } }, { status: 401 });
   }
 
   // Determina a URL de origem dinamicamente para o redirecionamento.
