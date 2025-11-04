@@ -5,6 +5,7 @@ import { stripe } from '@/lib/stripe';
 import { adminAddCredits } from '@/services/creditService';
 
 // Os IDs dos preços e a quantidade de créditos correspondente
+// Agora lendo diretamente das variáveis de ambiente
 const priceToCreditsMap: { [key: string]: number } = {
     [process.env.STRIPE_PRICE_ID_SEEKER!]: 10,
     [process.env.STRIPE_PRICE_ID_ORACLE!]: 50,
