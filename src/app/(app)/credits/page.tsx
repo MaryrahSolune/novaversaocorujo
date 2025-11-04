@@ -1,4 +1,3 @@
-
 // src/app/(app)/credits/page.tsx
 'use client';
 
@@ -26,6 +25,7 @@ const creditPackagesData = (t: Function) => [
   { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: 'price_1SHrOLARwKU2IUPRiEmM1b89' },
   { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: 'price_1SHr1LARwKU2IUPRGM9U2pGC' },
   { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: 'price_1SHr2vARwKU2IUPR8BK8G4wY' },
+  { id: 4, name: 'Pacote de Teste', credits: 100, priceBRL: 0, description: 'Pacote para testar o fluxo de pagamento.', popular: false, icon: <TestTube className="h-5 w-5 text-green-500" />, priceId: 'price_1PbC6sARwKU2IUPR7PA5xO95' }
 ];
 
 export default function CreditsPage() {
@@ -177,7 +177,7 @@ export default function CreditsPage() {
         </Dialog>
 
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 justify-center">
           {/* Paid Packages */}
           {packages.map((pkg) => (
             <div key={pkg.id} className="relative">
