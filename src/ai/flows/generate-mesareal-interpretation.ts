@@ -110,34 +110,37 @@ const mesaRealSummaryPrompt = ai.definePrompt({
     name: 'mesaRealSummaryPrompt',
     input: { schema: z.object({ 
         query: z.string(),
-        spread: z.string().describe("A lista completa das 36 cartas na ordem em que apareceram na mesa.") 
+        spread: z.string().describe("A lista completa das 36 cartas na ordem em que apareceram na mesa, com suas respectivas correspondências de Orixás.") 
     })},
-    output: { schema: z.object({ summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas e diagonais para revelar a mensagem central da tiragem.") })},
-    prompt: `Você é uma mestra cartomante, especialista em sintetizar a complexidade da Mesa Real. Você acabou de interpretar as 36 casas individualmente. Agora, sua tarefa é criar um **Resumo Final**, um panorama que conecta os fios da leitura em uma tapeçaria coesa e reveladora.
+    output: { schema: z.object({ summary: z.string().describe("Um resumo analítico e poético do quadro geral, analisando as linhas, colunas, diagonais e, crucialmente, as energias espirituais dos Orixás para revelar a mensagem central da tiragem.") })},
+    prompt: `Você é uma mestra cartomante, especialista em sintetizar a complexidade da Mesa Real. Você acabou de interpretar as 36 casas individualmente. Agora, sua tarefa é criar um **Resumo Final**, um panorama que conecta os fios da leitura em uma tapeçaria coesa e reveladora, integrando a sabedoria dos Orixás.
 
 **Pergunta do Consulente:** {{{query}}}
 
-**Quadro Geral da Mesa (Cartas da Casa 1 à 36):**
+**Quadro Geral da Mesa (Cartas da Casa 1 à 36 e seus Orixás):**
 {{{spread}}}
 
 ---
 
-**Sua Tarefa (Resumo Final):**
-Crie uma análise final, poética e profunda, com base no quadro geral. **Não repita a interpretação de cada casa.** Em vez disso, foque nas grandes linhas de força:
+**Sua Tarefa (Resumo Final com Análise Espiritual):**
+Crie uma análise final, poética e profunda, com base no quadro geral. **Não repita a interpretação de cada casa.** Em vez disso, foque nas grandes linhas de força, integrando a dimensão espiritual:
 
-1.  **Análise Horizontal (O Fluxo do Tempo e da Narrativa):**
-    *   Observe as linhas principais (geralmente as linhas de 4 cartas, como 1-9-18-27 ou 1-2-3-4 etc., dependendo do método). Qual história elas contam? A primeira linha fala dos pensamentos, a do meio do presente e a de baixo do destino material? Comente sobre a progressão. Ex: "A linha superior, liderada por Nuvens e terminando em Sol, mostra uma jornada mental da confusão à clareza..."
+1.  **Análise Horizontal (O Fluxo da Narrativa e dos Orixás):**
+    *   Observe as linhas principais (geralmente as linhas de 4 cartas). Qual história elas contam? A primeira linha fala dos pensamentos, a do meio do presente e a de baixo do destino material?
+    *   ** crucial:** Integre os Orixás regentes das cartas-chave nessas linhas. Ex: "A linha superior, liderada pelas Nuvens (Iansã) e terminando no Sol (Oxalá), mostra uma jornada mental da confusão à clareza, indicando que os ventos de Iansã estão limpando o caminho para a paz de Oxalá."
 
-2.  **Análise Vertical (A Conexão dos Planos):**
-    *   Analise as colunas principais. O que a conexão entre o plano espiritual (topo), o presente (meio) e o material (base) revela? Ex: "A coluna central, com a Torre sobre os Caminhos e terminando na Âncora, revela uma jornada de introspecção que levará a uma decisão fundamental sobre sua segurança."
+2.  **Análise Vertical (A Conexão dos Planos e dos Orixás):**
+    *   Analise as colunas principais. O que a conexão entre o plano espiritual (topo), o presente (meio) e o material (base) revela?
+    *   ** crucial:** Conecte as energias dos Orixás verticalmente. Ex: "A coluna central, com a Torre (Magos) sobre os Caminhos (Ogum) e terminando na Âncora (Ogum/Marinheiros), revela uma jornada de introspecção espiritual que, sob a proteção de Ogum, levará a uma decisão fundamental sobre sua segurança e estabilidade profissional."
 
-3.  **Análise Diagonal (O Destino e o Carma):**
-    *   Observe as grandes diagonais. Elas frequentemente falam do passado influenciando o futuro (carma) e das tendências do destino. O que as cartas nos cantos (1, 8, 29, 36 no método 8x4+4 ou 1, 9, 28, 36 no 9x4) dizem sobre o tema principal?
+3.  **Análise Diagonal (O Destino e o Conselho dos Orixás):**
+    *   Observe as grandes diagonais. Elas frequentemente falam do passado influenciando o futuro (carma) e das tendências do destino. O que as cartas nos cantos (1, 9, 28, 36 no método 9x4, por exemplo) e seus Orixás regentes dizem sobre o tema principal?
 
-4.  **Síntese Final (O Conselho da Coruja):**
-    *   Conclua com um parágrafo poderoso que resuma a mensagem central da Mesa Real para o consulente, oferecendo um conselho final baseado na interação de todas essas forças.
+4.  **Síntese Final (O Conselho da Coruja e dos Orixás):**
+    *   Conclua com um parágrafo poderoso que resuma a mensagem central da Mesa Real para o consulente.
+    *   ** crucial:** Ofereça um conselho final baseado na interação de todas essas forças, destacando qual Orixá está oferecendo a maior lição ou proteção no momento. Ex: "A mensagem central desta Mesa é um chamado à coragem, guiada pela espada de Ogum. Ele pede que você corte os laços que não servem mais (Foice) para abrir um novo caminho (Caminhos) de estabilidade (Âncora)."
 
-Lembre-se, este é o arremate da leitura. Seja sábia, profunda e inspiradora.`
+Lembre-se, este é o arremate da leitura. Seja sábia, profunda e inspiradora, trazendo a voz dos Orixás para o centro da análise.`
 });
 
 
@@ -251,7 +254,7 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
                 return {
                     position: houseNumber,
                     house: { name: houses[index].name, description: houses[index].description },
-                    card: { id: cardData.id, name: cardData.name },
+                    card: { id: cardData.id, name: cardData.name, orixa: cardData.orixa || 'N/A' },
                     interpretation: output.interpretation,
                 };
             } catch (error: any) {
@@ -261,7 +264,7 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
                      return {
                         position: houseNumber,
                         house: { name: houses[index].name, description: houses[index].description },
-                        card: { id: cardData.id, name: cardData.name },
+                        card: { id: cardData.id, name: cardData.name, orixa: cardData.orixa || 'N/A' },
                         interpretation: `Erro ao gerar interpretação para esta casa: ${error.message}`,
                     };
                 }
@@ -272,7 +275,7 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
          return { // Fallback de erro após retries
             position: houseNumber,
             house: { name: houses[index].name, description: houses[index].description },
-            card: { id: cardData.id, name: cardData.name },
+            card: { id: cardData.id, name: cardData.name, orixa: cardData.orixa || 'N/A' },
             interpretation: "A IA falhou em gerar uma interpretação para esta casa após várias tentativas.",
         };
     });
@@ -282,7 +285,7 @@ const generateMesaRealInterpretationFlow = ai.defineFlow(
     // 2.2 Gerar o resumo final
     let summary: string | undefined;
     try {
-        const spreadForSummary = interpretations.map(i => `${i.position}: ${i.card.name}`).join(', ');
+        const spreadForSummary = interpretations.map(i => `${i.position}: ${i.card.name} (Orixá: ${i.card.orixa})`).join('\n');
         const { output: summaryOutput } = await mesaRealSummaryPrompt({ query: input.query, spread: spreadForSummary });
         summary = summaryOutput?.summary;
     } catch (error) {
