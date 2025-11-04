@@ -6,9 +6,9 @@ import { adminAddCredits } from '@/services/creditService';
 
 // Os IDs dos preços e a quantidade de créditos correspondente
 const priceToCreditsMap: { [key: string]: number } = {
-    'price_1SHrOLARwKU2IUPRiEmM1b89': 10,  // Pacote do Buscador (R$8,00)
-    'price_1SHr1LARwKU2IUPRGM9U2pGC': 50,  // Combo do Oráculo (R$25,00)
-    'price_1SHr2vARwKU2IUPR8BK8G4wY': 120, // Tesouro do Místico (R$50,00)
+    [process.env.STRIPE_PRICE_ID_SEEKER!]: 10,
+    [process.env.STRIPE_PRICE_ID_ORACLE!]: 50,
+    [process.env.STRIPE_PRICE_ID_MYSTIC!]: 120,
 };
 
 export async function POST(request: Request) {
