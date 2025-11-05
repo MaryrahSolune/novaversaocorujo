@@ -2,8 +2,9 @@
 // NOTE: This local dictionary is a fallback. The primary source should be the Firebase RTDB,
 // which is managed via the admin panel. Any changes here should also be reflected in the DB.
 export const dictionaryData: Record<string, string> = {
-    'I': `Iansã: O simbolismo representado por Iansã é o de vencedora de demandas; senhora dos raios e das tempestades, portanto, sonhar com ela indica- triunfo em assuntos de justiça e comercial.
-    
+    'I': `
+Iansa: O simbolismo representado por Iansã é o de vencedora de demandas; senhora dos raios e das tempestades, portanto, sonhar com ela indica- triunfo em assuntos de justiça e comercial.
+
 Iate: Pode significar boa sorte. Estar em um: realizações próprias. late encalhado: preocupações nos negócio.
 
 Íbis: No Egipto a Íbis era considerada uma ave sagrada. Sonhar com Íbis indica que receberemos notícias felizes que nos vão tranquilizar.
