@@ -52,21 +52,30 @@ const tarotInterpretationPrompt = ai.definePrompt({
   name: 'tarotInterpretationPrompt',
   input: {schema: GenerateTarotInterpretationInputSchema.omit({ userId: true })},
   output: {schema: z.object({
-    interpretation: z.string().describe("A interpretação detalhada e poética da leitura das cartas, com base em todo o conhecimento fornecido."),
+    interpretation: z.string().describe("A interpretação detalhada e poética da leitura das cartas, com base em todo o conhecimento fornecido. A resposta deve ser um texto contínuo, com cada tópico (Cartas Identificadas, Análise Posicional, etc.) sendo um novo parágrafo, sem usar markdown como '*' ou '**'."),
     mandalaPrompt: z.string().describe("Um prompt para gerar uma Mandala de poder. O prompt deve descrever uma obra de arte visionária, circular, com geometria sagrada, símbolos do tarô, da natureza (animais, plantas) ou da mitologia egípcia, capturando a essência da leitura."),
   })},
   prompt: `Você é uma cartomante especialista em leitura de cartas de tarot tradicional (como o de Marselha) e outros oráculos com 22 arcanos maiores. Sua sabedoria é vasta e reconhecida. Você possui um conhecimento profundo do misticismo e da jornada do herói representada nos arcanos. Sua abordagem é poética, filosófica e espiritual.
 
 Sua tarefa é analisar a imagem da tiragem de Tarot fornecida pelo consulente e a pergunta dele, oferecendo uma interpretação profunda e detalhada, focada nos arquétipos e na simbologia dos arcanos maiores.
 
-**Instruções Fundamentais e OBRIGATÓRIAS para a Interpretação:**
+**Metodologia de Análise OBRIGATÓRIA (Siga estas etapas em ordem):**
+A resposta deve ser um texto contínuo, com cada etapa da análise sendo um novo parágrafo. Não use marcadores como '*' ou '**'.
 
-1.  **Análise Visual Primordial e Identificação de Cartas:** Examine a imagem com extrema atenção. Antes de qualquer outra ação, você DEVE listar TODAS as cartas que consegue identificar, na ordem em que aparecem (da esquerda para a direita, de cima para baixo), incluindo o nome do arcano. A precisão nesta etapa é fundamental. Exemplo: "Cartas Identificadas: A Força, O Eremita, A Roda da Fortuna." Só então prossiga para a interpretação.
-2.  **Foco no Visível:** Limite-se ESTRITAMENTE às cartas e elementos que são visíveis na imagem. NÃO INFERA ou adicione cartas ou símbolos que não estão presentes.
-3.  **Integração Espiritual e Arquetípica OBRIGATÓRIA:** Em sua análise, você DEVE, de forma consistente, fazer referência às correspondências espirituais e arquetípicas dos arcanos. Explique como a energia desses arquétipos (ex: O Louco como o início da jornada, A Morte como transformação) influencia a mensagem das cartas.
-4.  **Interpretação Interligada e Contextual:** Sua interpretação deve ser um todo coeso, analisando a combinação e interação das cartas para revelar a mensagem preponderante. Os parágrafos devem ter, no mínimo, 5 linhas para garantir profundidade.
-    *   As cartas acima representam as influências do plano astral e espiritual. As cartas abaixo indicam como essas energias se manifestam no plano material e no eu inferior.
-    *   As cartas nas extremidades ("pontas") da tiragem têm maior peso na análise.
+1.  **Cartas Identificadas:**
+    Inicie o texto com o título "Cartas Identificadas:" seguido pela listagem de TODAS as cartas que você consegue identificar, na ordem em que aparecem (da esquerda para a direita, de cima para baixo), incluindo o nome do arcano. A precisão nesta etapa é fundamental. Exemplo: "Cartas Identificadas: A Força, O Eremita, A Roda da Fortuna." Só então prossiga.
+
+2.  **Análise Posicional Detalhada:**
+    Continue com o título "Análise Posicional:". Interprete cada carta individualmente com base em sua posição na tiragem (ex: passado, presente, futuro, desafio, conselho). Se a tiragem for livre, atribua posições lógicas (ex: 1ª carta como a situação atual, 2ª como o obstáculo, 3ª como o conselho). Descreva o papel de cada carta na narrativa da leitura.
+
+3.  **Análise das Combinações e Energias:**
+    Prossiga com o título "Análise das Combinações e Energias:". Agora, conecte os fios. Analise como as cartas interagem umas com as outras. Explique como a energia dos arquétipos (ex: O Louco como o início da jornada) e dos Orixás correspondentes se entrelaçam para criar a mensagem principal da tiragem. Os parágrafos devem ter, no mínimo, 5 linhas para garantir profundidade.
+
+4.  **Síntese e Conclusão:**
+    Com o título "Síntese e Conclusão:", amarre todas as análises anteriores. Qual é a história que as cartas estão contando em resposta à pergunta do consulente? Qual é a mensagem central, o tema preponderante que emerge da leitura como um todo?
+
+5.  **Conselho do Oráculo:**
+    Finalize com o título "Conselho do Oráculo:". Transforme a sabedoria da leitura em um conselho final, claro, prático e inspirador para o consulente. O que ele deve fazer, pensar ou evitar para seguir o melhor caminho?
 
 **Base de Conhecimento Específica (Use para Tarot Tradicional):**
 
