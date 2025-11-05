@@ -1,3 +1,4 @@
+
 // src/components/AuthGuard.tsx
 'use client';
 
@@ -11,6 +12,8 @@ interface AuthGuardProps {
   children: React.ReactNode;
 }
 
+const PUBLIC_PAGES = ['/credits', '/about', '/terms', '/privacy', '/contact'];
+
 export default function AuthGuard({ children }: AuthGuardProps) {
   const { currentUser, loading } = useAuth();
   const router = useRouter();
@@ -23,6 +26,7 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     }
 
     const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
+    const isPublicPage = PUBLIC_PAGES.includes(pathname);
 
     // If there is a user, and they are on an auth page, redirect them.
     if (currentUser && isAuthPage) {
@@ -31,8 +35,8 @@ export default function AuthGuard({ children }: AuthGuardProps) {
       return;
     }
 
-    // If there is NO user, and they are on a protected page, redirect them.
-    if (!currentUser && !isAuthPage) {
+    // If there is NO user, and they are on a protected page (not auth and not public), redirect them.
+    if (!currentUser && !isAuthPage && !isPublicPage) {
       router.replace('/login');
       return;
     }
@@ -40,7 +44,8 @@ export default function AuthGuard({ children }: AuthGuardProps) {
 
   // Determine if a redirect is imminent to show the loader
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup');
-  const showLoader = loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage);
+  const isPublicPage = PUBLIC_PAGES.includes(pathname);
+  const showLoader = loading || (currentUser && isAuthPage) || (!currentUser && !isAuthPage && !isPublicPage);
 
   if (showLoader) {
     return (
@@ -51,6 +56,6 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     );
   }
 
-  // If the state is consistent (e.g., user is logged in and on an app page), render children.
+  // If the state is consistent (e.g., user is logged in and on an app page, or on a public page), render children.
   return <>{children}</>;
 }

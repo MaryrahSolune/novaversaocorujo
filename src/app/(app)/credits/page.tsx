@@ -4,7 +4,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldCheck, Zap, Gift, Loader2, Star, Info, TestTube, ExternalLink } from 'lucide-react';
+import { ShieldCheck, Zap, Gift, Loader2, Star, Info, TestTube, ExternalLink, UserPlus } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 
 const creditPackagesData = (t: Function) => [
@@ -32,11 +33,8 @@ export default function CreditsPage() {
   const { t, locale } = useLanguage();
   const { toast } = useToast();
   const { currentUser, refreshUserProfile } = useAuth();
-  const [claimingFreeCredit, setClaimingFreeCredit] = useState(false);
   const [purchasingPackageId, setPurchasingPackageId] = useState<number | null>(null);
-
-  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
-  const [isCheckoutDialogOpen, setIsCheckoutDialogOpen] = useState(false);
+  const router = useRouter();
   
   const [isClient, setIsClient] = useState(false);
   useEffect(() => {
@@ -44,12 +42,16 @@ export default function CreditsPage() {
   }, []);
 
   const packages = creditPackagesData(t);
-  const freeCreditClaimed = currentUser?.credits?.freeCreditClaimed ?? false;
-
 
   const handlePurchase = async (pkg: { id: number, priceId?: string }) => {
     if (!currentUser) {
-      toast({ title: "Erro de Autenticação", description: "Você precisa estar logado para comprar estrelas.", variant: "destructive" });
+      // Se não estiver logado, redireciona para o login
+      router.push('/login');
+      toast({
+        title: "Acesso Necessário",
+        description: "Você precisa fazer login ou se cadastrar para adquirir estrelas.",
+        variant: "default"
+      });
       return;
     }
 
@@ -78,7 +80,7 @@ export default function CreditsPage() {
         throw new Error(errorMessage);
       }
       
-      // Abre o diálogo com o link de checkout
+      // Redireciona para a URL de checkout do Stripe
       if (session.url) {
         window.location.href = session.url;
       } else {
@@ -97,54 +99,12 @@ export default function CreditsPage() {
     }
   };
 
-
-  const handleFreeCreditClaim = async (creditsAmount: number) => {
-    if (!currentUser) {
-      toast({ title: "Erro de Autenticação", description: "Você precisa estar logado.", variant: "destructive" });
-      return;
-    }
-
-    if (freeCreditClaimed) {
-      toast({
-        title: t('mysticInsights'),
-        description: t('freeCreditAlreadyClaimedToast'),
-        variant: 'default'
-      });
-      return;
-    }
-
-    setClaimingFreeCredit(true);
-    try {
-        const result = await claimFreeCredit(currentUser.uid);
-        if (result.success) {
-            toast({
-            title: t('mysticInsights'),
-            description: t('freeCreditClaimedToast', { count: String(creditsAmount) })
-            });
-            await refreshUserProfile();
-        } else {
-            toast({
-            title: t('errorGenericTitle'),
-            description: result.message || t('freeCreditClaimFailedToast'),
-            variant: 'destructive'
-            });
-        }
-    } catch(error) {
-        toast({ title: t('errorGenericTitle'), description: t('freeCreditClaimFailedToast'), variant: "destructive"});
-    } finally {
-        setClaimingFreeCredit(false);
-    }
-  };
-
-
   const getDisplayPrice = (priceBRL: number) => {
     return new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: 'BRL',
     }).format(priceBRL);
   };
-
-  const isProcessing = purchasingPackageId !== null || claimingFreeCredit;
 
   return (
     <div className="bg-black">
@@ -157,27 +117,19 @@ export default function CreditsPage() {
           </p>
         </div>
 
-        <Dialog open={isCheckoutDialogOpen} onOpenChange={setIsCheckoutDialogOpen}>
-            <DialogContent>
-                <DialogHeader>
-                <DialogTitle>Sessão de Pagamento Criada</DialogTitle>
-                <DialogDescription>
-                    Sua sessão de pagamento seguro foi criada. Clique no botão abaixo para ser redirecionado para a página da Stripe e concluir sua compra.
-                </DialogDescription>
-                </DialogHeader>
-                <div className="flex justify-center py-4">
-                    <Button asChild size="lg">
-                        <a href={checkoutUrl || ''} target="_blank" rel="noopener noreferrer">
-                            Continuar para Pagamento <ExternalLink className="ml-2 h-4 w-4" />
-                        </a>
+        {!currentUser && isClient && (
+            <div className="text-center mb-12 animate-fade-in">
+                 <div className="login-button-aura-wrapper inline-flex">
+                    <Button asChild size="lg" className="login-btn-custom relative z-[1] text-lg px-8 py-6">
+                        <Link href="/signup">
+                        <UserPlus className="mr-2 h-5 w-5" /> Cadastre-se para comprar
+                        </Link>
                     </Button>
                 </div>
-            </DialogContent>
-        </Dialog>
-
+            </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
-          {/* Paid Packages */}
           {packages.map((pkg) => (
             <div key={pkg.id} className="relative">
               <div className={`animated-aurora-background rounded-lg ${pkg.popular ? 'p-0.5' : ''}`}>
