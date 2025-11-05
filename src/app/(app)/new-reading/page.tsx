@@ -30,13 +30,33 @@ const READING_COST = 10;
 // Component to render the interpretation with styled titles
 const InterpretationDisplay = ({ text }: { text: string }) => {
   const paragraphs = text.split('\n').filter(p => p.trim() !== '');
+
+  const renderContent = (content: string) => {
+    // Regex to find **text**
+    const parts = content.split(/(\*\*.*?\*\*)/g);
+    return parts.map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return (
+          <span key={index} className="font-signature text-2xl text-yellow-400 font-bold tracking-wide">
+            {part.slice(2, -2)}
+          </span>
+        );
+      }
+      return part;
+    });
+  };
+
   const interpretationTitles = [
     "Cartas Identificadas:",
     "Análise das Combinações Horizontais",
     "Análise das Combinações Verticais",
     "Análise dos Naipes",
     "Conselho dos Orixás",
-    "Síntese e Aconselhamento Final"
+    "Síntese e Aconselhamento Final",
+    "Análise Posicional",
+    "Análise das Energias (Arcanos e Orixás)",
+    "Conclusão",
+    "Conselho Chave"
   ];
 
   return (
@@ -46,7 +66,7 @@ const InterpretationDisplay = ({ text }: { text: string }) => {
         if (isTitle) {
           return <h3 key={index} className="text-xl font-bold font-serif text-accent">{p}</h3>;
         }
-        return <p key={index}>{p}</p>;
+        return <p key={index}>{renderContent(p)}</p>;
       })}
     </div>
   );
