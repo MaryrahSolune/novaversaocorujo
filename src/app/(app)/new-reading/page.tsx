@@ -27,6 +27,31 @@ type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoIn
 
 const READING_COST = 10;
 
+// Component to render the interpretation with styled titles
+const InterpretationDisplay = ({ text }: { text: string }) => {
+  const paragraphs = text.split('\n').filter(p => p.trim() !== '');
+  const interpretationTitles = [
+    "Cartas Identificadas:",
+    "Análise das Combinações Horizontais",
+    "Análise das Combinações Verticais",
+    "Análise dos Naipes",
+    "Conselho dos Orixás",
+    "Síntese e Aconselhamento Final"
+  ];
+
+  return (
+    <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify space-y-4">
+      {paragraphs.map((p, index) => {
+        const isTitle = interpretationTitles.some(title => p.includes(title));
+        if (isTitle) {
+          return <h3 key={index} className="text-xl font-bold font-serif text-accent">{p}</h3>;
+        }
+        return <p key={index}>{p}</p>;
+      })}
+    </div>
+  );
+};
+
 export default function NewReadingPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageDataUri, setImageDataUri] = useState<string | null>(null);
@@ -179,9 +204,7 @@ export default function NewReadingPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="prose-base lg:prose-lg dark:prose-invert max-w-none whitespace-pre-wrap text-foreground/90 leading-relaxed text-justify">
-                            {interpretationResult.interpretation}
-                        </div>
+                       <InterpretationDisplay text={interpretationResult.interpretation} />
                     </CardContent>
                 </Card>
             )}
@@ -271,9 +294,8 @@ export default function NewReadingPage() {
                             </span>
                         </div>
                         <p className="text-xs text-muted-foreground pt-1">Atenção: A interpretação está limitada a um máximo de 13 cartas por foto.</p>
-                        <p className="text-xs text-muted-foreground pt-1">para garantir 100% de acerto informe as cartas da tiragem.</p>
+                        <p className="text-xs text-primary pt-1 font-semibold">Dica: Garanta que a carta apareça inteira na foto. Cortes na imagem podem levar a falhas na leitura.</p>
                         <p className="text-xs text-muted-foreground pt-1">Dica: use fundo neutro.</p>
-                        <p className="text-xs text-primary pt-1">Dica: Garanta que a carta apareça inteira na foto. Cortes podem levar a falhas na leitura.</p>
                         {imagePreview ? (
                             <div className="mt-4 border rounded-lg p-2 bg-muted/50 flex justify-center">
                                 <Image
@@ -340,3 +362,5 @@ export default function NewReadingPage() {
     </div>
   );
 }
+
+    
