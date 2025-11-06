@@ -1,3 +1,4 @@
+
 // src/app/(app)/yidams/page.tsx
 'use client';
 
@@ -413,7 +414,7 @@ export default function YidamsPage() {
                     </div>
 
                     {result.imageUri && (
-                        <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg p-2 w-full max-w-lg mx-auto">
+                        <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg p-2 max-w-full mx-auto">
                         <Image
                             src={result.imageUri}
                             alt={t('yidamsImageAlt', { name: result.deityName })}
@@ -443,7 +444,7 @@ export default function YidamsPage() {
                                 "{result.mandalaCouncil}"
                                 </blockquote>
                             )}
-                             <div className="overflow-hidden rounded-lg max-w-md mx-auto">
+                             <div className="overflow-hidden rounded-lg w-full max-w-md mx-auto">
                                 <Image
                                 src={result.mandalaImageUri}
                                 alt="Mandala de cura gerada para a leitura"
