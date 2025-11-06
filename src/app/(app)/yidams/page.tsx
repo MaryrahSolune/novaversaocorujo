@@ -443,14 +443,14 @@ export default function YidamsPage() {
                                 "{result.mandalaCouncil}"
                                 </blockquote>
                             )}
-                             <div className="flex justify-center">
+                             <div className="overflow-hidden rounded-lg">
                                 <Image
                                 src={result.mandalaImageUri}
                                 alt="Mandala de cura gerada para a leitura"
                                 data-ai-hint="healing energy mandala"
                                 width={1024}
                                 height={1024}
-                                className="w-full max-w-full h-auto object-contain"
+                                className="w-full h-auto object-contain"
                                 />
                             </div>
                         </div>
