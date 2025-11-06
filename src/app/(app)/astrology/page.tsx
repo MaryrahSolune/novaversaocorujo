@@ -98,8 +98,8 @@ const TodayTransitsCard = ({ transits, isLoading }: { transits: PlanetTransit[],
   return (
     <div className="animated-aurora-background rounded-xl">
       <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8 h-full">
-        <CardHeader className="p-0 mb-4">
-          <CardTitle className="text-2xl font-bold font-serif flex items-center gap-3 text-primary">
+        <CardHeader className="p-0 mb-4 text-center">
+          <CardTitle className="text-2xl font-bold font-serif flex items-center justify-center gap-3 text-primary">
             Trânsitos de Hoje
           </CardTitle>
           <CardDescription>As posições planetárias atuais.</CardDescription>
