@@ -1,4 +1,3 @@
-
 // src/contexts/LanguageContext.tsx
 'use client';
 
@@ -725,15 +724,15 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     dreamInterpretationMenuDescription: 'Unveil the hidden messages from your dreams.',
     oghamMenuDescription: 'Connect with the sacred wisdom of the Celtic trees.',
     yidamsMenuDescription: 'Find the spiritual deity that resonates with your essence.',
-    astrologyMenuDescription: 'Receive daily messages from the Cosmos. Consult the planet ruling your Decanate. Unveil the wisdom of your Chinese Oracle.',
+    astrologyMenuDescription: 'Receive daily messages from the Cosmos. Consult the Planet of your Decanate. Access your Chinese Oracle.',
     astrologyMenuDescription1: 'Receive daily messages from the Cosmos.',
     astrologyMenuDescription2: 'Consult the planet ruling your Decanate.',
     astrologyMenuDescription3: 'Unveil the wisdom of your Chinese Oracle.',
     astrologyMenuDescriptionUpdated: "Daily Astrological Messages. Planetary Transits and Chinese Horoscope.",
     creditsMenuDescription: 'Purchase more stars to continue your journey.',
-    buziosOracle: 'Búzios Oracle',
+    buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consult the sacred cowrie shells and receive guidance from the Orishas.',
-    consultarBuzios: 'Consult Búzios',
+    consultarBuzios: 'Consultar Búzios',
     buyCreditsButton: 'Get Stars',
     'Leitura e Interpretação de seu Tarô': 'Reading and Interpretation of your Tarot',
     'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Gain access to the Gipsy Deck arranged in a Grand Tableau, unveiling all aspects of your life, from love to work, from the spiritual to the material. A complete vision of your destiny.'
@@ -1091,7 +1090,7 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     astrologyMenuDescription1: 'Receba mensagens diárias dos Cosmos.',
     astrologyMenuDescription2: 'Consulte o planeta regente do seu Decanato.',
     astrologyMenuDescription3: 'Desvende a sabedoria do seu Oráculo Chinês.',
-    astrologyMenuDescriptionUpdated: "Mensagens Astrológicas diárias. Trânsitos Planetários e Horoscopo Chinês.",
+    astrologyMenuDescriptionUpdated: "Mensagens Astrológicas diárias. Trânsitos Planetários e Horóscopo Chinês.",
     creditsMenuDescription: 'Adquira mais estrelas para continuar sua jornada.',
     buziosOracle: 'Oráculo de Búzios',
     buziosMenuDescription: 'Consulte os búzios sagrados e receba a orientação dos Orixás.',
