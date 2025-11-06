@@ -1,4 +1,3 @@
-
 // src/app/(app)/credits/page.tsx
 'use client';
 
@@ -24,9 +23,9 @@ import { useRouter } from 'next/navigation';
 
 
 const creditPackagesData = (t: Function) => [
-  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: 'price_1PfA9cRO9n2B5z25kP7V5N9A' },
-  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: 'price_1PfAAdRO9n2B5z25F05z2d1T' },
-  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: 'price_1PfABBRO9n2B5z25jG8fNf5R' },
+  { id: 1, name: t('seekersPack'), credits: 10, priceBRL: 8, description: t('seekersPackDescription'), popular: false, icon: <Zap className="h-5 w-5 text-yellow-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_SEEKER },
+  { id: 2, name: t('oraclesBundle'), credits: 50, priceBRL: 25, description: t('oraclesBundleDescription'), popular: true, icon: <Zap className="h-5 w-5 text-orange-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_ORACLE },
+  { id: 3, name: t('mysticsTrove'), credits: 120, priceBRL: 50, description: t('mysticsTroveDescription'), popular: false, icon: <Zap className="h-5 w-5 text-purple-500" />, priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_MYSTIC },
 ];
 
 export default function CreditsPage() {
