@@ -24,7 +24,7 @@ const GenerateDailyAstrologyReadingInputSchema = z.object({
 export type GenerateDailyAstrologyReadingInput = z.infer<typeof GenerateDailyAstrologyReadingInputSchema>;
 
 const GenerateDailyAstrologyReadingOutputSchema = z.object({
-  dailyMessage: z.string().describe("A short, poetic, and actionable daily astrological message for the user's sun sign, based on the provided transits, especially the Moon's position."),
+  dailyMessage: z.string().describe("A short, poetic, and actionable daily astrological message for the user's sun sign, based on a holistic analysis of the provided transits, giving weight to the most relevant planetary influences of the day."),
 });
 export type GenerateDailyAstrologyReadingOutput = z.infer<typeof GenerateDailyAstrologyReadingOutputSchema>;
 
@@ -38,7 +38,7 @@ const dailyReadingPrompt = ai.definePrompt({
   output: { schema: GenerateDailyAstrologyReadingOutputSchema },
   prompt: `Você é uma astróloga sábia e poeta. Sua tarefa é criar uma "Mensagem do Dia" curta, inspiradora e acionável para um consulente do signo de **{{sunSign}}**, com base nos trânsitos planetários do dia.
 
-**FOCO PRINCIPAL:** A posição da **Lua** é a mais importante para a mensagem do dia, pois ela rege o humor e as emoções cotidianas. Use os outros planetas para adicionar nuances.
+**FOCO PRINCIPAL:** Analise a energia combinada dos trânsitos mais relevantes. A Lua rege o humor diário, mas outros planetas como Vênus, Marte ou Mercúrio podem ter uma influência mais forte dependendo de suas posições e aspectos (que você deve inferir).
 
 **Formato da Resposta:**
 - Um único parágrafo.
@@ -46,13 +46,14 @@ const dailyReadingPrompt = ai.definePrompt({
 - Comece mencionando o signo do consulente (ex: "Para você de {{sunSign}}, ...").
 - A linguagem deve ser poética, mas clara e direta, oferecendo um conselho prático.
 - Evite jargões astrológicos complexos. Em vez de "A Lua faz quadratura com Marte", diga algo como "Suas emoções podem entrar em conflito com sua energia para agir, pedindo mais paciência."
+- Integre a influência de 2 a 3 planetas mais importantes do dia para criar uma mensagem coesa e relevante.
 
 **Trânsitos de Hoje:**
 {{#each transits}}
 - {{planet}} em {{position}}
 {{/each}}
 
-Crie a mensagem do dia para **{{sunSign}}**.
+Crie a mensagem do dia para **{{sunSign}}**, sintetizando as influências mais preponderantes de hoje.
 `,
 });
 
@@ -88,3 +89,4 @@ const generateDailyAstrologyReadingFlow = ai.defineFlow(
     throw new Error('Failed to generate daily astrology reading after multiple retries.');
   }
 );
+
