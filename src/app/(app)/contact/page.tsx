@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const email = 'suportecorujamistica@gmail.com';
+  const email = 'corujamistica@protonmail.com';
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
