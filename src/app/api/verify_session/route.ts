@@ -9,9 +9,9 @@ import { ref, set, get } from 'firebase/database';
 
 // Mapeamento de IDs de preço para quantidade de créditos.
 const priceToCreditsMap: { [key: string]: number } = {
-    [process.env.STRIPE_PRICE_ID_SEEKER!]: 10,
-    [process.env.STRIPE_PRICE_ID_ORACLE!]: 50,
-    [process.env.STRIPE_PRICE_ID_MYSTIC!]: 120,
+    [process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_SEEKER!]: 10,
+    [process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_ORACLE!]: 50,
+    [process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_MYSTIC!]: 120,
 };
 
 // Esta função garante que um pagamento só seja processado uma vez.

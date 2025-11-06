@@ -6,9 +6,9 @@ import { adminAddCredits } from '@/services/creditService';
 
 // Os IDs dos preços e a quantidade de créditos correspondente
 const priceToCreditsMap: { [key: string]: number } = {
-    [process.env.STRIPE_PRICE_ID_SEEKER!]: 10,
-    [process.env.STRIPE_PRICE_ID_ORACLE!]: 50,
-    [process.env.STRIPE_PRICE_ID_MYSTIC!]: 120,
+    [process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_SEEKER!]: 10,
+    [process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_ORACLE!]: 50,
+    [process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_MYSTIC!]: 120,
 };
 
 export async function POST(request: Request) {
