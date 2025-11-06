@@ -414,7 +414,7 @@ export default function YidamsPage() {
                     </div>
 
                     {result.imageUri && (
-                        <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg p-2 max-w-full mx-auto">
+                        <div className="animated-aurora-background rounded-lg overflow-hidden shadow-lg p-2 w-full max-w-lg mx-auto">
                         <Image
                             src={result.imageUri}
                             alt={t('yidamsImageAlt', { name: result.deityName })}
@@ -444,14 +444,14 @@ export default function YidamsPage() {
                                 "{result.mandalaCouncil}"
                                 </blockquote>
                             )}
-                             <div className="overflow-hidden rounded-lg w-full max-w-md mx-auto">
+                             <div className="overflow-hidden rounded-full w-full max-w-sm mx-auto aspect-square">
                                 <Image
                                 src={result.mandalaImageUri}
                                 alt="Mandala de cura gerada para a leitura"
                                 data-ai-hint="healing energy mandala"
                                 width={1024}
                                 height={1024}
-                                className="w-full h-auto object-contain rounded-md"
+                                className="w-full h-full object-cover"
                                 />
                             </div>
                         </div>
