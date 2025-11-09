@@ -1,4 +1,3 @@
-
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
@@ -12,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { generateTarotInterpretation, type GenerateTarotInterpretationOutput } from '@/ai/flows/generate-tarot-interpretation';
 import { generateCiganoInterpretation, type GenerateCiganoInterpretationOutput } from '@/ai/flows/generate-cigano-interpretation';
 import Image from 'next/image';
-import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard, Star as StarIcon } from 'lucide-react';
+import { Loader2, UploadCloud, Wand2, VenetianMask, Sparkles, BookHeart, Library, ArrowLeft, ImageUp, RefreshCw, CreditCard, Star as StarIcon, Camera } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
@@ -188,6 +187,8 @@ export default function NewReadingPage() {
       };
       reader.readAsDataURL(file);
     }
+     // Limpa o valor para permitir selecionar o mesmo arquivo novamente
+    event.target.value = '';
   };
   
   if (interpretationResult || error) {
@@ -293,7 +294,8 @@ export default function NewReadingPage() {
                 <CardContent className="space-y-6">
                     <div className="space-y-2">
                         <Label className="text-lg">{t('uploadCardSpreadImageLabel')}</Label>
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            {/* Hidden input for file upload */}
                             <Input
                                 id="image-upload"
                                 type="file"
@@ -302,17 +304,34 @@ export default function NewReadingPage() {
                                 className="hidden"
                                 disabled={isLoading}
                             />
+                            {/* Hidden input for camera capture */}
+                            <Input
+                                id="camera-upload"
+                                type="file"
+                                accept="image/*"
+                                capture="environment"
+                                onChange={handleImageChange}
+                                className="hidden"
+                                disabled={isLoading}
+                            />
                             <Label
                                 htmlFor="image-upload"
-                                className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer', isLoading && 'cursor-not-allowed opacity-50')}
+                                className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer w-full sm:w-auto', isLoading && 'cursor-not-allowed opacity-50')}
                             >
                                 <UploadCloud className="mr-2 h-4 w-4" />
                                 {t('chooseFileButton')}
                             </Label>
-                            <span className="text-sm text-muted-foreground truncate">
-                                {fileName || t('noFileChosenText')}
-                            </span>
+                            <Label
+                                htmlFor="camera-upload"
+                                className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer w-full sm:w-auto', isLoading && 'cursor-not-allowed opacity-50')}
+                            >
+                                <Camera className="mr-2 h-4 w-4" />
+                                Tirar Foto
+                            </Label>
                         </div>
+                         <p className="text-sm text-muted-foreground truncate pt-2">
+                            {fileName || t('noFileChosenText')}
+                        </p>
                         <p className="text-xs text-muted-foreground pt-1">Atenção: A interpretação está limitada a um máximo de 13 cartas por foto.</p>
                         <p className="text-xs text-primary pt-1 font-semibold">Dica: Garanta que a carta apareça inteira na foto. Cortes na imagem podem levar a falhas na leitura.</p>
                         <p className="text-xs text-muted-foreground pt-1">Dica: use fundo neutro.</p>
@@ -382,5 +401,3 @@ export default function NewReadingPage() {
     </div>
   );
 }
-
-    
