@@ -38,13 +38,13 @@ const oracleLinks = [
       ],
     shadowColor: 'shadow-red-400/30' 
   },
-  { href: '/mesa-real', icon: <Grid3x3 className="h-10 w-10 text-red-400 mb-4" />, titleKey: 'mesaRealTitle', 
+  { href: '/mesa-real', icon: <Grid3x3 className="h-10 w-10 text-blue-400 mb-4" />, titleKey: 'mesaRealTitle', 
     descriptionParts: [
         { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
-        { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-red-400" },
+        { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-blue-400" },
         { text: ".", isHighlighted: false }
       ],
-    shadowColor: 'shadow-red-400/30' 
+    shadowColor: 'shadow-blue-400/30' 
   },
   { href: '/dream-interpretation', icon: <Brain className="h-10 w-10 text-pink-400 mb-4" />, titleKey: 'dreamInterpretation', 
     descriptionParts: [
