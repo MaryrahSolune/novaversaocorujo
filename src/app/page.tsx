@@ -472,11 +472,11 @@ export default function HomePage() {
       </main>
       <footer className="py-8 text-center border-t border-border/20 bg-background/80 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 animated-aurora-background opacity-40"></div>
-        <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:flex-row relative z-10">
-            <p className="text-muted-foreground font-semibold text-center md:text-left">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:flex-row relative z-10 px-4">
+            <p className="text-muted-foreground font-semibold text-center text-sm md:text-left">
               {t('footerText', { year: new Date().getFullYear() })}
             </p>
-             <div className="flex gap-4 items-center justify-center">
+             <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center justify-center">
                 {footerLinks.map(link => (
                   <FooterLink key={link.href} href={link.href} label={link.label} />
                 ))}

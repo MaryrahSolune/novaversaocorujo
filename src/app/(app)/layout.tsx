@@ -57,7 +57,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <p className="text-balance text-center text-sm leading-loose text-muted-foreground md:text-left">
               {t('footerText', { year: new Date().getFullYear() })}
             </p>
-             <div className="flex gap-4 items-center justify-center">
+             <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center justify-center">
                 {footerLinks.map(link => (
                   <FooterLink key={link.href} href={link.href} label={link.label} />
                 ))}
