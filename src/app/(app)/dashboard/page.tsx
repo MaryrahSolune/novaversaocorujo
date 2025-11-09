@@ -153,7 +153,7 @@ export default function DashboardPage() {
                 <div className="absolute -inset-1 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-60 transition-opacity duration-500 animate-pulse_slow"></div>
                 <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20 text-center">
                     <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2 pt-6">
-                      <CardTitle className="text-2xl font-serif text-primary">{t(link.titleKey as TranslationKey)}</CardTitle>
+                      <CardTitle className="text-2xl font-serif text-accent drop-shadow-[0_0_8px_hsl(var(--accent)/0.5)]">{t(link.titleKey as TranslationKey)}</CardTitle>
                        {React.cloneElement(link.icon as React.ReactElement, { className: cn(link.icon.props.className, "transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110") })}
                     </CardHeader>
                     <CardContent className="flex-grow flex items-center justify-center">
