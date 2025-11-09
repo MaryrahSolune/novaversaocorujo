@@ -477,11 +477,11 @@ export default function AstrologyPage() {
                           )}
                         </div>
                     </CardContent>
-                    <CardFooter className="flex flex-col gap-4 pt-6">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base sm:text-lg py-6">
+                    <CardFooter className="flex flex-col sm:flex-row gap-4 pt-6">
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base sm:text-lg py-6 sm:py-3">
                            <Star className="mr-2 h-5 w-5"/> Gerar Análise Astrológica (-{DECANATE_READING_COST} estrelas)
                         </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base sm:text-lg py-6">
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base sm:text-lg py-6 sm:py-3">
                             <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} estrelas)
                         </Button>
                     </CardFooter>
