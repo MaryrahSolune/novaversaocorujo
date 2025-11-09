@@ -280,25 +280,19 @@ export default function AppHeader() {
           )}
           {isClient && showAuthLinks && (
              <div className="flex items-center space-x-1 sm:space-x-2">
+                <Button asChild size="sm" className="px-3">
+                  <Link href="/login">
+                    <LogIn className="mr-2 h-4 w-4 sm:hidden" />
+                    <span className="hidden sm:inline">{t('login')}</span>
+                    <span className="sm:hidden">{t('login')}</span>
+                  </Link>
+                </Button>
                 <div className="login-button-aura-wrapper">
-                  <Button
-                    asChild
-                    variant="ghost" 
-                    className="login-btn-custom relative z-[1]" 
-                  >
-                    <Link href="/login">
-                      <LogIn className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('login')}</span>
-                    </Link>
-                  </Button>
-                </div>
-                <div className="login-button-aura-wrapper">
-                  <Button
-                    asChild
-                    variant="ghost" 
-                    className="login-btn-custom relative z-[1]"
-                  >
+                  <Button asChild size="sm" className="login-btn-custom relative z-[1] px-3">
                     <Link href="/signup">
-                      <UserPlus className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('signUp')}</span>
+                       <UserPlus className="mr-2 h-4 w-4 sm:hidden" />
+                      <span className="hidden sm:inline">{t('signUp')}</span>
+                       <span className="sm:hidden">{t('signUp')}</span>
                     </Link>
                   </Button>
                 </div>

@@ -63,15 +63,15 @@ export default function HomePage() {
 
   const oracles = [
     {
-      icon: <Wand2 className="h-10 w-10 text-yellow-400 mb-4 transition-transform duration-300 group-hover:rotate-12" />,
+      icon: <Wand2 className="h-10 w-10 text-red-400 mb-4 transition-transform duration-300 group-hover:rotate-12" />,
       titleKey: "missionIntuitionTitle",
       descriptionParts: [
         { text: "Carregue a ", isHighlighted: false },
-        { text: "foto de sua Tiragem de Tarô", isHighlighted: true, color: "text-red-500" },
+        { text: "foto de sua Tiragem de Tarô", isHighlighted: true, color: "text-red-400" },
         { text: " para obter a interpretação mística da ", isHighlighted: false },
-        { text: "Mestra Coruja.", isHighlighted: true, color: "text-red-500" },
+        { text: "Mestra Coruja.", isHighlighted: true, color: "text-red-400" },
       ],
-      shadowColor: 'shadow-yellow-400/30'
+      shadowColor: 'shadow-red-400/30'
     },
     {
       icon: <Brain className="h-10 w-10 text-pink-400 mb-4 transition-transform duration-300 group-hover:rotate-12" />,
@@ -94,14 +94,14 @@ export default function HomePage() {
       shadowColor: 'shadow-blue-400/30'
     },
     {
-      icon: <Grid3x3 className="h-10 w-10 text-red-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
+      icon: <Grid3x3 className="h-10 w-10 text-blue-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
       titleKey: "mesaRealTitle",
       descriptionParts: [
         { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
-        { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-red-400" },
+        { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-blue-400" },
         { text: ".", isHighlighted: false }
       ],
-      shadowColor: 'shadow-red-400/30'
+      shadowColor: 'shadow-blue-400/30'
     },
     {
       icon: <YinYang className="h-10 w-10 text-green-400 mb-4 transition-transform duration-300 group-hover:-translate-y-1" />,
@@ -229,17 +229,19 @@ export default function HomePage() {
               {t('mysticInsights')}
             </span>
           </Link>
-          <nav className="flex justify-end items-center space-x-1 sm:space-x-2">
+          <nav className="flex justify-end items-center gap-2">
             <LanguageSwitcher />
-            <Button variant="ghost" asChild>
+            <Button asChild size="sm" variant="ghost">
               <Link href="/login">
-                <LogIn className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('login')}</span>
+                 <LogIn className="mr-1 h-4 w-4" />
+                {t('login')}
               </Link>
             </Button>
             <div className="login-button-aura-wrapper">
-              <Button asChild className="login-btn-custom relative z-[1]">
+              <Button asChild size="sm" className="login-btn-custom relative z-[1]">
                 <Link href="/signup">
-                  <UserPlus className="mr-0 sm:mr-2 h-4 w-4" /> <span className="hidden sm:inline">{t('signUp')}</span>
+                  <UserPlus className="mr-1 h-4 w-4" />
+                  {t('signUp')}
                 </Link>
               </Button>
             </div>
@@ -360,7 +362,7 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-black/60 rounded-xl"></div>
                     <div className="relative p-6 h-full flex flex-col items-center text-center">
                       {React.cloneElement(oracle.icon, { className: cn(oracle.icon.props.className) })}
-                      <h3 className="font-serif text-2xl font-bold mb-3 drop-shadow-md">{t(oracle.titleKey as any)}</h3>
+                      <h3 className="font-serif text-2xl font-bold mb-3 drop-shadow-md text-accent animate-neon-glow">{t(oracle.titleKey as any)}</h3>
                       <p className="font-signature text-2xl text-foreground/80 drop-shadow-md">
                         {oracle.descriptionParts?.map((part, partIndex) => 
                           part.isHighlighted ? (
