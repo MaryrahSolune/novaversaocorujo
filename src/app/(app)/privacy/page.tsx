@@ -2,7 +2,7 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldCheck, User, Info, Lock, Cookie, Link2, Edit, Mail, Scale } from 'lucide-react';
+import { ShieldCheck, User, Info, Lock, Cookie, Link2, Edit, Mail, Scale, Camera } from 'lucide-react';
 
 export default function PrivacyPolicyPage() {
   const currentYear = new Date().getFullYear();
@@ -24,9 +24,10 @@ export default function PrivacyPolicyPage() {
           Solicitamos informações pessoais apenas quando realmente precisamos delas para lhe fornecer um serviço. Fazemo-lo por meios justos e legais, com o seu conhecimento e consentimento. As informações que coletamos incluem:
         </p>
         <ul>
-          <li><strong>Informações de Cadastro:</strong> Ao criar uma conta, coletamos seu nome, endereço de e-mail e senha (armazenada de forma segura).</li>
-          <li><strong>Dados de Uso:</strong> Informações sobre como você utiliza nossos serviços, como as leituras que realiza e as perguntas que faz. As imagens enviadas para leitura são processadas por nossa IA para gerar a interpretação e, em seguida, são descartadas, não sendo armazenadas permanentemente em nossos servidores.</li>
-          <li><strong>Informações de Pagamento:</strong> Para a compra de créditos ("Estrelas"), utilizamos processadores de pagamento de terceiros (Stripe). Não armazenamos os detalhes completos do seu cartão de crédito.</li>
+          <li><strong>Informações de Cadastro:</strong> Ao criar uma conta, coletamos seu nome, endereço de e-mail e senha (armazenada de forma segura e criptografada).</li>
+          <li><strong>Dados de Uso:</strong> Informações sobre como você utiliza nossos serviços, como as leituras que realiza e as perguntas que faz.</li>
+           <li><strong>Dados de Imagem (Leituras de Cartas):</strong> Ao utilizar a funcionalidade de leitura de cartas por foto, você nos concede acesso à imagem que escolher enviar de sua galeria ou capturar com sua câmera. Esta imagem é processada temporariamente por nossa Inteligência Artificial para gerar a interpretação e, em seguida, é <strong>descartada permanentemente</strong>. Não armazenamos suas fotos em nossos servidores após a análise.</li>
+          <li><strong>Informações de Pagamento:</strong> Para a compra de créditos ("Estrelas"), utilizamos processadores de pagamento de terceiros (Stripe). Não armazenamos os detalhes completos do seu cartão de crédito em nossos servidores.</li>
         </ul>
 
         <h2 className="text-primary flex items-center gap-2"><Lock className="h-6 w-6"/>2. Como Usamos Suas Informações:</h2>
@@ -44,12 +45,12 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="text-primary flex items-center gap-2"><ShieldCheck className="h-6 w-6"/>3. Segurança dos Dados:</h2>
         <p>
-          A segurança dos seus dados é uma prioridade. Retemos as informações coletadas pelo tempo necessário para fornecer o serviço solicitado e para fins de registro histórico de suas leituras em sua conta. Protegemos os dados dentro de meios comercialmente aceitáveis (como criptografia) para evitar perdas e roubos, bem como acesso não autorizado.
+          A segurança dos seus dados é uma prioridade. Retemos as informações coletadas pelo tempo necessário para fornecer o serviço solicitado. Protegemos os dados dentro de meios comercialmente aceitáveis (como criptografia) para evitar perdas e roubos, bem como acesso, divulgação, cópia, uso ou modificação não autorizados.
         </p>
 
         <h2 className="text-primary flex items-center gap-2"><Cookie className="h-6 w-6"/>4. Cookies:</h2>
         <p>
-          Utilizamos cookies essenciais para melhorar a experiência do usuário, como manter sua sessão de login ativa.
+          Utilizamos cookies essenciais para o funcionamento da plataforma, como manter sua sessão de login ativa e lembrar suas preferências. Não usamos cookies para rastreamento de publicidade de terceiros.
         </p>
         
         <h2 className="text-primary flex items-center gap-2"><User className="h-6 w-6"/>5. Uso por Menores de Idade:</h2>
@@ -59,12 +60,12 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="text-primary flex items-center gap-2"><Link2 className="h-6 w-6"/>6. Links para Outros Sites:</h2>
         <p>
-          Nossa plataforma pode conter links para sites externos. Esteja ciente de que não temos controle sobre o conteúdo e práticas desses sites e não podemos aceitar responsabilidade por suas respectivas políticas de privacidade.
+          Nossa plataforma pode conter links para sites externos que não são operados por nós. Esteja ciente de que não temos controle sobre o conteúdo e práticas desses sites e não podemos aceitar responsabilidade por suas respectivas políticas de privacidade.
         </p>
 
         <h2 className="text-primary flex items-center gap-2"><Edit className="h-6 w-6"/>7. Alterações a Esta Política de Privacidade:</h2>
         <p>
-          Podemos atualizar nossa Política de Privacidade de tempos em tempos. Aconselhamos que você revise esta página periodicamente para quaisquer alterações.
+          Podemos atualizar nossa Política de Privacidade de tempos em tempos. Aconselhamos que você revise esta página periodicamente para quaisquer alterações. Notificaremos sobre quaisquer mudanças, publicando a nova Política de Privacidade nesta página.
         </p>
         
         <h2 className="text-primary flex items-center gap-2"><Scale className="h-6 w-6"/>8. Conformidade com a Lei Geral de Proteção de Dados (LGPD):</h2>

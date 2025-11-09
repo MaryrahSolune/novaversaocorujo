@@ -2,7 +2,7 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText, Shield, User, Star } from 'lucide-react';
+import { FileText, Shield, User, Star, Camera } from 'lucide-react';
 import Link from 'next/link';
 
 export default function TermsOfServicePage() {
@@ -35,18 +35,21 @@ export default function TermsOfServicePage() {
           A Plataforma utiliza um sistema de créditos, denominados "Estrelas", para acessar serviços de interpretação. As Estrelas podem ser adquiridas através de pacotes pagos ou obtidas gratuitamente através de promoções. As Estrelas adquiridas não são reembolsáveis e não possuem valor monetário fora da Plataforma.
         </p>
 
-        <h2 className="flex items-center gap-2 text-primary"><FileText className="h-6 w-6"/>3. Licença de Uso:</h2>
+        <h2 className="flex items-center gap-2 text-primary"><FileText className="h-6 w-6"/>3. Licença de Uso e Conteúdo do Usuário:</h2>
         <p>
           É concedida permissão para usar os serviços da Plataforma para fins pessoais e não comerciais. Esta é a concessão de uma licença, não uma transferência de título. Sob esta licença, você não pode:
         </p>
         <ol>
-          <li>Modificar, copiar ou criar trabalhos derivados dos materiais ou interpretações;</li>
-          <li>Usar os materiais para qualquer finalidade comercial ou para exibição pública;</li>
+          <li>Modificar, copiar ou criar trabalhos derivados dos materiais ou interpretações para fins comerciais;</li>
+          <li>Usar os materiais para qualquer finalidade comercial ou para exibição pública sem permissão;</li>
           <li>Tentar descompilar ou fazer engenharia reversa de qualquer software ou algoritmo contido na Plataforma;</li>
           <li>Utilizar a Plataforma para qualquer propósito ilegal ou para assediar, abusar ou prejudicar outra pessoa;</li>
           <li>Tentar contornar o sistema de créditos ou acessar funcionalidades pagas sem a devida aquisição de Estrelas;</li>
           <li>Remover quaisquer direitos autorais ou outras notações de propriedade dos materiais.</li>
         </ol>
+        <p>
+          Ao enviar conteúdo para a Plataforma, como imagens de suas tiragens de cartas, você nos concede uma licença mundial, não exclusiva, isenta de royalties e limitada, para usar, reproduzir e processar tal conteúdo <strong>única e exclusivamente com o propósito de fornecer o serviço de interpretação solicitado</strong>. Conforme nossa Política de Privacidade, este conteúdo não é armazenado permanentemente. Você declara e garante que possui todos os direitos necessários sobre o conteúdo que envia.
+        </p>
         <p>
           Esta licença será automaticamente rescindida se você violar alguma dessas restrições e poderá ser rescindida por Coruja Mística a qualquer momento.
         </p>
