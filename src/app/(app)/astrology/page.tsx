@@ -211,7 +211,7 @@ export default function AstrologyPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
 
-  const [birthDate, setBirthDate] = useState<string>(''); // Changed to string
+  const [birthDate, setBirthDate] = useState<string>('');
   const [dailyTransits, setDailyTransits] = useState<PlanetTransit[]>([]);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
@@ -474,11 +474,11 @@ export default function AstrologyPage() {
                           )}
                         </div>
                     </CardContent>
-                    <CardFooter className="flex flex-col gap-4 pt-6 sm:flex-row">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base sm:text-lg py-6 sm:py-7">
+                    <CardFooter className="flex flex-col lg:flex-row gap-4 pt-6">
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base py-6">
                            <Star className="mr-2 h-5 w-5"/> Gerar Análise Astrológica (-{DECANATE_READING_COST} estrelas)
                         </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base sm:text-lg py-6 sm:py-7">
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base py-6">
                             <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} estrelas)
                         </Button>
                     </CardFooter>
