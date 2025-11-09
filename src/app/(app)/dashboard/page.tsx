@@ -6,7 +6,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
-import { BookOpen, BrainCircuit, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift, Construction, Loader2 } from 'lucide-react';
+import { BookOpen, Brain, LogOut, VenetianMask, Grid3x3, BookCopy, Sparkles, Shell, Star as StarIcon, Flower, Gift, Construction, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage, type TranslationKey } from '@/contexts/LanguageContext';
@@ -29,30 +29,80 @@ import {
 
 
 const oracleLinks = [
-  { href: '/new-reading', icon: <VenetianMask />, titleKey: 'newReadingCardTitle', descriptionKey: 'newReadingCardDescription' },
-  { href: '/mesa-real', icon: <Grid3x3 />, titleKey: 'mesaRealTitle', descriptionKey: 'mesaRealDescription' },
-  { href: '/dream-interpretation', icon: <BrainCircuit />, titleKey: 'dreamInterpretation', descriptionKey: 'dreamInterpretationCardDescription' },
-  { href: '/i-ching', icon: <YinYang />, titleKey: 'iChingOracle', descriptionKey: 'iChingMenuDescription' },
-  { href: '/ogham', icon: <OghamIcon />, titleKey: 'oghamOracle', descriptionKey: 'oghamOracleDescription' },
+  { href: '/new-reading', icon: <VenetianMask className="h-10 w-10 text-red-400 mb-4" />, titleKey: 'newReadingCardTitle', 
+    descriptionParts: [
+        { text: "Carregue a ", isHighlighted: false },
+        { text: "foto de sua Tiragem de Tarô", isHighlighted: true, color: "text-red-400" },
+        { text: " para obter a interpretação mística da ", isHighlighted: false },
+        { text: "Mestra Coruja.", isHighlighted: true, color: "text-red-400" },
+      ],
+    shadowColor: 'shadow-red-400/30' 
+  },
+  { href: '/mesa-real', icon: <Grid3x3 className="h-10 w-10 text-red-400 mb-4" />, titleKey: 'mesaRealTitle', 
+    descriptionParts: [
+        { text: "Todas as áreas da sua vida reveladas no ", isHighlighted: false },
+        { text: "Baralho Cigano de 36 cartas", isHighlighted: true, color: "text-red-400" },
+        { text: ".", isHighlighted: false }
+      ],
+    shadowColor: 'shadow-red-400/30' 
+  },
+  { href: '/dream-interpretation', icon: <Brain className="h-10 w-10 text-pink-400 mb-4" />, titleKey: 'dreamInterpretation', 
+    descriptionParts: [
+        { text: "Descreva seus ", isHighlighted: false },
+        { text: "Sonhos", isHighlighted: true, color: "text-pink-400" },
+        { text: " detalhados para obter interpretação profética.", isHighlighted: false },
+      ],
+    shadowColor: 'shadow-pink-400/30' 
+  },
+  { href: '/i-ching', icon: <YinYang className="h-10 w-10 text-green-400 mb-4" />, titleKey: 'iChingOracle', 
+    descriptionParts: [
+        { text: "Consulte o antigo ", isHighlighted: false },
+        { text: "Oráculo Chinês", isHighlighted: true, color: "text-green-400" },
+        { text: " para obter sabedoria.", isHighlighted: false },
+      ],
+    shadowColor: 'shadow-green-400/30' 
+  },
+  { href: '/ogham', icon: <OghamIcon className="h-10 w-10 text-amber-700 mb-4" />, titleKey: 'oghamOracle', 
+    descriptionParts: [
+        { text: "Vibre na frequência das ", isHighlighted: false },
+        { text: "Árvores Sagradas", isHighlighted: true, color: "text-amber-700" },
+        { text: " e inicie sua Descoberta Espiritual.", isHighlighted: false },
+      ],
+    shadowColor: 'shadow-amber-700/30' 
+  },
   {
-    icon: <Flower />,
+    icon: <Flower className="h-10 w-10 text-orange-400 mb-4" />,
     href: '/yidams',
     titleKey: "yidamsPathTitle",
     descriptionParts: [
-      { text: "Escolha uma Carta ", isHighlighted: false },
-      { text: "para saber a ", isHighlighted: false },
-      { text: "Divindade ", isHighlighted: false },
-      { text: "de sua jornada.", isHighlighted: false },
+      { text: "Escolha uma carta e aprenda sobre ", isHighlighted: false },
+      { text: "A Divindade de sua jornada.", isHighlighted: true, color: "text-orange-400" },
     ],
+    shadowColor: 'shadow-orange-400/30'
   },
-  { href: '/buzios', icon: <Shell />, titleKey: 'buziosOracle', descriptionKey: 'buziosMenuDescription' },
+  { href: '/buzios', icon: <Shell className="h-10 w-10 text-cyan-400 mb-4" />, titleKey: 'buziosOracle',
+    descriptionParts: [
+        { text: "Consulte os ", isHighlighted: false },
+        { text: "Búzios Sagrados", isHighlighted: true, color: "text-cyan-400" },
+        { text: " e receba a orientação dos ", isHighlighted: false },
+        { text: "Orixás", isHighlighted: true, color: "text-cyan-400" },
+        { text: ".", isHighlighted: false },
+      ],
+    shadowColor: 'shadow-cyan-400/30' 
+  },
   { 
     href: '/astrology', 
-    icon: <Sparkles />, 
+    icon: <Sparkles className="h-10 w-10 text-purple-400 mb-4" />, 
     titleKey: 'astrology', 
-    descriptionKey: 'astrologyMenuDescriptionUpdated'
+    descriptionParts: [
+        { text: "Veja sua configuração ", isHighlighted: false },
+        { text: "Astrológica", isHighlighted: true, color: "text-purple-400" },
+        { text: " e receba diariamente mensagens dos ", isHighlighted: false },
+        { text: "Cosmos.", isHighlighted: true, color: "text-purple-400" },
+      ],
+    shadowColor: 'shadow-purple-400/30'
   },
-]
+];
 
 
 export default function DashboardPage() {
@@ -99,37 +149,25 @@ export default function DashboardPage() {
            return (
             <div key={link.href} className="group [perspective:1000px]">
              <Link href={link.href} className="block w-full h-full" onClick={() => handleLinkClick(link.href)}>
-                <div className="relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)_scale(1.1)]">
-                <div className="absolute -inset-1 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse_slow"></div>
+                <div className={cn("relative w-full h-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(10deg)_scale(1.05)]", link.shadowColor)}>
+                <div className="absolute -inset-1 bg-gradient-to-br from-primary/30 to-accent/30 rounded-xl blur-lg opacity-0 group-hover:opacity-60 transition-opacity duration-500 animate-pulse_slow"></div>
                 <Card className="relative z-10 shadow-lg bg-card/80 dark:bg-card/75 backdrop-blur-md h-full flex flex-col transition-all duration-300 ease-in-out group-hover:bg-card/90 group-hover:shadow-2xl group-hover:shadow-primary/20 text-center">
-                    <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2">
-                      <CardTitle className="text-xl font-serif text-primary">{t(link.titleKey as TranslationKey)}</CardTitle>
-                       {React.cloneElement(link.icon as React.ReactElement, { className: "h-8 w-8 text-accent mb-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" })}
+                    <CardHeader className="flex flex-col items-center justify-center space-y-2 pb-2 pt-6">
+                      <CardTitle className="text-2xl font-serif text-primary">{t(link.titleKey as TranslationKey)}</CardTitle>
+                       {React.cloneElement(link.icon as React.ReactElement, { className: cn(link.icon.props.className, "transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110") })}
                     </CardHeader>
-                    <CardContent className="flex-grow">
-                        <div className="text-lg font-semibold text-foreground/90 mb-4">
-                           {(link as any).specialDescription ? (
-                                <>
-                                    <p>{t('astrologyMenuDescription1')}</p>
-                                    <p>{t('astrologyMenuDescription2')}</p>
-                                    <p>{t('astrologyMenuDescription3')}</p>
-                                </>
-                           ) : link.descriptionKey ? (
-                                <p>{t(link.descriptionKey as TranslationKey)}</p>
-                           ) : (
-                                <>
-                                {link.descriptionParts?.map((part, partIndex) => 
-                                    part.isHighlighted ? (
-                                    <span key={partIndex} className={cn("font-signature text-2xl", part.color || "text-accent")}>
-                                        {part.text}
-                                    </span>
-                                    ) : (
-                                    <span key={partIndex}>{part.text}</span>
-                                    )
-                                )}
-                                </>
+                    <CardContent className="flex-grow flex items-center justify-center">
+                        <p className="font-signature text-2xl text-foreground/80 leading-tight">
+                            {(link.descriptionParts).map((part, partIndex) => 
+                                part.isHighlighted ? (
+                                <span key={partIndex} className={cn("font-bold", part.color)}>
+                                    {part.text}
+                                </span>
+                                ) : (
+                                <span key={partIndex}>{part.text}</span>
+                                )
                             )}
-                        </div>
+                        </p>
                     </CardContent>
                     {isLoading && (
                         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/50 rounded-lg">
