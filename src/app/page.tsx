@@ -334,7 +334,7 @@ export default function HomePage() {
                             Uma experiência inédita: <Link href="/new-reading" className="font-bold text-red-500 animate-subtle-pulse hover:underline">tire uma foto da sua própria tiragem de Tarô</Link>, envie para nós e receba uma interpretação profunda e detalhada feita pela nossa IA, a Mestra Coruja.
                           </p>
                           <CardFooter className="pt-6">
-                            <Button variant="secondary" asChild size="lg" className="w-full">
+                            <Button variant="destructive" asChild size="lg" className="w-full">
                               <Link href="/new-reading">Experimentar Agora</Link>
                             </Button>
                           </CardFooter>
