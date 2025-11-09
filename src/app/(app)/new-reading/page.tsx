@@ -25,6 +25,7 @@ type ReadingType = 'tarot' | 'cigano';
 type InterpretationResult = GenerateTarotInterpretationOutput | GenerateCiganoInterpretationOutput;
 
 const READING_COST = 10;
+const MAX_IMAGE_DIMENSION = 1920; // Max width/height of 1920px
 
 // Component to render the interpretation with styled titles
 const InterpretationDisplay = ({ text }: { text: string }) => {
@@ -167,23 +168,42 @@ export default function NewReadingPage() {
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      if (file.size > 4 * 1024 * 1024) { // 4MB limit
-        toast({
-          title: t('imageTooLargeTitle'),
-          description: t('imageTooLargeDescription'),
-          variant: "destructive",
-        });
-        return;
-      }
       const reader = new FileReader();
-      reader.onloadend = () => {
-        const dataUri = reader.result as string;
-        setFileName(file.name);
-        setImageDataUri(dataUri);
-        setImageContentType(file.type); // Store the content type
-        setImagePreview(dataUri);
-        setInterpretationResult(null); 
-        setError(null);
+      reader.onload = (e) => {
+        const img = document.createElement('img');
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let { width, height } = img;
+
+          if (width > height) {
+            if (width > MAX_IMAGE_DIMENSION) {
+              height *= MAX_IMAGE_DIMENSION / width;
+              width = MAX_IMAGE_DIMENSION;
+            }
+          } else {
+            if (height > MAX_IMAGE_DIMENSION) {
+              width *= MAX_IMAGE_DIMENSION / height;
+              height = MAX_IMAGE_DIMENSION;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx?.drawImage(img, 0, 0, width, height);
+          
+          // Use WebP for better compression, with a fallback to JPEG
+          const dataUri = canvas.toDataURL('image/webp', 0.9);
+          const finalDataUri = dataUri.length > 10 ? dataUri : canvas.toDataURL('image/jpeg', 0.9);
+          const finalContentType = dataUri.length > 10 ? 'image/webp' : 'image/jpeg';
+          
+          setFileName(file.name);
+          setImageDataUri(finalDataUri);
+          setImageContentType(finalContentType);
+          setImagePreview(finalDataUri);
+          setInterpretationResult(null);
+          setError(null);
+        };
+        img.src = e.target?.result as string;
       };
       reader.readAsDataURL(file);
     }
