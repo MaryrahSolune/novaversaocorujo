@@ -23,10 +23,7 @@ import type { GenerateChineseHoroscopeImageInput, ChineseHoroscopeOutput } from 
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { 
     SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon, AriesIcon, TaurusIcon, GeminiIcon, CancerIcon, LeoIcon, VirgoIcon, LibraIcon, ScorpioIcon, SagittariusIcon, CapricornIcon, AquariusIcon, PiscesIcon, YinYang
@@ -477,11 +474,11 @@ export default function AstrologyPage() {
                           )}
                         </div>
                     </CardContent>
-                    <CardFooter className="flex flex-col sm:flex-row gap-4 pt-6">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base sm:text-lg py-6 sm:py-3">
+                    <CardFooter className="flex flex-col gap-4 pt-6 sm:flex-row">
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base sm:text-lg sm:py-7">
                            <Star className="mr-2 h-5 w-5"/> Gerar Análise Astrológica (-{DECANATE_READING_COST} estrelas)
                         </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base sm:text-lg py-6 sm:py-3">
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base sm:text-lg sm:py-7">
                             <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} estrelas)
                         </Button>
                     </CardFooter>
