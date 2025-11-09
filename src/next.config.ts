@@ -25,10 +25,6 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-   webpack: (config, { isServer }) => {
-    // A configuração de cache foi removida para resolver o ChunkLoadError
-    return config;
-  },
    env: {
     NEXT_PUBLIC_STRIPE_PRICE_ID_SEEKER: process.env.STRIPE_PRICE_ID_SEEKER,
     NEXT_PUBLIC_STRIPE_PRICE_ID_ORACLE: process.env.STRIPE_PRICE_ID_ORACLE,
