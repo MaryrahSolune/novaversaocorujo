@@ -335,7 +335,7 @@ export default function HomePage() {
                           </p>
                           <CardFooter className="pt-6">
                             <Button variant="secondary" asChild size="lg" className="w-full">
-                              <Link href="/credits">Experimentar Agora</Link>
+                              <Link href="/new-reading">Experimentar Agora</Link>
                             </Button>
                           </CardFooter>
                       </div>

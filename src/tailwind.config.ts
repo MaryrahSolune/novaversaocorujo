@@ -209,7 +209,11 @@ export default {
         'float': {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-20px)' },
-        }
+        },
+        'neon-glow': {
+          '0%, 100%': { textShadow: '0 0 5px currentColor, 0 0 10px currentColor' },
+          '50%': { textShadow: '0 0 10px currentColor, 0 0 20px currentColor' },
+        },
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
@@ -231,6 +235,7 @@ export default {
         'fall-and-fade-gift': 'fall-and-fade-gift linear infinite',
         'button-shine': 'button-shine 1.5s ease-in-out infinite',
         'float': 'float 6s ease-in-out infinite',
+        'neon-glow': 'neon-glow 1.5s linear infinite alternate',
   		}
   	}
   },
