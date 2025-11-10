@@ -51,7 +51,7 @@ export default function TermsOfServicePage() {
           Ao enviar conteúdo para a Plataforma, como imagens de suas tiragens de cartas, você nos concede uma licença mundial, não exclusiva, isenta de royalties e limitada, para usar, reproduzir e processar tal conteúdo <strong>única e exclusivamente com o propósito de fornecer o serviço de interpretação solicitado</strong>. Conforme nossa Política de Privacidade, este conteúdo não é armazenado permanentemente. Você declara e garante que possui todos os direitos necessários sobre o conteúdo que envia.
         </p>
         <p>
-          Esta licença será automaticamente rescindida se você violar alguma dessas restrições e poderá ser rescindida por Coruja Mística a qualquer momento.
+         <strong>Esta licença será automaticamente rescindida se você violar alguma destas restrições. Reservamo-nos o direito de suspender ou cancelar sua conta, sem aviso prévio, caso seja detectada qualquer violação destes termos ou comportamento desrespeitoso para com a plataforma ou outros usuários.</strong>
         </p>
         
         <h2 className="flex items-center gap-2 text-primary"><Shield className="h-6 w-6"/>4. Isenção de Responsabilidade:</h2>
