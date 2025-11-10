@@ -233,15 +233,15 @@ export default function HomePage() {
             <LanguageSwitcher />
             <Button asChild size="sm" variant="ghost">
               <Link href="/login">
-                 <LogIn className="mr-1 h-4 w-4" />
-                {t('login')}
+                 <LogIn className="mr-1 h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">{t('login')}</span>
               </Link>
             </Button>
             <div className="login-button-aura-wrapper">
               <Button asChild size="sm" className="login-btn-custom relative z-[1]">
                 <Link href="/signup">
-                  <UserPlus className="mr-1 h-4 w-4" />
-                  {t('signUp')}
+                  <UserPlus className="mr-1 h-4 w-4 sm:mr-2" />
+                   <span className="hidden sm:inline">{t('signUp')}</span>
                 </Link>
               </Button>
             </div>
