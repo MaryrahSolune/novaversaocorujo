@@ -160,7 +160,7 @@ export default function AdminDashboardPage() {
     <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
       <Card className="shadow-xl animated-aurora-background">
         <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md">
-          <CardHeader className="p-8 sm:p-10">
+          <CardHeader className="p-6 sm:p-8">
              <div className="flex justify-between items-start flex-wrap gap-4">
               <div>
                 <CardTitle className="text-3xl font-serif flex items-center">
@@ -169,7 +169,7 @@ export default function AdminDashboardPage() {
                 </CardTitle>
                 <CardDescription>{t('adminDashboardDescription')}</CardDescription>
               </div>
-              <div className='flex gap-2'>
+              <div className='flex flex-wrap gap-2'>
                 <Button asChild variant="outline">
                     <Link href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">
                     Firebase <ExternalLink className="ml-2 h-4 w-4" />

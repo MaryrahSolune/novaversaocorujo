@@ -115,17 +115,17 @@ export default function AppHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-24 sm:h-36 max-w-screen-2xl items-center">
-        <Link href={logoLink} className="mr-6 flex items-center space-x-2 sm:space-x-4">
-          <Image src="/img/simples.png" alt="Coruja Mística Logo" width={100} height={100} className="h-16 w-16 sm:h-24 sm:w-24"/>
-          <span className="hidden sm:inline-block text-2xl md:text-3xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
+      <div className="container flex h-20 items-center">
+        <Link href={logoLink} className="mr-4 flex items-center space-x-2">
+          <Image src="/img/simples.png" alt="Coruja Mística Logo" width={60} height={60} className="h-12 w-12 sm:h-14 sm:w-14"/>
+          <span className="hidden sm:inline-block text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow">
             {t('mysticInsights')}
           </span>
         </Link>
         
         <div className="flex-grow"></div>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-2">
           {isClient && currentUser && !isAdmin && (
             <div className="hidden sm:flex items-center gap-2">
                 <Button variant="outline" asChild>

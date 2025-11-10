@@ -474,12 +474,16 @@ export default function AstrologyPage() {
                           )}
                         </div>
                     </CardContent>
-                    <CardFooter className="flex flex-col lg:flex-row gap-4 pt-6">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-base py-6">
-                           <Star className="mr-2 h-5 w-5"/> Gerar Análise Astrológica (-{DECANATE_READING_COST} estrelas)
+                    <CardFooter className="flex flex-col sm:flex-row gap-4 pt-6">
+                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-sm sm:text-base py-4 sm:py-6 flex-wrap">
+                           <Star className="mr-2 h-5 w-5"/> 
+                           <span className='whitespace-nowrap'>Gerar Análise Astrológica</span>
+                           <span className='whitespace-nowrap'>(-{DECANATE_READING_COST} estrelas)</span>
                         </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-base py-6">
-                            <YinYang className="mr-2 h-5 w-5"/> Revelar Horóscopo Chinês (-{CHINESE_HOROSCOPE_COST} estrelas)
+                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-sm sm:text-base py-4 sm:py-6 flex-wrap">
+                            <YinYang className="mr-2 h-5 w-5"/> 
+                            <span className='whitespace-nowrap'>Revelar Horóscopo Chinês</span>
+                            <span className='whitespace-nowrap'>(-{CHINESE_HOROSCOPE_COST} estrelas)</span>
                         </Button>
                     </CardFooter>
                 </Card>
