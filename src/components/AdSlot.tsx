@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/card"
 
 
-// This is a placeholder component for an ad slot.
+// This is a component for an ad slot.
 // In a real application, you would integrate this with an ad network SDK.
 export function AdSlot({
   className,
@@ -27,12 +27,12 @@ export function AdSlot({
 
   useEffect(() => {
     setIsClient(true);
-    // In a real scenario, you might initialize an ad here, e.g., using Google AdSense:
-    // try {
-    //   (window.adsbygoogle = window.adsbygoogle || []).push({});
-    // } catch (e) {
-    //   console.error("AdSense error:", e);
-    // }
+    // This initializes an ad for Google AdSense.
+    try {
+      ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
+    } catch (e) {
+      console.error("AdSense error:", e);
+    }
   }, [id]);
 
   if (!isClient) {
@@ -46,19 +46,14 @@ export function AdSlot({
     );
   }
 
+  // This is the actual ad unit that Google AdSense will use.
+  // The 'data-ad-client' and 'data-ad-slot' would be provided by AdSense.
   return (
-     <Card className={cn("bg-muted/30 border-dashed border-primary/30", className)}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-primary">
-          Espaço Publicitário
-        </CardTitle>
-        <DollarSign className="h-4 w-4 text-muted-foreground" />
-      </CardHeader>
-      <CardContent>
-        <div className="text-xs text-muted-foreground">
-          <p>Este é um espaço reservado para anúncios (ex: Google AdSense). Em uma aplicação real, um código fornecido pela rede de anúncios seria inserido aqui para exibir publicidade relevante e gerar receita.</p>
-        </div>
-      </CardContent>
-    </Card>
+    <ins className={cn("adsbygoogle", "block", className)}
+         style={{ display: 'block' }}
+         data-ad-client="ca-pub-5881697950245246" // Replace with your real AdSense client ID
+         data-ad-slot={id} // Replace with your real ad slot ID
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
   );
 }
