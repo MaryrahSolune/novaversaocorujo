@@ -283,16 +283,14 @@ export default function AppHeader() {
                 <Button asChild size="sm" className="px-3">
                   <Link href="/login">
                     <LogIn className="mr-2 h-4 w-4 sm:hidden" />
-                    <span className="hidden sm:inline">{t('login')}</span>
-                    <span className="sm:hidden">{t('login')}</span>
+                    <span>{t('login')}</span>
                   </Link>
                 </Button>
                 <div className="login-button-aura-wrapper">
                   <Button asChild size="sm" className="login-btn-custom relative z-[1] px-3">
                     <Link href="/signup">
                        <UserPlus className="mr-2 h-4 w-4 sm:hidden" />
-                      <span className="hidden sm:inline">{t('signUp')}</span>
-                       <span className="sm:hidden">{t('signUp')}</span>
+                      <span>{t('signUp')}</span>
                     </Link>
                   </Button>
                 </div>
