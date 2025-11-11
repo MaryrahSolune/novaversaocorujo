@@ -444,47 +444,57 @@ export default function AstrologyPage() {
       )}
 
       {showInitialForm && (
-        <div className="max-w-3xl mx-auto space-y-8">
+        <div className="max-w-2xl mx-auto space-y-8">
             <div className="animated-aurora-background rounded-xl">
-                <Card className="shadow-lg relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 md:p-8">
-                    <CardHeader className="p-0 mb-4 text-center">
+                <Card className="relative z-10 bg-card/90 dark:bg-card/80 backdrop-blur-sm shadow-xl">
+                    <CardHeader className="p-6 text-center">
                         <CardTitle className="text-3xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary bg-[length:200%_auto] animate-text-gradient-flow flex items-center justify-center gap-3">
                             <CalendarIcon className="h-7 w-7 text-primary" /> Revelar meu Caminho
                         </CardTitle>
                         <CardDescription className="text-lg">Insira sua data de nascimento para a análise.</CardDescription>
                     </CardHeader>
-                    <CardContent className="p-0 space-y-4">
+                    <CardContent className="px-6 space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="birth-date" className="text-lg">Sua Data de Nascimento</Label>
+                            <Label htmlFor="birth-date" className="text-lg font-semibold">Sua Data de Nascimento</Label>
                              <Input
                                 id="birth-date"
                                 type="date"
                                 value={birthDate}
                                 onChange={(e) => setBirthDate(e.target.value)}
-                                className="text-xl py-6"
+                                className="text-lg py-5"
                                 disabled={isLoading}
-                                max={format(new Date(), 'yyyy-MM-dd')} // Prevents future dates
+                                max={format(new Date(), 'yyyy-MM-dd')}
                             />
                         </div>
-                         <div className="text-center text-lg font-semibold text-muted-foreground">
+                         <div className="text-center text-lg font-semibold text-muted-foreground pt-2">
                           {authLoading ? (
                               <Skeleton className="h-5 w-40 mx-auto" />
                           ) : (
-                             `Saldo atual: ${creditsBalance} ${t('creditsUnit')}`
+                             `Saldo atual: ${creditsBalance} Estrelas`
                           )}
                         </div>
                     </CardContent>
-                    <CardFooter className="flex flex-col sm:flex-row gap-4 pt-6">
-                        <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="w-full text-sm sm:text-base py-4 sm:py-6 flex-wrap">
-                           <Star className="mr-2 h-5 w-5"/> 
-                           <span className='whitespace-nowrap'>Gerar Análise Astrológica</span>
-                           <span className='whitespace-nowrap'>(-{DECANATE_READING_COST} estrelas)</span>
-                        </Button>
-                         <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="w-full text-sm sm:text-base py-4 sm:py-6 flex-wrap">
-                            <YinYang className="mr-2 h-5 w-5"/> 
-                            <span className='whitespace-nowrap'>Revelar Horóscopo Chinês</span>
-                            <span className='whitespace-nowrap'>(-{CHINESE_HOROSCOPE_COST} estrelas)</span>
-                        </Button>
+                    <CardFooter className="flex flex-col gap-4 p-6 pt-6">
+                        <div className="flex flex-col sm:flex-row gap-4 w-full">
+                            <Button onClick={handleGenerateDecanateReading} disabled={isLoading || authLoading || !birthDate} size="lg" className="flex-1 text-base py-6">
+                               <div className="flex flex-col items-center">
+                                    <div className="flex items-center">
+                                        <Star className="mr-2 h-5 w-5"/> 
+                                        <span>Gerar Análise Astrológica</span>
+                                    </div>
+                                    <span className="text-xs opacity-80">(-{DECANATE_READING_COST} estrelas)</span>
+                               </div>
+                            </Button>
+                             <Button onClick={handleGenerateChineseHoroscope} disabled={isLoadingChineseHoroscope || authLoading || !birthDate} variant="secondary" size="lg" className="flex-1 text-base py-6">
+                                <div className="flex flex-col items-center">
+                                    <div className="flex items-center">
+                                        <YinYang className="mr-2 h-5 w-5"/> 
+                                        <span>Revelar Horóscopo Chinês</span>
+                                    </div>
+                                     <span className="text-xs opacity-80">(-{CHINESE_HOROSCOPE_COST} estrelas)</span>
+                                </div>
+                            </Button>
+                        </div>
                     </CardFooter>
                 </Card>
             </div>

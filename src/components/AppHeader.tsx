@@ -130,21 +130,19 @@ export default function AppHeader() {
             <div className="hidden sm:flex items-center gap-2">
                 <Button variant="outline" asChild>
                     <Link href="/credits" className="flex items-center gap-2">
-                    <StarIcon className="h-5 w-5 text-accent"/>
-                    {creditsLoading ? (
-                    <Skeleton className="h-5 w-8" />
-                    ) : (
-                    <span className="font-bold text-foreground text-lg">{creditsBalance}</span>
-                    )}
-                </Link>
+                        <StarIcon className="h-5 w-5 text-accent"/>
+                        {creditsLoading ? (
+                        <Skeleton className="h-5 w-8" />
+                        ) : (
+                        <span className="font-bold text-foreground text-lg">{creditsBalance}</span>
+                        )}
+                    </Link>
                 </Button>
                 <Button asChild>
-                  <Link href="/credits">
-                    <span className="font-bold text-primary-foreground text-base tracking-wide uppercase mr-2">
-                      {t('buyCreditsButton')}
-                    </span>
-                    <StarIcon className="h-5 w-5 text-yellow-300"/>
-                  </Link>
+                    <Link href="/credits">
+                        <span className="font-bold text-primary-foreground text-base tracking-wide uppercase">{t('buyCreditsButton')}</span>
+                        <StarIcon className="h-5 w-5 text-yellow-300 ml-2"/>
+                    </Link>
                 </Button>
             </div>
           )}
@@ -281,15 +279,15 @@ export default function AppHeader() {
           {isClient && showAuthLinks && (
              <div className="flex items-center space-x-1 sm:space-x-2">
                 <Button asChild size="sm" className="px-3">
-                  <Link href="/login">
-                    <LogIn className="mr-2 h-4 w-4 sm:hidden" />
+                  <Link href="/login" className="flex items-center gap-2">
+                    <LogIn className="h-4 w-4" />
                     <span>{t('login')}</span>
                   </Link>
                 </Button>
                 <div className="login-button-aura-wrapper">
                   <Button asChild size="sm" className="login-btn-custom relative z-[1] px-3">
-                    <Link href="/signup">
-                       <UserPlus className="mr-2 h-4 w-4 sm:hidden" />
+                    <Link href="/signup" className="flex items-center gap-2">
+                       <UserPlus className="h-4 w-4" />
                       <span>{t('signUp')}</span>
                     </Link>
                   </Button>
