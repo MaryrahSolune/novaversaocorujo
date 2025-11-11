@@ -1,7 +1,7 @@
 // src/app/(app)/new-reading/page.tsx
 'use client';
 
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent, useEffect } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -88,20 +88,47 @@ export default function NewReadingPage() {
   const { t } = useLanguage();
   const { currentUser, loading: authLoading, refreshUserProfile } = useAuth();
 
+  // On page load, check for a saved image in localStorage
+  useEffect(() => {
+    try {
+      const savedImage = localStorage.getItem('savedCardSpreadImage');
+      const savedContentType = localStorage.getItem('savedCardSpreadContentType');
+      if (savedImage && savedContentType) {
+        setImageDataUri(savedImage);
+        setImagePreview(savedImage);
+        setImageContentType(savedContentType);
+        setFileName('Imagem salva anteriormente');
+      }
+    } catch (e) {
+      console.error("Could not access localStorage:", e);
+    }
+  }, []);
+
+
   const handleReadingTypeChange = (value: string) => {
     setReadingType(value as ReadingType);
     resetForm();
   };
 
   const resetForm = () => {
-    setImagePreview(null);
-    setImageDataUri(null);
-    setFileName(null);
-    setImageContentType(null);
+    // Clear state but keep the image from localStorage
     setQuery('');
     setInterpretationResult(null);
     setError(null);
     setIsLoading(false);
+  }
+  
+  const clearImage = () => {
+    try {
+      localStorage.removeItem('savedCardSpreadImage');
+      localStorage.removeItem('savedCardSpreadContentType');
+    } catch (e) {
+      console.error("Could not access localStorage:", e);
+    }
+    setImagePreview(null);
+    setImageDataUri(null);
+    setFileName(null);
+    setImageContentType(null);
   }
 
   const creditsBalance = currentUser?.credits?.balance ?? 0;
@@ -191,11 +218,22 @@ export default function NewReadingPage() {
           const ctx = canvas.getContext('2d');
           ctx?.drawImage(img, 0, 0, width, height);
           
-          // Use WebP for better compression, with a fallback to JPEG
           const dataUri = canvas.toDataURL('image/webp', 0.9);
           const finalDataUri = dataUri.length > 10 ? dataUri : canvas.toDataURL('image/jpeg', 0.9);
           const finalContentType = dataUri.length > 10 ? 'image/webp' : 'image/jpeg';
           
+          try {
+            localStorage.setItem('savedCardSpreadImage', finalDataUri);
+            localStorage.setItem('savedCardSpreadContentType', finalContentType);
+          } catch(err) {
+            console.error("Could not save image to localStorage:", err);
+            toast({
+                title: "Erro ao salvar imagem",
+                description: "Não foi possível salvar a imagem no seu navegador. A leitura ainda pode ser feita, mas a imagem não será recarregada automaticamente.",
+                variant: 'destructive',
+            });
+          }
+
           setFileName(file.name);
           setImageDataUri(finalDataUri);
           setImageContentType(finalContentType);
@@ -207,7 +245,6 @@ export default function NewReadingPage() {
       };
       reader.readAsDataURL(file);
     }
-     // Limpa o valor para permitir selecionar o mesmo arquivo novamente
     event.target.value = '';
   };
   
@@ -348,6 +385,11 @@ export default function NewReadingPage() {
                                 <Camera className="mr-2 h-4 w-4" />
                                 Tirar Foto
                             </Label>
+                             {imagePreview && (
+                                <Button onClick={clearImage} variant="destructive" size="sm" className="w-full sm:w-auto">
+                                    Remover Imagem
+                                </Button>
+                            )}
                         </div>
                          <p className="text-sm text-muted-foreground truncate pt-2">
                             {fileName || t('noFileChosenText')}
