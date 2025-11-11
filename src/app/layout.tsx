@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
+import AuthGuard from '@/components/AuthGuard';
 
 const fontSans = FontSans({
   subsets: ['latin'],
@@ -71,12 +72,14 @@ export default function RootLayout({
           fontSignature.variable
         )}
       >
-        <AuthProvider>
-          <LanguageProvider>
-            {children}
+        <LanguageProvider>
+          <AuthProvider>
+            <AuthGuard>
+              {children}
+            </AuthGuard>
             <Toaster />
-          </LanguageProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
