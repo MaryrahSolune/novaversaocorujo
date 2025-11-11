@@ -366,6 +366,9 @@ export type TranslationKey =
   | 'rewardUpdateError'
   | 'Leitura e Interpretação de seu Tarô'
   | 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.'
+  | 'emailNotFoundError'
+  | 'wrongPasswordError'
+  | 'genericLoginError'
   ;
 
 interface LanguageContextType {
@@ -735,7 +738,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     consultarBuzios: 'Consultar Búzios',
     buyCreditsButton: 'Get Stars',
     'Leitura e Interpretação de seu Tarô': 'Reading and Interpretation of your Tarot',
-    'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Gain access to the Gipsy Deck arranged in a Grand Tableau, unveiling all aspects of your life, from love to work, from the spiritual to the material. A complete vision of your destiny.'
+    'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Gain access to the Gipsy Deck arranged in a Grand Tableau, unveiling all aspects of your life, from love to work, from the spiritual to the material. A complete vision of your destiny.',
+    emailNotFoundError: "Email not found. Please check the address or sign up.",
+    wrongPasswordError: "Incorrect password. Please try again.",
+    genericLoginError: "An unexpected error occurred during login. Please try again later.",
   },
   'pt-BR': {
     mysticInsights: 'Coruja Mística',
@@ -1097,7 +1103,10 @@ const translationsData: Record<Locale, Record<TranslationKey, string>> = {
     consultarBuzios: 'Consultar Búzios',
     buyCreditsButton: 'Obter Estrelas',
     'Leitura e Interpretação de seu Tarô': 'Leitura e Interpretação de seu Tarô',
-    'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.'
+    'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.': 'Ganhe acesso ao Baralho Cigano disposto em Mesa Real, desvendando todos os aspectos da sua vida, do amor ao trabalho, do espiritual ao material. Uma visão completa do seu destino.',
+    emailNotFoundError: "E-mail não encontrado. Por favor, verifique o endereço ou cadastre-se.",
+    wrongPasswordError: "Senha incorreta. Por favor, tente novamente.",
+    genericLoginError: "Ocorreu um erro inesperado durante o login. Por favor, tente novamente mais tarde.",
   }
 };
 

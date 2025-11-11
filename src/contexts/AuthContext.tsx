@@ -6,6 +6,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndP
 import { auth } from '@/lib/firebase';
 import { getUserProfile, createUserProfile, type UserProfileData } from '@/services/userService';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from './LanguageContext'; // Importar para usar traduções
 
 // A estrutura do usuário que será usada em toda a aplicação.
 // O UID é adicionado para fácil acesso.
@@ -26,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const { t } = useLanguage(); // Usar o hook de tradução
 
   // Esta função é o coração do contexto. É responsável por buscar todos os dados
   // do perfil do usuário do Firebase Realtime Database assim que o login é confirmado.
@@ -64,12 +66,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [loadUserData]);
   
   const login = async (email: string, password_DO_NOT_USE: string) => {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
-    // O onAuthStateChanged vai detectar a mudança e chamar loadUserData automaticamente.
-    // A lógica de redirecionamento é feita aqui para garantir que ocorra após o login.
-    const userProfile = await getUserProfile(userCredential.user.uid);
-    const destination = userProfile?.role === 'admin' ? '/admin' : '/dashboard';
-    router.replace(destination);
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password_DO_NOT_USE);
+      const userProfile = await getUserProfile(userCredential.user.uid);
+      const destination = userProfile?.role === 'admin' ? '/admin' : '/dashboard';
+      router.replace(destination);
+    } catch (error: any) {
+      // Tratamento de erro cirúrgico
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-email') {
+        throw new Error(t('emailNotFoundError'));
+      } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        throw new Error(t('wrongPasswordError'));
+      } else {
+        console.error("Erro de login não tratado:", error);
+        throw new Error(t('genericLoginError'));
+      }
+    }
   };
   
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
