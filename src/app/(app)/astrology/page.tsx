@@ -24,6 +24,7 @@ import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import Link from 'next/link';
 import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { 
     SunIcon, MoonIcon, MercuryIcon, VenusIcon, MarsIcon, JupiterIcon, SaturnIcon, UranusIcon, NeptuneIcon, PlutoIcon, AriesIcon, TaurusIcon, GeminiIcon, CancerIcon, LeoIcon, VirgoIcon, LibraIcon, ScorpioIcon, SagittariusIcon, CapricornIcon, AquariusIcon, PiscesIcon, YinYang
@@ -32,6 +33,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FallingPetals } from '@/components/FallingPetals';
 import { FallingGifts } from '@/components/FallingGifts';
 
@@ -211,7 +213,11 @@ export default function AstrologyPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
 
+  const [day, setDay] = useState<string>('');
+  const [month, setMonth] = useState<string>('');
+  const [year, setYear] = useState<string>('');
   const [birthDate, setBirthDate] = useState<string>('');
+
   const [dailyTransits, setDailyTransits] = useState<PlanetTransit[]>([]);
   const [isLoadingTransits, setIsLoadingTransits] = useState(true);
   
@@ -233,8 +239,19 @@ export default function AstrologyPage() {
   
   const [analysisType, setAnalysisType] = useState<'decanate' | 'chinese' | null>(null);
   
-
   const creditsBalance = userProfile?.credits?.balance ?? 0;
+
+  const years = Array.from({ length: new Date().getFullYear() - 1925 + 1 }, (_, i) => 1925 + i).reverse();
+  const months = Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1).padStart(2, '0'), label: format(new Date(2000, i, 1), 'MMMM', { locale: ptBR }) }));
+  const days = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
+
+  useEffect(() => {
+    if (year && month && day) {
+      setBirthDate(`${year}-${month}-${day}`);
+    } else {
+      setBirthDate('');
+    }
+  }, [day, month, year]);
   
   useEffect(() => {
     const fetchTransits = async () => {
@@ -256,7 +273,7 @@ export default function AstrologyPage() {
     if (!dateString) {
       toast({
         title: "Data Necessária",
-        description: "Por favor, insira sua data de nascimento.",
+        description: "Por favor, insira sua data de nascimento completa.",
         variant: "destructive"
       });
       return;
@@ -333,7 +350,7 @@ export default function AstrologyPage() {
     if (!dateString || !userProfile) {
         toast({
         title: "Data Necessária",
-        description: "Por favor, insira sua data de nascimento.",
+        description: "Por favor, insira sua data de nascimento completa.",
         variant: "destructive"
       });
       return;
@@ -391,6 +408,9 @@ export default function AstrologyPage() {
   }, [birthDate, userProfile, authLoading, refreshUserProfile, toast, t, creditsBalance]);
 
   const handleReset = () => {
+    setDay('');
+    setMonth('');
+    setYear('');
     setBirthDate('');
     setDecanateResult(null);
     setAstralCyclesResult(null);
@@ -455,16 +475,27 @@ export default function AstrologyPage() {
                     </CardHeader>
                     <CardContent className="px-6 space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="birth-date" className="text-lg font-semibold">Sua Data de Nascimento</Label>
-                             <Input
-                                id="birth-date"
-                                type="date"
-                                value={birthDate}
-                                onChange={(e) => setBirthDate(e.target.value)}
-                                className="text-lg py-5"
-                                disabled={isLoading}
-                                max={format(new Date(), 'yyyy-MM-dd')}
-                            />
+                          <Label htmlFor="birth-date" className="text-lg font-semibold">Sua Data de Nascimento</Label>
+                          <div className="grid grid-cols-3 gap-2">
+                            <Select value={day} onValueChange={setDay} disabled={isLoading}>
+                              <SelectTrigger id="day-select"><SelectValue placeholder="Dia" /></SelectTrigger>
+                              <SelectContent>
+                                {days.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+                              </SelectContent>
+                            </Select>
+                            <Select value={month} onValueChange={setMonth} disabled={isLoading}>
+                              <SelectTrigger id="month-select"><SelectValue placeholder="Mês" /></SelectTrigger>
+                              <SelectContent>
+                                {months.map(m => <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>)}
+                              </SelectContent>
+                            </Select>
+                            <Select value={year} onValueChange={setYear} disabled={isLoading}>
+                              <SelectTrigger id="year-select"><SelectValue placeholder="Ano" /></SelectTrigger>
+                              <SelectContent>
+                                {years.map(y => <SelectItem key={y} value={String(y)}>{y}</SelectItem>)}
+                              </SelectContent>
+                            </Select>
+                          </div>
                         </div>
                          <div className="text-center text-lg font-semibold text-muted-foreground pt-2">
                           {authLoading ? (
