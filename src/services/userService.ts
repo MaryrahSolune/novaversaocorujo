@@ -38,8 +38,9 @@ export interface UserProfileData {
 /**
  * Cria o perfil completo para um novo usuário no Realtime Database, incluindo a estrutura de créditos.
  * Esta função é chamada explicitamente após a criação do usuário no Firebase Authentication.
+ * Retorna os dados do novo perfil para uso imediato.
  */
-export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<void> {
+export async function createUserProfile(uid: string, displayName: string, email: string | null): Promise<UserProfileData> {
     const userRef = ref(rtdb, `users/${uid}`);
 
     const initialUserData: UserProfileData = { 
@@ -59,6 +60,7 @@ export async function createUserProfile(uid: string, displayName: string, email:
 
     try {
         await set(userRef, initialUserData);
+        return initialUserData; // Retorna os dados recém-criados
     } catch (error) {
         console.error("Erro ao criar perfil de usuário:", error);
         throw new Error("Falha ao criar o perfil do usuário.");
@@ -103,7 +105,8 @@ export async function getAllUserProfiles(): Promise<Array<UserProfileData & { ui
         }
       });
     }
-    return profiles;
+    // Ordena os usuários pela data de criação, dos mais recentes para os mais antigos
+    return profiles.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   } catch (error) {
     console.error("Error fetching all user profiles:", error);
     throw error;

@@ -16,12 +16,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library, LogOut, Star } from 'lucide-react';
+import { Loader2, ShieldCheck, UserPlus, Trash2, Coins, Edit, MessageSquareQuote, Gift, BookHeart, ExternalLink, Library, LogOut, Star, Calendar } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Link from 'next/link';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 interface UserWithCredits extends UserProfileData {
   uid: string;
@@ -221,6 +223,10 @@ export default function AdminDashboardPage() {
                         <div>
                           <p className="font-bold">{user.displayName || 'N/A'}</p>
                           <p className="text-sm text-muted-foreground">{user.email}</p>
+                          <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
+                            <Calendar className="h-3 w-3" />
+                            Criado em: {user.createdAt ? format(new Date(user.createdAt), 'dd/MM/yyyy HH:mm', { locale: ptBR }) : 'N/A'}
+                          </p>
                         </div>
                         <span className={`px-2 py-1 text-xs font-semibold rounded-full ${user.role === 'admin' ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>
                           {user.role === 'admin' ? t('roleAdmin') : t('roleUser')}
@@ -304,6 +310,7 @@ export default function AdminDashboardPage() {
                         <TableRow>
                         <TableHead>{t('userName')}</TableHead>
                         <TableHead>{t('userEmail')}</TableHead>
+                        <TableHead>Data de Criação</TableHead>
                         <TableHead className="text-center">{t('userRole')}</TableHead>
                         <TableHead className="text-center">{t('userCredits')}</TableHead>
                         <TableHead className="text-right">{t('userActions')}</TableHead>
@@ -314,6 +321,7 @@ export default function AdminDashboardPage() {
                         <TableRow key={user.uid}>
                             <TableCell>{user.displayName || 'N/A'}</TableCell>
                             <TableCell>{user.email}</TableCell>
+                            <TableCell>{user.createdAt ? format(new Date(user.createdAt), 'dd/MM/yyyy HH:mm', { locale: ptBR }) : 'N/A'}</TableCell>
                             <TableCell className="text-center">
                             <span className={`px-2 py-1 text-xs font-semibold rounded-full ${user.role === 'admin' ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>
                                 {user.role === 'admin' ? t('roleAdmin') : t('roleUser')}

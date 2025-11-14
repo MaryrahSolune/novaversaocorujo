@@ -6,7 +6,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndP
 import { auth } from '@/lib/firebase';
 import { getUserProfile, createUserProfile, type UserProfileData } from '@/services/userService';
 import { useRouter } from 'next/navigation';
-import { useLanguage } from './LanguageContext'; // Importar para usar traduções
+import { useLanguage } from './LanguageContext';
 
 // A estrutura do usuário que será usada em toda a aplicação.
 // O UID é adicionado para fácil acesso.
@@ -28,30 +28,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<CurrentUserType | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const { t } = useLanguage(); // Usar o hook de tradução
+  const { t } = useLanguage();
 
-  // Esta função é o coração do contexto. É responsável por buscar todos os dados
-  // do perfil do usuário do Firebase Realtime Database assim que o login é confirmado.
   const loadUserData = useCallback(async (user: User) => {
     try {
       const profile = await getUserProfile(user.uid);
       if (profile) {
         setCurrentUser({ ...profile, uid: user.uid });
-        return profile.role; // Retorna o papel do usuário
+        return profile.role;
       } else {
         // Se o perfil não existe, cria um (cenário comum para login social novo)
-        await createUserProfile(user.uid, user.displayName || 'Novo Usuário', user.email);
-        const newProfile = await getUserProfile(user.uid);
-        if (newProfile) {
-          setCurrentUser({ ...newProfile, uid: user.uid });
-          return newProfile.role;
-        } else {
-           throw new Error("Falha ao criar e carregar novo perfil de usuário.");
-        }
+        const newProfileData = await createUserProfile(user.uid, user.displayName || 'Novo Usuário', user.email);
+        setCurrentUser({ ...newProfileData, uid: user.uid });
+        return newProfileData.role;
       }
     } catch (error) {
       console.error("Erro ao carregar dados do usuário:", error);
-      await signOut(auth); // Desloga em caso de erro para evitar dados inconsistentes.
+      await signOut(auth);
       setCurrentUser(null);
       return null;
     } finally {
@@ -59,8 +52,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Monitora o estado de autenticação do Firebase.
-  // Esta é a função que "ouve" o Firebase e reage a logins e logouts.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setLoading(true);
@@ -81,7 +72,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const destination = userProfile?.role === 'admin' ? '/admin' : '/dashboard';
       router.replace(destination);
     } catch (error: any) {
-      // Tratamento de erro cirúrgico
       if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-email') {
         throw new Error(t('emailNotFoundError'));
       } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
@@ -98,12 +88,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const provider = new GoogleAuthProvider();
         const result = await signInWithPopup(auth, provider);
         const user = result.user;
-        const role = await loadUserData(user); // loadUserData agora cria o perfil se não existir.
+        // A função loadUserData já verifica se o perfil existe e cria um novo se necessário.
+        // Isso garante que uma mesma conta Google não crie múltiplos perfis.
+        const role = await loadUserData(user);
         
         const destination = role === 'admin' ? '/admin' : '/dashboard';
         router.replace(destination);
     } catch (error: any) {
         console.error("Erro no login com Google:", error);
+        // O Firebase já pode lançar um erro 'auth/account-exists-with-different-credential'
+        // que pode ser tratado aqui se necessário.
         throw new Error(error.message || "Não foi possível fazer login com o Google.");
     }
   };
@@ -122,16 +116,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     await signOut(auth);
-    // O onAuthStateChanged cuidará de limpar o estado e o AuthGuard redirecionará.
     router.push('/login'); 
   };
   
-  // Esta função é chamada por outras partes da aplicação (ex: após deduzir um crédito)
-  // para forçar a busca dos dados mais recentes do banco de dados.
   const refreshUserProfile = useCallback(async () => {
     const user = auth.currentUser;
     if (user) {
-      // Re-executa o carregamento de dados para garantir que a UI reflita o estado mais recente do DB.
       await loadUserData(user);
     }
   }, [loadUserData]);
