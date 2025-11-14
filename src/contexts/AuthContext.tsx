@@ -2,7 +2,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
-import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User } from 'firebase/auth';
+import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, type User, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { getUserProfile, createUserProfile, type UserProfileData } from '@/services/userService';
 import { useRouter } from 'next/navigation';
@@ -16,6 +16,7 @@ interface AuthContextType {
   currentUser: CurrentUserType | null;
   loading: boolean;
   login: (email: string, password_DO_NOT_USE: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
   signup: (displayName: string, email: string, password_DO_NOT_USE: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUserProfile: () => Promise<void>;
@@ -36,15 +37,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const profile = await getUserProfile(user.uid);
       if (profile) {
         setCurrentUser({ ...profile, uid: user.uid });
+        return profile.role; // Retorna o papel do usuário
       } else {
-        console.warn(`Perfil para o UID ${user.uid} não encontrado. Isso não deveria acontecer após o login/cadastro.`);
-        await signOut(auth);
-        setCurrentUser(null);
+        // Se o perfil não existe, cria um (cenário comum para login social novo)
+        await createUserProfile(user.uid, user.displayName || 'Novo Usuário', user.email);
+        const newProfile = await getUserProfile(user.uid);
+        if (newProfile) {
+          setCurrentUser({ ...newProfile, uid: user.uid });
+          return newProfile.role;
+        } else {
+           throw new Error("Falha ao criar e carregar novo perfil de usuário.");
+        }
       }
     } catch (error) {
       console.error("Erro ao carregar dados do usuário:", error);
       await signOut(auth); // Desloga em caso de erro para evitar dados inconsistentes.
       setCurrentUser(null);
+      return null;
     } finally {
       setLoading(false);
     }
@@ -83,6 +92,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
   };
+
+  const loginWithGoogle = async () => {
+    try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, result.user);
+        const user = result.user;
+        const role = await loadUserData(user); // loadUserData agora cria o perfil se não existir.
+        
+        const destination = role === 'admin' ? '/admin' : '/dashboard';
+        router.replace(destination);
+    } catch (error: any) {
+        console.error("Erro no login com Google:", error);
+        throw new Error(error.message || "Não foi possível fazer login com o Google.");
+    }
+  };
   
   const signup = async (displayName: string, email: string, password_DO_NOT_USE: string) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password_DO_NOT_USE);
@@ -117,6 +141,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     currentUser,
     loading,
     login,
+    loginWithGoogle,
     signup,
     logout,
     refreshUserProfile
