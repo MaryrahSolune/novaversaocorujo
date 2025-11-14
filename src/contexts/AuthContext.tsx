@@ -96,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginWithGoogle = async () => {
     try {
         const provider = new GoogleAuthProvider();
-        const result = await signInWithPopup(auth, result.user);
+        const result = await signInWithPopup(auth, provider);
         const user = result.user;
         const role = await loadUserData(user); // loadUserData agora cria o perfil se não existir.
         
