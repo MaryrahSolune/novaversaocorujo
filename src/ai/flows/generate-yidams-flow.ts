@@ -133,10 +133,9 @@ const generateYidamFlow = ai.defineFlow(
     // 3. Generate both images in parallel using the dynamic mandala prompt.
     const [yidamImageResult, mandalaImageResult] = await Promise.allSettled([
       ai.generate({
-        model: 'googleai/gemini-2.0-flash-preview-image-generation',
+        model: 'googleai/gemini-2.5-flash-image-preview',
         prompt: yidamImagePrompt,
         config: {
-          responseModalities: ['TEXT', 'IMAGE'],
           safetySettings: [
             { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
             { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
@@ -146,10 +145,9 @@ const generateYidamFlow = ai.defineFlow(
         },
       }),
       ai.generate({
-        model: 'googleai/gemini-2.0-flash-preview-image-generation',
+        model: 'googleai/gemini-2.5-flash-image-preview',
         prompt: textAndMandalaPromptOutput.mandalaPrompt, // Use the dynamically generated prompt
         config: {
-          responseModalities: ['TEXT', 'IMAGE'],
           safetySettings: [
             { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
             { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },

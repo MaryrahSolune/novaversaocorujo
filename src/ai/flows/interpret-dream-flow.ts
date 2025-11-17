@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Flow para interpretar sonhos, agora com um fluxo orquestrado
@@ -158,10 +159,9 @@ const interpretDreamFlow = ai.defineFlow(
         imagePrompts.map(async (prompt) => {
             try {
                 const { media } = await ai.generate({
-                    model: 'googleai/gemini-2.0-flash-preview-image-generation',
+                    model: 'googleai/gemini-2.5-flash-image-preview',
                     prompt,
                     config: {
-                      responseModalities: ['TEXT', 'IMAGE'],
                       safetySettings: [
                           { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
                           { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },

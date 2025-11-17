@@ -132,10 +132,9 @@ const interpretOghamReadingFlow = ai.defineFlow(
         while (imageAttempt < maxRetries) {
             try {
                 const result = await ai.generate({
-                    model: 'googleai/gemini-2.0-flash-preview-image-generation',
+                    model: 'googleai/gemini-2.5-flash-image-preview',
                     prompt: prompt,
                     config: {
-                        responseModalities: ['TEXT', 'IMAGE'],
                         safetySettings: [
                             { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
                             { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
