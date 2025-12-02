@@ -6,37 +6,37 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Gift, Loader2, CheckCircle2, Lock, Construction } from 'lucide-react';
+import { ArrowLeft, Gift, Loader2, Star, CheckCircle, XCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { cn } from '@/lib/utils';
+import { claimDailyReward } from '@/services/creditService';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Progress } from '@/components/ui/progress';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-
+import { FallingGifts } from '@/components/FallingGifts';
 
 export default function RewardsPage() {
     const { t } = useLanguage();
     const { currentUser, refreshUserProfile, loading: authLoading } = useAuth();
     const userProfile = currentUser;
     const { toast } = useToast();
+
     const [isClaiming, setIsClaiming] = useState(false);
     const [timeRemaining, setTimeRemaining] = useState('');
+    const [claimResult, setClaimResult] = useState<{ amount: number; message: string } | null>(null);
 
     const lastClaimTimestamp = useMemo(() => userProfile?.lastClaimTimestamp || 0, [userProfile]);
-    
+
     const canClaim = useMemo(() => {
-        if (authLoading || !currentUser) return false;
-        return Date.now() - lastClaimTimestamp > 24 * 60 * 60 * 1000;
-    }, [authLoading, currentUser, lastClaimTimestamp]);
-    
+        if (!userProfile) return false;
+        return Date.now() - (lastClaimTimestamp || 0) > 24 * 60 * 60 * 1000;
+    }, [userProfile, lastClaimTimestamp]);
+
     const calculateTimeRemaining = useCallback(() => {
+        if (!lastClaimTimestamp) return '';
+        
         const now = Date.now();
         const twentyFourHours = 24 * 60 * 60 * 1000;
         const timeSinceLastClaim = now - lastClaimTimestamp;
 
-        if (lastClaimTimestamp === 0) return '';
-        
         if (timeSinceLastClaim < twentyFourHours) {
             const remaining = twentyFourHours - timeSinceLastClaim;
             const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
@@ -49,68 +49,123 @@ export default function RewardsPage() {
     
     useEffect(() => {
         if (!canClaim) {
-            setTimeRemaining(calculateTimeRemaining());
-            const interval = setInterval(() => {
-                const newTimeRemaining = calculateTimeRemaining();
-                if (newTimeRemaining) {
-                    setTimeRemaining(newTimeRemaining);
-                } else {
-                    if(currentUser) refreshUserProfile(); // Note: refreshUserProfile is async but we can't await in useEffect
-                    clearInterval(interval);
-                }
-            }, 1000);
-            return () => clearInterval(interval);
+            const newTime = calculateTimeRemaining();
+            setTimeRemaining(newTime); // Set initial time
+            if (newTime) {
+                const interval = setInterval(() => {
+                    const updatedTime = calculateTimeRemaining();
+                    if (updatedTime) {
+                        setTimeRemaining(updatedTime);
+                    } else {
+                        refreshUserProfile();
+                        clearInterval(interval);
+                    }
+                }, 1000);
+                return () => clearInterval(interval);
+            }
         }
-    }, [canClaim, calculateTimeRemaining, refreshUserProfile, currentUser]);
+    }, [canClaim, calculateTimeRemaining, refreshUserProfile]);
     
-    const dailyRewardStreak = userProfile?.dailyRewardStreak || 0;
-    
-    const dayToClaim = useMemo(() => {
-      if (canClaim) {
-        const timeSinceLastClaim = Date.now() - lastClaimTimestamp;
-        if (lastClaimTimestamp > 0 && timeSinceLastClaim > 48 * 60 * 60 * 1000) {
-            return 1;
+    const handleClaim = async () => {
+        if (!userProfile || isClaiming) return;
+
+        setIsClaiming(true);
+        setClaimResult(null);
+        try {
+            const result = await claimDailyReward(userProfile.uid);
+            if (result.success) {
+                const amountWon = result.amountWon ?? 0;
+                setClaimResult({ 
+                    amount: amountWon, 
+                    message: amountWon > 0 
+                        ? `Parabéns! Você ganhou ${amountWon} estrela(s)!` 
+                        : "Que pena! Nenhuma estrela hoje. Tente novamente amanhã!"
+                });
+                toast({
+                    title: "Prêmio Diário Resgatado!",
+                    description: `Você recebeu ${amountWon} estrela(s).`,
+                });
+                await refreshUserProfile();
+            } else {
+                toast({
+                    title: "Aguarde um Pouco",
+                    description: result.message,
+                    variant: 'destructive'
+                });
+            }
+        } catch (error: any) {
+            toast({
+                title: "Erro ao Resgatar",
+                description: error.message || "Não foi possível resgatar seu prêmio.",
+                variant: 'destructive'
+            });
+        } finally {
+            setIsClaiming(false);
+            // Hide the result message after a few seconds
+            setTimeout(() => setClaimResult(null), 5000);
         }
-        const nextDay = (dailyRewardStreak % 30) + 1;
-        return nextDay;
-      }
-      return dailyRewardStreak % 30;
-    }, [canClaim, dailyRewardStreak, lastClaimTimestamp]);
+    };
 
 
     return (
-        <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+        <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-2xl">
             <Button asChild variant="outline" size="sm" className="mb-6">
                 <Link href="/dashboard">
                     <ArrowLeft className="mr-2 h-4 w-4" /> <span>{t('backToDashboardButton')}</span>
                 </Link>
             </Button>
-            <div className="text-center">
+            <div className="text-center mb-8">
                 <h1 className="text-4xl md:text-5xl font-bold font-serif text-primary flex items-center justify-center gap-3">
                     <Gift className="h-10 w-10" />
-                    {t('dailyRewardsTitle')}
+                    {t('dailyTreasuresTitle')}
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    {t('dailyRewardsSubtitle')}
+                    {t('dailyTreasuresSubtitle')}
                 </p>
             </div>
             
-            <Card className="mt-8 p-4 sm:p-6 shadow-xl animated-aurora-background">
+            <Card className="relative overflow-hidden mt-8 p-4 sm:p-6 shadow-xl animated-aurora-background">
+                <FallingGifts />
                 <div className="relative z-10 bg-card/80 dark:bg-card/75 backdrop-blur-md rounded-lg p-6">
                     <CardHeader className="p-0 text-center">
-                        <CardTitle className="text-2xl font-serif">{t('rewardTrack')}</CardTitle>
+                        <CardTitle className="text-2xl font-serif">{t('dailyGiftTitle')}</CardTitle>
                         <CardDescription>
-                            Estamos aprimorando esta função para você!
+                            Clique no presente abaixo para tentar a sua sorte!
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="mt-6">
-                        <Alert className="border-accent/50 bg-accent/10 text-accent-foreground">
-                            <Construction className="h-5 w-5 text-accent" />
-                            <AlertTitle className="font-bold text-accent">Função em Desenvolvimento</AlertTitle>
-                            <AlertDescription>
-                                O calendário de recompensas diárias está sendo reformulado para uma experiência ainda melhor. Agradecemos sua paciência e, em breve, você poderá resgatar seus prêmios aqui.
-                            </AlertDescription>
-                        </Alert>
+                    <CardContent className="mt-6 flex flex-col items-center justify-center space-y-6 min-h-[250px]">
+                        
+                        {claimResult && (
+                             <div className="flex flex-col items-center justify-center text-center animate-fade-in">
+                                {claimResult.amount > 0 ? (
+                                    <CheckCircle className="h-16 w-16 text-green-500 mb-4" />
+                                ) : (
+                                    <XCircle className="h-16 w-16 text-destructive mb-4" />
+                                )}
+                                <p className="text-2xl font-bold font-serif text-accent">{claimResult.message}</p>
+                                <p className="text-muted-foreground">Seu saldo de estrelas foi atualizado.</p>
+                            </div>
+                        )}
+
+                        {!claimResult && (
+                           <button onClick={handleClaim} disabled={!canClaim || isClaiming || authLoading} className="group transition-transform duration-300 ease-out hover:scale-105 active:scale-95 disabled:cursor-not-allowed">
+                               <Gift className="h-32 w-32 text-yellow-400 animate-subtle-pulse drop-shadow-[0_0_15px_hsl(var(--accent)/0.7)] group-disabled:animate-none group-disabled:text-muted-foreground/50"/>
+                           </button>
+                        )}
+                        
+                         {authLoading ? (
+                             <Skeleton className="h-10 w-48" />
+                         ) : (
+                           <Button onClick={handleClaim} disabled={!canClaim || isClaiming} size="lg" className="w-full max-w-sm text-lg py-6">
+                               {isClaiming ? (
+                                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                               ) : canClaim ? (
+                                   <><Star className="mr-2 h-5 w-5"/>Resgatar Prêmio Diário</>
+                               ) : (
+                                   `Volte em ${timeRemaining}`
+                               )}
+                           </Button>
+                         )}
                     </CardContent>
                 </div>
             </Card>

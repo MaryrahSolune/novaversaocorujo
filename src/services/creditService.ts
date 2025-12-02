@@ -70,36 +70,59 @@ export async function deductCredit(uid: string, amount: number): Promise<{ succe
 
 
 /**
- * Permite que um usuário resgate seu crédito gratuito inicial.
+ * Permite que um usuário resgate seu prêmio diário de estrelas.
  * @param uid - O ID do usuário.
+ * @returns Um objeto indicando o sucesso, a mensagem e a quantidade de estrelas ganhas.
  */
-export async function claimFreeCredit(uid: string): Promise<{ success: boolean; message: string; newBalance?: number }> {
-    const creditsRef = ref(rtdb, `users/${uid}/credits`);
+export async function claimDailyReward(uid: string): Promise<{ success: boolean; message: string; amountWon?: number }> {
+    const userRef = ref(rtdb, `users/${uid}`);
     try {
-      const result = await runTransaction(creditsRef, (currentData: UserCreditsData) => {
-        if (currentData === null) {
-          // Esta situação não deveria acontecer se createUserProfile funcionar corretamente,
-          // mas é uma salvaguarda.
-          return { balance: 1, freeCreditClaimed: true, lastClaimTimestamp: 0 };
+        const result = await runTransaction(userRef, (currentUserData: UserProfileData | null) => {
+            if (currentUserData === null) {
+                return; // Usuário não existe, aborta.
+            }
+
+            const now = Date.now();
+            const lastClaim = currentUserData.lastClaimTimestamp || 0;
+            const twentyFourHours = 24 * 60 * 60 * 1000;
+
+            if (now - lastClaim < twentyFourHours) {
+                // Ainda não se passaram 24 horas, aborta a transação.
+                return;
+            }
+
+            const amountWon = Math.floor(Math.random() * 11); // Gera de 0 a 10
+            
+            // Atualiza o saldo e o timestamp
+            currentUserData.credits.balance = (currentUserData.credits.balance || 0) + amountWon;
+            currentUserData.lastClaimTimestamp = now;
+
+            return currentUserData;
+        });
+
+        if (result.committed) {
+            const amountWon = result.snapshot.val().credits.balance - (currentUser?.credits.balance || 0);
+            return { 
+                success: true, 
+                message: `Você ganhou ${amountWon} estrelas!`,
+                amountWon: amountWon
+            };
+        } else {
+            const currentSnapshot = await get(userRef);
+            const lastClaim = currentSnapshot.exists() ? (currentSnapshot.val().lastClaimTimestamp || 0) : 0;
+            const remainingTime = 24 * 60 * 60 * 1000 - (Date.now() - lastClaim);
+            const hours = Math.floor((remainingTime / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((remainingTime / (1000 * 60)) % 60);
+            const seconds = Math.floor((remainingTime / 1000) % 60);
+            const timeString = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            return { success: false, message: `Você já resgatou seu prêmio hoje. Volte em ${timeString}.` };
         }
-        if (currentData.freeCreditClaimed) {
-          return; // Aborta a transação se o crédito já foi resgatado.
-        }
-        currentData.balance = (currentData.balance || 0) + 1;
-        currentData.freeCreditClaimed = true;
-        return currentData;
-      });
-  
-      if (result.committed) {
-        return { success: true, message: "Crédito gratuito resgatado com sucesso.", newBalance: result.snapshot.val().balance };
-      } else {
-        return { success: false, message: "Crédito gratuito já foi resgatado." };
-      }
-    } catch (error: any)      {
-      console.error("Error claiming free credit:", error);
-      return { success: false, message: error.message || "Ocorreu um erro ao resgatar o crédito gratuito." };
+    } catch (error: any) {
+        console.error("Erro na transação do prêmio diário:", error);
+        return { success: false, message: error.message || "Ocorreu um erro ao resgatar o prêmio." };
     }
 }
+
 
 /**
  * Função de Admin para adicionar créditos a um usuário.
